@@ -8,18 +8,33 @@ style: heirmologic
 tempo: 168
 start: di
 ---
-chamili+@soft:ni ison oligon-ypsili-right ison apostrophos oligon                # Τὸ φαιδρὸν τῆς Ἀνα-
-oligon+psifiston apostrophos apostrophos petasti-ison apostrophos ison           # -στάσεως κήρυγμα
-apostrophos oligon oligon petasti apostrophos                                    # ἐκ τοῦ Ἀγγέλου
-oligon petasti apostrophos synecheia-elafron oligon oligon oligon+psifiston apostrophos  # μαθοῦσαι αἱ τοῦ Κυρίου
-apostrophos petasti-ison apostrophos ison+klasma [vou]                           # Μαθήτριαι
-apostrophos ison ison oligon oligon oligon ison oligon ison ison                 # καὶ τὴν προγονικὴν ἀπόφασιν
-ison apostrophos oligon-kentima+psifiston apostrophos apostrophos ison+klasma    # ἀπορρίψασαι
-elafron oligon oligon oligon+psifiston apostrophos                               # τοῖς Ἀποστόλοις
-apostrophos oligon-kentima+psifiston apostrophos apostrophos petasti-ison apostrophos ison+klasma [vou]  # καυχώμεναι ἔλεγον
-ison oligon-ypsili-right ison apostrophos oligon petasti apostrophos ison        # ἐσκύλευται ὁ θάνατος
-apostrophos oligon+psifiston apostrophos apostrophos oligon                      # ἠγέρθη Χριστός
-ison synecheia-elafron oligon+klasma                                             # ὁ Θεός
-ison ison synecheia-elafron oligon                                               # δωρούμενος
-oligon oligon+psifiston apostrophos                                              # τῷ κόσμῳ
-apostrophos oligon-kentima+psifiston apostrophos apostrophos apostrophos ison+dipli [vou]  # τὸ μέγα ἔλεος
+chamili+@soft:ni ison oligon-ypsili-right ison apostrophos oligon
+> Τὸ φαι- δρὸν τῆς Ἀ- να-
+oligon+psifiston apostrophos apostrophos petasti-ison apostrophos ison
+> στά- σε- ως κή- ρυγ- μα
+apostrophos oligon oligon petasti apostrophos
+> ἐκ τοῦ Ἀγ- γέ- λου
+oligon petasti apostrophos synecheia-elafron oligon oligon oligon+psifiston apostrophos
+> μα- θοῦ- σαι αἱ τοῦ Κυ- ρί- ου
+apostrophos petasti-ison apostrophos ison+klasma [vou]
+> Μα- θή- τρι- αι
+apostrophos ison ison oligon oligon oligon ison oligon ison ison
+> καὶ τὴν προ- γο- νι- κὴν ἀ- πό- φα- σιν
+ison apostrophos oligon-kentima+psifiston apostrophos apostrophos ison+klasma
+> ἀ- πορ- ρί- _ ψα- σαι,
+elafron oligon oligon oligon+psifiston apostrophos
+> τοῖς Ἀ- πο- στό- λοις
+apostrophos oligon-kentima+psifiston apostrophos apostrophos petasti-ison apostrophos ison+klasma [vou]
+> καυ- χώ- με- ναι ἔ- λε- γον·
+ison oligon-ypsili-right ison apostrophos oligon petasti apostrophos ison
+> ἐ- σκύ- λευ- ται ὁ θά- να- τος,
+apostrophos oligon+psifiston apostrophos apostrophos oligon
+> ἠ- γέρ- θη Χρι- στὸς
+ison synecheia-elafron oligon+klasma
+> ὁ Θε- ός,
+ison ison synecheia-elafron oligon
+> δω- ρού- με- νος
+oligon oligon+psifiston apostrophos
+> τῷ κό- σμῳ
+apostrophos oligon-kentima+psifiston apostrophos apostrophos apostrophos ison+dipli [vou]
+> τὸ μέ- γα ἔ- λε- ος.

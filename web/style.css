@@ -1,4 +1,8 @@
 /* Black ink for the melody, red for what the ήχος changes, as in the manuscripts. */
+@font-face { font-family: "EZ psaltica"; src: url(fonts/ez-psaltica.ttf); }
+@font-face { font-family: "EZ fthora"; src: url(fonts/ez-fthora.ttf); }
+@font-face { font-family: "EZ special-1"; src: url(fonts/ez-special-1.ttf); }
+@font-face { font-family: "EZ special-2"; src: url(fonts/ez-special-2.ttf); }
 :root {
   --page: #f6f7f8; --panel: #ffffff; --ink: #16191d; --soft: #5a626c; --line: #d3d8de;
   --red: #b3261e; --on-red: #ffffff;
@@ -19,6 +23,19 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .hidden, input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 
 select { min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; font: inherit; }
+#choose { display: flex; gap: 8px; }
+#scores { flex: 1; min-width: 0; }
+#page { flex: 1 1 0; min-height: 260px; padding: 6px 10px 12px; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  display: flex; flex-wrap: wrap; align-content: flex-start; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+.cell { display: flex; flex-direction: column; align-items: center; padding: 0 1px; border-radius: 8px; }
+.pair { display: flex; }
+.cell.now { background: color-mix(in srgb, var(--red) 20%, transparent); }
+.signs { display: block; overflow: visible; font-size: 30px; }
+.signs text { font-size: 30px; fill: var(--ink); dominant-baseline: auto; }
+.signs .red { fill: var(--red); }
+.syllable { min-height: 1.35em; padding: 0 3px; font: 17px/1.35 "Noto Serif", Georgia, serif; white-space: nowrap; }
+.held { align-self: stretch; margin: 0 2px; border-bottom: 1px solid var(--soft); height: .8em; min-height: 0; }
 #chart { flex: 1; min-height: 220px; display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 #degrees { width: 44px; flex: none; }
 #scroller { flex: 1; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
@@ -33,14 +50,15 @@ svg text { font-size: 13px; fill: var(--soft); dominant-baseline: central; }
 #note { min-height: 1.4em; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 #controls { display: flex; flex-wrap: wrap; gap: 8px; }
-#instruments { display: flex; flex: 1; }
+#instruments { flex: 1; }
+.joined { display: flex; min-width: max-content; }
 label { position: relative; display: block; }
 label span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; }
-#instruments label { flex: 1; }
-#instruments span { border-radius: 0; }
-#instruments label + label span { border-left: 0; }
-#instruments label:first-of-type span { border-radius: 10px 0 0 10px; }
-#instruments label:last-of-type span { border-radius: 0 10px 10px 0; }
+.joined label { flex: 1; }
+.joined span { border-radius: 0; white-space: nowrap; }
+.joined label + label span { border-left: 0; }
+.joined label:first-of-type span { border-radius: 10px 0 0 10px; }
+.joined label:last-of-type span { border-radius: 0 10px 10px 0; }
 input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--page); }
 .switch input:not(:checked) + span { color: var(--soft); text-decoration: line-through; }
 input:focus-visible + span, button:focus-visible, select:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }

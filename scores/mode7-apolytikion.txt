@@ -5,17 +5,31 @@ mode: 7
 style: heirmologic
 tempo: 168
 ---
-oligon petasti apostrophos ison ison apostrophos                                 # Κατέλυσας τῷ Σταυ-
-oligon+vareia+antikenoma ison apostrophos oligon oligon+psifiston apostrophos apostrophos+klasma  # -ρῷ σου τὸν θάνατον
-ison+gorgon petasti-kentima-above+klasma+yfesi2 apostrophos apostrophos          # ἠνέῳξας
-ison ison petasti-ison+klasma apostrophos                                        # τῷ λῃστῇ τὸν
-apostrophos oligon+psifiston apostrophos apostrophos+klasma [pa]                 # Παράδεισον
-ison oligon oligon oligon ison oligon petasti+klasma apostrophos                 # τῶν Μυροφόρων τὸν θρῆνον
-apostrophos petasti elafron oligon+klasma                                        # μετέβαλες
-apostrophos ison oligon-kentima-above+psifiston apostrophos apostrophos oligon+psifiston apostrophos  # καὶ τοῖς σοῖς Ἀποστόλοις
-apostrophos petasti+klasma apostrophos oligon oligon+psifiston apostrophos apostrophos+klasma [ga]  # κηρύττειν ἐπέταξας
-oligon ison ison petasti apostrophos ison ison kentimata                         # ὅτι ἀνέστης Χριστέ
-ison elafron oligon+klasma                                                       # ὁ Θεός
-apostrophos oligon-kentima-above+psifiston apostrophos apostrophos petasti+klasma apostrophos  # παρέχων τῷ κόσμῳ
-apostrophos oligon ison                                                          # τὸ μέγα
-oligon+psifiston apostrophos apostrophos+vareia apostrophos+diesis2 oligon+dipli [ga]  # ἔλεος
+oligon petasti apostrophos ison ison apostrophos
+> Κα- τέ- λυ- σας τῷ Σταυ-
+oligon+vareia+omalon ison apostrophos oligon oligon+psifiston apostrophos apostrophos+klasma
+> ρῷ _ σου τὸν θά- να- τον,
+ison+gorgon petasti-kentima-above+klasma+yfesi2 apostrophos apostrophos
+> ἠ- νέ- ῳ- ξας
+ison ison petasti-ison+klasma apostrophos
+> τῷ λῃ- στῇ τὸν
+apostrophos oligon+psifiston apostrophos apostrophos+klasma [pa]
+> Πα- ρά- δει- σον,
+ison oligon oligon oligon ison oligon petasti+klasma apostrophos
+> τῶν Μυ- ρο- φό- ρων τὸν θρῆ- νον
+apostrophos petasti elafron oligon+klasma
+> με- τέ- βα- λες,
+apostrophos ison oligon-kentima-above+psifiston apostrophos apostrophos oligon+psifiston apostrophos
+> καὶ τοῖς σοῖς Ἀ- πο- στό- λοις
+apostrophos petasti+klasma apostrophos oligon oligon+psifiston apostrophos apostrophos+klasma [ga]
+> κη- ρύτ- τειν ἐ- πέ- τα- ξας,
+oligon ison ison petasti apostrophos ison ison kentimata
+> ὅ- τι ἀ- νέ- στης Χρι- στὲ _
+ison elafron oligon+klasma
+> ὁ Θε- ός,
+apostrophos oligon-kentima-above+psifiston apostrophos apostrophos petasti+klasma apostrophos
+> πα- ρέ- χων τῷ κό- σμῳ
+apostrophos oligon ison
+> τὸ μέ- γα
+oligon+psifiston apostrophos apostrophos+vareia apostrophos+diesis2 oligon+dipli [ga]
+> ἔ- _ λε- _ ος.

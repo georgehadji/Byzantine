@@ -23,8 +23,10 @@ src/theory.ts    what a school of theory must provide
 src/theories/    one file per school, only data and rules
 src/engine.ts    score + school = exact pitch and time
 src/exercises.ts practice of every scale and χρόα, made from the school's data
+src/page.ts      what stands on the page: neumes, words, μαρτυρίες; not how they look
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 web/             the player screen, for any phone
+web/ez.ts        draws the page with the EZ neume fonts in web/fonts/
 android/         a shell that shows the player
 tools/           commands for the computer, such as the WAV samples
 ```
@@ -37,6 +39,7 @@ tools/           commands for the computer, such as the WAV samples
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | An instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
+| Another neume font | Write a file like `web/ez.ts` for it and import it in `web/player.ts` | |
 | An iPhone app | Run `node web/build.ts <folder>` and show that folder in a web view | |
 
 ## Android app
@@ -55,12 +58,19 @@ tempo: 126              # beats per minute
 start: pa               # optional, default is the base of the mode
 ---
 ison+klasma oligon oligon+gorgon oligon [di]
+> Κύ- ρι- ε _
 apostrophos apostrophos apostrophos+dipli [pa]
+> ἐ- λέη- σον
 ```
 
 - Neume names are listed in `GROUPS` in `src/neumes.ts`. Signs are added with `+`: `klasma`, `apli`, `dipli`, `gorgon`, `digorgon-dot-left`, `argon`, `diesis4`, `yfesi6`, and so on. An accidental or φθορά on a two-note group acts on its last note.
-- `[di]` is a μαρτυρία. It ends the phrase, and playback stops with an error if the melody is not on that note. `zo,` is the Ζω below Νη and `ni'` the upper Νη.
+- A line that starts with `>` holds the words of the neumes above it, one syllable for each group of neumes. `-` means the word goes on, `_` that the syllable before is held. A score has words for all its neumes or for none, and playback stops with an error if the numbers differ.
+- `[di]` is a μαρτυρία. It ends the phrase, and playback stops with an error if the melody is not on that note. Under a φθορά it may give the φθορά's name for the note or the note's own. `zo,` is the Ζω below Νη and `ni'` the upper Νη.
 - `+@hard:pa` places a φθορά (scale and the name the note takes), `+@zygos`, `+@kliton` and `+@spathi` a χρόα, and `+@home` returns to the ἦχος.
 - `rest1` is a silence, `stavros` a breath, and `[ison:di]` moves the drone.
 
 `scores/mode1.txt` to `mode8.txt` are practice phrases written for this project. The `-apolytikion` files are traditional melodies; [docs/hymns.md](docs/hymns.md) says where they come from and which readings are doubtful.
+
+## Neume fonts
+
+The neumes are drawn with the EZ fonts of St. Anthony's Greek Orthodox Monastery, Arizona. [web/fonts/README.md](web/fonts/README.md) says where they come from and what is known about their terms.

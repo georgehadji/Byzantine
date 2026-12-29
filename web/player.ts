@@ -1,13 +1,15 @@
-// The player screen: choose an ήχος or a scale, see its melody at true pitch, and hear it.
+// The player screen: choose an ήχος or a scale, see its neumes or its true pitches, and hear it.
 import { perform } from '../src/engine.ts';
 import type { Performance } from '../src/engine.ts';
 import { exercises } from '../src/exercises.ts';
 import { parseScore } from '../src/neumes.ts';
 import type { Score } from '../src/neumes.ts';
+import { page, words } from '../src/page.ts';
 import type { Style } from '../src/notes.ts';
 import { INSTRUMENTS, SAMPLE_RATE } from '../src/synth.ts';
 import type { InstrumentName } from '../src/synth.ts';
 import type { ScoreEntry } from './build.ts';
+import { drawMartyria, drawNeume } from './ez.ts';
 import type { Reply, Request } from './worker.ts';
 
 /** Where the exercises stand among the ήχοι, which are 1 to 8. */
@@ -17,6 +19,10 @@ const STYLE_NAMES: Record<Style, string> = { sticheraric: 'στιχηραρικ�
 const NOTES: Record<string, string> = { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' };
 const greek = (name: string) => name.replace(/[a-z]+/, (n) => NOTES[n]).replaceAll("'", '΄').replace(',', '');
 
+const VIEWS = { neumes: 'Νεύματα', chart: 'Γράφημα' };
+
+/** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above. */
+const PAGE_TOP = 1.82, PAGE_BOTTOM = 0.34;
 const BEAT_WIDTH = 34;
 /** Choir, ίσον and echo together reach about 1.8 before this. */
 const LEVEL = 0.5;
@@ -28,11 +34,13 @@ const playButton = $<HTMLButtonElement>('play');
 let score: Score;
 let played: Performance;
 let bars: SVGElement[] = [];
+/** For each note, the neumes that carry it. */
+let cells: HTMLElement[] = [];
 let shown = -1;
 let context: AudioContext | undefined;
 let current: Playback | undefined;
 let lastId = 0;
-const chosen = { file: '', mode: 0, instrument: 'choir' as InstrumentName, ison: true, attractions: true };
+const chosen = { file: '', mode: 0, view: 'neumes' as keyof typeof VIEWS, instrument: 'choir' as InstrumentName, ison: true, attractions: true };
 
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 
@@ -44,7 +52,48 @@ function svg(parent: Element, tag: string, attributes: Record<string, string | n
   return e;
 }
 
+function drawPage() {
+  cells = [];
+  $('page').ariaLabel = words(score) || 'Νεύματα';
+  $('page').replaceChildren();
+  for (const sign of page(score, played)) {
+    const cell = document.createElement('span'), syllable = document.createElement('span');
+    cell.className = 'cell';
+    syllable.className = 'syllable';
+    const { pieces, width } = sign.kind === 'martyria' ? drawMartyria(sign) : drawNeume(sign);
+    const signs = svg(cell, 'svg', { class: 'signs', width: `${width}em`, height: `${PAGE_TOP - PAGE_BOTTOM}em` });
+    for (const { font, text, x, y, red } of pieces) {
+      svg(signs, 'text', { class: red ? 'red' : '', 'font-family': `EZ ${font}`, x: `${x}em`, y: `${PAGE_TOP - y}em` }, text);
+    }
+    cell.append(syllable);
+    if (sign.kind === 'martyria') { // never alone at the start of a line
+      const before = $('page').lastElementChild;
+      const pair = document.createElement('span');
+      pair.className = 'pair';
+      before?.replaceWith(pair);
+      pair.append(...before ? [before] : [], cell);
+      if (!before) $('page').append(pair);
+      continue;
+    }
+    syllable.textContent = sign.syllable ?? '';
+    if (sign.syllable === '') syllable.classList.add('held');
+    for (let i = 0; i < sign.count; i++) cells[sign.first + i] = cell;
+    if (sign.count) cell.addEventListener('click', () => { if (!current) show(sign.first); });
+    $('page').append(cell);
+  }
+}
+
 function draw() {
+  $('page').hidden = chosen.view !== 'neumes';
+  $('chart').hidden = chosen.view !== 'chart';
+  bars = [];
+  cells = [];
+  if (chosen.view === 'neumes') drawPage();
+  else drawChart();
+  shown = -1;
+}
+
+function drawChart() {
   const degrees = $<SVGElement>('degrees'), melody = $<SVGElement>('melody');
   degrees.replaceChildren();
   melody.replaceChildren();
@@ -79,7 +128,6 @@ function draw() {
     return bar;
   });
   svg(melody, 'line', { id: 'playhead', x1: -5, x2: -5, y1: 0, y2: height });
-  shown = -1;
 }
 
 /** The notes from low to high with the μόρια between them. */
@@ -88,19 +136,34 @@ function intervals() {
   return notes.map(([moria, name], i) => (i ? `${moria - notes[i - 1][0]} ` : '') + greek(name)).join(' ');
 }
 
-const legend = () => (chosen.mode === PRACTICE ? 'Οι αριθμοί είναι τα μόρια ανάμεσα στους φθόγγους.' : chosen.attractions
+const legend = () => (chosen.view === 'neumes' ? 'Πατήστε ένα νεύμα για να δείτε τον φθόγγο του.' : chosen.mode === PRACTICE ? 'Οι αριθμοί είναι τα μόρια ανάμεσα στους φθόγγους.' : chosen.attractions
   ? 'Με κόκκινο: φθόγγοι που αλλάζουν με έλξη.' : 'Χωρίς έλξεις: τα φυσικά διαστήματα.');
 
 function show(i: number) {
   if (i === shown) return;
-  bars[shown]?.classList.remove('now');
-  bars[i]?.classList.add('now');
+  for (const marks of [bars, cells]) {
+    marks[shown]?.classList.remove('now');
+    marks[i]?.classList.add('now');
+  }
   shown = i;
   const n = played.melody[i];
   if (!n) { $('note').textContent = legend(); return; }
   const change = n.attraction ? `, έλξη ${n.attraction > 0 ? '+' : '−'}${Math.abs(n.attraction)} μόρια (${n.attractionSource!.replace(' (mostly)', '').replace(' with ', ', ')})` : '';
   $('note').textContent = greek(n.name) + change;
 }
+
+/** Keeps the line that is sung in the upper part of the page. */
+function follow() {
+  const cell = cells[shown];
+  if (!cell) return;
+  const sheet = $('page');
+  const top = Math.max(0, cell.offsetTop - sheet.offsetTop - sheet.clientHeight / 4);
+  if (line === cell.offsetTop) return;
+  line = cell.offsetTop;
+  sheet.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+}
+/** Where the followed line stands on the page. */
+let line = -1;
 
 /** One playing of a score. Stopping ends it for good; the next tap makes a new one. */
 interface Playback { id: number; audio: AudioContext; out: GainNode; startsAt: number; until: number; over: boolean }
@@ -111,11 +174,12 @@ function movePlayhead(playback: Playback) {
   const beat = ((audio.currentTime - startsAt - (audio.outputLatency || 0)) * played.tempo) / 60;
   if (beat < played.beats) { // afterwards the echo is still sounding
     const x = 8 + Math.max(0, beat) * BEAT_WIDTH;
-    $('playhead').setAttribute('x1', String(x));
-    $('playhead').setAttribute('x2', String(x));
+    $('playhead')?.setAttribute('x1', String(x));
+    $('playhead')?.setAttribute('x2', String(x));
     const scroller = $('scroller');
     scroller.scrollLeft = x - scroller.clientWidth / 3;
     show(played.melody.findLastIndex((n) => n.startBeat <= beat));
+    follow();
   }
   requestAnimationFrame(() => movePlayhead(playback));
 }
@@ -141,6 +205,7 @@ function play() {
   playButton.textContent = 'Διακοπή';
   $('note').ariaLive = 'off'; // a screen reader must not speak every note over the music
   $('scroller').scrollLeft = 0;
+  line = -1;
   ask({ id: current.id, job: { score, attractions: chosen.attractions, ison: chosen.ison, instrument: chosen.instrument } });
   for (let i = 1; i < CHUNKS_AHEAD; i++) ask({ id: current.id });
 }
@@ -209,6 +274,7 @@ async function open(entry: Entry) {
   $('title').textContent = practice ? 'Κλίμακες και χρόες' : entry.mode === 7 ? 'Ήχος Βαρύς' : `Ήχος ${MODE_NAMES[entry.mode - 1]}`;
   $<HTMLInputElement>('attractions').disabled = practice; // a scale is heard as it is
   $('scroller').scrollLeft = 0;
+  $('page').scrollTop = 0;
   const siblings = entries.filter((other) => other.mode === entry.mode);
   const list = $<HTMLSelectElement>('scores');
   list.replaceChildren(...siblings.map((other) => new Option(other.title, other.file, false, other === entry)));
@@ -233,6 +299,7 @@ function radio(group: string, name: string, text: string, checked: boolean, choo
 
 Object.assign(chosen, JSON.parse(localStorage.getItem('chosen') ?? '{}'));
 if (!Object.hasOwn(INSTRUMENTS, chosen.instrument)) chosen.instrument = 'choir';
+if (!Object.hasOwn(VIEWS, chosen.view)) chosen.view = 'neumes';
 const start = entries.find((entry) => entry.file === chosen.file) ?? entries[0];
 
 for (const [name, { label }] of Object.entries(INSTRUMENTS) as [InstrumentName, { label?: string }][]) {
@@ -241,6 +308,14 @@ for (const [name, { label }] of Object.entries(INSTRUMENTS) as [InstrumentName, 
     chosen.instrument = name;
     save();
     refresh();
+  });
+}
+for (const [name, label] of Object.entries(VIEWS) as [keyof typeof VIEWS, string][]) {
+  radio('views', 'view', label, name === chosen.view, () => {
+    chosen.view = name;
+    save();
+    draw(); // the music goes on
+    if (!current) $('note').textContent = legend();
   });
 }
 for (const name of ['ison', 'attractions'] as const) {

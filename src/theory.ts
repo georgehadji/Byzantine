@@ -2,12 +2,17 @@
 import { NOTE_NAMES, OCTAVE, mod7 } from './notes.ts';
 import type { NoteName, Style } from './notes.ts';
 
+/** The kind of φθορές and μαρτυρίες a scale is written with. */
+export type Family = 'diatonic' | 'soft' | 'hard' | 'enharmonic';
+
 /** Seven intervals in μόρια starting at `from`; the pattern repeats at the octave. */
 export interface Scale {
   /** Shown to the user. */
   label: string;
   from: NoteName;
   steps: number[];
+  /** The signs it is written with. */
+  signs: Family;
 }
 
 export interface Chroa {

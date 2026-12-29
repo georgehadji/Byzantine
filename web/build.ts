@@ -29,7 +29,7 @@ const files = ['src', 'web'].flatMap((dir) =>
 for (const file of files) {
   if (file === join('web', 'build.ts')) continue;
   mkdirSync(dirname(join(out, file)), { recursive: true });
-  if (/\.(html|css)$/.test(file)) cpSync(join(root, file), join(out, file));
+  if (/\.(html|css|ttf)$/.test(file)) cpSync(join(root, file), join(out, file));
   if (!file.endsWith('.ts')) continue;
   const code = stripTypeScriptTypes(readFileSync(join(root, file), 'utf8'));
   writeFileSync(join(out, file.replace(/ts$/, 'js')), code.replace(/('\.{1,2}\/[^']+)\.ts'/g, "$1.js'"));

@@ -7,24 +7,43 @@ style: heirmologic
 tempo: 168
 start: pa
 ---
-oligon-kentima-above ison ison+psifiston apostrophos                             # Εὐφραινέσθω
-apostrophos+diesis2 oligon oligon oligon ison                                    # τὰ οὐράνια
-ison ison ison ison+psifiston apostrophos                                        # ἀγαλλιάσθω
-apostrophos apostrophos petasti-oligon+klasma apostrophos apostrophos apostrophos+klasma [pa]  # τὰ ἐπίγεια
-petasti-ypsili-right apostrophos ison petasti-ison elafron+diesis2 oligon oligon-kentimata ison+klasma  # ὅτι ἐποίησε κράτος
-ison oligon oligon+psifiston apostrophos apostrophos apostrophos oligon+klasma [ke]  # ἐν βραχίονι αὐτοῦ
-ison oligon-kentima ison apostrophos                                             # ὁ Κύριος
-apostrophos oligon-kentima+psifiston apostrophos apostrophos+klasma              # ἐπάτησε
-ison ison ison+psifiston apostrophos apostrophos                                 # τῷ θανάτῳ
-apostrophos kentimata+gorgon oligon-kentimata+gorgon apostrophos apostrophos apostrophos apostrophos+klasma [pa]  # τὸν θάνατον
-oligon-kentima-above petasti-oligon+klasma apostrophos apostrophos               # πρωτότοκος
-ison+psifiston apostrophos apostrophos+diesis2                                   # τῶν νεκρῶν
+oligon-kentima-above ison ison+psifiston apostrophos
+> Εὐ- φραι- νέ- σθω
+apostrophos+diesis2 oligon oligon oligon ison
+> τὰ οὐ- ρά- νι- α,
+ison ison ison ison+psifiston apostrophos
+> ἀ- γαλ- λι- ά- σθω
+apostrophos apostrophos petasti-oligon+klasma apostrophos apostrophos apostrophos+klasma [pa]
+> τὰ ἐ- πί- γει- _ α,
+petasti-ypsili-right apostrophos ison petasti-ison elafron+diesis2 oligon oligon-kentimata ison+klasma
+> ὅ- τι ἐ- ποί- η- σε κρά- τος
+ison+yfesi-geniki oligon oligon+psifiston apostrophos apostrophos apostrophos oligon+klasma [ke]
+> ἐν βρα- χί- ο- νι αὐ- τοῦ
+ison oligon-kentima ison apostrophos
+> ὁ Κύ- ρι- ος·
+apostrophos oligon-kentima+psifiston apostrophos apostrophos+klasma
+> ἐ- πά- τη- σε
+ison ison ison+psifiston apostrophos apostrophos
+> τῷ θα- νά- _ τῳ
+apostrophos kentimata+gorgon oligon-kentimata+gorgon apostrophos apostrophos apostrophos apostrophos+klasma [pa]
+> τὸν _ θά- _ να- _ τον,
+oligon-kentima-above petasti-oligon+klasma apostrophos apostrophos
+> πρω- τό- το- κος
+ison+psifiston apostrophos apostrophos+diesis2
+> τῶν νε- κρῶν
 # ? The print has an ἴσον on -νε-, which ends one step below its own μαρτυρία. Read as an ὀλίγον.
-oligon oligon oligon ison+klasma [ke]                                            # ἐγένετο
-ison ison petasti elafron petasti+klasma chamili                                 # ἐκ κοιλίας ᾅδου
-ison oligon-kentima-ypsili-right ison apostrophos synecheia-elafron oligon+klasma [ke]  # ἐρρύσατο ἡμᾶς
+oligon oligon oligon ison+klasma [ke]
+> ἐ- γέ- νε- το·
+ison ison petasti elafron petasti+klasma chamili
+> ἐκ κοι- λί- ας ᾅ- δου
+ison oligon-kentima-ypsili-right ison apostrophos synecheia-elafron oligon+klasma [ke]
+> ἐρ- ρύ- σα- το ἡ- μᾶς,
 # ? A smudged sign over -ρέ- is read as a γοργόν.
-apostrophos oligon oligon+gorgon ison                                            # καὶ παρέσχε
-apostrophos ison ison-kentimata+gorgon apostrophos                               # τῷ κόσμῳ
-synecheia-elafron oligon ison                                                    # τὸ μέγα
-oligon+psifiston apostrophos apostrophos+vareia apostrophos+diesis2 oligon+dipli [ga]  # ἔλεος
+apostrophos oligon oligon+gorgon ison
+> καὶ πα- ρέ- σχε
+apostrophos ison+eteron ison-kentimata+gorgon apostrophos
+> τῷ κό- _ σμῳ
+synecheia-elafron oligon ison
+> τὸ μέ- γα
+oligon+psifiston apostrophos apostrophos+vareia apostrophos+diesis2 oligon+dipli [ga]
+> ἔ- _ λε- _ ος.
