@@ -1,0 +1,24 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, pp. 65-66. Out of copyright; see docs/hymns.md.
+# The Committee gives the εἱρμολογικόν of this ἦχος another scale (§67); the μαρτυρίες here are
+# those of the soft chromatic scale on Δι, which the engine calls sticheraric.
+title: Ὅτε κατῆλθες πρὸς τὸν θάνατον
+mode: 2
+style: sticheraric
+tempo: 168
+---
+petasti apostrophos ison elafron kentimata-oligon ison                           # Ὅτε κατῆλθες
+apostrophos oligon petasti+klasma apostrophos apostrophos+klasma                 # πρὸς τὸν θάνατον
+ison ison petasti-oligon apostrophos ison elafron kentimata-oligon+gorgon ison ison+klasma [di]  # ἡ ζωὴ ἡ ἀθάνατος
+oligon ison apostrophos oligon ison                                              # τότε τὸν ᾅδην
+apostrophos oligon-kentima+psifiston apostrophos apostrophos ison+klasma         # ἐνέκρωσας
+elafron oligon oligon petasti apostrophos ison petasti-ison+klasma apostrophos apostrophos+klasma [vou]  # τῇ ἀστραπῇ τῆς θεότητος
+oligon-ypsili-right ison ison ison synecheia-elafron oligon oligon petasti apostrophos  # ὅτε δὲ καὶ τοὺς τεθνεῶτας
+ison ison apostrophos ison apostrophos oligon ison                               # ἐκ τῶν καταχθονίων
+apostrophos ison kentimata-oligon+gorgon apostrophos apostrophos+klasma [di]     # ἀνέστησας
+oligon-kentima ison ison apostrophos petasti-ison apostrophos                    # πᾶσαι αἱ Δυνάμεις
+ison elafron oligon oligon oligon ison                                           # τῶν ἐπουρανίων
+apostrophos petasti-ison+klasma apostrophos apostrophos+klasma [vou]             # ἐκραύγαζον
+ison oligon oligon ison ison oligon ison                                         # Ζωοδότα Χριστὲ ὁ
+apostrophos petasti-ison apostrophos petasti                                     # Θεὸς ἡμῶν
+elafron kentimata-oligon oligon apostrophos ison+dipli [di]                      # δόξα σοι

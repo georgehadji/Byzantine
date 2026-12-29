@@ -30,11 +30,16 @@ export const GROUPS: Record<string, Group> = {
   chamili: single(-4),
   yporroi: { moves: [-1, -1], gorgon: 0, length: 1 },
   'synecheia-elafron': { moves: [-1, -1], gorgon: 0, length: 1, impliedGorgon: true },
+  'apostrophos-syndesmos': { moves: [-1, -1] }, // two ἀπόστροφοι joined; see docs/hymns.md
   'elafron-apostrophos': single(-3),
   'chamili-apostrophos': single(-5),
   'chamili-elafron': single(-6),
   'chamili-elafron-apostrophos': single(-7),
   'chamili-chamili': single(-8),
+  // On a πεταστή the ὀλίγον adds its step; the ἴσον and the descending signs keep their own value.
+  'petasti-ison': single(0),
+  'petasti-oligon': single(2),
+  'petasti-apostrophos': single(-1),
   'ison-kentimata': thenKentimata(0),
   'oligon-kentimata': thenKentimata(1),
   'apostrophos-kentimata': thenKentimata(-1),

@@ -3,6 +3,7 @@
 A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, with a simple choir and violin sound. It is the first part of an app that will read and play Byzantine notation.
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
+- [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
 - [Where things go](#where-things-go): the parts, and how to add to them
 
 It needs Node 22.18 or newer and has no dependencies.
@@ -62,4 +63,4 @@ apostrophos apostrophos apostrophos+dipli [pa]
 - `+@hard:pa` places a φθορά (scale and the name the note takes), `+@zygos`, `+@kliton` and `+@spathi` a χρόα, and `+@home` returns to the ἦχος.
 - `rest1` is a silence, `stavros` a breath, and `[ison:di]` moves the drone.
 
-The phrases in `scores/` were written for testing. They are not traditional melodies.
+`scores/mode1.txt` to `mode8.txt` are practice phrases written for this project. The `-apolytikion` files are traditional melodies; [docs/hymns.md](docs/hymns.md) says where they come from and which readings are doubtful.
