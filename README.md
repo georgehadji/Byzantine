@@ -1,6 +1,6 @@
 # Byzantine
 
-A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, with a simple choir and violin sound. It is the first part of an app that will read and play Byzantine notation.
+A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a simple choir, a man or a woman, or played by a violin. It is the first part of an app that will read and play Byzantine notation.
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
@@ -37,7 +37,7 @@ tools/           commands for the computer, such as the WAV samples
 |---|---|---|
 | A melody | Put a file in `scores/` | The app lists it under its ἦχος |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
-| An instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
+| A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/player.ts` | |
 | An iPhone app | Run `node web/build.ts <folder>` and show that folder in a web view | |

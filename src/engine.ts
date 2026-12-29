@@ -35,6 +35,8 @@ export interface Performance {
 export interface Options {
   /** Apply the mode's έλξεις. On by default; signs written in the score always apply. */
   attractions?: boolean;
+  /** Multiplies the written tempo. The pitches stay as they are. */
+  speed?: number;
   /** The school of theory to follow. */
   theory?: TheoryName;
 }
@@ -85,7 +87,7 @@ function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora,
 
 export const hertz = (moria: number, niHz: number) => niHz * 2 ** (moria / OCTAVE);
 
-export function perform(score: Score, { attractions = true, theory: school = 'committee' }: Options = {}): Performance {
+export function perform(score: Score, { attractions = true, speed = 1, theory: school = 'committee' }: Options = {}): Performance {
   const theory: Theory = THEORIES[school];
   const mode = theory.modes[score.mode][score.style];
   const base = parseNote(mode.base);
@@ -180,7 +182,7 @@ export function perform(score: Score, { attractions = true, theory: school = 'co
     startBeat: c.tick / BEAT,
     beats: ((isonChanges[i + 1]?.tick ?? ticks) - c.tick) / BEAT,
   }));
-  return { title: score.title, tempo: score.tempo, beats: ticks / BEAT, melody, ison, stations };
+  return { title: score.title, tempo: score.tempo * speed, beats: ticks / BEAT, melody, ison, stations };
 }
 
 const named = (step: number | undefined, t: Tuning) => (step === undefined ? undefined : step + t.shift);

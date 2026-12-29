@@ -40,7 +40,7 @@ let shown = -1;
 let context: AudioContext | undefined;
 let current: Playback | undefined;
 let lastId = 0;
-const chosen = { file: '', mode: 0, view: 'neumes' as keyof typeof VIEWS, instrument: 'choir' as InstrumentName, ison: true, attractions: true };
+const chosen = { file: '', mode: 0, view: 'neumes' as keyof typeof VIEWS, instrument: 'choir' as InstrumentName, ison: true, attractions: true, speed: 1 };
 
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 
@@ -196,17 +196,18 @@ function stop() {
 
 const ask = (request: Request) => worker.postMessage(request);
 
-function play() {
+/** Plays from a beat on. */
+function play(from = 0) {
   context ??= new AudioContext({ sampleRate: SAMPLE_RATE }); // the same rate, so stretches join without a click
   void context.resume(); // must happen inside the tap
   const out = new GainNode(context, { gain: LEVEL });
   out.connect(context.destination);
-  current = { id: ++lastId, audio: context, out, startsAt: 0, until: 0, over: false };
+  current = { id: ++lastId, audio: context, out, startsAt: (-from * 60) / played.tempo, until: 0, over: false };
   playButton.textContent = 'Διακοπή';
   $('note').ariaLive = 'off'; // a screen reader must not speak every note over the music
-  $('scroller').scrollLeft = 0;
   line = -1;
-  ask({ id: current.id, job: { score, attractions: chosen.attractions, ison: chosen.ison, instrument: chosen.instrument } });
+  const { attractions, speed, ison, instrument } = chosen;
+  ask({ id: current.id, job: { score, attractions, speed, ison, instrument, from } });
   for (let i = 1; i < CHUNKS_AHEAD; i++) ask({ id: current.id });
 }
 
@@ -239,11 +240,16 @@ worker.onerror = () => {
   $('note').textContent = 'Ο ήχος δεν μπόρεσε να δημιουργηθεί.';
 };
 
+/** Takes up a changed choice. A melody that is playing goes on from the note it had reached. */
 function refresh() {
+  const reached = current && (played.melody[shown]?.startBeat ?? 0);
   stop();
-  played = perform(score, { attractions: chosen.attractions });
+  played = perform(score, chosen);
+  const place = $('page').scrollTop;
   draw();
+  $('page').scrollTop = place;
   $('note').textContent = legend();
+  if (reached !== undefined) play(reached);
 }
 
 /** The choices outlive the page: Android may close or rebuild it at any time. */
@@ -300,6 +306,17 @@ function radio(group: string, name: string, text: string, checked: boolean, choo
 Object.assign(chosen, JSON.parse(localStorage.getItem('chosen') ?? '{}'));
 if (!Object.hasOwn(INSTRUMENTS, chosen.instrument)) chosen.instrument = 'choir';
 if (!Object.hasOwn(VIEWS, chosen.view)) chosen.view = 'neumes';
+const speed = $<HTMLInputElement>('speed');
+speed.value = String(chosen.speed * 100);
+chosen.speed = Number(speed.value) / 100; // the slider keeps it within its limits
+const showSpeed = () => { $('percent').textContent = speed.ariaValueText = `${speed.value}%`; };
+showSpeed();
+speed.addEventListener('input', showSpeed);
+speed.addEventListener('change', () => {
+  chosen.speed = Number(speed.value) / 100;
+  save();
+  refresh();
+});
 const start = entries.find((entry) => entry.file === chosen.file) ?? entries[0];
 
 for (const [name, { label }] of Object.entries(INSTRUMENTS) as [InstrumentName, { label?: string }][]) {

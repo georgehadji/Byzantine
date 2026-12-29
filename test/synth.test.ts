@@ -31,7 +31,7 @@ test('the sound has the pitches the engine computed', () => {
   // Hard chromatic Πα Βου Γα Δι, two beats each at 60: intervals a piano cannot play.
   const played = perform(parseScore(
     'mode: 6\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma'));
-  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4]] as const) {
+  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 4], ['woman', 2, 4]] as const) {
     const sound = render(played, { instrument, ison: false });
     for (const n of played.melody) {
       const from = Math.round((n.startBeat + 0.3) * SAMPLE_RATE);
@@ -39,6 +39,23 @@ test('the sound has the pitches the engine computed', () => {
       assert.ok(Math.abs(cents) <= tolerance, `${instrument} ${n.name} is ${cents} cents off`);
     }
   }
+});
+
+test('speed changes the time, not the pitch', () => {
+  const score = parseScore('mode: 1\nstyle: sticheraric\ntempo: 120\n---\nison oligon oligon');
+  const normal = perform(score), slow = perform(score, { speed: 0.5 });
+  assert.deepEqual(slow.melody, normal.melody);
+  const seconds = (p: typeof normal) => render(p, { instrument: 'tone' }).length / SAMPLE_RATE - 0.2;
+  assert.ok(Math.abs(seconds(normal) - 1.5) < 0.01);
+  assert.ok(Math.abs(seconds(slow) - 3) < 0.01);
+});
+
+test('playing can start at any beat', () => {
+  const played = perform(parseScore('mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison oligon oligon'));
+  const sound = render(played, { instrument: 'tone', ison: false, from: 2 });
+  assert.ok(Math.abs(sound.length / SAMPLE_RATE - 1.2) < 0.01);
+  const third = hertz(played.melody[2].moria, DEFAULT_NI_HZ);
+  assert.ok(Math.abs(measuredCents(sound.subarray(0, 0.9 * SAMPLE_RATE), third)) < 1);
 });
 
 test('WAV output is well formed', () => {
