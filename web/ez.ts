@@ -152,7 +152,10 @@ export function drawNeume({ name, signs, phthora }: Pick<NeumeCell, 'name' | 'si
   // Lengthening and quality lie close to the neume, the signs of the scale outside them.
   const outside = (sign: string) => Number(/^(diesis|yfesi|phthora)/.test(sign));
   for (const { sign, glyph: mark, side, red } of all.sort((a, b) => outside(a.sign) - outside(b.sign))) {
-    if (side === 'above') top = sheet.centre(mark, overX, 'bottom', top + GAP, red).top;
+    // A ὑψηλή at the right end leaves room at the left, as the printers use it; over it the sign would reach the words above.
+    if (side === 'above' && outside(sign) && /^oligon.*ypsili-right$/.test(name)) {
+      sheet.centre(mark, base.left + (base.right - base.left) * 0.2, 'bottom', metrics(NEUMES.oligon)[4] + GAP, red);
+    } else if (side === 'above') top = sheet.centre(mark, overX, 'bottom', top + GAP, red).top;
     else if (sign === 'psifiston') {
       // Its bowl takes in a κέντημα or κεντήματα hanging from the ὀλίγον.
       const hanging = ['oligon-kentima', 'kentimata-oligon'].includes(name);

@@ -23,6 +23,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/engine.ts': ['src/notes.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/exercises.ts': ['src/neumes.ts', 'src/notes.ts', 'src/theories/index.ts'],
   'src/page.ts': ['src/engine.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
+  'src/turns.ts': ['src/engine.ts', 'src/neumes.ts'],
   'src/synth.ts': ['src/engine.ts'],
 };
 

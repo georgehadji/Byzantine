@@ -1,6 +1,6 @@
 # Byzantine
 
-A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, with a simple choir and violin sound. It is the first part of an app that will read and play Byzantine notation.
+A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a simple choir, a man or a woman, or played by a violin. It is the first part of an app that will read and play Byzantine notation.
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
@@ -22,8 +22,9 @@ src/neumes.ts    reads a score; knows nothing about intervals
 src/theory.ts    what a school of theory must provide
 src/theories/    one file per school, only data and rules
 src/engine.ts    score + school = exact pitch and time
-src/exercises.ts practice of every scale and χρόα, made from the school's data
+src/exercises.ts practice of every scale, by step and by leaps, and of every χρόα, made from the school's data
 src/page.ts      what stands on the page: neumes, words, μαρτυρίες; not how they look
+src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 web/             the player screen, for any phone
 web/ez.ts        draws the page with the EZ neume fonts in web/fonts/
@@ -37,7 +38,8 @@ tools/           commands for the computer, such as the WAV samples
 |---|---|---|
 | A melody | Put a file in `scores/` | The app lists it under its ἦχος |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
-| An instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
+| A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
+| A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/player.ts` | |
 | An iPhone app | Run `node web/build.ts <folder>` and show that folder in a web view | |
@@ -69,7 +71,7 @@ apostrophos apostrophos apostrophos+dipli [pa]
 - `+@hard:pa` places a φθορά (scale and the name the note takes), `+@zygos`, `+@kliton` and `+@spathi` a χρόα, and `+@home` returns to the ἦχος.
 - `rest1` is a silence, `stavros` a breath, and `[ison:di]` moves the drone.
 
-`scores/mode1.txt` to `mode8.txt` are practice phrases written for this project. The `-apolytikion` files are traditional melodies; [docs/hymns.md](docs/hymns.md) says where they come from and which readings are doubtful.
+`scores/mode1.txt` to `mode8.txt` are practice phrases written for this project. All other files are traditional melodies; [docs/hymns.md](docs/hymns.md) says where they come from and which readings are doubtful.
 
 ## Neume fonts
 

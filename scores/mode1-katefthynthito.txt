@@ -1,0 +1,23 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 2. Out of copyright; see docs/hymns.md.
+title: Κατευθυνθήτω ἡ προσευχή μου
+mode: 1
+style: sticheraric
+tempo: 100
+---
+apostrophos oligon oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos apostrophos oligon+klasma+eteron ison-kentimata+gorgon ison
+> Κα- τευ- θυν- θή- _ _ τω ἡ προ- _ _
+synecheia-elafron kentimata ison-kentimata+gorgon ison+vareia apostrophos+gorgon ison+klasma [pa]
+> σευ- _ χή _ _ μου
+ison oligon petasti+klasma apostrophos+vareia apostrophos apostrophos+vareia apostrophos+gorgon oligon oligon+klasma
+> ὡς θυ- μί- α- _ μα _ _ ἐ-
+oligon-kentimata+gorgon apostrophos oligon-kentimata apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> νώ- _ πι- όν _ _ _ σου,
+petasti-kentima-above apostrophos ison apostrophos-kentimata+gorgon ison synecheia-elafron kentimata ison kentimata
+> ἔ- παρ- σις τῶν _ χει- _ ρῶν _
+ison ison oligon-ypsili-right+klasma+psifiston apostrophos+klasma+yfesi2 apostrophos+klasma petasti-apostrophos+klasma apostrophos+vareia apostrophos oligon-kentimata+gorgon apostrophos+klasma [ga]
+> μου θυ- σί- α ἑ- σπε- ρι- _ νή. _
+apostrophos oligon-kentimata ison+klasma petasti-apostrophos+klasma synecheia-elafron+klasma oligon kentimata petasti+klasma+psifiston apostrophos+gorgon
+> εἰ- σά- κου- σόν μου, Κύ- _ _ _
+ison+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+dipli [pa]
+> ρι- _ _ _ ε.

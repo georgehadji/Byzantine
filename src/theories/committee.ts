@@ -20,6 +20,15 @@ const chroai: Theory['chroai'] = {
   kliton: { label: 'Κλιτόν', on: 'di', moved: { '-4': -42, '-3': -30, '-2': -16, '-1': -4, '0': 0 } },
 };
 
+// §29-33. The book says what each sign does; the decibels are the engine's choice.
+const qualities: Theory['qualities'] = {
+  vareia: { force: 4 }, // §29: with weight, so that it stands out from its neighbours
+  antikenoma: { force: 3, joins: (beats, next) => beats > 1 && next < 0 }, // §30
+  omalon: { wave: { touches: 2, reach: 1, flatter: 2 } }, // §31, as its example is written out
+  psifiston: { force: 4, fade: 3 }, // §32: its effect covers three or four characters
+  eteron: { wave: { touches: 2, reach: 0.5, flatter: 0 }, joins: () => true }, // §33: softer and weaker than the ὁμαλόν
+};
+
 const plagalFourth: Attraction[] = [
   rule('pa', 4, rising, '§114'),
   rule('pa', 2, always, '§114 (mostly)'),
@@ -113,4 +122,4 @@ const modes: Theory['modes'] = {
   8: { sticheraric: plagalFourthMode, heirmologic: plagalFourthMode, papadic: plagalFourthMode },
 };
 
-export const committee: Theory = { scales, baseScale: 'diatonic', chroai, modes };
+export const committee: Theory = { scales, baseScale: 'diatonic', chroai, qualities, modes };

@@ -19,6 +19,12 @@ export interface PlayedNote {
   startBeat: number;
   beats: number;
   expression: string[];
+  /** How much stronger it is sung than a plain note, in decibels. */
+  force: number;
+  /** A wave of the voice that touches a point so many μόρια higher. */
+  wave?: { touches: number; moria: number };
+  /** Follows the note before without a new start. */
+  joined?: boolean;
 }
 export interface HeldNote { name: string; moria: number; startBeat: number; beats: number }
 /** Where the melody stands at a μαρτυρία: the note's name and the scale that names it. */
@@ -35,6 +41,10 @@ export interface Performance {
 export interface Options {
   /** Apply the mode's έλξεις. On by default; signs written in the score always apply. */
   attractions?: boolean;
+  /** Multiplies the written tempo. The pitches stay as they are. */
+  speed?: number;
+  /** Sing the signs of quality. On by default. */
+  qualities?: boolean;
   /** The school of theory to follow. */
   theory?: TheoryName;
 }
@@ -83,9 +93,24 @@ function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora,
   };
 }
 
+/** Works the signs of quality into the notes. */
+function colour(theory: Theory, melody: PlayedNote[], above: (i: number) => number, step: (i: number) => number) {
+  melody.forEach((note, i) => {
+    for (const sign of note.expression) {
+      const { force = 0, fade = 0, wave, joins } = theory.qualities[sign] ?? {};
+      for (let k = 0; k <= fade && melody[i + k]; k++) {
+        melody[i + k].force = Math.max(melody[i + k].force, force * (1 - k / (fade + 1)));
+      }
+      if (wave) note.wave = { touches: wave.touches, moria: (above(i) - note.moria) * wave.reach - wave.flatter };
+      const next = melody[i + 1];
+      if (next && joins?.(note.beats, step(i + 1) - step(i))) next.joined = true;
+    }
+  });
+}
+
 export const hertz = (moria: number, niHz: number) => niHz * 2 ** (moria / OCTAVE);
 
-export function perform(score: Score, { attractions = true, theory: school = 'committee' }: Options = {}): Performance {
+export function perform(score: Score, { attractions = true, qualities = true, speed = 1, theory: school = 'committee' }: Options = {}): Performance {
   const theory: Theory = THEORIES[school];
   const mode = theory.modes[score.mode][score.style];
   const base = parseNote(mode.base);
@@ -171,8 +196,10 @@ export function perform(score: Score, { attractions = true, theory: school = 'co
       startBeat: start / BEAT,
       beats: written.ticks / BEAT,
       expression: written.expression,
+      force: 0,
     };
   });
+  if (qualities) colour(theory, melody, (i) => pitchIn(notes[i].tuning, notes[i].step + 1), (i) => notes[i].step);
 
   const ison = isonChanges.map((c, i): HeldNote => ({
     name: c.name,
@@ -180,7 +207,7 @@ export function perform(score: Score, { attractions = true, theory: school = 'co
     startBeat: c.tick / BEAT,
     beats: ((isonChanges[i + 1]?.tick ?? ticks) - c.tick) / BEAT,
   }));
-  return { title: score.title, tempo: score.tempo, beats: ticks / BEAT, melody, ison, stations };
+  return { title: score.title, tempo: score.tempo * speed, beats: ticks / BEAT, melody, ison, stations };
 }
 
 const named = (step: number | undefined, t: Tuning) => (step === undefined ? undefined : step + t.shift);

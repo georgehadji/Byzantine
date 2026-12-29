@@ -23,11 +23,33 @@ export interface Chroa {
   moved: Record<string, number>;
 }
 
+/** How a sign of quality changes the singing of its note. */
+export interface Quality {
+  /** How much stronger, in decibels. */
+  force?: number;
+  /** Over how many of the notes that follow the force dies away. */
+  fade?: number;
+  /** A quick wave of the voice towards the note above. */
+  wave?: Wave;
+  /** Whether the next note follows without a new start. `next` is its distance in steps. */
+  joins?: (beats: number, next: number) => boolean;
+}
+export interface Wave {
+  /** How often it touches. */
+  touches: number;
+  /** How far it goes, as a share of the interval to the note above. */
+  reach: number;
+  /** How much flatter than that, in μόρια. */
+  flatter: number;
+}
+
 export interface Theory {
   scales: Record<string, Scale>;
   /** The scale that fixes the pitch of every mode's base. */
   baseScale: string;
   chroai: Record<string, Chroa>;
+  /** By the sign's name in a score. A sign that is missing here is not heard. */
+  qualities: Record<string, Quality>;
   /** Modes 1-4 are the authentic ones, 5-8 are πλ. Α΄, πλ. Β΄, Βαρύς and πλ. Δ΄. */
   modes: Record<number, Record<Style, Mode>>;
 }

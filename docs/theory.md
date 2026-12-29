@@ -111,6 +111,21 @@ The εἱρμολογικόν of Β΄ uses the scale of πλ. Β΄ and the rever
 - The Committee's accidentals move one note by 2, 4, 6, 8 or 10 μόρια (§37).
 - The γενικὴ ὕφεσις and γενικὴ δίεσις (second §37) are **not implemented**: the book names the notes they act on but not by how much.
 
+## Signs of quality
+
+The book says what each sign asks of the voice (§28-34). The amounts in decibels are the engine's choice, and the app can switch the signs off.
+
+| Sign | The book | The engine | Source |
+|---|---|---|---|
+| βαρεῖα | the note after it is sung with weight, so that it stands out from its neighbours | that note is 4 dB stronger | §29 |
+| ἀντικένωμα | livelier delivery; with an ἁπλῆ, a descending note after it is not separated | 3 dB stronger; the next note is joined in that case | §30 |
+| ὁμαλόν | a smooth wave of the voice that touches the note above very quickly | two touches of the note above, 2 μόρια flat as in the book's own analysis, in the last beat of the note | §31 |
+| ψηφιστόν | strengthens its note, then falls away gradually; reaches over three or four characters | 4 dB stronger, then 3, 2 and 1 | §32 |
+| ἕτερον | joins without a breath, with a wave softer and weaker than the ὁμαλόν | the next note is joined; the wave goes half as far | §33 |
+| ἐνδόφωνον | nasal delivery, very rare | not heard; no score uses it | §34 |
+
+The book lists the πεταστή among the signs of quantity only (§17), so it sounds like an ὀλίγον. Melling describes a flutter of the voice on it.
+
 ## Ἰσοκράτημα
 
 The Committee's book does not cover it. The engine holds the base of the ἦχος, which Skoulios describes as the basic practice, and moves only where the score says so. Skoulios and Melling also describe moving the ἴσον when the melody settles on another tetrachord or drops below the base.
@@ -137,6 +152,7 @@ The Committee's book does not cover it. The engine holds the base of the ἦχο
 7. Under a φθορά, should the ἕλξεις of the φθορά's own ἦχος apply?
 8. When should the ἴσον leave the base in each ἦχος?
 9. How much do the γενικὴ ὕφεσις and γενικὴ δίεσις move their notes?
+10. Are the signs of quality too strong, too weak, or right? Should the πεταστή have its flutter?
 
 ## Not covered yet
 

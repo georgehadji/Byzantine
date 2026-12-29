@@ -14,6 +14,8 @@ interface Instrument {
   /** Constant detuning of each player, in cents. The first leads; the rest are softer, so they never cancel it. */
   players: number[];
   vibratoCents: number;
+  /** A single voice never holds a note perfectly still: how far it wanders around the pitch, in cents. */
+  driftCents?: number;
   /** Spectral slope of the source before the resonances. */
   tilt: number;
   floor: number;
@@ -21,10 +23,19 @@ interface Instrument {
   glide: number;
 }
 
-/** Vowel "αα" for low male voices; "ου" keeps the ίσον behind the melody. */
+/** Vowel "αα" for a choir of men; "ου" keeps the ίσον behind the melody. */
 const AA: Resonance[] = [
   { hz: 700, width: 110, gain: 1 }, { hz: 1120, width: 120, gain: 0.6 },
   { hz: 2500, width: 200, gain: 0.35 }, { hz: 2900, width: 220, gain: 0.3 }, { hz: 3400, width: 300, gain: 0.12 },
+];
+/** The same vowel from one man and one woman. A woman's shorter throat resonates higher. */
+const AA_MAN: Resonance[] = [
+  { hz: 640, width: 80, gain: 1 }, { hz: 1080, width: 90, gain: 0.55 },
+  { hz: 2550, width: 130, gain: 0.42 }, { hz: 2850, width: 140, gain: 0.4 }, { hz: 3250, width: 180, gain: 0.12 },
+];
+const AA_WOMAN: Resonance[] = [
+  { hz: 840, width: 110, gain: 1 }, { hz: 1240, width: 120, gain: 0.55 },
+  { hz: 2850, width: 190, gain: 0.2 }, { hz: 3650, width: 230, gain: 0.12 }, { hz: 4500, width: 300, gain: 0.04 },
 ];
 const OU: Resonance[] = [
   { hz: 330, width: 90, gain: 1 }, { hz: 750, width: 110, gain: 0.35 }, { hz: 2400, width: 250, gain: 0.05 },
@@ -36,7 +47,10 @@ const STRING: Resonance[] = [
 
 export const INSTRUMENTS = {
   choir: { label: 'Χορός', players: [0, -5, 5, -2, 2], vibratoCents: 14, tilt: 0.9, floor: 0.04, resonances: AA, glide: 0.028 },
-  /** Sounds an octave above the voices. */
+  man: { label: 'Άνδρας', players: [0], vibratoCents: 16, driftCents: 3, tilt: 0.85, floor: 0.025, resonances: AA_MAN, glide: 0.032 },
+  /** Sounds an octave above the men, as when women sing the same melody. */
+  woman: { label: 'Γυναίκα', octave: 2, players: [0], vibratoCents: 20, driftCents: 3, tilt: 1, floor: 0.03, resonances: AA_WOMAN, glide: 0.03 },
+  /** Sounds an octave above the men. */
   violin: { label: 'Βιολί', octave: 2, players: [0], vibratoCents: 11, tilt: 0.8, floor: 0.12, resonances: STRING, glide: 0.018 },
   /** Steady and exact, for measuring. */
   tone: { players: [0], vibratoCents: 0, tilt: 2, floor: 1, resonances: [], glide: 0.004 },
@@ -47,7 +61,24 @@ const ISON: Instrument = { players: [0, -5, 5], vibratoCents: 6, tilt: 0.9, floo
 const TABLE_SIZE = 4096;
 const SINE = Float32Array.from({ length: TABLE_SIZE }, (_, i) => Math.sin((2 * Math.PI * i) / TABLE_SIZE));
 
-interface Segment { from: number; to: number; hz: number; repeated: boolean }
+interface Segment {
+  from: number;
+  to: number;
+  hz: number;
+  /** The same pitch as the note before, so it needs a clear new start. */
+  repeated?: boolean;
+  joined?: boolean;
+  /** In decibels. */
+  force?: number;
+  wave?: { touches: number; cents: number; seconds: number };
+}
+
+/** How far the voice is from the note, `left` seconds before the wave ends: quick touches with rests between them. */
+function waveCents({ touches, cents, seconds }: NonNullable<Segment['wave']>, left: number): number {
+  const turn = touches * (1 - left / seconds);
+  if (turn <= 0 || turn >= touches) return 0;
+  return cents * Math.max(0, -Math.cos(2 * Math.PI * turn)) ** 1.5;
+}
 
 /** Adds to `out` the sound that starts at sample `offset`. Keeps its state, so call it for one stretch after another. */
 type Sounder = (out: Float32Array, offset: number) => void;
@@ -71,18 +102,21 @@ function voice(segments: Segment[], instrument: Instrument, level: number): Soun
           logHz = gain < 0.02 ? target : target + (logHz - target) * Math.exp(-BLOCK / SAMPLE_RATE / instrument.glide);
         }
         const age = sounding ? t - seg.from : 0;
-        const dip = sounding ? 1 - (seg.repeated ? 0.55 : 0.15) * Math.exp(-((age / 0.045) ** 2)) : 0;
+        const force = sounding ? seg.force ?? 0 : 0;
+        const dip = sounding ? 10 ** (force / 20) * (1 - (seg.joined ? 0 : seg.repeated ? 0.55 : 0.15) * Math.exp(-((age / 0.045) ** 2))) : 0;
         const nextGain = gain + (dip - gain) * (1 - Math.exp(-BLOCK / SAMPLE_RATE / (sounding ? 0.02 : 0.06)));
         if (!sounding && nextGain < 1e-4) { gain = 0; continue; }
 
         const swell = Math.min(1, Math.max(0, (age - 0.2) / 0.4));
         const vibrato = instrument.vibratoCents * swell * Math.sin(2 * Math.PI * rate * t + player);
-        const hz = 2 ** (logHz + (cents + vibrato) / 1200);
+        const wave = sounding && seg.wave ? waveCents(seg.wave, seg.to - t) : 0;
+        const drift = (instrument.driftCents ?? 0) * (Math.sin(7.3 * t) + Math.sin(11.9 * t + 1)) / 2;
+        const hz = 2 ** (logHz + (cents + vibrato + drift + wave) / 1200);
         const amps: number[] = [];
         for (let h = 1; h * hz < 9000 && h <= 48; h++) {
           let shape = instrument.floor;
           for (const r of instrument.resonances) shape += r.gain / (1 + ((h * hz - r.hz) / r.width) ** 2);
-          amps.push(shape * h ** -instrument.tilt);
+          amps.push(shape * h ** (force * 0.03 - instrument.tilt)); // a stronger voice is also brighter
         }
         const norm = (level * (player ? 0.4 : 1)) / Math.sqrt(amps.reduce((a, x) => a + x * x, 0));
         const end = Math.min(out.length, start + BLOCK);
@@ -148,10 +182,14 @@ export function* renderChunks(
     to: seconds(n.startBeat + n.beats),
     hz: hertz(n.moria, niHz) * (player.octave ?? 1),
     repeated: p.melody[i - 1]?.moria === n.moria,
+    joined: n.joined,
+    force: n.force,
+    // The wave runs over the last beat of a long note.
+    wave: n.wave && { touches: n.wave.touches, cents: 1200 * Math.log2(hertz(n.wave.moria, 1)), seconds: seconds(Math.min(1, n.beats)) },
   })), player, 0.3)];
   if (ison) {
     sounders.push(voice(p.ison.map((n) => ({
-      from: seconds(n.startBeat), to: seconds(n.startBeat + n.beats), hz: hertz(n.moria, niHz), repeated: false,
+      from: seconds(n.startBeat), to: seconds(n.startBeat + n.beats), hz: hertz(n.moria, niHz),
     })), ISON, 0.12));
   }
   if (!dry) sounders.push(reverb(0.35));

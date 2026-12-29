@@ -1,0 +1,37 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 209. Out of copyright; see docs/hymns.md.
+title: Κύριε, ἐκέκραξα
+mode: 5
+style: sticheraric
+tempo: 100
+---
+petasti-kentima-above+klasma apostrophos apostrophos apostrophos ison oligon-kentima-above kentimata ison-kentimata+gorgon apostrophos apostrophos+gorgon
+> Κύ- ρι- _ ε, ἐ- κέ- _ κρα- _ _
+ison+vareia apostrophos oligon-kentimata+gorgon apostrophos oligon+dipli [ke]
+> ξα _ πρὸς _ σέ,
+ison petasti+klasma+yfesi2 apostrophos+antikenoma+apli apostrophos+gorgon petasti-oligon apostrophos apostrophos+gorgon ison+klasma
+> εἰ- σά- κου- _ σόν _ _ μου,
+ison+gorgon petasti apostrophos petasti apostrophos apostrophos+gorgon ison-kentimata
+> εἰ- σά- κου- σόν _ _ μου,
+apostrophos-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> Κύ- _ ρι- _ _ ε.
+oligon-kentima-ypsili-right+klasma+psifiston+@diatonic:ni' apostrophos+klasma apostrophos ison oligon-kentima-above+vareia apostrophos+gorgon+eteron oligon apostrophos-kentimata apostrophos-kentimata+gorgon apostrophos
+> Κύ- ρι- ε, ἐ- κέ- _ _ κρα- ξα _
+synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma [ke]
+> πρὸς _ _ σέ,
+ison+gorgon oligon+antikenoma+apli+yfesi2 apostrophos+gorgon oligon-kentimata+gorgon apostrophos synecheia-elafron+klasma oligon-kentima-above+eteron ison-kentimata+gorgon apostrophos yporroi+digorgon+apli
+> εἰ- σά- _ _ _ κου- σόν _ μου· _
+petasti apostrophos apostrophos+gorgon ison+klasma ison apostrophos oligon-kentimata+psifiston apostrophos apostrophos
+> πρό- _ _ σχες τῇ φω- νῇ _ _
+apostrophos kentimata-oligon ison petasti apostrophos apostrophos+gorgon ison-kentimata apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos
+> τῆς _ δε- ή- _ _ σε- ώς _ _ _
+ison+klasma [pa]
+> μου,
+oligon-ypsili-right ison oligon oligon petasti+klasma apostrophos-kentimata apostrophos-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos
+> ἐν τῷ κε- κρα- γέ- ναί με _ πρὸς _ _
+petasti apostrophos+klasma [ke]
+> σέ. _
+ison petasti apostrophos ison kentimata-oligon+gorgon elafron+klasma oligon+klasma+psifiston yporroi+gorgon apostrophos+vareia apostrophos+gorgon
+> εἰ- σά- κου- σόν _ μου, Κύ- _ ρι- _
+[ison:di] oligon-kentima+dipli [di]
+> ε.

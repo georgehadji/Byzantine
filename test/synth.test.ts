@@ -31,7 +31,7 @@ test('the sound has the pitches the engine computed', () => {
   // Hard chromatic Πα Βου Γα Δι, two beats each at 60: intervals a piano cannot play.
   const played = perform(parseScore(
     'mode: 6\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma'));
-  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4]] as const) {
+  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 4], ['woman', 2, 4]] as const) {
     const sound = render(played, { instrument, ison: false });
     for (const n of played.melody) {
       const from = Math.round((n.startBeat + 0.3) * SAMPLE_RATE);
@@ -39,6 +39,30 @@ test('the sound has the pitches the engine computed', () => {
       assert.ok(Math.abs(cents) <= tolerance, `${instrument} ${n.name} is ${cents} cents off`);
     }
   }
+});
+
+test('speed changes the time, not the pitch', () => {
+  const score = parseScore('mode: 1\nstyle: sticheraric\ntempo: 120\n---\nison oligon oligon');
+  const normal = perform(score), slow = perform(score, { speed: 0.5 });
+  assert.deepEqual(slow.melody, normal.melody);
+  const seconds = (p: typeof normal) => render(p, { instrument: 'tone' }).length / SAMPLE_RATE - 0.2;
+  assert.ok(Math.abs(seconds(normal) - 1.5) < 0.01);
+  assert.ok(Math.abs(seconds(slow) - 3) < 0.01);
+});
+
+test('a sign of quality changes the strength or waves the voice, and the note keeps its pitch', () => {
+  const played = perform(parseScore(
+    'mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+klasma ison+vareia+klasma apostrophos+klasma+omalon oligon+klasma'));
+  const sound = render(played, { instrument: 'man', ison: false });
+  const middle = (i: number) => sound.subarray((2 * i + 0.2) * SAMPLE_RATE, (2 * i + 0.95) * SAMPLE_RATE);
+  const loudness = (x: Float32Array) => 10 * Math.log10(x.reduce((sum, v) => sum + v * v, 0) / x.length);
+  assert.ok(Math.abs(loudness(middle(1)) - loudness(middle(0)) - 4) < 1);
+  const [, , waved] = played.melody;
+  const hz = hertz(waved.moria, DEFAULT_NI_HZ);
+  assert.ok(Math.abs(measuredCents(middle(2), hz)) < 5);
+  const upper = hertz(waved.moria + waved.wave!.moria, DEFAULT_NI_HZ);
+  const last = sound.subarray(5 * SAMPLE_RATE, 6 * SAMPLE_RATE);
+  assert.ok(strength(last, upper) > 3 * strength(middle(2), upper), 'the wave reaches the note above');
 });
 
 test('WAV output is well formed', () => {

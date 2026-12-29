@@ -1,0 +1,31 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 159. Out of copyright; see docs/hymns.md.
+title: Κύριε, ἐκέκραξα
+mode: 4
+style: sticheraric
+tempo: 100
+---
+oligon-kentima-above+psifiston apostrophos apostrophos oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos apostrophos+gorgon
+> Κύ- ρι- ε, ἐ- κέ- κρα- _ ξα πρὸς _ _
+oligon-kentimata ison chamili petasti-ypsili-right+klasma apostrophos+vareia apostrophos+gorgon oligon oligon-kentimata+psifiston apostrophos apostrophos
+> σέ, _ εἰ- σά- κου- _ _ σόν _ _
+apostrophos oligon oligon-kentimata apostrophos+klasma apostrophos+vareia apostrophos apostrophos+vareia apostrophos oligon-kentima-above+klasma apostrophos oligon-kentima
+> μου, εἰ- σά- κου- σόν _ μου, _ Κύ- _ _
+apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> ρι- _ _ _ ε.
+petasti-oligon apostrophos ison ison petasti-kentima-above+klasma apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos
+> Κύ- ρι- ε, ἐ- κέ- κρα- _ ξα πρὸς _
+oligon+klasma ison+gorgon oligon-kentima-above+vareia apostrophos+gorgon oligon apostrophos-kentimata apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos
+> σέ, εἰ- σά- _ _ κου- σόν _ _ _
+ison+klasma [di]
+> μου·
+oligon-kentima+psifiston+yfesi2 apostrophos apostrophos apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma kentimata-oligon+gorgon
+> πρό- σχες τῇ φω- νῇ _ _ τῆς _
+apostrophos oligon+klasma apostrophos-kentimata apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> δε- ή- σε- ώς _ _ _ μου,
+oligon ison ison ison petasti-kentima-above+klasma apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos apostrophos+gorgon
+> ἐν τῷ κε- κρα- γέ- ναι _ με πρὸς _ _
+oligon-kentimata ison elafron oligon+klasma+psifiston yporroi+gorgon apostrophos oligon-ypsili-left+vareia+omalon ison apostrophos kentimata
+> σέ. _ εἰ- σά- _ κου- σόν _ μου, _
+oligon+psifiston apostrophos apostrophos+vareia apostrophos ison+vareia [ison:vou] apostrophos+apli [vou]
+> Κύ- _ ρι- _ ε. _
