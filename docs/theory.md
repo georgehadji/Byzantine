@@ -2,7 +2,7 @@
 
 This is the written theory the engine is tested against. When code and this page disagree, one of them is a bug.
 
-**Reference theory:** the Patriarchal Music Committee of 1881-83, *Στοιχειώδης Διδασκαλία τῆς Ἐκκλησιαστικῆς Μουσικῆς* (Constantinople, 1888). "§" always means a paragraph of that book. Using it as the reference is a proposal, not yet a decision by the project owner.
+**Reference theory:** the Patriarchal Music Committee of 1881-83, *Στοιχειώδης Διδασκαλία τῆς Ἐκκλησιαστικῆς Μουσικῆς* (Constantinople, 1888). "§" always means a paragraph of that book. The project owner chose it as the first reference on 29 December 2026; other schools will be added later.
 
 **How it was checked.** The numbers were read from a machine transcription and then compared with the [scan](https://drive.google.com/file/d/1JGgUnkhfjxcepJFYHyOdgu430wjjnQx1/view) for every scale, the neume table, the rhythm signs, the accidentals and the έλξεις. Two items were read only in the transcription and are marked † below.
 
@@ -126,7 +126,7 @@ The Committee's book does not cover it. The engine holds the base of the ἦχο
 
 ## Questions for an experienced ψάλτης
 
-1. Is the 1881-83 Committee the right reference, or do you follow Karas or another school?
+1. Which school should be added after the Committee: Karas, Chrysanthos or another?
 2. Α΄ εἱρμολογικός: Γα +8 rising leaves only 4 μόρια to Δι. Is that right at every speed, or too strong in slow melodies?
 3. Α΄ στιχηραρικός: the book gives no lowered Ζω. Should Ζω fall there as in the εἱρμολογικός?
 4. Δ΄ ἅγια: when the melody stays on Ζω, is Κε raised by 4 in total, or by 4 on top of the usual 2? The wording allows both.
