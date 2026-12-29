@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' version '9.5.3' }
+
+android {
+    namespace = 'io.github.georgehadji.byzantine'
+    compileSdk = 36
+    defaultConfig {
+        applicationId = 'io.github.georgehadji.byzantine'
+        minSdk = 29
+        targetSdk = 36
+        versionCode = 1
+        versionName = '0.1'
+    }
+}
+
+// The player comes from the TypeScript in src/ and web/.
+def web = tasks.register('web', Exec) {
+    workingDir = rootDir.parentFile
+    commandLine 'node', 'web/build.ts', file('src/main/assets/www')
+}
+tasks.named('preBuild') { dependsOn web }

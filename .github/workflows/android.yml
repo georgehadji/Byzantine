@@ -1,0 +1,37 @@
+name: Android app
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04 # has Node 22, JDK 17, Gradle and the Android SDK
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm test
+      - name: Check types
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts typescript@7.1.2 @types/node@22.20.8
+          npx tsc
+      - run: gradle -p android --no-daemon assembleDebug lintDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: byzantine-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Play a score in an emulator
+        timeout-minutes: 12
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          bash android/smoke-test.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: emulator
+          path: emulator/

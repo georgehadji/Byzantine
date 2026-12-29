@@ -1,7 +1,7 @@
 // Reads a score written as neume names and works out its steps and rhythm.
 // Interval values: Committee §14-19 and its table of compound signs (p. 37). Rhythm: §20-27.
-import { CHROAI, SCALES, parseNote } from './theory.ts';
-import type { ChroaName, ScaleName, Style } from './theory.ts';
+import { STYLES, parseNote } from './notes.ts';
+import type { Style } from './notes.ts';
 
 /** Ticks per beat: divisible by 2, 3 and 4, so every γοργόν division is exact. */
 export const BEAT = 12;
@@ -76,9 +76,10 @@ const ARGA: Record<string, number> = { argon: 1, diargon: 2, triargon: 3 };
 /** Signs of quality (§28-34): kept on the note, not yet heard in the sound. */
 const EXPRESSION = ['vareia', 'antikenoma', 'omalon', 'psifiston', 'eteron', 'endofonon'];
 
+/** Scales and χρόες are kept by name; what they mean is up to the theory. */
 export type Phthora =
-  | { kind: 'scale'; scale: ScaleName; note: string }
-  | { kind: 'chroa'; chroa: ChroaName }
+  | { kind: 'scale'; scale: string; note: string }
+  | { kind: 'chroa'; chroa: string }
   | { kind: 'home' };
 
 export interface WrittenNote {
@@ -107,11 +108,11 @@ export interface Score {
 
 function parsePhthora(text: string): Phthora {
   if (text === 'home') return { kind: 'home' };
-  if (Object.hasOwn(CHROAI, text)) return { kind: 'chroa', chroa: text as ChroaName };
-  const [scale, note] = text.split(':');
-  if (!Object.hasOwn(SCALES, scale) || !note) throw new Error(`Unknown phthora "@${text}"`);
+  const [, name, note] = /^(\w+)(?::(.+))?$/.exec(text) ?? [];
+  if (!name) throw new Error(`Unknown phthora "@${text}"`);
+  if (!note) return { kind: 'chroa', chroa: name };
   parseNote(note);
-  return { kind: 'scale', scale: scale as ScaleName, note };
+  return { kind: 'scale', scale: name, note };
 }
 
 export function parseNeumes(text: string): ScoreItem[] {
@@ -207,7 +208,7 @@ export function parseScore(text: string): Score {
   const style = fields.get('style') as Style;
   const tempo = Number(fields.get('tempo'));
   if (!(Number.isInteger(mode) && mode >= 1 && mode <= 8)) throw new Error('mode must be 1 to 8');
-  if (!['sticheraric', 'heirmologic', 'papadic'].includes(style)) throw new Error(`Unknown style "${style}"`);
+  if (!STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
   if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
   return { title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), items: parseNeumes(body) };
 }

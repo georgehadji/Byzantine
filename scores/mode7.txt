@@ -1,5 +1,5 @@
 # A practice phrase written for this project, not a traditional melody.
-title: Grave mode, papadic, from the diatonic Zo
+title: Άσκηση από τον διατονικό Ζω
 mode: 7
 style: papadic
 tempo: 92

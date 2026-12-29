@@ -1,0 +1,251 @@
+// The player screen: choose an ήχος, see its phrase at true pitch, and hear it.
+import { perform } from '../src/engine.ts';
+import type { Performance } from '../src/engine.ts';
+import { parseScore } from '../src/neumes.ts';
+import type { Score } from '../src/neumes.ts';
+import type { Style } from '../src/notes.ts';
+import { INSTRUMENTS, SAMPLE_RATE } from '../src/synth.ts';
+import type { InstrumentName } from '../src/synth.ts';
+import type { ScoreEntry } from './build.ts';
+import type { Reply, Request } from './worker.ts';
+
+const MODE_NAMES = ['Α΄', 'Β΄', 'Γ΄', 'Δ΄', 'πλ. Α΄', 'πλ. Β΄', 'Βαρύς', 'πλ. Δ΄'];
+const STYLE_NAMES: Record<Style, string> = { sticheraric: 'στιχηραρικό', heirmologic: 'ειρμολογικό', papadic: 'παπαδικό' };
+const NOTES: Record<string, string> = { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' };
+const greek = (name: string) => name.replace(/[a-z]+/, (n) => NOTES[n]).replaceAll("'", '΄').replace(',', '');
+
+const BEAT_WIDTH = 34;
+/** Choir, ίσον and echo together reach about 1.8 before this. */
+const LEVEL = 0.5;
+/** Each is about two seconds long. */
+const CHUNKS_AHEAD = 3;
+const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+const playButton = $<HTMLButtonElement>('play');
+
+let score: Score;
+let played: Performance;
+let bars: SVGElement[] = [];
+let shown = -1;
+let context: AudioContext | undefined;
+let current: Playback | undefined;
+let lastId = 0;
+const chosen = { file: '', instrument: 'choir' as InstrumentName, ison: true, attractions: true };
+
+const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+
+function svg(parent: Element, tag: string, attributes: Record<string, string | number>, text = '') {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, String(v));
+  e.textContent = text;
+  parent.append(e);
+  return e;
+}
+
+function draw() {
+  const degrees = $<SVGElement>('degrees'), melody = $<SVGElement>('melody');
+  degrees.replaceChildren();
+  melody.replaceChildren();
+  for (const e of [degrees, melody]) e.setAttribute('height', '0'); // the old drawing would hold the chart open
+  const height = $('chart').clientHeight - 2;
+  const all = [...played.melody, ...played.ison].map((n) => n.moria);
+  const low = Math.min(...all), high = Math.max(...all);
+  const y = (moria: number) => height - 24 - ((moria - low) / (high - low)) * (height - 48);
+  const width = played.beats * BEAT_WIDTH + 24;
+  melody.setAttribute('width', String(width));
+  for (const e of [degrees, melody]) e.setAttribute('height', String(height));
+
+  const natural = new Map(played.melody.map((n) => [n.moria - n.attraction - n.accidental, n.name]));
+  for (const [moria, name] of natural) {
+    svg(degrees, 'text', { x: 8, y: y(moria) }, greek(name));
+    svg(melody, 'line', { class: 'degree', x1: 0, x2: width, y1: y(moria), y2: y(moria) });
+  }
+  if (chosen.ison) {
+    for (const n of played.ison) {
+      svg(melody, 'line', {
+        class: 'ison', x1: 8 + n.startBeat * BEAT_WIDTH, x2: 8 + (n.startBeat + n.beats) * BEAT_WIDTH,
+        y1: y(n.moria) + 9, y2: y(n.moria) + 9,
+      });
+    }
+  }
+  bars = played.melody.map((n, i) => {
+    const bar = svg(melody, 'rect', {
+      class: n.attraction || n.accidental ? 'bar moved' : 'bar', rx: 4, height: 8,
+      x: 8 + n.startBeat * BEAT_WIDTH, y: y(n.moria) - 4, width: n.beats * BEAT_WIDTH - 3,
+    });
+    bar.addEventListener('click', () => { if (!current) show(i); });
+    return bar;
+  });
+  svg(melody, 'line', { id: 'playhead', x1: -5, x2: -5, y1: 0, y2: height });
+  shown = -1;
+}
+
+const legend = () => (chosen.attractions
+  ? 'Με κόκκινο: φθόγγοι που αλλάζουν με έλξη.' : 'Χωρίς έλξεις: τα φυσικά διαστήματα.');
+
+function show(i: number) {
+  if (i === shown) return;
+  bars[shown]?.classList.remove('now');
+  bars[i]?.classList.add('now');
+  shown = i;
+  const n = played.melody[i];
+  if (!n) { $('note').textContent = legend(); return; }
+  const change = n.attraction ? `, έλξη ${n.attraction > 0 ? '+' : '−'}${Math.abs(n.attraction)} μόρια (${n.attractionSource!.replace(' (mostly)', '').replace(' with ', ', ')})` : '';
+  $('note').textContent = greek(n.name) + change;
+}
+
+/** One playing of a score. Stopping ends it for good; the next tap makes a new one. */
+interface Playback { id: number; audio: AudioContext; out: GainNode; startsAt: number; until: number; over: boolean }
+
+function movePlayhead(playback: Playback) {
+  if (playback !== current) return;
+  const { audio, startsAt } = playback;
+  const beat = ((audio.currentTime - startsAt - (audio.outputLatency || 0)) * played.tempo) / 60;
+  if (beat < played.beats) { // afterwards the echo is still sounding
+    const x = 8 + Math.max(0, beat) * BEAT_WIDTH;
+    $('playhead').setAttribute('x1', String(x));
+    $('playhead').setAttribute('x2', String(x));
+    const scroller = $('scroller');
+    scroller.scrollLeft = x - scroller.clientWidth / 3;
+    show(played.melody.findLastIndex((n) => n.startBeat <= beat));
+  }
+  requestAnimationFrame(() => movePlayhead(playback));
+}
+
+function stop() {
+  current?.out.disconnect();
+  current = undefined;
+  playButton.textContent = 'Αναπαραγωγή';
+  $('note').ariaLive = 'polite';
+  $('playhead')?.setAttribute('x1', '-5');
+  $('playhead')?.setAttribute('x2', '-5');
+  if (played) show(-1);
+}
+
+const ask = (request: Request) => worker.postMessage(request);
+
+function play() {
+  context ??= new AudioContext({ sampleRate: SAMPLE_RATE }); // the same rate, so stretches join without a click
+  void context.resume(); // must happen inside the tap
+  const out = new GainNode(context, { gain: LEVEL });
+  out.connect(context.destination);
+  current = { id: ++lastId, audio: context, out, startsAt: 0, until: 0, over: false };
+  playButton.textContent = 'Διακοπή';
+  $('note').ariaLive = 'off'; // a screen reader must not speak every note over the music
+  $('scroller').scrollLeft = 0;
+  ask({ id: current.id, job: { score, attractions: chosen.attractions, ison: chosen.ison, instrument: chosen.instrument } });
+  for (let i = 1; i < CHUNKS_AHEAD; i++) ask({ id: current.id });
+}
+
+worker.onmessage = ({ data: { id, samples } }: MessageEvent<Reply>) => {
+  const playback = current;
+  if (!playback || id !== playback.id) return; // stopped meanwhile
+  if (!samples) { playback.over = true; return; }
+  const { audio, out } = playback;
+  const buffer = audio.createBuffer(1, samples.length, SAMPLE_RATE);
+  buffer.copyToChannel(samples, 0);
+  const source = new AudioBufferSourceNode(audio, { buffer });
+  source.connect(out);
+  const first = playback.until === 0;
+  const soonest = Math.ceil((audio.currentTime + (first ? 0.05 : 0)) * SAMPLE_RATE) / SAMPLE_RATE;
+  const at = Math.max(playback.until, soonest);
+  // If the phone was too slow there is a gap, and the playhead waits with the sound.
+  playback.startsAt += at - playback.until;
+  playback.until = at + buffer.duration;
+  const last = playback.until;
+  source.onended = () => {
+    if (playback !== current) return;
+    if (!playback.over) ask({ id });
+    else if (last === playback.until) stop();
+  };
+  source.start(at);
+  if (first) movePlayhead(playback);
+};
+worker.onerror = () => {
+  stop();
+  $('note').textContent = 'Ο ήχος δεν μπόρεσε να δημιουργηθεί.';
+};
+
+function refresh() {
+  stop();
+  played = perform(score, { attractions: chosen.attractions });
+  draw();
+  $('note').textContent = legend();
+}
+
+/** The choices outlive the page: Android may close or rebuild it at any time. */
+const save = () => localStorage.setItem('chosen', JSON.stringify(chosen));
+
+const load = async (path: string) => {
+  const answer = await fetch(new URL(`../scores/${path}`, import.meta.url));
+  if (!answer.ok) throw new Error(`${path}: ${answer.status}`);
+  return answer;
+};
+const entries: ScoreEntry[] = await (await load('index.json')).json();
+
+/** Opens a score and lists the others of its ήχος. */
+async function open(entry: ScoreEntry) {
+  stop();
+  chosen.file = entry.file;
+  save();
+  const text = await (await load(entry.file)).text();
+  if (chosen.file !== entry.file) return; // another score was chosen meanwhile
+  score = parseScore(text);
+  $('title').textContent = entry.mode === 7 ? 'Ήχος Βαρύς' : `Ήχος ${MODE_NAMES[entry.mode - 1]}`;
+  $('style').textContent = `${entry.title}, ${STYLE_NAMES[score.style]}`;
+  $('scroller').scrollLeft = 0;
+  const siblings = entries.filter((other) => other.mode === entry.mode);
+  const list = $<HTMLSelectElement>('scores');
+  list.replaceChildren(...siblings.map((other) => new Option(other.title, other.file, false, other === entry)));
+  list.hidden = siblings.length < 2;
+  refresh();
+}
+
+function radio(group: string, name: string, text: string, checked: boolean, choose: () => void) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'radio';
+  input.name = name;
+  input.checked = checked;
+  input.addEventListener('change', choose);
+  const span = document.createElement('span');
+  span.textContent = text;
+  label.append(input, span);
+  $(group).append(label);
+  return input;
+}
+
+Object.assign(chosen, JSON.parse(localStorage.getItem('chosen') ?? '{}'));
+if (!Object.hasOwn(INSTRUMENTS, chosen.instrument)) chosen.instrument = 'choir';
+const start = entries.find((entry) => entry.file === chosen.file) ?? entries[0];
+
+for (const [name, { label }] of Object.entries(INSTRUMENTS) as [InstrumentName, { label?: string }][]) {
+  if (!label) continue;
+  radio('instruments', 'instrument', label, name === chosen.instrument, () => {
+    chosen.instrument = name;
+    save();
+    refresh();
+  });
+}
+for (const name of ['ison', 'attractions'] as const) {
+  const input = $<HTMLInputElement>(name);
+  input.checked = chosen[name];
+  input.addEventListener('change', () => {
+    chosen[name] = input.checked;
+    save();
+    refresh();
+  });
+}
+MODE_NAMES.forEach((name, i) => {
+  const first = entries.find((entry) => entry.mode === i + 1);
+  const input = radio('modes', 'mode', name, start.mode === i + 1, () => { if (first) void open(first); });
+  input.disabled = !first;
+});
+$('scores').addEventListener('change', () => {
+  const entry = entries.find(({ file }) => file === $<HTMLSelectElement>('scores').value);
+  if (entry) void open(entry);
+});
+await open(start);
+playButton.addEventListener('click', () => (current ? stop() : play()));
+playButton.disabled = false;
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+addEventListener('resize', () => { draw(); if (!current) show(-1); });

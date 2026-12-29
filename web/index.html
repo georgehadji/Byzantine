@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Βυζαντινή Μουσική</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <p id="style"></p>
+  </header>
+
+  <select id="scores" aria-label="Μέλος" hidden></select>
+
+  <section id="chart" aria-hidden="true">
+    <svg id="degrees"></svg>
+    <div id="scroller"><svg id="melody"></svg></div>
+  </section>
+  <p id="note" role="status"></p>
+
+  <div id="controls">
+    <fieldset id="instruments">
+      <legend class="hidden">Ήχος οργάνου</legend>
+    </fieldset>
+    <label class="switch"><input type="checkbox" id="ison" checked><span>Ίσον</span></label>
+    <label class="switch"><input type="checkbox" id="attractions" checked><span>Έλξεις</span></label>
+  </div>
+  <button id="play" type="button" disabled>Αναπαραγωγή</button>
+
+  <fieldset id="modes">
+    <legend class="hidden">Ήχος</legend>
+  </fieldset>
+</main>
+<script type="module" src="player.js"></script>
+</body>
+</html>
