@@ -12,6 +12,12 @@ npm test          # checks the engine against docs/theory.md
 npm run samples   # writes one choir and one violin WAV per ἦχος to samples/
 ```
 
+## Android app
+
+`web/` is the player screen; it runs the engine above unchanged. `android/` is a small shell that shows it, with no permissions and no network use. `npm run web` writes the player to `android/app/src/main/assets/www`, and the Android build does this by itself.
+
+GitHub builds the app for every pull request and plays a score in an emulator. Download `byzantine-apk` from the run's page. Each build is signed with a new test key, so remove the old app before installing a newer one. To build it yourself you need Node, JDK 17, Gradle 9.6 or newer and the Android SDK: `gradle -p android assembleDebug`.
+
 ## Score format
 
 ```
