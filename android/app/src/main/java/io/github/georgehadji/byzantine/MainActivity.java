@@ -18,7 +18,8 @@ public class MainActivity extends Activity {
     /** Reserved by Android for app assets; modules and workers need an https origin. */
     private static final String ORIGIN = "https://appassets.androidplatform.net";
     private static final Map<String, String> TYPES = Map.of(
-            "html", "text/html", "js", "text/javascript", "css", "text/css", "txt", "text/plain", "json", "application/json");
+            "html", "text/html", "js", "text/javascript", "css", "text/css", "txt", "text/plain", "json", "application/json",
+            "ttf", "font/ttf");
 
     private WebView web;
 

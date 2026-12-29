@@ -7,18 +7,33 @@ mode: 2
 style: sticheraric
 tempo: 168
 ---
-petasti apostrophos ison elafron kentimata-oligon ison                           # Ὅτε κατῆλθες
-apostrophos oligon petasti+klasma apostrophos apostrophos+klasma                 # πρὸς τὸν θάνατον
-ison ison petasti-oligon apostrophos ison elafron kentimata-oligon+gorgon ison ison+klasma [di]  # ἡ ζωὴ ἡ ἀθάνατος
-oligon ison apostrophos oligon ison                                              # τότε τὸν ᾅδην
-apostrophos oligon-kentima+psifiston apostrophos apostrophos ison+klasma         # ἐνέκρωσας
-elafron oligon oligon petasti apostrophos ison petasti-ison+klasma apostrophos apostrophos+klasma [vou]  # τῇ ἀστραπῇ τῆς θεότητος
-oligon-ypsili-right ison ison ison synecheia-elafron oligon oligon petasti apostrophos  # ὅτε δὲ καὶ τοὺς τεθνεῶτας
-ison ison apostrophos ison apostrophos oligon ison                               # ἐκ τῶν καταχθονίων
-apostrophos ison kentimata-oligon+gorgon apostrophos apostrophos+klasma [di]     # ἀνέστησας
-oligon-kentima ison ison apostrophos petasti-ison apostrophos                    # πᾶσαι αἱ Δυνάμεις
-ison elafron oligon oligon oligon ison                                           # τῶν ἐπουρανίων
-apostrophos petasti-ison+klasma apostrophos apostrophos+klasma [vou]             # ἐκραύγαζον
-ison oligon oligon ison ison oligon ison                                         # Ζωοδότα Χριστὲ ὁ
-apostrophos petasti-ison apostrophos petasti                                     # Θεὸς ἡμῶν
-elafron kentimata-oligon oligon apostrophos ison+dipli [di]                      # δόξα σοι
+petasti apostrophos ison elafron kentimata-oligon ison
+> Ὅ- τε κα- τῆλ- _ θες
+apostrophos oligon petasti+klasma apostrophos apostrophos+klasma
+> πρὸς τὸν θά- να- τον
+ison ison petasti-oligon apostrophos ison elafron kentimata-oligon+gorgon ison ison+klasma [di]
+> ἡ ζω- ὴ ἡ ἀ- θά- _ να- τος,
+oligon ison apostrophos oligon ison
+> τό- τε τὸν ᾅ- δην
+apostrophos oligon-kentima+psifiston apostrophos apostrophos ison+klasma
+> ἐ- νέ- _ κρω- σας
+elafron oligon oligon petasti apostrophos ison petasti-ison+klasma apostrophos apostrophos+klasma [vou]
+> τῇ ἀ- στρα- πῇ τῆς Θε- ό- τη- τος·
+oligon-ypsili-right ison ison ison synecheia-elafron oligon oligon petasti apostrophos
+> ὅ- τε δὲ καὶ τοὺς τε- θνε- ῶ- τας
+ison ison apostrophos ison apostrophos oligon ison
+> ἐκ τῶν κα- τα- χθο- νί- ων
+apostrophos ison kentimata-oligon+gorgon apostrophos apostrophos+klasma [di]
+> ἀ- νέ- _ στη- σας,
+oligon-kentima ison ison apostrophos petasti-ison apostrophos
+> πᾶ- σαι αἱ Δυ- νά- μεις
+ison elafron oligon oligon oligon ison
+> τῶν ἐ- που- ρα- νί- ων
+apostrophos petasti-ison+klasma apostrophos apostrophos+klasma [vou]
+> ἐ- κραύ- γα- ζον·
+ison oligon oligon ison ison oligon ison
+> Ζω- ο- δό- τα Χρι- στὲ ὁ
+apostrophos petasti-ison apostrophos petasti
+> Θε- ὸς ἡ- μῶν
+elafron kentimata-oligon oligon apostrophos ison+dipli [di]
+> δό- _ _ ξα σοι.

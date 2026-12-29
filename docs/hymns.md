@@ -21,6 +21,7 @@ The eight resurrectional ἀπολυτίκια, one for each ἦχος, in the s
 
 - Every μαρτυρία printed inside the hymns is written in the score, and the engine refuses a score whose neumes do not arrive there. Two readings had to be settled to make this work; they are marked below.
 - The Α΄ and Β΄ melodies were compared, note by note, with the examples that come with the Neanes editor. The pitches agree throughout.
+- The words stand under the neumes as in the print, and the page on the screen was compared with the scan, hymn by hymn. This showed a ὁμαλόν in Α΄ and Βαρύς that had been read as an ἀντικένωμα, and a missing ἕτερον in Γ΄. Neither is heard yet.
 - No ψάλτης has heard them yet.
 
 ## What the book does not say
@@ -28,6 +29,13 @@ The eight resurrectional ἀπολυτίκια, one for each ἦχος, in the s
 - **Tempo.** The headings of several ἦχοι ask for a quick χρόνος. All eight are set at 168, the slow end of the Committee's ταχεῖα.
 - **Ἴσον.** None is printed. It holds the note the hymn ends on.
 - **Ἕλξεις.** They follow the Committee, as in [theory.md](theory.md). Where the book prints a φθορά at the start (Δ΄, πλ. Δ΄), no automatic ἕλξις is applied.
+
+## Where the screen differs from the print
+
+- The words have accents, breathings and hyphens. The print has none, and repeats the vowel where a syllable is held; the screen shows a line there.
+- A γοργόν printed under a neume is drawn above it.
+- Each hymn opens with the μαρτυρία of its first note, in place of the printed heading. Δ΄ shows its φθορά on the first neume, because the book has it in the heading.
+- The print is black. The screen shows μαρτυρίες, γοργά, φθορές and accidentals in red.
 
 ## Doubtful readings, for a ψάλτης
 

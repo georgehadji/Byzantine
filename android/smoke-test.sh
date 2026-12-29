@@ -36,6 +36,7 @@ tap() {
 adb install android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Αναπαραγωγή'
+wait_for 'Τοῦ λίθου σφραγισθέντος ὑπὸ τῶν Ἰουδαίων' # the words under the neumes
 adb exec-out screencap -p > emulator/start.png
 note='text="\(Νη\|Πα\|Βου\|Γα\|Δι\|Κε\|Ζω\)[",]' # shown only once the first sound has arrived
 if grep -q "$note" emulator/screen.xml; then echo 'A note is shown before playing' >&2; exit 1; fi

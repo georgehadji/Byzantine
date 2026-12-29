@@ -14,8 +14,14 @@
     <p id="style"></p>
   </header>
 
-  <select id="scores" aria-label="Μέλος" hidden></select>
+  <div id="choose">
+    <select id="scores" aria-label="Μέλος" hidden></select>
+    <fieldset id="views" class="joined">
+      <legend class="hidden">Προβολή</legend>
+    </fieldset>
+  </div>
 
+  <section id="page" role="img"></section>
   <section id="chart" aria-hidden="true">
     <svg id="degrees"></svg>
     <div id="scroller"><svg id="melody"></svg></div>
@@ -23,7 +29,7 @@
   <p id="note" role="status"></p>
 
   <div id="controls">
-    <fieldset id="instruments">
+    <fieldset id="instruments" class="joined">
       <legend class="hidden">Ήχος οργάνου</legend>
     </fieldset>
     <label class="switch"><input type="checkbox" id="ison" checked><span>Ίσον</span></label>

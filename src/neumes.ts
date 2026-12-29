@@ -78,8 +78,8 @@ const GORGA: Record<string, number[]> = {
 /** Beats added to the note after the κεντήματα (§25). */
 const ARGA: Record<string, number> = { argon: 1, diargon: 2, triargon: 3 };
 
-/** Signs of quality (§28-34): kept on the note, not yet heard in the sound. */
-const EXPRESSION = ['vareia', 'antikenoma', 'omalon', 'psifiston', 'eteron', 'endofonon'];
+/** Signs of quality (§28-34) and the general ὕφεσις: kept on the note, not yet heard in the sound. */
+const EXPRESSION = ['vareia', 'antikenoma', 'omalon', 'psifiston', 'eteron', 'endofonon', 'yfesi-geniki'];
 
 /** Scales and χρόες are kept by name; what they mean is up to the theory. */
 export type Phthora =
@@ -102,6 +102,20 @@ export interface Martyria { kind: 'martyria'; note: string }
 export interface IsonChange { kind: 'ison'; note: string }
 export type ScoreItem = WrittenNote | Rest | Martyria | IsonChange;
 
+/** What stands on the page, in order: one group of neumes, a rest, or a μαρτυρία. */
+export type Written =
+  | {
+    kind: 'neume';
+    name: string;
+    signs: string[];
+    /** Its notes in the melody. A rest has none. */
+    first: number;
+    count: number;
+    /** What is sung here: "λί-" where the word goes on, "" where the syllable before is held. */
+    syllable?: string;
+  }
+  | { kind: 'martyria'; note: string };
+
 export interface Score {
   title: string;
   mode: number;
@@ -109,9 +123,10 @@ export interface Score {
   tempo: number;
   start?: string;
   items: ScoreItem[];
+  written: Written[];
 }
 
-function parsePhthora(text: string): Phthora {
+export function parsePhthora(text: string): Phthora {
   if (text === 'home') return { kind: 'home' };
   const [, name, note] = /^(\w+)(?::(.+))?$/.exec(text) ?? [];
   if (!name) throw new Error(`Unknown phthora "@${text}"`);
@@ -120,8 +135,25 @@ function parsePhthora(text: string): Phthora {
   return { kind: 'scale', scale: name, note };
 }
 
-export function parseNeumes(text: string): ScoreItem[] {
+/** Puts a line of words under the neumes written since the line before it. */
+function setWords(line: string, neumes: (Written & { kind: 'neume' })[]) {
+  const syllables = line.split(/\s+/).filter(Boolean);
+  if (syllables.length !== neumes.length) {
+    throw new Error(`"${line.trim()}" has ${syllables.length} syllables for ${neumes.length} neumes`);
+  }
+  neumes.forEach((neume, i) => {
+    const held = syllables[i] === '_';
+    if (!held && neume.name === 'kentimata') throw new Error(`κεντήματα cannot start the syllable "${syllables[i]}"`);
+    neume.syllable = held ? '' : syllables[i];
+  });
+}
+
+export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
   const items: ScoreItem[] = [];
+  const written: Written[] = [];
+  let unsung: (Written & { kind: 'neume' })[] = [];
+  let sung = false;
+  let notes = 0;
   const timed: (WrittenNote | Rest)[] = [];
   /** Divisions waiting for the notes after the sign, applied once all notes exist. */
   const divisions: { at: number; shares: number[]; token: string }[] = [];
@@ -129,23 +161,25 @@ export function parseNeumes(text: string): ScoreItem[] {
 
   const add = (item: WrittenNote | Rest) => { items.push(item); timed.push(item); };
 
-  for (const token of text.replace(/#.*$/gm, '').split(/\s+/).filter(Boolean)) {
+  const read = (token: string) => {
     const mark = /^\[(ison:)?([a-z]+[,']*)\]$/.exec(token);
     if (mark) {
       parseNote(mark[2]);
       if (mark[1]) items.push({ kind: 'ison', note: mark[2] });
       else {
         items.push({ kind: 'martyria', note: mark[2] });
+        written.push({ kind: 'martyria', note: mark[2] });
         phrase++;
       }
-      continue;
+      return;
     }
     if (token === 'stavros') { // §27: half a beat of silence taken from the note before
       const before = timed.at(-1);
       if (before?.kind !== 'note') throw new Error('stavros needs a note before it');
       divisions.push({ at: timed.length, shares: [6, 6], token });
       add({ kind: 'rest', ticks: BEAT, phrase });
-      continue;
+      written.push({ kind: 'neume', name: token, signs: [], first: notes, count: 0 });
+      return;
     }
 
     const [name, ...signs] = token.split('+');
@@ -156,6 +190,10 @@ export function parseNeumes(text: string): ScoreItem[] {
     const first = timed.length;
     if (rest) add({ kind: 'rest', ticks: BEAT * Number(rest[1]), phrase });
     else for (const move of group!.moves) add({ kind: 'note', move, ticks: BEAT, phrase, expression: [] });
+    const neume = { kind: 'neume' as const, name, signs, first: notes, count: group?.moves.length ?? 0 };
+    written.push(neume);
+    if (group) unsung.push(neume);
+    notes += neume.count;
     if (group?.impliedGorgon) divisions.push({ at: first, shares: GORGA.gorgon, token });
 
     const lengthNote = () => {
@@ -184,7 +222,16 @@ export function parseNeumes(text: string): ScoreItem[] {
         else throw new Error(`Unknown sign "${sign}" (in "${token}")`);
       }
     }
+  };
+
+  for (const line of text.replace(/#.*$/gm, '').split('\n')) {
+    if (line.trimStart().startsWith('>')) {
+      setWords(line.trimStart().slice(1), unsung);
+      unsung = [];
+      sung = true;
+    } else line.split(/\s+/).filter(Boolean).forEach(read);
   }
+  if (sung && unsung.length) throw new Error('The last neumes have no words');
 
   for (const { at, shares, token } of divisions) {
     shares.forEach((share, i) => {
@@ -196,10 +243,10 @@ export function parseNeumes(text: string): ScoreItem[] {
       if (item.ticks <= 0) throw new Error(`"${token}" takes more time than its neighbour has`);
     });
   }
-  return items;
+  return { items, written };
 }
 
-/** `key: value` lines, a line with `---`, then the neumes. `#` starts a comment. */
+/** `key: value` lines, a line with `---`, then the neumes. `>` starts a line of words, `#` a comment. */
 export function parseScore(text: string): Score {
   const [head, body, ...extra] = text.split(/^---\s*$/m);
   if (body === undefined || extra.length) throw new Error('A score needs one "---" line between header and neumes');
@@ -215,5 +262,5 @@ export function parseScore(text: string): Score {
   if (!(Number.isInteger(mode) && mode >= 1 && mode <= 8)) throw new Error('mode must be 1 to 8');
   if (!STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
   if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
-  return { title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), items: parseNeumes(body) };
+  return { title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), ...parseNeumes(body) };
 }

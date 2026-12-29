@@ -1,0 +1,51 @@
+// What stands on the page: the written signs joined with what the engine and the school know about them.
+// It says which sign, never how it looks; a neume font decides that.
+import type { Performance } from './engine.ts';
+import { parsePhthora } from './neumes.ts';
+import type { Score } from './neumes.ts';
+import { THEORIES } from './theories/index.ts';
+import type { TheoryName } from './theories/index.ts';
+import type { Family } from './theory.ts';
+
+/** A φθορά or χρόα as a sign: which kind, and the note it stands for. */
+export type PhthoraSign = { family: Family; note: string } | { chroa: string };
+
+export interface NeumeCell {
+  kind: 'neume';
+  name: string;
+  signs: string[];
+  phthora?: PhthoraSign;
+  /** Its notes in the melody. A rest has none. */
+  first: number;
+  count: number;
+  syllable?: string;
+}
+export interface MartyriaCell { kind: 'martyria'; note: string; family: Family }
+export type Cell = NeumeCell | MartyriaCell;
+
+/** The page opens with the μαρτυρία of the starting note, as a printed heading does. */
+export function page(score: Score, played: Performance, school: TheoryName = 'committee'): Cell[] {
+  const { scales } = THEORIES[school];
+  const stations = played.stations.map(({ name, scale }): MartyriaCell => ({ kind: 'martyria', note: name, family: scale.signs }));
+  const home = stations[0].family;
+  const cells: Cell[] = [stations.shift()!];
+  for (const sign of score.written) {
+    if (sign.kind === 'martyria') {
+      cells.push(stations.shift()!);
+      continue;
+    }
+    const signs = sign.signs.filter((s) => !s.startsWith('@'));
+    const written = sign.signs.filter((s) => s.startsWith('@')).map((s) => parsePhthora(s.slice(1)))[0];
+    let phthora: PhthoraSign | undefined;
+    if (written?.kind === 'scale') phthora = { family: scales[written.scale].signs, note: written.note };
+    else if (written?.kind === 'chroa') phthora = { chroa: written.chroa };
+    // The way back to the ἦχος is written with the φθορά of the note that carries it.
+    else if (written) phthora = { family: home, note: played.melody[sign.first + sign.count - 1].name };
+    cells.push({ ...sign, signs, phthora });
+  }
+  return cells;
+}
+
+/** The words as running text. */
+export const words = (score: Score) =>
+  score.written.map((s) => (s.kind === 'neume' && s.syllable ? `${s.syllable} ` : '')).join('').replaceAll('- ', '').trim();

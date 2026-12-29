@@ -5,12 +5,12 @@ import { always, beside, dwellsOn, falling, isPeak, rising, rule } from '../theo
 import type { Attraction, Mode, Theory } from '../theory.ts';
 
 const scales: Theory['scales'] = {
-  diatonic: { label: 'Διατονική', from: 'ni', steps: [12, 10, 8, 12, 12, 10, 8] }, // §7, §55
-  soft: { label: 'Μαλακή χρωματική', from: 'ni', steps: [8, 14, 8, 12, 8, 14, 8] }, // §65
-  hard: { label: 'Σκληρή χρωματική', from: 'pa', steps: [6, 20, 4, 12, 6, 20, 4] }, // §96
-  hardDiatonic: { label: 'Σκληρή χρωματική κάτω, διατονική άνω', from: 'pa', steps: [6, 20, 4, 12, 10, 8, 12] }, // §96 note 1: Δι upwards is diatonic
-  enharmonic: { label: 'Εναρμόνια', from: 'ga', steps: [12, 12, 6, 12, 12, 12, 6] }, // §73, §104
-  diatonicEnharmonic: { label: 'Διατονική κάτω, εναρμόνια άνω', from: 'pa', steps: [10, 8, 12, 12, 6, 12, 12] }, // §88, second scale
+  diatonic: { label: 'Διατονική', from: 'ni', steps: [12, 10, 8, 12, 12, 10, 8], signs: 'diatonic' }, // §7, §55
+  soft: { label: 'Μαλακή χρωματική', from: 'ni', steps: [8, 14, 8, 12, 8, 14, 8], signs: 'soft' }, // §65
+  hard: { label: 'Σκληρή χρωματική', from: 'pa', steps: [6, 20, 4, 12, 6, 20, 4], signs: 'hard' }, // §96
+  hardDiatonic: { label: 'Σκληρή χρωματική κάτω, διατονική άνω', from: 'pa', steps: [6, 20, 4, 12, 10, 8, 12], signs: 'hard' }, // §96 note 1: Δι upwards is diatonic
+  enharmonic: { label: 'Εναρμόνια', from: 'ga', steps: [12, 12, 6, 12, 12, 12, 6], signs: 'enharmonic' }, // §73, §104
+  diatonicEnharmonic: { label: 'Διατονική κάτω, εναρμόνια άνω', from: 'pa', steps: [10, 8, 12, 12, 6, 12, 12], signs: 'diatonic' }, // §88, second scale
 };
 
 // §122

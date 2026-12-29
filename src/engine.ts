@@ -21,12 +21,16 @@ export interface PlayedNote {
   expression: string[];
 }
 export interface HeldNote { name: string; moria: number; startBeat: number; beats: number }
+/** Where the melody stands at a μαρτυρία: the note's name and the scale that names it. */
+export interface Station { name: string; scale: Scale }
 export interface Performance {
   title: string;
   tempo: number;
   beats: number;
   melody: PlayedNote[];
   ison: HeldNote[];
+  /** The note the melody starts from, then one station for each μαρτυρία. */
+  stations: Station[];
 }
 export interface Options {
   /** Apply the mode's έλξεις. On by default; signs written in the score always apply. */
@@ -99,11 +103,15 @@ export function perform(score: Score, { attractions = true, theory: school = 'co
   let tuning = home;
   let ticks = 0;
   const notes: { written: WrittenNote; step: number; tuning: Tuning; start: number }[] = [];
+  const stations: Station[] = [{ name: noteName(step), scale: home.scale }];
   const isonChanges = [{ tick: 0, name: noteName(base), moria: pitchIn(home, base) }];
   for (const item of score.items) {
     if (item.kind === 'martyria') {
       const here = tuning === home ? step : step + tuning.shift;
-      if (parseNote(item.note) !== here) {
+      // Under a φθορά the books write either the name it gives or the note's own name.
+      if (parseNote(item.note) === here) stations.push({ name: item.note, scale: tuning.scale });
+      else if (parseNote(item.note) === step) stations.push({ name: item.note, scale: home.scale });
+      else {
         throw new Error(`After note ${notes.length} the score says [${item.note}] but the neumes lead to ${noteName(here)}`);
       }
     } else if (item.kind === 'ison') {
@@ -172,7 +180,7 @@ export function perform(score: Score, { attractions = true, theory: school = 'co
     startBeat: c.tick / BEAT,
     beats: ((isonChanges[i + 1]?.tick ?? ticks) - c.tick) / BEAT,
   }));
-  return { title: score.title, tempo: score.tempo, beats: ticks / BEAT, melody, ison };
+  return { title: score.title, tempo: score.tempo, beats: ticks / BEAT, melody, ison, stations };
 }
 
 const named = (step: number | undefined, t: Tuning) => (step === undefined ? undefined : step + t.shift);

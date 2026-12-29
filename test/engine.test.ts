@@ -14,7 +14,7 @@ const { scales, modes } = THEORIES.committee;
 const run = (mode: number, style: Style, neumes: string, start?: string) =>
   perform(parseScore(`mode: ${mode}\nstyle: ${style}\ntempo: 60\n${start ? `start: ${start}\n` : ''}---\n${neumes}`)).melody;
 const pitches = (...args: Parameters<typeof run>) => run(...args).map((n) => n.moria);
-const beats = (neumes: string) => parseNeumes(neumes).flatMap((i) => ('ticks' in i ? [i.ticks / 12] : []));
+const beats = (neumes: string) => parseNeumes(neumes).items.flatMap((i) => ('ticks' in i ? [i.ticks / 12] : []));
 const near = (actual: number[], expected: number[]) => {
   assert.equal(actual.length, expected.length);
   actual.forEach((x, i) => assert.ok(Math.abs(x - expected[i]) < 1e-9, `${actual} should be ${expected}`));
