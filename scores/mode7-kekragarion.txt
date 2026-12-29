@@ -1,0 +1,29 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 314. Out of copyright; see docs/hymns.md.
+title: Κύριε, ἐκέκραξα
+mode: 7
+style: sticheraric
+tempo: 100
+---
+petasti-oligon+klasma elafron kentimata ison ison apostrophos-kentimata+gorgon apostrophos synecheia-elafron+klasma oligon+klasma
+> Κύ- ρι- _ ε, ἐ- κέ- _ κρα- ξα
+oligon-kentimata+gorgon apostrophos ison kentimata ison ison petasti-ison+klasma apostrophos+vareia apostrophos
+> πρὸς _ σέ, _ _ εἰ- σά- κου- _
+oligon+antikenoma+apli apostrophos+gorgon oligon-kentimata+gorgon apostrophos apostrophos+gorgon ison+vareia apostrophos+apli [pa]
+> σόν _ _ _ _ μου, _
+oligon-kentima-above ison-kentimata elafron+klasma oligon kentimata oligon+klasma+psifiston+yfesi2 apostrophos+klasma apostrophos+klasma ison+vareia apostrophos+dipli [ga]
+> εἰ- σά- κου- σόν _ μου, Κύ- ρι- ε. _
+oligon-kentima-above+klasma+psifiston apostrophos+klasma apostrophos ison oligon-kentima-above+klasma+psifiston apostrophos+klasma apostrophos+klasma apostrophos+klasma petasti apostrophos+klasma
+> Κύ- ρι- ε, ἐ- κέ- κρα- ξα πρὸς σέ, _
+apostrophos oligon oligon oligon+psifiston apostrophos apostrophos apostrophos ison+vareia apostrophos+dipli+diesis2 [vou]
+> εἰ- σά- κου- σόν _ _ _ μου· _
+oligon-kentima-above+eteron ison-kentimata+gorgon elafron+klasma ison ison oligon+psifiston apostrophos apostrophos apostrophos
+> πρό- _ σχες τῇ φω- νῇ _ _ _
+apostrophos ison oligon+klasma elafron+klasma oligon kentimata-oligon oligon apostrophos+klasma [ga]
+> τῆς δε- ή- σε- ώς _ _ μου,
+oligon ison ison ison oligon-kentima-above+klasma+psifiston apostrophos+klasma apostrophos+klasma apostrophos+klasma petasti apostrophos+klasma
+> ἐν τῷ κε- κρα- γέ- ναί με πρὸς σέ. _
+ison oligon+klasma elafron+klasma petasti-kentima-above+klasma apostrophos+vareia apostrophos+gorgon+apli oligon+psifiston apostrophos apostrophos+vareia apostrophos+diesis2
+> εἰ- σά- κου- σόν μου, _ Κύ- _ ρι- _
+oligon+dipli [ga]
+> ε.

@@ -1,0 +1,27 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 387. Out of copyright; see docs/hymns.md.
+title: Ἑσπερινὸν ὕμνον
+mode: 8
+style: sticheraric
+tempo: 100
+---
+ison ison ison ison kentimata ison kentimata ison+klasma ison oligon+antikenoma apostrophos apostrophos
+> Ἑ- σπε- ρι- νὸν _ ὕ- _ μνον καὶ _ _ _
+apostrophos+klasma kentimata-oligon+gorgon oligon oligon+klasma elafron-kentimata+gorgon ison+vareia apostrophos+gorgon ison+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos
+> λο- _ γι- κὴν λα- _ _ τρεί- _ _ _
+ison+klasma [ni]
+> αν,
+petasti-ypsili-left apostrophos ison+klasma apostrophos+vareia apostrophos+gorgon oligon oligon-kentimata+psifiston apostrophos apostrophos
+> σοὶ Χρι- στὲ προσ- _ _ φέ- ρο- _
+apostrophos+klasma [vou]
+> μεν,
+oligon-kentimata ison ison oligon+klasma elafron kentimata ison+dipli [di]
+> ὅ- τι ηὐ- δό- κη- _ σας,
+chamili oligon-kentima oligon ison kentimata petasti-ison apostrophos apostrophos+gorgon ison+klasma
+> τοῦ ἐ- λε- ῆ- _ _ _ _ σαι
+oligon-kentimata+gorgon apostrophos oligon+dipli [di]
+> ἡ- _ μᾶς,
+petasti apostrophos+klasma apostrophos+klasma ison+vareia apostrophos+gorgon+apli apostrophos+klasma ison kentimata petasti+klasma+psifiston apostrophos+gorgon
+> δι- ὰ τῆς ἀ- _ να- στά- _ _ _
+ison+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+dipli [ni]
+> σε- _ _ _ ως.

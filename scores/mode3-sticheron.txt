@@ -1,0 +1,28 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 107. Out of copyright; see docs/hymns.md.
+title: Τῷ σῷ Σταυρῷ, Χριστὲ Σωτήρ
+mode: 3
+style: sticheraric
+tempo: 100
+start: pa
+---
+oligon-kentima-above ison-kentimata+psifiston apostrophos apostrophos+yfesi2 apostrophos-kentimata+gorgon apostrophos oligon+klasma oligon+vareia apostrophos+gorgon oligon
+> Τῷ σῷ Σταυ- _ ρῷ, _ Χρι- στὲ _ _
+oligon+klasma+yfesi-geniki petasti apostrophos+klasma ison ison-kentimata+gorgon apostrophos apostrophos+klasma apostrophos+klasma apostrophos kentimata
+> Σω- τήρ, _ θα- νά- _ του κρά- τος _
+ison kentimata ison-kentimata apostrophos+antikenoma+apli apostrophos+gorgon ison+vareia apostrophos ison+vareia apostrophos+apli [pa]
+> λέ- _ _ λυ- _ _ _ ται, _
+oligon-kentima-above ison oligon oligon+klasma+psifiston apostrophos+klasma apostrophos+klasma oligon+psifiston apostrophos apostrophos apostrophos
+> καὶ δι- α- βό- λου ἡ πλά- _ _ _
+apostrophos kentimata oligon+klasma+psifiston apostrophos+klasma apostrophos+klasma apostrophos+klasma [ni]
+> νη _ κα- τήρ- γη- ται·
+oligon-ypsili-right-kentimata+psifiston apostrophos apostrophos+yfesi2 apostrophos-kentimata+gorgon apostrophos oligon+klasma oligon-kentimata ison+klasma ison-kentimata+psifiston apostrophos apostrophos
+> γέ- νος _ δὲ _ ἀν- θρώ- πων πί- _ _
+apostrophos+klasma apostrophos kentimata ison kentimata ison-kentimata apostrophos+antikenoma+apli apostrophos+gorgon ison+vareia apostrophos
+> στει σω- _ ζό- _ _ με- _ _ _
+ison+vareia apostrophos+dipli [pa]
+> νον, _
+oligon-kentima-ypsili-right+klasma+psifiston apostrophos+klasma+yfesi2 apostrophos+klasma apostrophos ison petasti-oligon+klasma apostrophos-kentimata+psifiston apostrophos apostrophos
+> ὕ- μνον σοι καθ᾿ ἑ- κά- στην _ _
+apostrophos+klasma oligon-kentimata apostrophos+vareia apostrophos+dipli [ga]
+> προσ- φέ- ρει. _

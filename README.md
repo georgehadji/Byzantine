@@ -71,7 +71,7 @@ apostrophos apostrophos apostrophos+dipli [pa]
 - `+@hard:pa` places a φθορά (scale and the name the note takes), `+@zygos`, `+@kliton` and `+@spathi` a χρόα, and `+@home` returns to the ἦχος.
 - `rest1` is a silence, `stavros` a breath, and `[ison:di]` moves the drone.
 
-`scores/mode1.txt` to `mode8.txt` are practice phrases written for this project. The `-apolytikion` files are traditional melodies; [docs/hymns.md](docs/hymns.md) says where they come from and which readings are doubtful.
+`scores/mode1.txt` to `mode8.txt` are practice phrases written for this project. All other files are traditional melodies; [docs/hymns.md](docs/hymns.md) says where they come from and which readings are doubtful.
 
 ## Neume fonts
 

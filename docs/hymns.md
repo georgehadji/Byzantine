@@ -1,10 +1,12 @@
 # The traditional melodies
 
-The eight resurrectional ἀπολυτίκια, one for each ἦχος, in the short (σύντομον) melodies of the Patriarchal tradition.
+Two for each ἦχος: the resurrectional ἀπολυτίκιον, in the short (σύντομον) melodies of the Patriarchal tradition, and a hymn of Saturday vespers in the sticheraric ones.
 
 **Source.** *Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον*, Πέτρου Λαμπαδαρίου τοῦ Πελοποννησίου and Ἰωάννου Πρωτοψάλτου, Patriarchal Press, Constantinople 1905: [scan at the Internet Archive](https://archive.org/details/anastasimatario00petrgoog), from the University of Michigan.
 
 **Why it can be used.** Petros died about 1777 and Ioannes in 1866. The edition is from 1905, and the Archive lists it as not in copyright. The neumes were read from the scan itself; no modern edition or its layout was copied.
+
+The ἀπολυτίκια (`-apolytikion`):
 
 | Ἦχος | Hymn | Page | Ends on |
 |---|---|---|---|
@@ -17,38 +19,55 @@ The eight resurrectional ἀπολυτίκια, one for each ἦχος, in the s
 | Βαρύς | Κατέλυσας τῷ Σταυρῷ σου | 326 | Γα |
 | πλ. Δ΄ | Ἐξ ὕψους κατῆλθες ὁ εὔσπλαγχνος | 395 | Γα as Νη |
 
+The hymns of vespers (`-kekragarion`, `-katefthynthito`, `-sticheron`):
+
+| Ἦχος | Hymn | Page | Ends on |
+|---|---|---|---|
+| Α΄ | Κατευθυνθήτω ἡ προσευχή μου | 2 | Πα |
+| Β΄ | Κύριε, ἐκέκραξα | 55 | Δι |
+| Γ΄ | Τῷ σῷ Σταυρῷ, Χριστὲ Σωτήρ | 107 | Γα |
+| Δ΄ | Κύριε, ἐκέκραξα | 159 | Βου |
+| πλ. Α΄ | Κύριε, ἐκέκραξα | 209 | Δι |
+| πλ. Β΄ | Κύριε, ἐκέκραξα | 263 | Πα |
+| Βαρύς | Κύριε, ἐκέκραξα | 314 | Γα |
+| πλ. Δ΄ | Ἑσπερινὸν ὕμνον | 387 | Νη |
+
+**Missing pages.** The scan lacks pages 1, 102-103 and 382-383, where «Κύριε, ἐκέκραξα» of Α΄, Γ΄ and πλ. Δ΄ should be. No other scan was found. In their place stand the verse «Κατευθυνθήτω» and the first στιχηρόν of the other two ἦχοι.
+
 ## How they were checked
 
 - Every μαρτυρία printed inside the hymns is written in the score, and the engine refuses a score whose neumes do not arrive there. Two readings had to be settled to make this work; they are marked below.
 - The Α΄ and Β΄ melodies were compared, note by note, with the examples that come with the Neanes editor. The pitches agree throughout.
 - The words stand under the neumes as in the print, and the page on the screen was compared with the scan, hymn by hymn. This showed a ὁμαλόν in Α΄ and Βαρύς that had been read as an ἀντικένωμα, and a missing ἕτερον in Γ΄.
+- In the hymns of vespers the accented syllables, small words such as τῷ and πρὸς aside, were checked against the beat. In six of the eight they keep to every second beat from start to end. Α΄ moves by one beat after «ἔπαρσις» and πλ. Β΄ after the second «μου»; both are left as printed. The check settled three marks that the scan shows only in part (13, 14 and 15 below), and otherwise changed nothing.
 - No ψάλτης has heard them yet.
 
 ## What the book does not say
 
-- **Tempo.** The headings of several ἦχοι ask for a quick χρόνος. All eight are set at 168, the slow end of the Committee's ταχεῖα.
-- **Ἴσον.** None is printed. It holds the note the hymn ends on.
+- **Tempo.** The headings of several ἦχοι ask for a quick χρόνος. The ἀπολυτίκια are set at 168, the slow end of the Committee's ταχεῖα, and the slower hymns of vespers at 100, the slow end of its μετρία.
+- **Ἴσον.** None is printed. It holds the base of the ἦχος. In the vesper hymns of Δ΄ and πλ. Α΄, which end on another note, it moves there with the last note.
 - **Ἕλξεις.** They follow the Committee, as in [theory.md](theory.md). Where the book prints a φθορά at the start (Δ΄, πλ. Δ΄), no automatic ἕλξις is applied.
 
 ## Which leaps they use
 
-Moves from note to note in the eight hymns. The practice drills marked as common (`DRILLS` in `src/exercises.ts`) follow this count. It is a small sample, all of it ἀπολυτίκια.
+Moves from note to note in the sixteen hymns. The practice drills marked as common (`DRILLS` in `src/exercises.ts`) follow this count. It is a small sample. The two groups of hymns agree on which leaps are common.
 
 | Move | Up | Down |
 |---|---|---|
-| Step | 211 | 276 |
-| Third | 16 | 12 |
-| Fourth | 12 | 4 |
-| Fifth | 8 | 3 |
-| Sixth | 1 | 0 |
-| Seventh | 1 | 0 |
+| Step | 475 | 646 |
+| Third | 32 | 25 |
+| Fourth | 31 | 6 |
+| Fifth | 15 | 5 |
+| Sixth | 4 | 0 |
+| Seventh | 3 | 0 |
 
-After a leap up the melody next moves down by a step (19 of 38) or repeats the note (17). After a leap down it mostly moves up by a step (14 of 19). The drill «Πήδημα και επιστροφή» practises these turns.
+After a leap up the melody next moves down by a step (51 of 84) or repeats the note (25). After a leap down it mostly moves up by a step (24 of 36). The drill «Πήδημα και επιστροφή» practises these turns.
 
 ## Where the screen differs from the print
 
 - The words have accents, breathings and hyphens. The print has none, and repeats the vowel where a syllable is held; the screen shows a line there.
 - A γοργόν printed under a neume is drawn above it.
+- Where an ἀπόστροφος hangs under the end of an ἴσον (Γ΄, «λύται» and «σωζόμενον»), the screen writes the two notes side by side. The ὀλίγον that carries an ἀπόστροφος in Β΄ (9 below) is not drawn.
 - Each hymn opens with the μαρτυρία of its first note, in place of the printed heading. Δ΄ shows its φθορά on the first neume, because the book has it in the heading.
 - The print is black. The screen shows μαρτυρίες, γοργά, φθορές and accidentals in red.
 
@@ -61,3 +80,16 @@ After a leap up the melody next moves down by a step (19 of 38) or repeats the n
 5. **Δ΄, «ἔλεος».** A thin upright stroke before the last note is left out. It may be a βαρεῖα, which is not heard yet.
 6. **Δ΄ in the soft chromatic scale, ending on Βου.** This is what the book prints. The Committee describes the short melodies of Δ΄ as diatonic (λέγετος).
 7. **Γ΄, γενικὴ ὕφεσις on Κε.** Left out of the sound: it asks for a low Ζω, which the enharmonic scale already has.
+
+In the hymns of vespers:
+
+8. **Plain ὕφεσις and δίεσις.** Read as the smallest ones, 2 μόρια, as in the ἀπολυτίκια.
+9. **Β΄, «εἰσάκουσόν» near the end.** An ἀπόστροφος stands over an ὀλίγον with a ψηφιστόν. Read as an ἀπόστροφος, with the ὀλίγον only carrying it.
+10. **Γ΄, ὕφεσις on Γα.** It stands there twice, in «Σταυρῷ» and «γένος».
+11. **Γ΄, γενικὴ ὕφεσις in «Σωτήρ».** Left out of the sound, as in the ἀπολυτίκιον.
+12. **πλ. Β΄, «Κύριε» at the end.** The dot beside the δίεσις is read as an ἁπλῆ. Without it the next γοργόν has no time to take.
+13. **πλ. Α΄, «μου· πρόσχες».** The broken sign over the ὑπορροή is read as a δίγοργον.
+14. **πλ. Α΄, «δεήσεώς».** A short stroke under the ἴσον of δε- is left out. A γοργόν there would put the accent off the beat.
+15. **Βαρύς, «πρόσχες».** Only a dot is left over the κεντήματα. It is read as the foot of a γοργόν.
+16. **Βαρύς, last «μου».** A thick spot at the end of the ἀπόστροφος may be an ἁπλῆ. Left out: it would put the accents that follow off the beat.
+17. **πλ. Β΄, «τῇ φωνῇ».** The book prints «της φωνη».

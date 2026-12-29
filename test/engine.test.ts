@@ -174,7 +174,7 @@ test('every mode has a style table and every score in scores/ plays to its last 
     const played = perform(score);
     const last = played.melody.at(-1)!;
     assert.equal(last.startBeat + last.beats, played.beats, file);
-    assert.equal(last.moria, played.ison[0].moria, `${file} ends on its base`);
+    assert.equal(last.moria, played.ison.at(-1)!.moria, `${file} ends on its ίσον`);
   }
 });
 
