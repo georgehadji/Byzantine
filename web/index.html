@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<main id="player">
   <header>
     <h1 id="title"></h1>
     <p id="style"></p>
@@ -19,6 +19,11 @@
     <fieldset id="views" class="joined">
       <legend class="hidden">Προβολή</legend>
     </fieldset>
+  </div>
+
+  <div id="photos">
+    <label class="file"><input type="file" id="photo" accept="image/*"><span>Διάβασε παρτιτούρα από φωτογραφία</span></label>
+    <button id="correct" type="button" class="quiet" hidden>Έλεγχος και διόρθωση</button>
   </div>
 
   <select id="drills" aria-label="Άσκηση" hidden></select>
@@ -47,11 +52,49 @@
     <label class="switch"><input type="checkbox" id="repeat"><span>Επανάληψη φράσης</span></label>
     <label class="switch"><input type="checkbox" id="answer"><span>Άκουσε και απάντησε</span></label>
   </div>
-  <button id="play" type="button" disabled>Αναπαραγωγή</button>
+  <button id="play" type="button" class="main" disabled>Αναπαραγωγή</button>
 
   <fieldset id="modes">
     <legend class="hidden">Ήχος ή κλίμακα</legend>
   </fieldset>
+</main>
+
+<main id="reading" hidden>
+  <header>
+    <button id="back" type="button" class="quiet">‹ Πίσω</button>
+    <h1>Από φωτογραφία</h1>
+    <p>Για τυπωμένες παρτιτούρες. Διαβάζονται τα νεύματα, όχι τα λόγια.</p>
+  </header>
+  <div class="fields">
+    <input type="text" id="read-title" aria-label="Τίτλος" maxlength="80">
+    <select id="read-mode" aria-label="Ήχος"></select>
+    <select id="read-style" aria-label="Είδος μέλους"></select>
+  </div>
+  <p id="read-status" role="status"></p>
+  <button id="next-doubt" type="button" class="quiet" hidden>Δείξε το επόμενο για έλεγχο</button>
+  <div id="lines"></div>
+  <div class="fields">
+    <label class="file"><input type="file" id="more-photo" accept="image/*"><span>Πρόσθεσε σελίδα</span></label>
+    <button id="remove" type="button" class="quiet">Διαγραφή</button>
+  </div>
+  <button id="listen" type="button" class="main" disabled>Άκουσέ το</button>
+  <section id="fix" aria-label="Διόρθωση" hidden>
+    <div class="fields">
+      <button id="fix-back" type="button" class="quiet" aria-label="Προηγούμενο">‹</button>
+      <svg id="fix-print" class="signs" role="img" aria-label="Το τυπωμένο νεύμα"></svg>
+      <button id="fix-on" type="button" class="quiet" aria-label="Επόμενο">›</button>
+    </div>
+    <p id="fix-name" role="status"></p>
+    <div id="fix-choices">
+      <div id="sign-choices"></div>
+      <div id="choices"></div>
+    </div>
+    <div class="fields">
+      <button id="fix-add" type="button" class="quiet">Νέο μετά</button>
+      <button id="fix-remove" type="button" class="quiet">Σβήσε το</button>
+      <button id="fix-close" type="button" class="quiet">Έτοιμο</button>
+    </div>
+  </section>
 </main>
 <script type="module" src="player.js"></script>
 </body>

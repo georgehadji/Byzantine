@@ -48,7 +48,7 @@ Each value is relative to the note before (§14-19, table on p. 37).
 | χαμηλή | −4 |
 | χαμηλή with ἀπόστροφος / ἐλαφρόν / both | −5 / −6 / −7 |
 
-On a πεταστή an ὀλίγον adds its step (+2 together), a κέντημα above gives +3, and an ἴσον or ἀπόστροφος keeps its own value. These and the joined ἀπόστροφοι (−1, −1) were read from the 1905 Αναστασιματάριον, where the μαρτυρίες confirm them ([hymns.md](hymns.md)), not from the Committee's table.
+On a πεταστή an ὀλίγον adds its step (+2 together), a κέντημα above gives +3, and an ἴσον or ἀπόστροφος keeps its own value. These and the joined ἀπόστροφοι (−1, −1) were read from the 1905 Αναστασιματάριον, where the μαρτυρίες confirm them ([hymns.md](hymns.md)), not from the Committee's table. A γοργόν or ἁπλῆ on the joined ἀπόστροφοι is given to the second one: in a computer-set Δοξαστάριον all 826 γοργά counted on this neume stand over the lower, second ἀπόστροφος. No rule for it was found in a theory book, so a ψάλτης should confirm it.
 
 Κεντήματα above a sign sound after it; below an ὀλίγον they sound before it, as the book's own analysis of the ἀργόν shows (§25).
 

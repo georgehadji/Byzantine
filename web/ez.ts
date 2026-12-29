@@ -24,12 +24,14 @@ const NEUMES: Record<string, Glyph> = {
   'elafron-apostrophos': p('#'), 'chamili-apostrophos': p('%'), 'chamili-elafron': p('^'),
   'chamili-elafron-apostrophos': p('&'), 'chamili-chamili': p('*'),
   'petasti-ison': p('p'), 'petasti-oligon': p('w'), 'petasti-apostrophos': p('Q'),
+  'petasti-elafron': p('W'), 'petasti-elafron-apostrophos': p('E'),
   'oligon-kentima': p('2'), 'oligon-kentima-above': p('3'), 'oligon-ypsili-right': p('4'), 'oligon-ypsili-left': p('5'),
   'oligon-kentima-ypsili-right': p('6'), 'oligon-kentima-ypsili-above': p('7'), 'oligon-ypsili-ypsili': p('8'),
   'petasti-kentima-above': p('e'), 'petasti-ypsili-right': p('r'), 'petasti-ypsili-left': p('t'),
   'petasti-kentima-ypsili-right': p('y'), 'petasti-kentima-ypsili-above': p('u'), 'petasti-ypsili-ypsili': p('i'),
   'ison-kentimata': p('P'), 'oligon-kentimata': p('O'), 'kentimata-oligon': p('o'),
   'apostrophos-kentimata': p('U'), 'elafron-kentimata': p('Y'), 'yporroi-kentimata': s1('t'),
+  'elafron-apostrophos-kentimata': p('T'), 'synecheia-elafron-kentimata': s1('y'),
   'oligon-ypsili-right-kentimata': s1('u'), 'oligon-ypsili-left-kentimata': s1('i'),
   stavros: p('+'),
 };
@@ -115,8 +117,11 @@ class Sheet {
   }
 }
 
+/** Whether the fonts can draw it. */
+export const canDraw = (name: string) => Object.hasOwn(NEUMES, name.replace(/(?<=.)-kentimata$/, '')) || Object.hasOwn(NEUMES, name) || /^rest[1-9]$/.test(name);
+
 /** Signs above stand over the part of the neume they belong to: a share of its width. */
-const ABOVE: Record<string, number> = { 'ison-kentimata': 0.82, 'elafron-kentimata': 0.84, 'apostrophos-kentimata': 0.78, 'synecheia-elafron': 0.65 };
+const ABOVE: Record<string, number> = { 'ison-kentimata': 0.82, 'elafron-kentimata': 0.84, 'apostrophos-kentimata': 0.78, 'synecheia-elafron': 0.65, 'apostrophos-syndesmos': 0.75 };
 /** The hook of the ἴσον and the arch of the ἐλαφρόν rise at one side only, so signs may stand lower than their top. */
 const HOLLOW: Record<string, number> = { ison: 330, 'synecheia-elafron': 0 };
 
@@ -128,7 +133,9 @@ export function drawNeume({ name, signs, phthora }: Pick<NeumeCell, 'name' | 'si
     for (let i = 0; i < Number(rest[1]); i++) right = sheet.centre(p(';'), right + 170 + (i && 120), 'bottom', 1750).right;
     return { pieces: sheet.pieces, width: (right + 150) / EM };
   }
-  const glyph = known(NEUMES, name);
+  // Κεντήματα over a leap that has no glyph of its own with them.
+  const over = !Object.hasOwn(NEUMES, name) && name.endsWith('-kentimata');
+  const glyph = known(NEUMES, over ? name.replace(/-kentimata$/, '') : name);
   let x = 0;
   if (signs.includes('vareia')) {
     sheet.put(p('\\'), 0, 0);
@@ -137,6 +144,7 @@ export function drawNeume({ name, signs, phthora }: Pick<NeumeCell, 'name' | 'si
   const base = sheet.put(glyph, x, 0);
   const petasti = name.startsWith('petasti');
   let top = base.top - (HOLLOW[name] ?? 0);
+  if (over) top = sheet.centre(NEUMES.kentimata, middle(base), 'bottom', top + GAP).top;
   let bottom = base.bottom;
   const overX = base.left + (base.right - base.left) * (ABOVE[name] ?? 0.5);
 

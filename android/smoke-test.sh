@@ -66,6 +66,18 @@ wait_for 'Ήχος Βαρύς'
 tap 'Κλίμακες και χρόες'
 wait_for 'Νη 12 Πα 10 Βου 8'
 
+# Reading a printed page asks for a photo, and leaving that without one changes nothing.
+tap 'Διάβασε παρτιτούρα από φωτογραφία'
+opened=
+for _ in $(seq 20); do
+  if adb shell dumpsys activity activities | grep -qE 'topResumedActivity.*(Chooser|Resolver|picker|documentsui)'; then opened=1; break; fi
+  sleep 1
+done
+adb exec-out screencap -p > emulator/choose-photo.png
+[ "$opened" ] || { echo 'Android never offered a photo' >&2; exit 1; }
+adb shell input keyevent BACK
+wait_for 'Κλίμακες και χρόες'
+
 # Pictures to look at: the page with large system text, and the icon as Android draws it.
 adb shell settings put system font_scale 1.5
 adb shell pm clear "$app" # back to the first hymn; with large text its buttons are below the screen

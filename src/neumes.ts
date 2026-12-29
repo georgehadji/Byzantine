@@ -30,7 +30,8 @@ export const GROUPS: Record<string, Group> = {
   chamili: single(-4),
   yporroi: { moves: [-1, -1], gorgon: 0, length: 1 },
   'synecheia-elafron': { moves: [-1, -1], gorgon: 0, length: 1, impliedGorgon: true },
-  'apostrophos-syndesmos': { moves: [-1, -1] }, // two ἀπόστροφοι joined; see docs/hymns.md
+  // Two ἀπόστροφοι joined, one over the other; see docs/hymns.md. The signs stand at the lower one, which is the second.
+  'apostrophos-syndesmos': { moves: [-1, -1], gorgon: 1, length: 1 },
   'elafron-apostrophos': single(-3),
   'chamili-apostrophos': single(-5),
   'chamili-elafron': single(-6),
@@ -40,10 +41,14 @@ export const GROUPS: Record<string, Group> = {
   'petasti-ison': single(0),
   'petasti-oligon': single(2),
   'petasti-apostrophos': single(-1),
+  'petasti-elafron': single(-2),
+  'petasti-elafron-apostrophos': single(-3),
   'ison-kentimata': thenKentimata(0),
   'oligon-kentimata': thenKentimata(1),
   'apostrophos-kentimata': thenKentimata(-1),
   'elafron-kentimata': thenKentimata(-2),
+  'elafron-apostrophos-kentimata': thenKentimata(-3),
+  'synecheia-elafron-kentimata': { moves: [-1, -1, 1], gorgon: 2, length: 1 },
   'kentimata-oligon': { moves: [1, 1], gorgon: 0, length: 1 }, // κεντήματα below the ολίγον sound first
   'yporroi-kentimata': { moves: [-1, -1, 1] },
 };
@@ -97,8 +102,11 @@ export interface WrittenNote {
   expression: string[];
 }
 export interface Rest { kind: 'rest'; ticks: number; phrase: number }
-/** A μαρτυρία: checks that the melody has arrived where the score says. */
-export interface Martyria { kind: 'martyria'; note: string }
+/**
+ * A μαρτυρία: checks that the melody has arrived where the score says. With `sets` it moves the melody there
+ * instead, for a printed score with a neume before it that nobody could read yet.
+ */
+export interface Martyria { kind: 'martyria'; note: string; sets?: true }
 export interface IsonChange { kind: 'ison'; note: string }
 export type ScoreItem = WrittenNote | Rest | Martyria | IsonChange;
 
@@ -162,12 +170,12 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
   const add = (item: WrittenNote | Rest) => { items.push(item); timed.push(item); };
 
   const read = (token: string) => {
-    const mark = /^\[(ison:)?([a-z]+[,']*)\]$/.exec(token);
+    const mark = /^\[(ison:|=)?([a-z]+[,']*)\]$/.exec(token);
     if (mark) {
       parseNote(mark[2]);
-      if (mark[1]) items.push({ kind: 'ison', note: mark[2] });
+      if (mark[1] === 'ison:') items.push({ kind: 'ison', note: mark[2] });
       else {
-        items.push({ kind: 'martyria', note: mark[2] });
+        items.push({ kind: 'martyria', note: mark[2], ...(mark[1] ? { sets: true as const } : {}) });
         written.push({ kind: 'martyria', note: mark[2] });
         phrase++;
       }
