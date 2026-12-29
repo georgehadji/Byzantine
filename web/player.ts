@@ -9,7 +9,7 @@ import type { Job } from './worker.ts';
 const MODE_NAMES = ['Α΄', 'Β΄', 'Γ΄', 'Δ΄', 'πλ. Α΄', 'πλ. Β΄', 'Βαρύς', 'πλ. Δ΄'];
 const STYLES = { sticheraric: 'Στιχηραρικό', heirmologic: 'Ειρμολογικό', papadic: 'Παπαδικό' };
 const NOTES: Record<string, string> = { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' };
-const greek = (name: string) => name.replace(/[a-z]+/, (n) => NOTES[n]).replaceAll("'", '΄');
+const greek = (name: string) => name.replace(/[a-z]+/, (n) => NOTES[n]).replaceAll("'", '΄').replace(',', '');
 
 const BEAT_WIDTH = 34;
 const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
@@ -143,6 +143,18 @@ worker.onerror = () => {
   $('note').textContent = 'Ο ήχος δεν μπόρεσε να δημιουργηθεί.';
 };
 
+/** The choices outlive the page: Android may close or rebuild it at any time. */
+function save() {
+  const chosen = [...document.querySelectorAll<HTMLInputElement>('input')].map((input) => input.checked);
+  localStorage.setItem('chosen', JSON.stringify(chosen));
+}
+
+function restore() {
+  const inputs = document.querySelectorAll<HTMLInputElement>('input');
+  const chosen: unknown = JSON.parse(localStorage.getItem('chosen') ?? 'null');
+  if (Array.isArray(chosen) && chosen.length === inputs.length) inputs.forEach((input, i) => { input.checked = chosen[i] === true; });
+}
+
 function refresh() {
   stop();
   played = perform(score, { attractions: $<HTMLInputElement>('attractions').checked });
@@ -174,5 +186,7 @@ MODE_NAMES.forEach((name, i) => {
 for (const input of document.querySelectorAll('#controls input')) input.addEventListener('change', refresh);
 playButton.addEventListener('click', () => (source ? stop() : play()));
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-addEventListener('resize', refresh);
-choose(0);
+document.addEventListener('change', save);
+addEventListener('resize', () => { draw(); if (!source) show(-1); });
+restore();
+choose(Math.max(0, [...document.querySelectorAll<HTMLInputElement>('[name=mode]')].findIndex((input) => input.checked)));

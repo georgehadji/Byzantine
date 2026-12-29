@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the app in an emulator, presses play, and checks that the button turns into stop.
+# Installs the app in an emulator and checks playing, leaving and reopening it.
 set -euo pipefail
 image='system-images;android-36;google_apis;x86_64'
 app=io.github.georgehadji.byzantine
@@ -14,8 +14,8 @@ trap 'adb logcat -d > emulator/logcat.txt; adb emu kill' EXIT
 timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 
 screen() { adb exec-out uiautomator dump /dev/tty 2>/dev/null || true; }
-wait_for() {
-  for _ in $(seq 30); do
+wait_for() { # text, tries
+  for _ in $(seq "${2:-30}"); do
     screen > emulator/screen.xml
     grep -q "$1" emulator/screen.xml && return
     sleep 2
@@ -25,11 +25,30 @@ wait_for() {
   return 1
 }
 
+tap() {
+  local x1 y1 x2 y2
+  wait_for "text=\"$1\""
+  read -r x1 y1 x2 y2 < <(grep -oP "<node[^>]*text=\"$1\"[^>]*bounds=\"\K[^\"]+" emulator/screen.xml | head -1 | tr '][,' '   ')
+  adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+}
+
 adb install android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Αναπαραγωγή'
 adb exec-out screencap -p > emulator/start.png
-read -r x1 y1 x2 y2 < <(grep -oP '<node[^>]*text="Αναπαραγωγή"[^>]*bounds="\K[^"]+' emulator/screen.xml | head -1 | tr '][,' '   ')
-adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+tap 'Αναπαραγωγή'
 wait_for 'Διακοπή'
 adb exec-out screencap -p > emulator/playing.png
+
+# Leaving the app stops the sound.
+adb shell input keyevent HOME
+sleep 1
+adb shell am start -W -n "$app/.MainActivity"
+wait_for 'Αναπαραγωγή' 3
+
+# The chosen ήχος survives when Android closes the app.
+tap 'Βαρύς'
+wait_for 'Ήχος Βαρύς'
+adb shell am force-stop "$app"
+adb shell am start -W -n "$app/.MainActivity"
+wait_for 'Ήχος Βαρύς'
