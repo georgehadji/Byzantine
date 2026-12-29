@@ -20,9 +20,9 @@ main { min-height: 100%; max-width: 640px; margin: 0 auto; padding: 16px; displa
 h1 { font: 500 30px/1.15 "Noto Serif", Georgia, serif; }
 header p { color: var(--soft); }
 fieldset { border: 0; padding: 0; min-width: 0; }
-.hidden, input:not([type=range]) { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
+.hidden, input[type=radio], input[type=checkbox], input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 
-select { min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; font: inherit; }
+select, [type=text], .quiet { min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; font: inherit; }
 #choose { display: flex; gap: 8px; }
 #scores { flex: 1; min-width: 0; }
 #page { flex: 1 1 0; min-height: 260px; padding: 6px 10px 12px; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
@@ -78,10 +78,42 @@ input:checked + span { background: var(--ink); border-color: var(--ink); color: 
 .switch input:not(:checked) + span { color: var(--soft); }
 input:focus-visible + span, .slider input:focus-visible, summary:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
-#play { min-height: 56px; border: 0; border-radius: 12px; background: var(--red); color: var(--on-red); font: inherit; font-size: 18px; font-weight: 500; cursor: pointer; }
-#play:disabled { opacity: .6; }
+.main { min-height: 56px; border: 0; border-radius: 12px; background: var(--red); color: var(--on-red); font: inherit; font-size: 18px; font-weight: 500; cursor: pointer; }
+.main:disabled { opacity: .6; }
 #modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 #modes span { min-height: 46px; padding: 0 4px; font: 18px/1.1 "Noto Serif", Georgia, serif; white-space: nowrap; }
 #modes label:last-child { grid-column: 1 / -1; }
 @media (max-width: 340px) { #modes span { font-size: 15px; } }
 input:disabled + span { opacity: .4; }
+
+#photos, .fields { display: flex; flex-wrap: wrap; gap: 8px; }
+.file { flex: 1; }
+.file span { white-space: nowrap; }
+.quiet { cursor: pointer; }
+#back { min-height: 40px; margin-bottom: 10px; }
+#read-title { flex: 1 0 100%; }
+.fields select { flex: 1; min-width: 0; }
+#read-status { min-height: 2.8em; }
+#lines { display: flex; flex-direction: column; gap: 10px; }
+.read-line { padding: 8px 8px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 8px; }
+.read-line > svg { display: block; height: auto; cursor: pointer; font-size: 100px; }
+.read-line .quiet { min-height: 40px; padding: 0; border: 0; background: none; color: var(--soft); font-size: 14px; }
+.off > svg { opacity: .3; }
+.doubt { fill: #f0b429; fill-opacity: .35; }
+.chosen { fill: var(--red); fill-opacity: .2; }
+.misfit { fill: var(--red); }
+#fix { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 8px; margin: 0 -16px -16px; padding: 10px 16px 16px;
+  background: var(--page); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgb(0 0 0 / .12); }
+#fix .fields { flex-wrap: nowrap; }
+#fix .fields:last-child button { flex: 1; }
+#fix-print { flex: 1; min-width: 0; height: 92px; overflow: hidden; background: var(--panel); border-radius: 10px; }
+#fix-back, #fix-on { width: 48px; font-size: 24px; }
+#fix-name { min-height: 2.8em; font-size: 15px; }
+#fix-choices { max-height: 27vh; overflow-y: auto; }
+#sign-choices, #choices { display: flex; flex-wrap: wrap; gap: 6px; }
+#choices { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.choice { min-width: 48px; min-height: 52px; padding: 0 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.choice .signs, .choice text { font-size: 24px; }
+.choice .signs { margin: 0 auto; }
+.choice[aria-pressed=true] { border: 2px solid var(--red); background: color-mix(in srgb, var(--red) 12%, var(--panel)); }
+@media (prefers-color-scheme: dark) { .read-line image, #fix-print image { filter: invert(.92); } }

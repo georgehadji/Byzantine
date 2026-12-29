@@ -5,7 +5,7 @@ import { perform } from '../src/engine.ts';
 import { exercises } from '../src/exercises.ts';
 import { GROUPS, parseNeumes, parseScore } from '../src/neumes.ts';
 import { page, words } from '../src/page.ts';
-import { drawMartyria, drawNeume } from '../web/ez.ts';
+import { canDraw, drawMartyria, drawNeume } from '../web/ez.ts';
 
 const folder = new URL('../scores/', import.meta.url);
 const files = readdirSync(folder);
@@ -49,11 +49,13 @@ test('every neume, note and μαρτυρία of every score is on the page and c
   }
 });
 
-test('the EZ fonts lack only three of the neumes the engine knows', () => {
+// The reader never names it: in the books a πεταστή has its κέντημα over it, which is another step.
+test('the EZ fonts lack only one of the neumes the engine knows', () => {
   const missing = Object.keys(GROUPS).filter((name) => {
     try { return !drawNeume({ name, signs: [] }).pieces.length; } catch { return true; }
   });
-  assert.deepEqual(missing.sort(), ['oligon-kentima-kentimata', 'oligon-kentima-ypsili-right-kentimata', 'petasti-kentima']);
+  assert.deepEqual(missing, ['petasti-kentima']);
+  assert.deepEqual(Object.keys(GROUPS).filter((name) => !canDraw(name)), missing);
 });
 
 test('under a φθορά a μαρτυρία may give either name, and takes its sign from that scale', () => {

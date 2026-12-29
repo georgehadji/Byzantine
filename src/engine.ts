@@ -132,6 +132,7 @@ export function perform(score: Score, { attractions = true, qualities = true, sp
   const isonChanges = [{ tick: 0, name: noteName(base), moria: pitchIn(home, base) }];
   for (const item of score.items) {
     if (item.kind === 'martyria') {
+      if (item.sets) step = parseNote(item.note) - (tuning === home ? 0 : tuning.shift);
       const here = tuning === home ? step : step + tuning.shift;
       // Under a φθορά the books write either the name it gives or the note's own name.
       if (parseNote(item.note) === here) stations.push({ name: item.note, scale: tuning.scale });
