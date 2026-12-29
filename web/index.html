@@ -30,13 +30,22 @@
   </section>
   <p id="note" role="status"></p>
 
-  <div id="controls">
-    <fieldset id="instruments" class="joined">
-      <legend class="hidden">Ήχος οργάνου</legend>
-    </fieldset>
-    <label id="pace"><b>Ταχύτητα <output id="percent"></output></b><input type="range" id="speed" min="40" max="160" step="10"></label>
-    <label class="switch"><input type="checkbox" id="ison" checked><span>Ίσον</span></label>
-    <label class="switch"><input type="checkbox" id="attractions" checked><span>Έλξεις</span></label>
+  <details id="sound">
+    <summary><b>Ρυθμίσεις</b> <span id="summary"></span></summary>
+    <div class="controls">
+      <fieldset id="instruments" class="joined">
+        <legend class="hidden">Φωνή ή όργανο</legend>
+      </fieldset>
+      <label class="slider"><b>Ταχύτητα <output id="speed-text"></output></b><input type="range" id="speed" min="40" max="160" step="10"></label>
+      <label class="slider"><b>Ύψος <output id="pitch-text"></output></b><input type="range" id="pitch" min="-7" max="7" step="1"></label>
+      <label class="switch"><input type="checkbox" id="ison"><span>Ίσον</span></label>
+      <label class="switch"><input type="checkbox" id="attractions"><span>Έλξεις</span></label>
+      <label class="switch"><input type="checkbox" id="qualities"><span>Ποιότητες</span></label>
+    </div>
+  </details>
+  <div class="controls">
+    <label class="switch"><input type="checkbox" id="repeat"><span>Επανάληψη φράσης</span></label>
+    <label class="switch"><input type="checkbox" id="answer"><span>Άκουσε και απάντησε</span></label>
   </div>
   <button id="play" type="button" disabled>Αναπαραγωγή</button>
 

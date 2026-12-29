@@ -50,12 +50,19 @@ test('speed changes the time, not the pitch', () => {
   assert.ok(Math.abs(seconds(slow) - 3) < 0.01);
 });
 
-test('playing can start at any beat', () => {
-  const played = perform(parseScore('mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison oligon oligon'));
-  const sound = render(played, { instrument: 'tone', ison: false, from: 2 });
-  assert.ok(Math.abs(sound.length / SAMPLE_RATE - 1.2) < 0.01);
-  const third = hertz(played.melody[2].moria, DEFAULT_NI_HZ);
-  assert.ok(Math.abs(measuredCents(sound.subarray(0, 0.9 * SAMPLE_RATE), third)) < 1);
+test('a sign of quality changes the strength or waves the voice, and the note keeps its pitch', () => {
+  const played = perform(parseScore(
+    'mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+klasma ison+vareia+klasma apostrophos+klasma+omalon oligon+klasma'));
+  const sound = render(played, { instrument: 'man', ison: false });
+  const middle = (i: number) => sound.subarray((2 * i + 0.2) * SAMPLE_RATE, (2 * i + 0.95) * SAMPLE_RATE);
+  const loudness = (x: Float32Array) => 10 * Math.log10(x.reduce((sum, v) => sum + v * v, 0) / x.length);
+  assert.ok(Math.abs(loudness(middle(1)) - loudness(middle(0)) - 4) < 1);
+  const [, , waved] = played.melody;
+  const hz = hertz(waved.moria, DEFAULT_NI_HZ);
+  assert.ok(Math.abs(measuredCents(middle(2), hz)) < 5);
+  const upper = hertz(waved.moria + waved.wave!.moria, DEFAULT_NI_HZ);
+  const last = sound.subarray(5 * SAMPLE_RATE, 6 * SAMPLE_RATE);
+  assert.ok(strength(last, upper) > 3 * strength(middle(2), upper), 'the wave reaches the note above');
 });
 
 test('WAV output is well formed', () => {

@@ -78,7 +78,7 @@ const GORGA: Record<string, number[]> = {
 /** Beats added to the note after the κεντήματα (§25). */
 const ARGA: Record<string, number> = { argon: 1, diargon: 2, triargon: 3 };
 
-/** Signs of quality (§28-34) and the general ὕφεσις: kept on the note, not yet heard in the sound. */
+/** Signs of quality (§28-34) and the general ὕφεσις. What they do is up to the theory. */
 const EXPRESSION = ['vareia', 'antikenoma', 'omalon', 'psifiston', 'eteron', 'endofonon', 'yfesi-geniki'];
 
 /** Scales and χρόες are kept by name; what they mean is up to the theory. */
@@ -218,7 +218,10 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
         const last = timed.at(-1) as WrittenNote;
         if (accidental) last.accidental = Number(accidental[2]) * (accidental[1] === 'diesis' ? 1 : -1);
         else if (sign.startsWith('@')) last.phthora = parsePhthora(sign.slice(1));
-        else if (EXPRESSION.includes(sign)) last.expression.push(sign);
+        else if (EXPRESSION.includes(sign)) {
+          // A βαρεία stands before the group and acts on its first note, the others under its main sign.
+          (timed[first + (sign === 'vareia' ? 0 : group!.length ?? 0)] as WrittenNote).expression.push(sign);
+        }
         else throw new Error(`Unknown sign "${sign}" (in "${token}")`);
       }
     }

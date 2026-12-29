@@ -61,7 +61,24 @@ const ISON: Instrument = { players: [0, -5, 5], vibratoCents: 6, tilt: 0.9, floo
 const TABLE_SIZE = 4096;
 const SINE = Float32Array.from({ length: TABLE_SIZE }, (_, i) => Math.sin((2 * Math.PI * i) / TABLE_SIZE));
 
-interface Segment { from: number; to: number; hz: number; repeated: boolean }
+interface Segment {
+  from: number;
+  to: number;
+  hz: number;
+  /** The same pitch as the note before, so it needs a clear new start. */
+  repeated?: boolean;
+  joined?: boolean;
+  /** In decibels. */
+  force?: number;
+  wave?: { touches: number; cents: number; seconds: number };
+}
+
+/** How far the voice is from the note, `left` seconds before the wave ends: quick touches with rests between them. */
+function waveCents({ touches, cents, seconds }: NonNullable<Segment['wave']>, left: number): number {
+  const turn = touches * (1 - left / seconds);
+  if (turn <= 0 || turn >= touches) return 0;
+  return cents * Math.max(0, -Math.cos(2 * Math.PI * turn)) ** 1.5;
+}
 
 /** Adds to `out` the sound that starts at sample `offset`. Keeps its state, so call it for one stretch after another. */
 type Sounder = (out: Float32Array, offset: number) => void;
@@ -85,19 +102,21 @@ function voice(segments: Segment[], instrument: Instrument, level: number): Soun
           logHz = gain < 0.02 ? target : target + (logHz - target) * Math.exp(-BLOCK / SAMPLE_RATE / instrument.glide);
         }
         const age = sounding ? t - seg.from : 0;
-        const dip = sounding ? 1 - (seg.repeated ? 0.55 : 0.15) * Math.exp(-((age / 0.045) ** 2)) : 0;
+        const force = sounding ? seg.force ?? 0 : 0;
+        const dip = sounding ? 10 ** (force / 20) * (1 - (seg.joined ? 0 : seg.repeated ? 0.55 : 0.15) * Math.exp(-((age / 0.045) ** 2))) : 0;
         const nextGain = gain + (dip - gain) * (1 - Math.exp(-BLOCK / SAMPLE_RATE / (sounding ? 0.02 : 0.06)));
         if (!sounding && nextGain < 1e-4) { gain = 0; continue; }
 
         const swell = Math.min(1, Math.max(0, (age - 0.2) / 0.4));
         const vibrato = instrument.vibratoCents * swell * Math.sin(2 * Math.PI * rate * t + player);
+        const wave = sounding && seg.wave ? waveCents(seg.wave, seg.to - t) : 0;
         const drift = (instrument.driftCents ?? 0) * (Math.sin(7.3 * t) + Math.sin(11.9 * t + 1)) / 2;
-        const hz = 2 ** (logHz + (cents + vibrato + drift) / 1200);
+        const hz = 2 ** (logHz + (cents + vibrato + drift + wave) / 1200);
         const amps: number[] = [];
         for (let h = 1; h * hz < 9000 && h <= 48; h++) {
           let shape = instrument.floor;
           for (const r of instrument.resonances) shape += r.gain / (1 + ((h * hz - r.hz) / r.width) ** 2);
-          amps.push(shape * h ** -instrument.tilt);
+          amps.push(shape * h ** (force * 0.03 - instrument.tilt)); // a stronger voice is also brighter
         }
         const norm = (level * (player ? 0.4 : 1)) / Math.sqrt(amps.reduce((a, x) => a + x * x, 0));
         const end = Math.min(out.length, start + BLOCK);
@@ -146,15 +165,13 @@ export interface RenderOptions {
   /** Pitch of the middle Νη. The default puts Δι at 196 Hz, for male voices. */
   niHz?: number;
   ison?: boolean;
-  /** The beat to start from. */
-  from?: number;
 }
 
 export const DEFAULT_NI_HZ = 196 / 2 ** (42 / 72);
 
 /** The sound in stretches of about two seconds, so a long piece needs no more memory than a short one. */
 export function* renderChunks(
-  p: Performance, { instrument, niHz = DEFAULT_NI_HZ, ison = true, from = 0 }: RenderOptions,
+  p: Performance, { instrument, niHz = DEFAULT_NI_HZ, ison = true }: RenderOptions,
 ): Generator<Float32Array<ArrayBuffer>> {
   const seconds = (beats: number) => (beats * 60) / p.tempo;
   const player: Instrument = INSTRUMENTS[instrument];
@@ -165,15 +182,19 @@ export function* renderChunks(
     to: seconds(n.startBeat + n.beats),
     hz: hertz(n.moria, niHz) * (player.octave ?? 1),
     repeated: p.melody[i - 1]?.moria === n.moria,
+    joined: n.joined,
+    force: n.force,
+    // The wave runs over the last beat of a long note.
+    wave: n.wave && { touches: n.wave.touches, cents: 1200 * Math.log2(hertz(n.wave.moria, 1)), seconds: seconds(Math.min(1, n.beats)) },
   })), player, 0.3)];
   if (ison) {
     sounders.push(voice(p.ison.map((n) => ({
-      from: seconds(n.startBeat), to: seconds(n.startBeat + n.beats), hz: hertz(n.moria, niHz), repeated: false,
+      from: seconds(n.startBeat), to: seconds(n.startBeat + n.beats), hz: hertz(n.moria, niHz),
     })), ISON, 0.12));
   }
   if (!dry) sounders.push(reverb(0.35));
   const size = BLOCK * Math.round((2 * SAMPLE_RATE) / BLOCK);
-  for (let offset = BLOCK * Math.round((seconds(from) * SAMPLE_RATE) / BLOCK); offset < length; offset += size) {
+  for (let offset = 0; offset < length; offset += size) {
     const out = new Float32Array(Math.min(size, length - offset));
     for (const sound of sounders) sound(out, offset);
     yield out;

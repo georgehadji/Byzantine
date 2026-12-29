@@ -2,6 +2,7 @@
 // A school that adds a scale or a χρόα gets its exercises without any change here.
 import { parseScore } from './neumes.ts';
 import type { Score } from './neumes.ts';
+import { noteName, parseNote } from './notes.ts';
 import { THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
 
@@ -75,7 +76,11 @@ function write(title: string, note: string, sign: string, path: number[][]): Sco
     at = degree;
     return move < 0 ? DOWN[-move] : UP[move];
   }).join(' '));
-  const neumes = `[ison:${note}] ${stretches.join('+klasma\n').replace('ison', `ison+${sign}`)}+dipli [${note}]`;
+  const ends = path.map((stretch, i) => {
+    const { length } = stretch, end = noteName(parseNote(note) + stretch[length - 1]);
+    return `${i < path.length - 1 ? '+klasma' : '+dipli'}${length > 1 ? ` [${end}]` : ''}\n`; // a μαρτυρία ends each phrase
+  });
+  const neumes = `[ison:${note}] ${stretches.map((s, i) => s + ends[i]).join('').replace('ison', `ison+${sign}`)}`;
   // The mode only lends its pitch: no έλξη applies while the sign is in force.
   return parseScore(`title: ${title}\nmode: 8\nstyle: papadic\ntempo: ${TEMPO}\nstart: ${note}\n---\n${neumes}`);
 }

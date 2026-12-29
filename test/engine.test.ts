@@ -177,3 +177,15 @@ test('every mode has a style table and every score in scores/ plays to its last 
     assert.equal(last.moria, played.ison[0].moria, `${file} ends on its base`);
   }
 });
+
+test('signs of quality follow §29-33: force on the note, dying away after a ψηφιστόν, and joined notes', () => {
+  const sung = (neumes: string, qualities = true) =>
+    perform(parseScore(`mode: 1\nstyle: sticheraric\ntempo: 60\n---\n${neumes}`), { qualities }).melody;
+  const force = (neumes: string) => sung(neumes).map((n) => n.force);
+  assert.deepEqual(force('ison oligon+psifiston apostrophos apostrophos ison ison'), [0, 4, 3, 2, 1, 0]);
+  assert.deepEqual(force('ison ison-kentimata+vareia ison'), [0, 4, 0, 0]); // the note right after the βαρεία
+  assert.equal(sung('ison oligon+apli+antikenoma apostrophos')[2].joined, true);
+  assert.equal(sung('ison oligon+antikenoma apostrophos')[2].joined, undefined);
+  assert.deepEqual(sung('ison+omalon')[0].wave, { touches: 2, moria: 8 }); // Βου is 10 above Πα, touched 2 flatter
+  assert.ok(sung('ison+omalon oligon+psifiston+eteron ison', false).every((n) => !n.force && !n.wave && !n.joined));
+});

@@ -21,7 +21,7 @@ The eight resurrectional ἀπολυτίκια, one for each ἦχος, in the s
 
 - Every μαρτυρία printed inside the hymns is written in the score, and the engine refuses a score whose neumes do not arrive there. Two readings had to be settled to make this work; they are marked below.
 - The Α΄ and Β΄ melodies were compared, note by note, with the examples that come with the Neanes editor. The pitches agree throughout.
-- The words stand under the neumes as in the print, and the page on the screen was compared with the scan, hymn by hymn. This showed a ὁμαλόν in Α΄ and Βαρύς that had been read as an ἀντικένωμα, and a missing ἕτερον in Γ΄. Neither is heard yet.
+- The words stand under the neumes as in the print, and the page on the screen was compared with the scan, hymn by hymn. This showed a ὁμαλόν in Α΄ and Βαρύς that had been read as an ἀντικένωμα, and a missing ἕτερον in Γ΄.
 - No ψάλτης has heard them yet.
 
 ## What the book does not say
