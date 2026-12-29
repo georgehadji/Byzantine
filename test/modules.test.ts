@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 import { test } from 'node:test';
@@ -24,11 +24,18 @@ const ALLOWED: Record<string, string[]> = {
   'src/synth.ts': ['src/engine.ts'],
 };
 
+const importsOf = (code: string) => [...code.matchAll(/\b(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((m) => m[1]);
+
+test('every form of import is seen', () => {
+  assert.deepEqual(importsOf(`import { a } from 'a';\nimport {\n  b,\n} from "b";\nimport 'c';\nawait import('d');\nexport * from 'e';`),
+    ['a', 'b', 'c', 'd', 'e']);
+});
+
 test('the parts of the engine import only what they are allowed to, and nothing from a platform', () => {
   for (const file of filesIn('src').filter((f) => f.endsWith('.ts'))) {
     const allowed = ALLOWED[file] ?? ALLOWED[`${posix.dirname(file)}/`];
     assert.ok(allowed, `${file} is not listed`);
-    for (const [, target] of readFileSync(join(root, file), 'utf8').matchAll(/^(?:import|export) .*from '(.+)';/gm)) {
+    for (const target of importsOf(readFileSync(join(root, file), 'utf8'))) {
       const path = target.startsWith('.') ? posix.join(posix.dirname(file), target) : target;
       assert.ok(allowed.some((a) => (a.endsWith('/') ? path.startsWith(a) : path === a)), `${file} imports ${target}`);
     }
@@ -49,9 +56,22 @@ test('the built player holds every score and has no TypeScript imports left', ()
     execFileSync(process.execPath, ['--no-warnings', join(root, 'web/build.ts'), out]);
     const index: { file: string }[] = JSON.parse(readFileSync(join(out, 'scores/index.json'), 'utf8'));
     assert.deepEqual(index.map((e) => e.file).sort(), readdirSync(join(root, 'scores')).sort());
-    for (const file of ['web/player.js', 'web/worker.js', 'src/engine.js']) {
-      assert.doesNotMatch(readFileSync(join(out, file), 'utf8'), /\.ts'/);
-    }
+    const built = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.js'));
+    assert.ok(built.length > 5);
+    for (const file of built) assert.doesNotMatch(readFileSync(join(out, file), 'utf8'), /\.ts'/, file);
+    execFileSync(process.execPath, ['--no-warnings', join(root, 'web/build.ts'), out]); // its own folder may be written again
+  } finally {
+    rmSync(out, { recursive: true });
+  }
+});
+
+test('the build leaves a folder that holds other files alone', () => {
+  const out = mkdtempSync(join(tmpdir(), 'byzantine-'));
+  try {
+    mkdirSync(join(out, 'src'));
+    writeFileSync(join(out, 'src/mine.txt'), 'mine');
+    assert.throws(() => execFileSync(process.execPath, ['--no-warnings', join(root, 'web/build.ts'), out], { stdio: 'pipe' }), /holds other files/);
+    assert.equal(readFileSync(join(out, 'src/mine.txt'), 'utf8'), 'mine');
   } finally {
     rmSync(out, { recursive: true });
   }

@@ -45,6 +45,7 @@ function draw() {
   const degrees = $<SVGElement>('degrees'), melody = $<SVGElement>('melody');
   degrees.replaceChildren();
   melody.replaceChildren();
+  for (const e of [degrees, melody]) e.setAttribute('height', '0'); // the old drawing would hold the chart open
   const height = $('chart').clientHeight - 2;
   const all = [...played.melody, ...played.ison].map((n) => n.moria);
   const low = Math.min(...all), high = Math.max(...all);
@@ -78,13 +79,16 @@ function draw() {
   shown = -1;
 }
 
+const legend = () => (chosen.attractions
+  ? 'Με κόκκινο: φθόγγοι που αλλάζουν με έλξη.' : 'Χωρίς έλξεις: τα φυσικά διαστήματα.');
+
 function show(i: number) {
   if (i === shown) return;
   bars[shown]?.classList.remove('now');
   bars[i]?.classList.add('now');
   shown = i;
   const n = played.melody[i];
-  if (!n) { $('note').textContent = 'Με κόκκινο: φθόγγοι που αλλάζουν με έλξη.'; return; }
+  if (!n) { $('note').textContent = legend(); return; }
   const change = n.attraction ? `, έλξη ${n.attraction > 0 ? '+' : '−'}${Math.abs(n.attraction)} μόρια (${n.attractionSource!.replace(' (mostly)', '').replace(' with ', ', ')})` : '';
   $('note').textContent = greek(n.name) + change;
 }
@@ -111,6 +115,7 @@ function stop() {
   current?.out.disconnect();
   current = undefined;
   playButton.textContent = 'Αναπαραγωγή';
+  $('note').ariaLive = 'polite';
   $('playhead')?.setAttribute('x1', '-5');
   $('playhead')?.setAttribute('x2', '-5');
   if (played) show(-1);
@@ -125,6 +130,7 @@ function play() {
   out.connect(context.destination);
   current = { id: ++lastId, audio: context, out, startsAt: 0, until: 0, over: false };
   playButton.textContent = 'Διακοπή';
+  $('note').ariaLive = 'off'; // a screen reader must not speak every note over the music
   $('scroller').scrollLeft = 0;
   ask({ id: current.id, job: { score, attractions: chosen.attractions, ison: chosen.ison, instrument: chosen.instrument } });
   for (let i = 1; i < CHUNKS_AHEAD; i++) ask({ id: current.id });
@@ -163,8 +169,7 @@ function refresh() {
   stop();
   played = perform(score, { attractions: chosen.attractions });
   draw();
-  $('note').textContent = chosen.attractions
-    ? 'Με κόκκινο: φθόγγοι που αλλάζουν με έλξη.' : 'Χωρίς έλξεις: τα φυσικά διαστήματα.';
+  $('note').textContent = legend();
 }
 
 /** The choices outlive the page: Android may close or rebuild it at any time. */

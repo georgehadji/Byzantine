@@ -37,8 +37,10 @@ adb install android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Αναπαραγωγή'
 adb exec-out screencap -p > emulator/start.png
+note='text="\(Νη\|Πα\|Βου\|Γα\|Δι\|Κε\|Ζω\)[",]' # shown only once the first sound has arrived
+if grep -q "$note" emulator/screen.xml; then echo 'A note is shown before playing' >&2; exit 1; fi
 tap 'Αναπαραγωγή'
-wait_for 'Διακοπή'
+wait_for "$note"
 adb exec-out screencap -p > emulator/playing.png
 
 # Leaving the app stops the sound.
