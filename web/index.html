@@ -14,6 +14,8 @@
     <p id="style"></p>
   </header>
 
+  <select id="scores" aria-label="Μέλος" hidden></select>
+
   <section id="chart" aria-hidden="true">
     <svg id="degrees"></svg>
     <div id="scroller"><svg id="melody"></svg></div>
@@ -23,13 +25,11 @@
   <div id="controls">
     <fieldset id="instruments">
       <legend class="hidden">Ήχος οργάνου</legend>
-      <label><input type="radio" name="instrument" value="choir" checked><span>Χορός</span></label>
-      <label><input type="radio" name="instrument" value="violin"><span>Βιολί</span></label>
     </fieldset>
     <label class="switch"><input type="checkbox" id="ison" checked><span>Ίσον</span></label>
     <label class="switch"><input type="checkbox" id="attractions" checked><span>Έλξεις</span></label>
   </div>
-  <button id="play" type="button">Αναπαραγωγή</button>
+  <button id="play" type="button" disabled>Αναπαραγωγή</button>
 
   <fieldset id="modes">
     <legend class="hidden">Ήχος</legend>

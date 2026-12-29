@@ -1,0 +1,116 @@
+// The 1881-83 Patriarchal Committee. It writes τμήματα (36 to the octave), so every
+// number here is twice the printed one. "§" refers to its Στοιχειώδης Διδασκαλία
+// (Constantinople 1888); see docs/theory.md. Rules it calls "sometimes" are left out.
+import { always, beside, dwellsOn, falling, isPeak, rising, rule } from '../theory.ts';
+import type { Attraction, Mode, Theory } from '../theory.ts';
+
+const scales: Theory['scales'] = {
+  diatonic: { from: 'ni', steps: [12, 10, 8, 12, 12, 10, 8] }, // §7, §55
+  soft: { from: 'ni', steps: [8, 14, 8, 12, 8, 14, 8] }, // §65
+  hard: { from: 'pa', steps: [6, 20, 4, 12, 6, 20, 4] }, // §96
+  hardDiatonic: { from: 'pa', steps: [6, 20, 4, 12, 10, 8, 12] }, // §96 note 1: Δι upwards is diatonic
+  enharmonic: { from: 'ga', steps: [12, 12, 6, 12, 12, 12, 6] }, // §73, §104
+  diatonicEnharmonic: { from: 'pa', steps: [10, 8, 12, 12, 6, 12, 12] }, // §88, second scale
+};
+
+// §122
+const chroai: Theory['chroai'] = {
+  spathi: { '-1': -4, '0': 0, '1': 4 },
+  zygos: { '-4': -42, '-3': -24, '-2': -20, '-1': -4, '0': 0 },
+  kliton: { '-4': -42, '-3': -30, '-2': -16, '-1': -4, '0': 0 },
+};
+
+const plagalFourth: Attraction[] = [
+  rule('pa', 4, rising, '§114'),
+  rule('pa', 2, always, '§114 (mostly)'),
+  rule('vou', 2, rising, '§114'),
+  rule('ga', 4, rising, '§114'),
+  rule('zo', 4, rising, '§114'),
+];
+const firstDiphonic = rule('di', -4, (c) => dwellsOn('ga')(c) && c.phraseMax <= c.step, '§60');
+const hardGa = rule('ga', 2, (c) => dwellsOn('di')(c) && !falling(c), '§99');
+
+const first: Mode = { base: 'pa', scale: 'diatonic', attractions: [firstDiphonic] };
+const second: Mode = { base: 'di', scale: 'soft', attractions: [rule('ga', 4, rising, '§68')] };
+const third: Mode = { base: 'ga', scale: 'enharmonic', attractions: [rule('vou', 2, rising, '§76')] };
+const plagalFirst: Mode = {
+  base: 'pa', scale: 'diatonic',
+  attractions: [rule('zo', -6, (c) => isPeak(c) && falling(c), '§91')],
+};
+const plagalSecond: Mode = { base: 'pa', scale: 'hard', attractions: [hardGa] };
+const grave: Mode = {
+  base: 'ga', scale: 'enharmonic',
+  attractions: [
+    rule('ke', 2, rising, '§107 (mostly)'),
+    rule('pa', 2, rising, '§107 (mostly)'),
+    rule('vou', 2, rising, '§107'),
+  ],
+};
+const plagalFourthMode: Mode = { base: 'ni', scale: 'diatonic', attractions: plagalFourth };
+
+const modes: Theory['modes'] = {
+  1: {
+    sticheraric: first,
+    papadic: first,
+    heirmologic: {
+      base: 'pa', scale: 'diatonic',
+      attractions: [
+        rule('vou', 2, rising, '§59'),
+        rule('ga', 8, rising, '§59'),
+        rule('zo', -6, (c) => isPeak(c) || falling(c), '§59'),
+      ],
+    },
+  },
+  2: {
+    sticheraric: second,
+    papadic: second,
+    // §67 note 1: the heirmologic melodies of Β΄ and πλ. Β΄ use each other's scale.
+    heirmologic: plagalSecond,
+  },
+  3: {
+    sticheraric: third,
+    heirmologic: third,
+    // p. 53 note 1: Νη is carried to Γα and the melody follows πλ. Δ΄.
+    papadic: { base: 'ga', baseNamed: 'ni', scale: 'diatonic', attractions: plagalFourth },
+  },
+  4: {
+    sticheraric: { base: 'pa', scale: 'diatonic', attractions: [rule('ga', 2, rising, '§83')] },
+    heirmologic: {
+      base: 'vou', scale: 'diatonic',
+      attractions: [
+        rule('pa', 6, rising, '§83 (mostly)'),
+        rule('zo', -2, (c) => falling(c) && (c.previous ?? c.step) < c.step, '§83'),
+      ],
+    },
+    papadic: {
+      base: 'di', scale: 'diatonic',
+      attractions: [
+        rule('ke', 4, dwellsOn('zo'), '§83'),
+        rule('ke', 2, always, '§83 (mostly)'),
+        rule('ga', 8, rising, '§83 with §59'),
+      ],
+    },
+  },
+  5: {
+    sticheraric: plagalFirst,
+    papadic: plagalFirst,
+    // §91: from Κε the melody moves up and down as if from Πα.
+    heirmologic: { base: 'ke', baseNamed: 'pa', scale: 'diatonic', attractions: [] },
+  },
+  6: {
+    sticheraric: plagalSecond,
+    papadic: plagalSecond,
+    heirmologic: { base: 'di', scale: 'soft', attractions: [hardGa] },
+  },
+  7: {
+    sticheraric: grave,
+    heirmologic: grave,
+    papadic: {
+      base: 'zo,', scale: 'diatonic',
+      attractions: [rule('ga', 6, rising, '§107'), rule('ke', 6, beside('zo'), '§107')],
+    },
+  },
+  8: { sticheraric: plagalFourthMode, heirmologic: plagalFourthMode, papadic: plagalFourthMode },
+};
+
+export const committee: Theory = { scales, baseScale: 'diatonic', chroai, modes };

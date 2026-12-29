@@ -4,8 +4,12 @@ import { test } from 'node:test';
 import { perform } from '../src/engine.ts';
 import { GROUPS, parseNeumes, parseScore } from '../src/neumes.ts';
 import type { WrittenNote } from '../src/neumes.ts';
-import { MODES, SCALES, interval, noteName, parseNote } from '../src/theory.ts';
-import type { Style } from '../src/theory.ts';
+import { noteName, parseNote } from '../src/notes.ts';
+import type { Style } from '../src/notes.ts';
+import { interval } from '../src/theory.ts';
+import { THEORIES } from '../src/theories/index.ts';
+
+const { scales, modes } = THEORIES.committee;
 
 const run = (mode: number, style: Style, neumes: string, start?: string) =>
   perform(parseScore(`mode: ${mode}\nstyle: ${style}\ntempo: 60\n${start ? `start: ${start}\n` : ''}---\n${neumes}`)).melody;
@@ -17,7 +21,7 @@ const near = (actual: number[], expected: number[]) => {
 };
 
 test('every scale fills the octave and matches the printed τμήματα', () => {
-  for (const { steps } of Object.values(SCALES)) assert.equal(steps.reduce((a, b) => a + b), 72);
+  for (const { steps } of Object.values(scales)) assert.equal(steps.reduce((a, b) => a + b), 72);
   // From the scan of the 1888 book, in τμήματα: §55, §65, §73/§104, §96.
   const printed = {
     diatonic: ['pa', 5, 4, 6, 6, 5, 4, 6], soft: ['ni', 4, 7, 4, 6, 4, 7, 4],
@@ -26,11 +30,11 @@ test('every scale fills the octave and matches the printed τμήματα', () =
   for (const [scale, [from, ...steps]] of Object.entries(printed)) {
     steps.forEach((s, i) => {
       const low = parseNote(from) + i;
-      assert.equal(interval(scale as keyof typeof printed, low, low + 1), 2 * s, `${scale} ${noteName(low)}`);
+      assert.equal(interval(scales[scale], low, low + 1), 2 * s, `${scale} ${noteName(low)}`);
     });
   }
-  assert.equal(interval('hardDiatonic', 1, 4), 30);
-  assert.equal(interval('diatonicEnharmonic', 5, 6), 6);
+  assert.equal(interval(scales.hardDiatonic, 1, 4), 30);
+  assert.equal(interval(scales.diatonicEnharmonic, 5, 6), 6);
 });
 
 test('note names round-trip across the range', () => {
@@ -78,10 +82,13 @@ test('αργόν equals its printed analysis: γοργόν on the κεντήμα
 
 test('bad scores are refused, not guessed', () => {
   for (const bad of ['foo', 'oligon+foo', 'kentimata+klasma', 'yporroi-kentimata+gorgon', 'oligon+argon',
-    'ison oligon+digorgon', 'ison oligon+gorgon oligon+gorgon', 'stavros', 'constructor', 'ison+@soft', 'rest1+vareia']) {
+    'ison oligon+digorgon', 'ison oligon+gorgon oligon+gorgon', 'stavros', 'constructor', 'ison+@soft:do', 'rest1+vareia']) {
     assert.throws(() => parseNeumes(bad), undefined, bad);
   }
   assert.throws(() => run(1, 'sticheraric', 'ison oligon [ga]'), /lead to vou/);
+  for (const unknown of ['soft', 'constructor', 'major:pa']) {
+    assert.throws(() => run(1, 'sticheraric', `ison+@${unknown}`), /This theory has no/, unknown);
+  }
   assert.throws(() => parseScore('mode: 9\nstyle: papadic\ntempo: 60\n---\nison'));
 });
 
@@ -159,7 +166,7 @@ test('the ίσον holds the base unless the score moves it', () => {
 });
 
 test('every mode has a style table and every score in scores/ plays to its last μαρτυρία', () => {
-  for (let mode = 1; mode <= 8; mode++) assert.equal(Object.keys(MODES[mode]).length, 3);
+  for (let mode = 1; mode <= 8; mode++) assert.equal(Object.keys(modes[mode]).length, 3);
   const dir = new URL('../scores/', import.meta.url);
   for (const file of readdirSync(dir)) {
     const score = parseScore(readFileSync(new URL(file, dir), 'utf8'));

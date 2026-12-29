@@ -12,6 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm test
+      - name: Check types
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts typescript@7.1.2 @types/node@22.20.8
+          npx tsc
       - run: gradle -p android --no-daemon assembleDebug lintDebug
       - uses: actions/upload-artifact@v7
         with:

@@ -18,6 +18,7 @@ header p { color: var(--soft); }
 fieldset { border: 0; padding: 0; min-width: 0; }
 .hidden, input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 
+select { min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; font: inherit; }
 #chart { flex: 1; min-height: 220px; display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 #degrees { width: 44px; flex: none; }
 #scroller { flex: 1; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
@@ -36,14 +37,17 @@ svg text { font-size: 13px; fill: var(--soft); dominant-baseline: central; }
 label { position: relative; display: block; }
 label span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; }
 #instruments label { flex: 1; }
+#instruments span { border-radius: 0; }
+#instruments label + label span { border-left: 0; }
 #instruments label:first-of-type span { border-radius: 10px 0 0 10px; }
-#instruments label:last-of-type span { border-radius: 0 10px 10px 0; border-left: 0; }
+#instruments label:last-of-type span { border-radius: 0 10px 10px 0; }
 input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--page); }
 .switch input:not(:checked) + span { color: var(--soft); text-decoration: line-through; }
-input:focus-visible + span, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+input:focus-visible + span, button:focus-visible, select:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
 #play { min-height: 56px; border: 0; border-radius: 12px; background: var(--red); color: var(--on-red); font: inherit; font-size: 18px; font-weight: 500; cursor: pointer; }
 #play:disabled { opacity: .6; }
 #modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 #modes span { min-height: 52px; padding: 0 4px; font: 18px/1.1 "Noto Serif", Georgia, serif; white-space: nowrap; }
 @media (max-width: 340px) { #modes span { font-size: 15px; } }
+input:disabled + span { opacity: .4; }

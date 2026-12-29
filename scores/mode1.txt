@@ -1,5 +1,5 @@
 # A practice phrase written for this project, not a traditional melody.
-title: First mode, heirmologic
+title: Άσκηση
 mode: 1
 style: heirmologic
 tempo: 126

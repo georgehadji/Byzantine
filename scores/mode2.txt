@@ -1,5 +1,5 @@
 # A practice phrase written for this project, not a traditional melody.
-title: Second mode, sticheraric
+title: Άσκηση
 mode: 2
 style: sticheraric
 tempo: 108

@@ -7,7 +7,7 @@
   "engines": { "node": ">=22.18" },
   "scripts": {
     "test": "node --test",
-    "samples": "node src/samples.ts",
-    "web": "node web/build.ts"
+    "samples": "node tools/samples.ts",
+    "web": "node web/build.ts dist"
   }
 }

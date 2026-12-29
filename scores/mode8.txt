@@ -1,5 +1,5 @@
 # A practice phrase written for this project, not a traditional melody.
-title: Plagal of the fourth, sticheraric
+title: Άσκηση
 mode: 8
 style: sticheraric
 tempo: 112

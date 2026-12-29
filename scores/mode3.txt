@@ -1,5 +1,5 @@
 # A practice phrase written for this project, not a traditional melody.
-title: Third mode, sticheraric
+title: Άσκηση
 mode: 3
 style: sticheraric
 tempo: 116

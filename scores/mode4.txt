@@ -1,5 +1,5 @@
 # A practice phrase written for this project, not a traditional melody.
-title: Fourth mode, legetos
+title: Άσκηση λεγέτου
 mode: 4
 style: heirmologic
 tempo: 126

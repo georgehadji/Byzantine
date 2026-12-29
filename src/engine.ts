@@ -1,6 +1,9 @@
 // Turns a parsed score into notes with exact pitch and time.
-import { CHROAI, MODES, OCTAVE, interval, noteName, parseNote } from './theory.ts';
-import type { MelodicContext, ScaleName } from './theory.ts';
+import { OCTAVE, noteName, parseNote } from './notes.ts';
+import { interval } from './theory.ts';
+import type { MelodicContext, Scale, Theory } from './theory.ts';
+import { THEORIES } from './theories/index.ts';
+import type { TheoryName } from './theories/index.ts';
 import { BEAT } from './neumes.ts';
 import type { Phthora, Score, WrittenNote } from './neumes.ts';
 
@@ -28,11 +31,13 @@ export interface Performance {
 export interface Options {
   /** Apply the mode's έλξεις. On by default; signs written in the score always apply. */
   attractions?: boolean;
+  /** The school of theory to follow. */
+  theory?: TheoryName;
 }
 
 /** A scale laid over the melody: written step + shift = the name the note now has. */
 interface Tuning {
-  scale: ScaleName;
+  scale: Scale;
   shift: number;
   anchorStep: number;
   anchorMoria: number;
@@ -49,19 +54,24 @@ function nearestNamed(step: number, note: string): number {
   return named + 7 * Math.round((step - named) / 7);
 }
 
-function retune(current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
+function lookUp<T>(table: Record<string, T>, name: string, what: string): T {
+  if (!Object.hasOwn(table, name)) throw new Error(`This theory has no ${what} "${name}"`);
+  return table[name];
+}
+
+function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
   if (phthora.kind === 'home') return home;
   const anchorMoria = pitchIn(current, step);
   if (phthora.kind === 'chroa') {
     const moved = new Map<number, number>();
-    for (const [offset, moria] of Object.entries(CHROAI[phthora.chroa])) {
+    for (const [offset, moria] of Object.entries(lookUp(theory.chroai, phthora.chroa, 'chroa'))) {
       moved.set(step + Number(offset), anchorMoria + moria);
     }
     return { ...current, moved };
   }
   // §120: the note keeps its pitch, takes the φθορά's name, and the intervals around it change.
   return {
-    scale: phthora.scale,
+    scale: lookUp(theory.scales, phthora.scale, 'scale'),
     shift: nearestNamed(step, phthora.note) - step,
     anchorStep: step,
     anchorMoria,
@@ -71,15 +81,16 @@ function retune(current: Tuning, home: Tuning, phthora: Phthora, step: number): 
 
 export const hertz = (moria: number, niHz: number) => niHz * 2 ** (moria / OCTAVE);
 
-export function perform(score: Score, { attractions = true }: Options = {}): Performance {
-  const mode = MODES[score.mode][score.style];
+export function perform(score: Score, { attractions = true, theory: school = 'committee' }: Options = {}): Performance {
+  const theory: Theory = THEORIES[school];
+  const mode = theory.modes[score.mode][score.style];
   const base = parseNote(mode.base);
   const baseNamed = mode.baseNamed ? parseNote(mode.baseNamed) : base;
   const home: Tuning = {
-    scale: mode.scale,
+    scale: theory.scales[mode.scale],
     shift: baseNamed - base,
     anchorStep: base,
-    anchorMoria: interval('diatonic', 0, base),
+    anchorMoria: interval(theory.scales[theory.baseScale], 0, base),
     moved: new Map(),
   };
 
@@ -104,7 +115,7 @@ export function perform(score: Score, { attractions = true }: Options = {}): Per
     } else {
       if (item.kind === 'note') {
         step += item.move;
-        if (item.phthora) tuning = retune(tuning, home, item.phthora, step);
+        if (item.phthora) tuning = retune(theory, tuning, home, item.phthora, step);
         notes.push({ written: item, step, tuning, start: ticks });
       }
       ticks += item.ticks;
@@ -119,6 +130,12 @@ export function perform(score: Score, { attractions = true }: Options = {}): Per
     p.time.set(s, (p.time.get(s) ?? 0) + written.ticks);
     phrases.set(written.phrase, p);
   }
+  /** The nearest note before or after that is not a repeat. */
+  const neighbour = (i: number, way: 1 | -1) => {
+    let at = i + way;
+    while (notes[at]?.step === notes[i].step) at += way;
+    return notes[at];
+  };
   const melody = notes.map(({ written, step: s, tuning: t, start }, i): PlayedNote => {
     let found;
     // The book gives έλξεις per mode, so none are guessed while a φθορά or χρόα is in force.
@@ -127,8 +144,8 @@ export function perform(score: Score, { attractions = true }: Options = {}): Per
       const dwell = [...phrase.time].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
       const context: MelodicContext = {
         step: s + t.shift,
-        previous: named(notes.slice(0, i).findLast((n) => n.step !== s)?.step, t),
-        next: named(notes.slice(i + 1).find((n) => n.step !== s)?.step, t),
+        previous: named(neighbour(i, -1)?.step, t),
+        next: named(neighbour(i, 1)?.step, t),
         phraseMax: phrase.max + t.shift,
         phraseDwell: dwell + t.shift,
       };

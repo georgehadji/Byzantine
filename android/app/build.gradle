@@ -12,9 +12,9 @@ android {
     }
 }
 
-// The player comes from the TypeScript in src/ and web/; run "npm run web" by hand only for a browser.
+// The player comes from the TypeScript in src/ and web/.
 def web = tasks.register('web', Exec) {
     workingDir = rootDir.parentFile
-    commandLine 'node', 'web/build.ts'
+    commandLine 'node', 'web/build.ts', file('src/main/assets/www')
 }
 tasks.named('preBuild') { dependsOn web }

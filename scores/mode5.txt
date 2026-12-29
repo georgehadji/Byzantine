@@ -1,5 +1,5 @@
 # A practice phrase written for this project, not a traditional melody.
-title: Plagal of the first, sticheraric
+title: Άσκηση
 mode: 5
 style: sticheraric
 tempo: 108

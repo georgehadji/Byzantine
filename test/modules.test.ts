@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, posix } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { perform } from '../src/engine.ts';
+import { parseScore } from '../src/neumes.ts';
+import { join as joinSound, render, renderChunks } from '../src/synth.ts';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const filesIn = (dir: string) =>
+  readdirSync(join(root, dir), { recursive: true, encoding: 'utf8' }).map((f) => posix.join(dir, f.replaceAll('\\', '/')));
+
+/** What each part of the engine may import. A new school may import only the theory it fills in. */
+const ALLOWED: Record<string, string[]> = {
+  'src/notes.ts': [],
+  'src/neumes.ts': ['src/notes.ts'],
+  'src/theory.ts': ['src/notes.ts'],
+  'src/theories/index.ts': ['src/theory.ts', 'src/theories/'],
+  'src/theories/': ['src/theory.ts', 'src/notes.ts'],
+  'src/engine.ts': ['src/notes.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
+  'src/synth.ts': ['src/engine.ts'],
+};
+
+test('the parts of the engine import only what they are allowed to, and nothing from a platform', () => {
+  for (const file of filesIn('src').filter((f) => f.endsWith('.ts'))) {
+    const allowed = ALLOWED[file] ?? ALLOWED[`${posix.dirname(file)}/`];
+    assert.ok(allowed, `${file} is not listed`);
+    for (const [, target] of readFileSync(join(root, file), 'utf8').matchAll(/^(?:import|export) .*from '(.+)';/gm)) {
+      const path = target.startsWith('.') ? posix.join(posix.dirname(file), target) : target;
+      assert.ok(allowed.some((a) => (a.endsWith('/') ? path.startsWith(a) : path === a)), `${file} imports ${target}`);
+    }
+  }
+});
+
+test('sound made in stretches is the same as sound made at once', () => {
+  const played = perform(parseScore(readFileSync(join(root, 'scores/mode1.txt'), 'utf8')));
+  const chunks = [...renderChunks(played, { instrument: 'violin' })];
+  assert.ok(chunks.length > 5);
+  assert.ok(chunks.every((c) => c.length <= 2.1 * 44100));
+  assert.deepEqual(joinSound(chunks), render(played, { instrument: 'violin' }));
+});
+
+test('the built player holds every score and has no TypeScript imports left', () => {
+  const out = mkdtempSync(join(tmpdir(), 'byzantine-'));
+  try {
+    execFileSync(process.execPath, ['--no-warnings', join(root, 'web/build.ts'), out]);
+    const index: { file: string }[] = JSON.parse(readFileSync(join(out, 'scores/index.json'), 'utf8'));
+    assert.deepEqual(index.map((e) => e.file).sort(), readdirSync(join(root, 'scores')).sort());
+    for (const file of ['web/player.js', 'web/worker.js', 'src/engine.js']) {
+      assert.doesNotMatch(readFileSync(join(out, file), 'utf8'), /\.ts'/);
+    }
+  } finally {
+    rmSync(out, { recursive: true });
+  }
+});
