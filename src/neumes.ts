@@ -1,0 +1,213 @@
+// Reads a score written as neume names and works out its steps and rhythm.
+// Interval values: Committee §14-19 and its table of compound signs (p. 37). Rhythm: §20-27.
+import { CHROAI, SCALES, parseNote } from './theory.ts';
+import type { ChroaName, ScaleName, Style } from './theory.ts';
+
+/** Ticks per beat: divisible by 2, 3 and 4, so every γοργόν division is exact. */
+export const BEAT = 12;
+
+interface Group {
+  moves: number[];
+  /** The note a γοργόν on this group belongs to; missing where the sources give no rule. */
+  gorgon?: number;
+  /** The note that lengthening signs belong to; missing where they are not allowed. */
+  length?: number;
+  /** A sign that carries a γοργόν without one being written. */
+  impliedGorgon?: true;
+}
+
+const single = (move: number): Group => ({ moves: [move], gorgon: 0, length: 0 });
+/** Κεντήματα above: the main sign sounds first, κεντήματα second. */
+const thenKentimata = (move: number): Group => ({ moves: [move, 1], gorgon: 1, length: 0 });
+
+export const GROUPS: Record<string, Group> = {
+  ison: single(0),
+  oligon: single(1),
+  petasti: single(1),
+  kentimata: { moves: [1], gorgon: 0 }, // §21: takes neither απλή nor κλάσμα
+  apostrophos: single(-1),
+  elafron: single(-2),
+  chamili: single(-4),
+  yporroi: { moves: [-1, -1], gorgon: 0, length: 1 },
+  'synecheia-elafron': { moves: [-1, -1], gorgon: 0, length: 1, impliedGorgon: true },
+  'elafron-apostrophos': single(-3),
+  'chamili-apostrophos': single(-5),
+  'chamili-elafron': single(-6),
+  'chamili-elafron-apostrophos': single(-7),
+  'chamili-chamili': single(-8),
+  'ison-kentimata': thenKentimata(0),
+  'oligon-kentimata': thenKentimata(1),
+  'apostrophos-kentimata': thenKentimata(-1),
+  'elafron-kentimata': thenKentimata(-2),
+  'kentimata-oligon': { moves: [1, 1], gorgon: 0, length: 1 }, // κεντήματα below the ολίγον sound first
+  'yporroi-kentimata': { moves: [-1, -1, 1] },
+};
+// The ascending leaps have the same value on an ολίγον and on a πεταστή (§19).
+const LEAPS: [string, number][] = [
+  ['kentima', 2], ['kentima-above', 3], ['ypsili-right', 4], ['ypsili-left', 5],
+  ['kentima-ypsili-right', 6], ['kentima-ypsili-above', 7], ['ypsili-ypsili', 8],
+];
+for (const [name, move] of LEAPS) {
+  GROUPS[`oligon-${name}`] = single(move);
+  GROUPS[`petasti-${name}`] = single(move);
+}
+for (const [name, move] of LEAPS.filter(([, m]) => [2, 4, 5, 6].includes(m))) {
+  GROUPS[`oligon-${name}-kentimata`] = thenKentimata(move);
+}
+
+/** Beats added to the note (§21). */
+const LENGTHENING: Record<string, number> = { klasma: 1, apli: 1, dipli: 2, tripli: 3 };
+
+/** Shares of one beat: the previous note, this note, then the following ones (§22-24). */
+const GORGA: Record<string, number[]> = {
+  gorgon: [6, 6],
+  'gorgon-dot-left': [9, 3],
+  'gorgon-dot-right': [3, 9],
+  digorgon: [4, 4, 4],
+  'digorgon-dot-left': [6, 3, 3],
+  'digorgon-dot-right': [3, 3, 6],
+  'digorgon-dot-above': [3, 6, 3],
+  trigorgon: [3, 3, 3, 3],
+};
+
+/** Beats added to the note after the κεντήματα (§25). */
+const ARGA: Record<string, number> = { argon: 1, diargon: 2, triargon: 3 };
+
+/** Signs of quality (§28-34): kept on the note, not yet heard in the sound. */
+const EXPRESSION = ['vareia', 'antikenoma', 'omalon', 'psifiston', 'eteron', 'endofonon'];
+
+export type Phthora =
+  | { kind: 'scale'; scale: ScaleName; note: string }
+  | { kind: 'chroa'; chroa: ChroaName }
+  | { kind: 'home' };
+
+export interface WrittenNote {
+  kind: 'note';
+  move: number;
+  ticks: number;
+  phrase: number;
+  accidental?: number;
+  phthora?: Phthora;
+  expression: string[];
+}
+export interface Rest { kind: 'rest'; ticks: number; phrase: number }
+/** A μαρτυρία: checks that the melody has arrived where the score says. */
+export interface Martyria { kind: 'martyria'; note: string }
+export interface IsonChange { kind: 'ison'; note: string }
+export type ScoreItem = WrittenNote | Rest | Martyria | IsonChange;
+
+export interface Score {
+  title: string;
+  mode: number;
+  style: Style;
+  tempo: number;
+  start?: string;
+  items: ScoreItem[];
+}
+
+function parsePhthora(text: string): Phthora {
+  if (text === 'home') return { kind: 'home' };
+  if (Object.hasOwn(CHROAI, text)) return { kind: 'chroa', chroa: text as ChroaName };
+  const [scale, note] = text.split(':');
+  if (!Object.hasOwn(SCALES, scale) || !note) throw new Error(`Unknown phthora "@${text}"`);
+  parseNote(note);
+  return { kind: 'scale', scale: scale as ScaleName, note };
+}
+
+export function parseNeumes(text: string): ScoreItem[] {
+  const items: ScoreItem[] = [];
+  const timed: (WrittenNote | Rest)[] = [];
+  /** Divisions waiting for the notes after the sign, applied once all notes exist. */
+  const divisions: { at: number; shares: number[]; token: string }[] = [];
+  let phrase = 0;
+
+  const add = (item: WrittenNote | Rest) => { items.push(item); timed.push(item); };
+
+  for (const token of text.replace(/#.*$/gm, '').split(/\s+/).filter(Boolean)) {
+    const mark = /^\[(ison:)?([a-z]+[,']*)\]$/.exec(token);
+    if (mark) {
+      parseNote(mark[2]);
+      if (mark[1]) items.push({ kind: 'ison', note: mark[2] });
+      else {
+        items.push({ kind: 'martyria', note: mark[2] });
+        phrase++;
+      }
+      continue;
+    }
+    if (token === 'stavros') { // §27: half a beat of silence taken from the note before
+      const before = timed.at(-1);
+      if (before?.kind !== 'note') throw new Error('stavros needs a note before it');
+      divisions.push({ at: timed.length, shares: [6, 6], token });
+      add({ kind: 'rest', ticks: BEAT, phrase });
+      continue;
+    }
+
+    const [name, ...signs] = token.split('+');
+    const rest = /^rest([1-9])$/.exec(name); // §26: βαρεία with one dot per beat
+    const group = Object.hasOwn(GROUPS, name) ? GROUPS[name] : undefined;
+    if (!rest && !group) throw new Error(`Unknown neume "${name}"`);
+
+    const first = timed.length;
+    if (rest) add({ kind: 'rest', ticks: BEAT * Number(rest[1]), phrase });
+    else for (const move of group!.moves) add({ kind: 'note', move, ticks: BEAT, phrase, expression: [] });
+    if (group?.impliedGorgon) divisions.push({ at: first, shares: GORGA.gorgon, token });
+
+    const lengthNote = () => {
+      if (group?.length === undefined) throw new Error(`"${name}" cannot be lengthened (in "${token}")`);
+      return timed[first + group.length] as WrittenNote;
+    };
+    const gorgonIndex = () => {
+      const index = rest ? 0 : group!.gorgon;
+      if (index === undefined) throw new Error(`No rule for a gorgon on "${name}" (in "${token}")`);
+      return first + index;
+    };
+    for (const sign of signs) {
+      const accidental = /^(diesis|yfesi)(2|4|6|8|10)$/.exec(sign); // §37, in μόρια
+      if (Object.hasOwn(LENGTHENING, sign)) lengthNote().ticks += BEAT * LENGTHENING[sign];
+      else if (Object.hasOwn(GORGA, sign)) divisions.push({ at: gorgonIndex(), shares: GORGA[sign], token });
+      else if (Object.hasOwn(ARGA, sign)) {
+        if (name !== 'kentimata-oligon') throw new Error(`"${sign}" belongs on kentimata-oligon (in "${token}")`);
+        divisions.push({ at: first, shares: GORGA.gorgon, token });
+        lengthNote().ticks += BEAT * ARGA[sign];
+      } else if (rest) throw new Error(`"${sign}" cannot stand on a rest (in "${token}")`);
+      else {
+        const last = timed.at(-1) as WrittenNote;
+        if (accidental) last.accidental = Number(accidental[2]) * (accidental[1] === 'diesis' ? 1 : -1);
+        else if (sign.startsWith('@')) last.phthora = parsePhthora(sign.slice(1));
+        else if (EXPRESSION.includes(sign)) last.expression.push(sign);
+        else throw new Error(`Unknown sign "${sign}" (in "${token}")`);
+      }
+    }
+  }
+
+  for (const { at, shares, token } of divisions) {
+    shares.forEach((share, i) => {
+      const item = timed[at - 1 + i];
+      // At the very start there is no note to share the beat with; only this note shortens (Melling).
+      if (!item && i === 0) return;
+      if (!item) throw new Error(`"${token}" needs ${shares.length - 1 - i} more note(s) after it`);
+      item.ticks -= BEAT - share;
+      if (item.ticks <= 0) throw new Error(`"${token}" takes more time than its neighbour has`);
+    });
+  }
+  return items;
+}
+
+/** `key: value` lines, a line with `---`, then the neumes. `#` starts a comment. */
+export function parseScore(text: string): Score {
+  const [head, body, ...extra] = text.split(/^---\s*$/m);
+  if (body === undefined || extra.length) throw new Error('A score needs one "---" line between header and neumes');
+  const fields = new Map<string, string>();
+  for (const line of head.replace(/#.*$/gm, '').split('\n').filter((l) => l.trim())) {
+    const at = line.indexOf(':');
+    if (at < 0) throw new Error(`Bad header line "${line.trim()}"`);
+    fields.set(line.slice(0, at).trim(), line.slice(at + 1).trim());
+  }
+  const mode = Number(fields.get('mode'));
+  const style = fields.get('style') as Style;
+  const tempo = Number(fields.get('tempo'));
+  if (!(Number.isInteger(mode) && mode >= 1 && mode <= 8)) throw new Error('mode must be 1 to 8');
+  if (!['sticheraric', 'heirmologic', 'papadic'].includes(style)) throw new Error(`Unknown style "${style}"`);
+  if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
+  return { title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), items: parseNeumes(body) };
+}

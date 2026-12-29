@@ -1,0 +1,9 @@
+# A practice phrase written for this project, not a traditional melody.
+title: Second mode, sticheraric
+mode: 2
+style: sticheraric
+tempo: 108
+---
+ison+klasma  apostrophos apostrophos+klasma [vou]
+oligon oligon  oligon apostrophos+klasma [di]
+oligon oligon+gorgon oligon apostrophos  apostrophos apostrophos  apostrophos oligon+dipli [di]

@@ -1,0 +1,9 @@
+# A practice phrase written for this project, not a traditional melody.
+title: First mode, heirmologic
+mode: 1
+style: heirmologic
+tempo: 126
+---
+ison+klasma  oligon oligon  oligon+klasma [di]
+apostrophos apostrophos+gorgon oligon oligon  oligon oligon+klasma apostrophos apostrophos+klasma [di]
+oligon oligon oligon  apostrophos apostrophos+gorgon apostrophos apostrophos apostrophos  apostrophos+dipli [pa]

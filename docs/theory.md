@@ -1,0 +1,148 @@
+# Theory reference for the engine
+
+This is the written theory the engine is tested against. When code and this page disagree, one of them is a bug.
+
+**Reference theory:** the Patriarchal Music Committee of 1881-83, *Στοιχειώδης Διδασκαλία τῆς Ἐκκλησιαστικῆς Μουσικῆς* (Constantinople, 1888). "§" always means a paragraph of that book. Using it as the reference is a proposal, not yet a decision by the project owner.
+
+**How it was checked.** The numbers were read from a machine transcription and then compared with the [scan](https://drive.google.com/file/d/1JGgUnkhfjxcepJFYHyOdgu430wjjnQx1/view) for every scale, the neume table, the rhythm signs, the accidentals and the έλξεις. Two items were read only in the transcription and are marked † below.
+
+**Units.** The book divides the octave into 36 τμήματα. The engine uses the usual 72 μόρια, so its numbers are twice the printed ones. This page gives **μόρια** throughout.
+
+## Scales
+
+| Scale | From | Intervals in μόρια | Source |
+|---|---|---|---|
+| Diatonic | Νη | 12 10 8 12 12 10 8 | §7, §55 |
+| Soft chromatic (Β΄) | Νη | 8 14 8 12 8 14 8 | §65 |
+| Hard chromatic (πλ. Β΄) | Πα | 6 20 4 12 6 20 4 | §96 |
+| Hard chromatic below, diatonic above | Πα | 6 20 4 12 10 8 12 | §96 note 1 |
+| Enharmonic (Γ΄, Βαρύς) | Γα | 12 12 6 12 12 12 6 | §73, §104 |
+| Diatonic below, enharmonic above (πλ. Α΄) | Πα | 10 8 12 12 6 12 12 | §88 |
+
+χρόες (§122, diagrams on p. 63), measured downwards from Δι for the first two:
+
+- **Ζυγός** on Δι: Νη 18 Πα 4 Βου 16 Γα 4 Δι
+- **Κλιτόν** on Δι: Νη 12 Πα 14 Βου 12 Γα 4 Δι
+- **Σπάθη**: both neighbours of its note come to 4 μόρια from it
+
+**Pitch.** The engine puts Δι at 196 Hz (Νη about 131 Hz), a common choice for male voices and the default of the Neanes editor. It is one setting. The book's own figures for Νη (256 and 512 παλμοί in different places) do not say plainly which octave or which way of counting vibrations is meant.
+
+## Neumes
+
+Each value is relative to the note before (§14-19, table on p. 37).
+
+| Sign | Steps |
+|---|---|
+| ἴσον | 0 |
+| ὀλίγον, πεταστή, κεντήματα | +1 |
+| κέντημα beside or below the ὀλίγον | +2 |
+| κέντημα above | +3 |
+| ὑψηλή above the end | +4 |
+| ὑψηλή above the beginning or middle | +5 |
+| κέντημα and ὑψηλή | +6 |
+| ὑψηλή over κέντημα | +7 |
+| ἀπόστροφος | −1 |
+| ὑπορροή | −1, −1 (two notes) |
+| ἐλαφρόν | −2 |
+| ἐλαφρόν with ἀπόστροφος | −3 |
+| χαμηλή | −4 |
+| χαμηλή with ἀπόστροφος / ἐλαφρόν / both | −5 / −6 / −7 |
+
+Κεντήματα above a sign sound after it; below an ὀλίγον they sound before it, as the book's own analysis of the ἀργόν shows (§25).
+
+## Rhythm
+
+Every sign lasts one beat (§20).
+
+| Sign | Effect | Source |
+|---|---|---|
+| ἁπλῆ, διπλῆ, τριπλῆ | +1, +2, +3 beats; under ὑπορροή they lengthen its second note | §21 |
+| κλάσμα | +1 beat | §21 |
+| γοργόν | the previous note and this one share a beat, ½ + ½ | §22 |
+| γοργόν, dot before / after | ¾ + ¼ / ¼ + ¾ | §22 |
+| δίγοργον | ⅓ ⅓ ⅓ | §23 |
+| δίγοργον, dot before / after / above | ½ ¼ ¼ / ¼ ¼ ½ / ¼ ½ ¼ | §23 |
+| τρίγοργον | ¼ ¼ ¼ ¼ | §24 |
+| ἀργόν, δίαργον, τρίαργον | γοργόν on the κεντήματα, and the ὀλίγον gains 1, 2, 3 beats | §25 |
+| βαρεῖα with dots | silence of one beat per dot | §26 |
+| σταυρός | half a beat of silence, taken from the note before | §27 |
+
+From Melling rather than the Committee: a γοργόν on ὑπορροή belongs to its first note, the συνεχὲς ἐλαφρόν carries an unwritten γοργόν on its first note, and a γοργόν at the very start shortens only its own note.
+
+Tempo in beats per minute † (§10): βραδεῖα 56-80, μέση 80-100, μετρία 100-168, ταχεῖα 168-208.
+
+## The eight ἦχοι and their ἕλξεις
+
+An ἕλξις is an automatic shift that depends on where the melody goes. Plus is sharper.
+
+| Ἦχος | Base | Ἕλξεις applied | Source |
+|---|---|---|---|
+| Α΄ στιχ., παπ. | Πα | Δι −4 when the melody dwells on Γα and does not pass Δι | §60 |
+| Α΄ εἱρμ. | Πα | Βου +2 and Γα +8 rising; Ζω −6 as the peak, and falling from above | §59 |
+| Β΄ στιχ., παπ. | Δι | Γα +4 rising | §68 |
+| Γ΄ | Γα | Βου +2 rising | §76 |
+| Γ΄ παπ. | Γα as Νη | as πλ. Δ΄ | p. 53 note 1 |
+| Δ΄ στιχ. | Πα | Γα +2 rising † | §83 |
+| Δ΄ εἱρμ. (λέγετος) | Βου | Πα +6 rising *(mostly)*; Ζω −2 when touched before turning down | §83 |
+| Δ΄ παπ. (ἅγια) | Δι | Κε +2 *(mostly)*, +4 when the melody dwells on Ζω; Γα +8 rising | §83 |
+| πλ. Α΄ στιχ., παπ. | Πα | Ζω −6 falling, if the melody does not pass it | §91 |
+| πλ. Α΄ εἱρμ. | Κε as Πα | none automatic | §91 |
+| πλ. Β΄ στιχ., παπ. | Πα | Γα +2 when the melody dwells on Δι, except falling | §99 |
+| Βαρύς στιχ., εἱρμ. | Γα | Κε +2 and Πα +2 rising *(mostly)*; Βου +2 rising | §107 |
+| Βαρύς παπ. | low Ζω, diatonic | Γα +6 rising; Κε +6 next to Ζω | §107 |
+| πλ. Δ΄ | Νη | Πα +2 *(mostly)*, +4 rising; Βου +2, Γα +4, Ζω +4 rising | §114 |
+
+The εἱρμολογικόν of Β΄ uses the scale of πλ. Β΄ and the reverse (p. 52 note 1).
+
+### Choices the engine makes where the book speaks to a singer
+
+- **"Rising"** means the next different note is higher; **"falling"**, that it is lower.
+- **A phrase** ends at each μαρτυρία. "Does not pass" looks at the highest note of the phrase.
+- **"Dwells on"** a note means the phrase spends more time on it than on any other.
+- Rules the book calls *mostly* are applied. Rules it calls *sometimes* are not: Γα −2 toward Βου in the λέγετος (§83) and Βου −4 toward Πα in Βαρύς παπαδικός (§107). A score can write them as accidentals.
+- A written δίεσις or ὕφεσις replaces the automatic ἕλξις on its note.
+- While a φθορά or χρόα is in force no automatic ἕλξις is applied, because the book gives them per ἦχος only.
+
+## Φθορές and accidentals
+
+- A φθορά keeps the pitch of its note, gives it a new name, and changes the intervals around it until it is released (§120).
+- The Committee's accidentals move one note by 2, 4, 6, 8 or 10 μόρια (§37).
+- The γενικὴ ὕφεσις and γενικὴ δίεσις (second §37) are **not implemented**: the book names the notes they act on but not by how much.
+
+## Ἰσοκράτημα
+
+The Committee's book does not cover it. The engine holds the base of the ἦχος, which Skoulios describes as the basic practice, and moves only where the score says so. Skoulios and Melling also describe moving the ἴσον when the melody settles on another tetrachord or drops below the base.
+
+## Where the sources disagree
+
+| Subject | Committee (used here) | Others |
+|---|---|---|
+| Diatonic tones | 12 10 8 in 72 | Chrysanthos 12 9 7 in 68; Karas uses fractional values (Skoulios) |
+| Soft chromatic | octave of two like tetrachords | built on repeating pentachords (Skoulios) |
+| Enharmonic from Γα | 12 12 6 12 12 12 6 | 12 12 6 12 12 6 12 (scale sheet of the Greek Orthodox Archdiocese of America) |
+| Λέγετος | diatonic | in practice often sung to a clearly non-diatonic tuning (Melling) |
+| Ἕλξεις | fixed steps | continuous, with the scale as resting positions (Skoulios) |
+| Tempo names | ranges above | Melling gives different ranges |
+
+## Questions for an experienced ψάλτης
+
+1. Is the 1881-83 Committee the right reference, or do you follow Karas or another school?
+2. Α΄ εἱρμολογικός: Γα +8 rising leaves only 4 μόρια to Δι. Is that right at every speed, or too strong in slow melodies?
+3. Α΄ στιχηραρικός: the book gives no lowered Ζω. Should Ζω fall there as in the εἱρμολογικός?
+4. Δ΄ ἅγια: when the melody stays on Ζω, is Κε raised by 4 in total, or by 4 on top of the usual 2? The wording allows both.
+5. Δ΄ λέγετος: do you want the diatonic tuning, or the one heard in most churches today?
+6. Which of the *mostly* and *sometimes* rules should always apply?
+7. Under a φθορά, should the ἕλξεις of the φθορά's own ἦχος apply?
+8. When should the ἴσον leave the base in each ἦχος?
+9. How much do the γενικὴ ὕφεσις and γενικὴ δίεσις move their notes?
+
+## Not covered yet
+
+Signs of quality (βαρεῖα, ψηφιστόν, ἀντικένωμα and the rest, §28-34) are read and kept but not heard. The flutter of the πεταστή, analyses of slow θέσεις, metre and accent, and sung words are also missing.
+
+## Sources
+
+- Committee: [description](https://athosmusiclibrary-studies.blogspot.com/2026/05/1883.html), [scan](https://drive.google.com/file/d/1JGgUnkhfjxcepJFYHyOdgu430wjjnQx1/view)
+- M. Skoulios, [Modern Theory and Notation of Byzantine Chanting Tradition](https://ia601809.us.archive.org/18/items/2011_20200816/SKOULIOS-MODERN%20THEORY%20AND%20NOTATION%20OF%20BYZANTINE%20CHANTING%20TRADITION.pdf)
+- D. Melling, [Reading Psalmodia](http://www.byzantinechant.org/Resources/ReadingPsalmodia.pdf)
+- Neanes, [playback guide](https://neanes.github.io/neanes/guide/playback.html), read for its defaults only. Neanes is GPLv3; none of its code is used here.
