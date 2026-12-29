@@ -83,7 +83,7 @@ test('αργόν equals its printed analysis: γοργόν on the κεντήμα
 test('bad scores are refused, not guessed', () => {
   for (const bad of ['foo', 'oligon+foo', 'kentimata+klasma', 'yporroi-kentimata+gorgon', 'oligon+argon',
     'ison oligon+digorgon', 'ison oligon+gorgon oligon+gorgon', 'stavros', 'constructor', 'ison+@soft:do', 'rest1+vareia']) {
-    assert.throws(() => parseNeumes(bad), undefined, bad);
+    assert.throws(() => parseNeumes(bad), Error, bad);
   }
   assert.throws(() => run(1, 'sticheraric', 'ison oligon [ga]'), /lead to vou/);
   for (const unknown of ['soft', 'constructor', 'major:pa']) {

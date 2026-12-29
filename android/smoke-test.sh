@@ -4,13 +4,14 @@ set -euo pipefail
 image='system-images;android-36;google_apis;x86_64'
 app=io.github.georgehadji.byzantine
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-mkdir -p emulator
+export ANDROID_AVD_HOME="$HOME/.android/avd" # avdmanager and the emulator otherwise look in different places
+mkdir -p emulator "$ANDROID_AVD_HOME"
 set +o pipefail # "yes" always ends with a broken pipe
 yes | sdkmanager --install emulator "$image" > /dev/null
 set -o pipefail
 avdmanager create avd --force --name smoke --package "$image" --device pixel_6 < /dev/null
 emulator -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator/emulator.log 2>&1 &
-trap 'adb logcat -d > emulator/logcat.txt; adb emu kill' EXIT
+trap 'timeout 20 adb logcat -d > emulator/logcat.txt; timeout 20 adb emu kill' EXIT
 timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 
 screen() { adb exec-out uiautomator dump /dev/tty 2>/dev/null || true; }
