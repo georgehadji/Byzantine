@@ -1,0 +1,28 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 277. Out of copyright; see docs/hymns.md.
+# The heading gives Βου as the base and the soft chromatic φθορά. The Δι printed at the end belongs to
+# the start of the next hymn; the neumes lead to Βου, as in Θεὸς Κύριος on the same page.
+title: Ἀγγελικαὶ δυνάμεις
+mode: 6
+style: heirmologic
+tempo: 168
+---
+[ison:vou]
+apostrophos oligon oligon oligon+psifiston                                       # Ἀγγελικαί
+apostrophos apostrophos+vareia apostrophos+gorgon oligon ison                    # Δυνάμεις
+ison apostrophos kentimata+gorgon oligon+psifiston apostrophos apostrophos apostrophos+klasma  # ἐπὶ τὸ μνῆμά σου
+oligon-kentima-above ison apostrophos oligon+psifiston apostrophos apostrophos   # καὶ οἱ φυλάσσοντες
+ison apostrophos apostrophos oligon+psifiston apostrophos apostrophos+klasma [ni]  # ἀπενεκρώθησαν
+ison oligon-ypsili-left ison ison apostrophos oligon oligon ison apostrophos     # καὶ ἵστατο Μαρία ἐν τῷ
+petasti-ison apostrophos oligon oligon+psifiston apostrophos                     # τάφῳ ζητοῦσα
+apostrophos petasti apostrophos petasti-ison+klasma                              # τὸ ἄχραντον
+synecheia-elafron petasti apostrophos+klasma [vou]                               # σου Σῶμα
+ison oligon-kentima-above ison ison apostrophos oligon elafron                   # ἐσκύλευσας τὸν ᾅδην
+oligon-kentima+psifiston apostrophos apostrophos petasti-oligon+klasma           # μὴ πειρασθείς
+apostrophos apostrophos apostrophos+klasma                                       # ὑπ᾿ αὐτοῦ
+ison oligon-ypsili-right ison apostrophos ison apostrophos petasti apostrophos   # ὑπήντησας τῇ Παρθένῳ
+oligon oligon-kentimata+psifiston apostrophos apostrophos                        # δωρούμενος
+apostrophos apostrophos oligon+klasma [di]                                       # τὴν ζωήν
+apostrophos oligon oligon oligon+psifiston apostrophos                           # ὁ ἀναστὰς ἐκ
+apostrophos ison petasti-ison synecheia-elafron oligon oligon                    # τῶν νεκρῶν Κύριε
+petasti+klasma apostrophos-syndesmos+vareia ison+vareia apostrophos+dipli [vou]  # δόξα σοι

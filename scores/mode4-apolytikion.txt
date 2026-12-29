@@ -1,0 +1,25 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 172. Out of copyright; see docs/hymns.md.
+# The book sets this one in the soft chromatic scale, with a φθορά on Δι over the heading. The melody
+# starts from that Δι and falls to Νη at once, so the φθορά stands here on Νη; the pitches are the same.
+title: Τὸ φαιδρὸν τῆς Ἀναστάσεως κήρυγμα
+mode: 4
+style: heirmologic
+tempo: 168
+start: di
+---
+chamili+@soft:ni ison oligon-ypsili-right ison apostrophos oligon                # Τὸ φαιδρὸν τῆς Ἀνα-
+oligon+psifiston apostrophos apostrophos petasti-ison apostrophos ison           # -στάσεως κήρυγμα
+apostrophos oligon oligon petasti apostrophos                                    # ἐκ τοῦ Ἀγγέλου
+oligon petasti apostrophos synecheia-elafron oligon oligon oligon+psifiston apostrophos  # μαθοῦσαι αἱ τοῦ Κυρίου
+apostrophos petasti-ison apostrophos ison+klasma [vou]                           # Μαθήτριαι
+apostrophos ison ison oligon oligon oligon ison oligon ison ison                 # καὶ τὴν προγονικὴν ἀπόφασιν
+ison apostrophos oligon-kentima+psifiston apostrophos apostrophos ison+klasma    # ἀπορρίψασαι
+elafron oligon oligon oligon+psifiston apostrophos                               # τοῖς Ἀποστόλοις
+apostrophos oligon-kentima+psifiston apostrophos apostrophos petasti-ison apostrophos ison+klasma [vou]  # καυχώμεναι ἔλεγον
+ison oligon-ypsili-right ison apostrophos oligon petasti apostrophos ison        # ἐσκύλευται ὁ θάνατος
+apostrophos oligon+psifiston apostrophos apostrophos oligon                      # ἠγέρθη Χριστός
+ison synecheia-elafron oligon+klasma                                             # ὁ Θεός
+ison ison synecheia-elafron oligon                                               # δωρούμενος
+oligon oligon+psifiston apostrophos                                              # τῷ κόσμῳ
+apostrophos oligon-kentima+psifiston apostrophos apostrophos apostrophos ison+dipli [vou]  # τὸ μέγα ἔλεος

@@ -1,0 +1,22 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 395. Out of copyright; see docs/hymns.md.
+# The heading moves the ἦχος up to Γα, and the φθορά of Νη on the first note names it Νη.
+title: Ἐξ ὕψους κατῆλθες ὁ εὔσπλαγχνος
+mode: 8
+style: heirmologic
+tempo: 168
+start: ga
+---
+[ison:ga]
+ison+@diatonic:ni petasti apostrophos ison oligon+psifiston petasti-apostrophos+klasma  # Ἐξ ὕψους κατῆλθες
+synecheia-elafron kentimata oligon-kentimata apostrophos+vareia apostrophos+diesis2 oligon+klasma  # ὁ εὔσπλαγχνος
+oligon petasti apostrophos ison petasti apostrophos+klasma                       # ταφὴν κατεδέξω
+elafron-apostrophos kentimata oligon-kentimata apostrophos+vareia apostrophos+diesis2 oligon+klasma  # τριήμερον
+oligon-kentima-above+psifiston+yfesi2 apostrophos apostrophos petasti            # ἵνα ἡμᾶς
+apostrophos ison ison apostrophos synecheia-elafron                              # ἐλευθερώσῃς
+oligon oligon oligon+klasma                                                      # τῶν παθῶν
+apostrophos ison oligon-kentima-above ison                                       # ἡ ζωὴ καὶ
+apostrophos apostrophos oligon-kentima+psifiston apostrophos apostrophos         # ἡ ἀνάστασις
+# ? The δίεσις under ἡ- stands on the base itself; elsewhere in the hymn it stands on the note below.
+apostrophos+diesis2 oligon petasti apostrophos+klasma                            # ἡμῶν, Κύριε
+elafron-apostrophos kentimata oligon-kentimata apostrophos+vareia apostrophos+diesis2 oligon+dipli [ni]  # δόξα σοι

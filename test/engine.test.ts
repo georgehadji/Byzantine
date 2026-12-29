@@ -50,7 +50,8 @@ test('compound neumes have the values of the table on p. 37', () => {
     'oligon-kentima-kentimata': [2, 1], 'oligon-ypsili-right-kentimata': [4, 1], 'ison-kentimata': [0, 1],
     apostrophos: [-1], elafron: [-2], yporroi: [-1, -1], 'synecheia-elafron': [-1, -1], chamili: [-4],
     'elafron-apostrophos': [-3], 'chamili-apostrophos': [-5], 'chamili-elafron': [-6],
-    'chamili-elafron-apostrophos': [-7], 'elafron-kentimata': [-2, 1], 'yporroi-kentimata': [-1, -1, 1],
+    'petasti-ison': [0], 'petasti-oligon': [2], 'petasti-kentima-above': [3], 'petasti-apostrophos': [-1],
+    'apostrophos-syndesmos': [-1, -1], 'chamili-elafron-apostrophos': [-7], 'elafron-kentimata': [-2, 1], 'yporroi-kentimata': [-1, -1, 1],
   };
   for (const [name, moves] of Object.entries(table)) assert.deepEqual(GROUPS[name].moves, moves, name);
 });

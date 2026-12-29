@@ -1,0 +1,24 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 13. Out of copyright; see docs/hymns.md.
+title: Τοῦ λίθου σφραγισθέντος
+mode: 1
+style: heirmologic
+tempo: 168
+---
+ison oligon-kentima-above ison apostrophos oligon petasti apostrophos            # Τοῦ λίθου σφραγισθέντος
+ison petasti-ison apostrophos ison apostrophos oligon-kentimata ison+klasma      # ὑπὸ τῶν Ἰουδαίων
+apostrophos apostrophos oligon oligon oligon ison apostrophos petasti+klasma apostrophos  # καὶ στρατιωτῶν φυλασσόντων
+apostrophos oligon+psifiston apostrophos apostrophos oligon ison kentimata ison+klasma [di]  # τὸ ἄχραντόν σου Σῶμα
+ison oligon-kentima-above+psifiston apostrophos apostrophos apostrophos ison+psifiston apostrophos apostrophos  # ἀνέστης τριήμερος
+oligon oligon+klasma ison oligon ison apostrophos                                # Σωτήρ, δωρούμενος
+synecheia-elafron oligon-kentima ison apostrophos apostrophos apostrophos+klasma # τῷ κόσμῳ τὴν ζωήν
+oligon-kentima oligon petasti apostrophos ison ison oligon                       # διὰ τοῦτο αἱ Δυνά-
+kentimata-oligon+gorgon+psifiston apostrophos apostrophos apostrophos apostrophos oligon+klasma  # -μεις τῶν Οὐρανῶν
+chamili oligon-ypsili-right ison ison                                            # ἐβόων σοι
+ison apostrophos ison+psifiston apostrophos apostrophos+klasma [pa]              # Ζωοδότα
+oligon-ypsili-right+vareia+antikenoma ison apostrophos ison ison apostrophos     # Δόξα τῇ Ἀνα-
+oligon+psifiston apostrophos apostrophos oligon oligon+klasma                    # -στάσει σου Χριστέ
+ison kentimata ison apostrophos oligon ison oligon+psifiston apostrophos apostrophos+klasma  # δόξα τῇ βασιλείᾳ σου
+petasti apostrophos ison apostrophos oligon oligon oligon+psifiston apostrophos apostrophos  # δόξα τῇ οἰκονομίᾳ σου
+ison+psifiston apostrophos apostrophos oligon-kentima+psifiston apostrophos      # μόνε φιλάν-
+apostrophos+vareia apostrophos ison+dipli [pa]                                   # -θρωπε

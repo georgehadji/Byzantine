@@ -21,6 +21,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/theories/index.ts': ['src/theory.ts', 'src/theories/'],
   'src/theories/': ['src/theory.ts', 'src/notes.ts'],
   'src/engine.ts': ['src/notes.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
+  'src/exercises.ts': ['src/neumes.ts', 'src/notes.ts', 'src/theories/index.ts'],
   'src/synth.ts': ['src/engine.ts'],
 };
 

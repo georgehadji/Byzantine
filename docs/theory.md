@@ -48,6 +48,8 @@ Each value is relative to the note before (§14-19, table on p. 37).
 | χαμηλή | −4 |
 | χαμηλή with ἀπόστροφος / ἐλαφρόν / both | −5 / −6 / −7 |
 
+On a πεταστή an ὀλίγον adds its step (+2 together), a κέντημα above gives +3, and an ἴσον or ἀπόστροφος keeps its own value. These and the joined ἀπόστροφοι (−1, −1) were read from the 1905 Αναστασιματάριον, where the μαρτυρίες confirm them ([hymns.md](hymns.md)), not from the Committee's table.
+
 Κεντήματα above a sign sound after it; below an ὀλίγον they sound before it, as the book's own analysis of the ἀργόν shows (§25).
 
 ## Rhythm

@@ -45,7 +45,12 @@ adb exec-out screencap -p > emulator/playing.png
 
 # Leaving the app stops the sound.
 adb shell input keyevent HOME
-sleep 1
+left=
+for _ in $(seq 20); do # a slow emulator needs time; returning before Android has hidden the app proves nothing
+  if adb shell dumpsys activity "$app/.MainActivity" | grep -q 'mStopped=true'; then left=1; break; fi
+  sleep 1
+done
+[ "$left" ] || { echo 'Android never hid the app' >&2; exit 1; }
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Αναπαραγωγή' 3
 
@@ -55,3 +60,7 @@ wait_for 'Ήχος Βαρύς'
 adb shell am force-stop "$app"
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Ήχος Βαρύς'
+
+# The scales are there to practise, with their intervals.
+tap 'Κλίμακες και χρόες'
+wait_for 'Νη 12 Πα 10 Βου 8'

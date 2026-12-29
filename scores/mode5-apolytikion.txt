@@ -1,0 +1,22 @@
+# From Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πέτρου Λαμπαδαρίου and Ἰωάννου Πρωτοψάλτου,
+# Patriarchal Press, Constantinople 1905, p. 224. Out of copyright; see docs/hymns.md.
+# After the φθορά of Γα on the upper Νη the engine names the notes by it, so [pa'] is the printed Κε.
+title: Τὸν συνάναρχον Λόγον
+mode: 5
+style: heirmologic
+tempo: 168
+---
+ison oligon oligon ison apostrophos petasti+klasma apostrophos                   # Τὸν συνάναρχον Λόγον
+apostrophos oligon ison oligon+psifiston apostrophos apostrophos+klasma [ke]     # Πατρὶ καὶ Πνεύματι
+apostrophos oligon oligon petasti elafron oligon oligon-kentimata apostrophos    # τὸν ἐκ Παρθένου τεχθέντα
+ison ison apostrophos petasti+klasma synecheia-elafron oligon oligon+klasma+@diatonic:ga  # εἰς σωτηρίαν ἡμῶν
+ison oligon oligon+psifiston apostrophos apostrophos apostrophos petasti         # ἀνυμνήσωμεν πιστοί
+synecheia-elafron oligon ison oligon+psifiston apostrophos apostrophos+klasma [pa']  # καὶ προσκυνήσωμεν
+petasti-kentima-above+klasma apostrophos ison ison+psifiston apostrophos apostrophos oligon oligon+klasma  # ὅτι ηὐδόκησε σαρκί
+ison oligon oligon+psifiston apostrophos apostrophos apostrophos petasti         # ἀνελθεῖν ἐν τῷ σταυρῷ
+apostrophos oligon+klasma elafron-apostrophos oligon                             # καὶ θάνατον
+oligon petasti apostrophos+klasma apostrophos+klasma+@diatonic:ke [ke]           # ὑπομεῖναι
+apostrophos ison oligon-kentima-above ison                                       # καὶ ἐγεῖραι
+ison ison apostrophos ison kentimata-oligon+gorgon elafron-apostrophos           # τοὺς τεθνεῶτας
+ison ison ison ison+psifiston apostrophos                                        # ἐν τῇ ἐνδόξῳ
+apostrophos oligon oligon-kentimata ison apostrophos ison+dipli [ke]             # Ἀναστάσει αὐτοῦ
