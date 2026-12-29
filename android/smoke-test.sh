@@ -65,3 +65,15 @@ wait_for 'Ήχος Βαρύς'
 # The scales are there to practise, with their intervals.
 tap 'Κλίμακες και χρόες'
 wait_for 'Νη 12 Πα 10 Βου 8'
+
+# Pictures to look at: the page with large system text, and the icon as Android draws it.
+adb shell settings put system font_scale 1.5
+adb shell am force-stop "$app"
+adb shell am start -W -n "$app/.MainActivity"
+tap 'Β΄'
+wait_for 'Ήχος Β΄'
+adb exec-out screencap -p > emulator/large-text.png
+adb shell settings put system font_scale 1.0
+adb shell am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
+wait_for 'Βυζαντινή Μουσική'
+adb exec-out screencap -p > emulator/icon.png
