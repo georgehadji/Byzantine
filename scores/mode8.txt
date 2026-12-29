@@ -1,0 +1,11 @@
+# A practice phrase written for this project, not a traditional melody.
+title: Plagal of the fourth, sticheraric
+mode: 8
+style: sticheraric
+tempo: 112
+---
+ison+klasma  oligon oligon+klasma [vou]
+oligon oligon+klasma [di]
+oligon oligon+gorgon oligon+klasma [ni']
+apostrophos apostrophos+gorgon apostrophos  apostrophos apostrophos+klasma [vou]
+apostrophos oligon  apostrophos apostrophos+dipli [ni]

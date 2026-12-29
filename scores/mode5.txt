@@ -1,0 +1,9 @@
+# A practice phrase written for this project, not a traditional melody.
+title: Plagal of the first, sticheraric
+mode: 5
+style: sticheraric
+tempo: 108
+---
+ison+klasma  oligon-ypsili-right+klasma [ke]
+oligon apostrophos+gorgon apostrophos+klasma [di]
+apostrophos oligon oligon  yporroi+gorgon apostrophos apostrophos+dipli [pa]

@@ -1,0 +1,10 @@
+# A practice phrase written for this project, not a traditional melody.
+title: Grave mode, papadic, from the diatonic Zo
+mode: 7
+style: papadic
+tempo: 92
+---
+ison+klasma  oligon oligon+klasma [pa]
+oligon oligon oligon apostrophos+klasma [ga]
+oligon oligon oligon  apostrophos apostrophos+gorgon apostrophos+klasma [ga]
+apostrophos apostrophos  apostrophos apostrophos+dipli [zo,]

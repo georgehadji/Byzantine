@@ -1,0 +1,10 @@
+# A practice phrase written for this project, not a traditional melody.
+title: Third mode, sticheraric
+mode: 3
+style: sticheraric
+tempo: 116
+---
+ison+klasma  apostrophos oligon  oligon oligon+klasma [ke]
+oligon oligon+gorgon apostrophos apostrophos+klasma [ke]
+yporroi+gorgon apostrophos apostrophos+klasma [pa]
+oligon oligon+dipli [ga]

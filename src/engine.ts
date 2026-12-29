@@ -1,0 +1,161 @@
+// Turns a parsed score into notes with exact pitch and time.
+import { CHROAI, MODES, OCTAVE, interval, noteName, parseNote } from './theory.ts';
+import type { MelodicContext, ScaleName } from './theory.ts';
+import { BEAT } from './neumes.ts';
+import type { Phthora, Score, WrittenNote } from './neumes.ts';
+
+export interface PlayedNote {
+  /** The note's name; under a φθορά, the name the φθορά gives it. */
+  name: string;
+  /** Final pitch in μόρια above the middle Νη. */
+  moria: number;
+  /** How much of that is an automatic έλξη, and the paragraph it comes from. */
+  attraction: number;
+  attractionSource?: string;
+  accidental: number;
+  startBeat: number;
+  beats: number;
+  expression: string[];
+}
+export interface HeldNote { name: string; moria: number; startBeat: number; beats: number }
+export interface Performance {
+  title: string;
+  tempo: number;
+  beats: number;
+  melody: PlayedNote[];
+  ison: HeldNote[];
+}
+export interface Options {
+  /** Apply the mode's έλξεις. On by default; signs written in the score always apply. */
+  attractions?: boolean;
+}
+
+/** A scale laid over the melody: written step + shift = the name the note now has. */
+interface Tuning {
+  scale: ScaleName;
+  shift: number;
+  anchorStep: number;
+  anchorMoria: number;
+  /** Notes moved by a χρόα, by written step. */
+  moved: Map<number, number>;
+}
+
+const pitchIn = (t: Tuning, step: number) =>
+  t.moved.get(step) ?? t.anchorMoria + interval(t.scale, t.anchorStep + t.shift, step + t.shift);
+
+/** The named step nearest to `step` that carries the φθορά's note name. */
+function nearestNamed(step: number, note: string): number {
+  const named = parseNote(note);
+  return named + 7 * Math.round((step - named) / 7);
+}
+
+function retune(current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
+  if (phthora.kind === 'home') return home;
+  const anchorMoria = pitchIn(current, step);
+  if (phthora.kind === 'chroa') {
+    const moved = new Map<number, number>();
+    for (const [offset, moria] of Object.entries(CHROAI[phthora.chroa])) {
+      moved.set(step + Number(offset), anchorMoria + moria);
+    }
+    return { ...current, moved };
+  }
+  // §120: the note keeps its pitch, takes the φθορά's name, and the intervals around it change.
+  return {
+    scale: phthora.scale,
+    shift: nearestNamed(step, phthora.note) - step,
+    anchorStep: step,
+    anchorMoria,
+    moved: new Map(),
+  };
+}
+
+export const hertz = (moria: number, niHz: number) => niHz * 2 ** (moria / OCTAVE);
+
+export function perform(score: Score, { attractions = true }: Options = {}): Performance {
+  const mode = MODES[score.mode][score.style];
+  const base = parseNote(mode.base);
+  const baseNamed = mode.baseNamed ? parseNote(mode.baseNamed) : base;
+  const home: Tuning = {
+    scale: mode.scale,
+    shift: baseNamed - base,
+    anchorStep: base,
+    anchorMoria: interval('diatonic', 0, base),
+    moved: new Map(),
+  };
+
+  // First pass: steps, tunings and times.
+  let step = score.start ? parseNote(score.start) : base;
+  let tuning = home;
+  let ticks = 0;
+  const notes: { written: WrittenNote; step: number; tuning: Tuning; start: number }[] = [];
+  const isonChanges = [{ tick: 0, name: noteName(base), moria: pitchIn(home, base) }];
+  for (const item of score.items) {
+    if (item.kind === 'martyria') {
+      const here = tuning === home ? step : step + tuning.shift;
+      if (parseNote(item.note) !== here) {
+        throw new Error(`After note ${notes.length} the score says [${item.note}] but the neumes lead to ${noteName(here)}`);
+      }
+    } else if (item.kind === 'ison') {
+      const isonStep = parseNote(item.note) - (tuning === home ? 0 : tuning.shift);
+      const moria = pitchIn(tuning, isonStep);
+      const last = isonChanges.at(-1)!;
+      if (last.tick === ticks) isonChanges.pop();
+      isonChanges.push({ tick: ticks, name: item.note, moria });
+    } else {
+      if (item.kind === 'note') {
+        step += item.move;
+        if (item.phthora) tuning = retune(tuning, home, item.phthora, step);
+        notes.push({ written: item, step, tuning, start: ticks });
+      }
+      ticks += item.ticks;
+    }
+  }
+
+  // Second pass: attractions, which depend on where the melody goes next.
+  const phrases = new Map<number, { max: number; time: Map<number, number> }>();
+  for (const { written, step: s } of notes) {
+    const p = phrases.get(written.phrase) ?? { max: -Infinity, time: new Map() };
+    p.max = Math.max(p.max, s);
+    p.time.set(s, (p.time.get(s) ?? 0) + written.ticks);
+    phrases.set(written.phrase, p);
+  }
+  const melody = notes.map(({ written, step: s, tuning: t, start }, i): PlayedNote => {
+    let found;
+    // The book gives έλξεις per mode, so none are guessed while a φθορά or χρόα is in force.
+    if (attractions && t === home && written.accidental === undefined) {
+      const phrase = phrases.get(written.phrase)!;
+      const dwell = [...phrase.time].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+      const context: MelodicContext = {
+        step: s + t.shift,
+        previous: named(notes.slice(0, i).findLast((n) => n.step !== s)?.step, t),
+        next: named(notes.slice(i + 1).find((n) => n.step !== s)?.step, t),
+        phraseMax: phrase.max + t.shift,
+        phraseDwell: dwell + t.shift,
+      };
+      const own = noteName(context.step).replace(/[,']/g, '');
+      found = mode.attractions.find((r) => r.note === own && r.when(context));
+    }
+    const accidental = written.accidental ?? 0;
+    const attraction = found?.moria ?? 0;
+    return {
+      name: noteName(t === home ? s : s + t.shift),
+      moria: pitchIn(t, s) + attraction + accidental,
+      attraction,
+      attractionSource: found?.source,
+      accidental,
+      startBeat: start / BEAT,
+      beats: written.ticks / BEAT,
+      expression: written.expression,
+    };
+  });
+
+  const ison = isonChanges.map((c, i): HeldNote => ({
+    name: c.name,
+    moria: c.moria,
+    startBeat: c.tick / BEAT,
+    beats: ((isonChanges[i + 1]?.tick ?? ticks) - c.tick) / BEAT,
+  }));
+  return { title: score.title, tempo: score.tempo, beats: ticks / BEAT, melody, ison };
+}
+
+const named = (step: number | undefined, t: Tuning) => (step === undefined ? undefined : step + t.shift);

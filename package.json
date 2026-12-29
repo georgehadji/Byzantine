@@ -1,0 +1,12 @@
+{
+  "name": "byzantine-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns Byzantine neumes into exact pitch and rhythm in the eight modes",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test",
+    "samples": "node src/samples.ts"
+  }
+}

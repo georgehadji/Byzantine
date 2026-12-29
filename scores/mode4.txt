@@ -1,0 +1,10 @@
+# A practice phrase written for this project, not a traditional melody.
+title: Fourth mode, legetos
+mode: 4
+style: heirmologic
+tempo: 126
+---
+ison+klasma  oligon oligon+klasma [di]
+apostrophos apostrophos+gorgon apostrophos oligon+klasma [vou]
+oligon oligon oligon oligon  apostrophos apostrophos+klasma [di]
+apostrophos apostrophos+gorgon apostrophos oligon+dipli [vou]
