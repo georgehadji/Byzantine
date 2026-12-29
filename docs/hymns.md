@@ -30,6 +30,21 @@ The eight resurrectional ἀπολυτίκια, one for each ἦχος, in the s
 - **Ἴσον.** None is printed. It holds the note the hymn ends on.
 - **Ἕλξεις.** They follow the Committee, as in [theory.md](theory.md). Where the book prints a φθορά at the start (Δ΄, πλ. Δ΄), no automatic ἕλξις is applied.
 
+## Which leaps they use
+
+Moves from note to note in the eight hymns. The practice drills marked as common (`DRILLS` in `src/exercises.ts`) follow this count. It is a small sample, all of it ἀπολυτίκια.
+
+| Move | Up | Down |
+|---|---|---|
+| Step | 211 | 276 |
+| Third | 16 | 12 |
+| Fourth | 12 | 4 |
+| Fifth | 8 | 3 |
+| Sixth | 1 | 0 |
+| Seventh | 1 | 0 |
+
+After a leap up the melody next moves down by a step (19 of 38) or repeats the note (17). After a leap down it mostly moves up by a step (14 of 19). The drill «Πήδημα και επιστροφή» practises these turns.
+
 ## Where the screen differs from the print
 
 - The words have accents, breathings and hyphens. The print has none, and repeats the vowel where a syllable is held; the screen shows a line there.

@@ -22,7 +22,7 @@ src/neumes.ts    reads a score; knows nothing about intervals
 src/theory.ts    what a school of theory must provide
 src/theories/    one file per school, only data and rules
 src/engine.ts    score + school = exact pitch and time
-src/exercises.ts practice of every scale and χρόα, made from the school's data
+src/exercises.ts practice of every scale, by step and by leaps, and of every χρόα, made from the school's data
 src/page.ts      what stands on the page: neumes, words, μαρτυρίες; not how they look
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 web/             the player screen, for any phone
@@ -37,6 +37,7 @@ tools/           commands for the computer, such as the WAV samples
 |---|---|---|
 | A melody | Put a file in `scores/` | The app lists it under its ἦχος |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
+| A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
 | A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/player.ts` | |

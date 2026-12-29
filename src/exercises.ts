@@ -1,38 +1,102 @@
-// Exercises made from a school's own data: every scale up and down, and every χρόα around its note.
-// A school that adds a scale or a χρόα gets its exercise without any change here.
+// Exercises made from a school's own data: every scale by step and by leaps, and every χρόα around its note.
+// A school that adds a scale or a χρόα gets its exercises without any change here.
 import { parseScore } from './neumes.ts';
 import type { Score } from './neumes.ts';
 import { THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
 
-export interface Exercise { id: string; kind: 'scale' | 'chroa'; title: string; score: Score }
+export interface Exercise {
+  id: string;
+  kind: 'scale' | 'chroa';
+  /** The scale or χρόα it belongs to; the id of its plain exercise. */
+  of: string;
+  title: string;
+  /** How a scale is walked. A χρόα has only one way. */
+  drill?: Drill;
+  score: Score;
+}
+
+/** One way to walk an octave, for any scale. */
+export interface Drill {
+  label: string;
+  /** Its leaps are among those the hymns in scores/ use most; see docs/hymns.md. */
+  common: boolean;
+  /** Degrees above the base, 0 to 7, in stretches. Each stretch ends on a longer note. */
+  path: number[][];
+}
 
 const TEMPO = 72;
-const walk = (steps: number) => Array(Math.abs(steps)).fill(steps < 0 ? 'apostrophos' : 'oligon');
+const TOP = 7;
+const range = (from: number, to: number) =>
+  Array.from({ length: Math.abs(to - from) + 1 }, (_, i) => from + Math.sign(to - from) * i);
 
-/** From the note that carries the sign through each turning point; every stretch ends on a longer note. */
-function exercise(kind: Exercise['kind'], name: string, title: string, note: string, sign: string, turns: number[]): Exercise {
+/** The same leap from every degree: up 0 2, 1 3, 2 4 and so on, then down 7 5, 6 4, 5 3. */
+function leaps(size: number): number[][] {
+  const up = range(0, TOP - size).flatMap((low) => [low, low + size]);
+  return [up, up.toReversed().slice(1)]; // the top is held once
+}
+
+/** Each leap from the base, filled in by step on the way back; then the same from the top. */
+function andBack(sizes: number[]): number[][] {
+  const up = sizes.map((size) => range(size, 0));
+  const mirrored = up.map((stretch) => stretch.map((degree) => TOP - degree));
+  return [[0], ...up, range(1, TOP), ...mirrored, range(TOP - 1, 0)];
+}
+
+/** Ever wider leaps from the base, then from the top. */
+function fan(): number[][] {
+  const up = range(1, TOP).flatMap((degree) => [0, degree]);
+  return [up, up.map((degree) => TOP - degree).slice(1)];
+}
+
+/** The first one is the scale itself. */
+export const DRILLS: Record<string, Drill> = {
+  steps: { label: 'Με τη σειρά', common: true, path: [range(0, TOP), range(TOP - 1, 0)] },
+  thirds: { label: 'Τρίτες', common: true, path: leaps(2) },
+  fourths: { label: 'Τετάρτες', common: true, path: leaps(3) },
+  fifths: { label: 'Πέμπτες', common: true, path: leaps(4) },
+  back: { label: 'Πήδημα και επιστροφή', common: true, path: andBack([2, 3, 4]) },
+  sixths: { label: 'Έκτες', common: false, path: leaps(5) },
+  sevenths: { label: 'Έβδομες', common: false, path: leaps(6) },
+  fan: { label: 'Από δεύτερη ως οκτάβα', common: false, path: fan() },
+};
+
+/** The neume for a move of so many steps. */
+const UP = ['ison', 'oligon', 'oligon-kentima', 'oligon-kentima-above', 'oligon-ypsili-right', 'oligon-ypsili-left',
+  'oligon-kentima-ypsili-right', 'oligon-kentima-ypsili-above'];
+const DOWN = ['ison', 'apostrophos', 'elafron', 'elafron-apostrophos', 'chamili', 'chamili-apostrophos',
+  'chamili-elafron', 'chamili-elafron-apostrophos'];
+
+/** The path as a score. It starts and ends on the note that carries the sign. */
+function write(title: string, note: string, sign: string, path: number[][]): Score {
   let at = 0;
-  const stretches = turns.map((turn) => {
-    const steps = walk(turn - at);
-    at = turn;
-    return steps.join(' ');
-  });
-  const neumes = [`[ison:${note}] ison+${sign}`, ...stretches].join('+klasma\n') + `+dipli [${note}]`;
+  const stretches = path.map((stretch) => stretch.map((degree) => {
+    const move = degree - at;
+    at = degree;
+    return move < 0 ? DOWN[-move] : UP[move];
+  }).join(' '));
+  const neumes = `[ison:${note}] ${stretches.join('+klasma\n').replace('ison', `ison+${sign}`)}+dipli [${note}]`;
   // The mode only lends its pitch: no έλξη applies while the sign is in force.
-  const score = parseScore(`title: ${title}\nmode: 8\nstyle: papadic\ntempo: ${TEMPO}\nstart: ${note}\n---\n${neumes}`);
-  return { id: `${kind}:${name}`, kind, title, score };
+  return parseScore(`title: ${title}\nmode: 8\nstyle: papadic\ntempo: ${TEMPO}\nstart: ${note}\n---\n${neumes}`);
 }
 
 export function exercises(school: TheoryName = 'committee'): Exercise[] {
   const { scales, chroai } = THEORIES[school];
   return [
-    ...Object.entries(scales).map(([name, { label, from }]) =>
-      exercise('scale', name, label, from, `@${name}:${from}`, [7, 0])),
-    ...Object.entries(chroai).map(([name, { label, on, moved }]) => {
+    ...Object.entries(scales).flatMap(([name, { label, from }]) =>
+      Object.entries(DRILLS).map(([way, drill]): Exercise => {
+        const of = `scale:${name}`;
+        return {
+          id: way === 'steps' ? of : `${of}:${way}`, kind: 'scale', of, title: label, drill,
+          score: write(label, from, `@${name}:${from}`, drill.path),
+        };
+      })),
+    ...Object.entries(chroai).map(([name, { label, on, moved }]): Exercise => {
       const reach = Object.keys(moved).map(Number);
       const turns = [Math.min(...reach), Math.max(...reach), 0].filter((turn, i, all) => turn !== (all[i - 1] ?? 0));
-      return exercise('chroa', name, label, on, `@${name}`, turns);
+      const path = turns.map((turn, i) => range(turns[i - 1] ?? 0, turn).slice(i ? 1 : 0));
+      const id = `chroa:${name}`;
+      return { id, kind: 'chroa', of: id, title: label, score: write(label, on, `@${name}`, path) };
     }),
   ];
 }

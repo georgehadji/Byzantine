@@ -2,6 +2,7 @@
 import { perform } from '../src/engine.ts';
 import type { Performance } from '../src/engine.ts';
 import { exercises } from '../src/exercises.ts';
+import type { Drill } from '../src/exercises.ts';
 import { parseScore } from '../src/neumes.ts';
 import type { Score } from '../src/neumes.ts';
 import { page, words } from '../src/page.ts';
@@ -75,7 +76,8 @@ function drawPage() {
       if (!before) $('page').append(pair);
       continue;
     }
-    syllable.textContent = sign.syllable ?? '';
+    // Practice is παραλλαγή: the notes are sung by name.
+    syllable.textContent = sign.syllable ?? (chosen.mode === PRACTICE ? greek(played.melody[sign.first].name) : '');
     if (sign.syllable === '') syllable.classList.add('held');
     for (let i = 0; i < sign.count; i++) cells[sign.first + i] = cell;
     if (sign.count) cell.addEventListener('click', () => { if (!current) show(sign.first); });
@@ -131,8 +133,8 @@ function drawChart() {
 }
 
 /** The notes from low to high with the μόρια between them. */
-function intervals() {
-  const notes = [...new Map(played.melody.map((n) => [n.moria, n.name]))].sort(([a], [b]) => a - b);
+function intervals({ melody }: Performance) {
+  const notes = [...new Map(melody.map((n) => [n.moria, n.name]))].sort(([a], [b]) => a - b);
   return notes.map(([moria, name], i) => (i ? `${moria - notes[i - 1][0]} ` : '') + greek(name)).join(' ');
 }
 
@@ -261,11 +263,25 @@ const load = async (path: string) => {
   return answer;
 };
 /** Exercises come from the engine, melodies from files. */
-interface Entry extends ScoreEntry { score?: Score }
+interface Entry extends ScoreEntry { score?: Score; of?: string; drill?: Drill }
 const entries: Entry[] = [
   ...await (await load('index.json')).json() as ScoreEntry[],
-  ...exercises().map(({ id, title, score }) => ({ file: id, title, mode: PRACTICE, score })),
+  ...exercises().map(({ id, ...exercise }) => ({ ...exercise, file: id, mode: PRACTICE })),
 ];
+
+/** The ways to walk the opened scale, those the hymns need most first. */
+function listDrills(entry: Entry) {
+  const list = $<HTMLSelectElement>('drills');
+  const ways = entries.filter((other) => other.drill && other.of === entry.of);
+  list.replaceChildren(...[true, false].map((common) => {
+    const group = document.createElement('optgroup');
+    group.label = common ? 'Τα συχνότερα' : 'Σπανιότερα';
+    group.append(...ways.filter(({ drill }) => drill!.common === common)
+      .map(({ drill, file }) => new Option(drill!.label, file, false, file === entry.file)));
+    return group;
+  }));
+  list.hidden = !ways.length;
+}
 
 /** Opens a score and lists the others of its ήχος. */
 async function open(entry: Entry) {
@@ -281,12 +297,14 @@ async function open(entry: Entry) {
   $<HTMLInputElement>('attractions').disabled = practice; // a scale is heard as it is
   $('scroller').scrollLeft = 0;
   $('page').scrollTop = 0;
-  const siblings = entries.filter((other) => other.mode === entry.mode);
+  const siblings = entries.filter((other) => other.mode === entry.mode && (other.of ?? other.file) === other.file);
   const list = $<HTMLSelectElement>('scores');
-  list.replaceChildren(...siblings.map((other) => new Option(other.title, other.file, false, other === entry)));
+  list.replaceChildren(...siblings.map((other) => new Option(other.title, other.file, false, other.file === (entry.of ?? entry.file))));
   list.hidden = siblings.length < 2;
+  listDrills(entry);
   refresh();
-  $('style').textContent = practice ? intervals() : `${entry.title}, ${STYLE_NAMES[score.style]}`;
+  const plain = entries.find((other) => other.file === entry.of)?.score;
+  $('style').textContent = plain ? intervals(perform(plain)) : `${entry.title}, ${STYLE_NAMES[score.style]}`;
 }
 
 function radio(group: string, name: string, text: string, checked: boolean, choose: () => void) {
@@ -350,7 +368,14 @@ for (const name of ['ison', 'attractions'] as const) {
   input.disabled = !first;
 });
 $('scores').addEventListener('change', () => {
-  const entry = entries.find(({ file }) => file === $<HTMLSelectElement>('scores').value);
+  const plain = entries.find(({ file }) => file === $<HTMLSelectElement>('scores').value);
+  // Another scale is practised in the same way.
+  const drill = entries.find(({ file }) => file === chosen.file)?.drill;
+  const entry = entries.find((other) => plain?.of && other.of === plain.of && other.drill === drill) ?? plain;
+  if (entry) void open(entry);
+});
+$('drills').addEventListener('change', () => {
+  const entry = entries.find(({ file }) => file === $<HTMLSelectElement>('drills').value);
   if (entry) void open(entry);
 });
 await open(start);
