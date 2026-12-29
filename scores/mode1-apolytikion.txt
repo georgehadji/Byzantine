@@ -4,6 +4,7 @@ title: Τοῦ λίθου σφραγισθέντος
 mode: 1
 style: heirmologic
 tempo: 168
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 13
 ---
 ison oligon-kentima-above ison apostrophos oligon petasti apostrophos
 > Τοῦ λί- θου σφρα- γι- σθέν- τος

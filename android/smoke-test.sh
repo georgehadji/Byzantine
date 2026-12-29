@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the app in an emulator and checks playing, leaving and reopening it.
+# Installs the app in an emulator and checks playing, pausing, leaving and reopening it.
 set -euo pipefail
 image='system-images;android-36;google_apis;x86_64'
 app=io.github.georgehadji.byzantine
@@ -44,7 +44,18 @@ tap 'Αναπαραγωγή'
 wait_for "$note"
 adb exec-out screencap -p > emulator/playing.png
 
-# Leaving the app stops the sound.
+awake() { adb shell dumpsys window windows | grep -q 'KEEP_SCREEN_ON'; }
+awake || { echo 'The screen may switch off while a melody plays' >&2; exit 1; }
+
+# Pulling out the headphones pauses the melody at its place. Only the system may send this message, so root sends it.
+adb shell su 0 am broadcast -a android.media.AUDIO_BECOMING_NOISY
+wait_for 'Αναπαραγωγή' 5
+grep -q "$note" emulator/screen.xml || { echo 'The pause lost the place' >&2; exit 1; }
+if awake; then echo 'The screen stays on after a pause' >&2; exit 1; fi
+tap 'Αναπαραγωγή'
+wait_for 'Παύση'
+
+# Leaving the app pauses it too.
 adb shell input keyevent HOME
 left=
 for _ in $(seq 20); do # a slow emulator needs time; returning before Android has hidden the app proves nothing
@@ -54,19 +65,27 @@ done
 [ "$left" ] || { echo 'Android never hid the app' >&2; exit 1; }
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Αναπαραγωγή' 3
+wait_for "$note" 3
 
-# The chosen ήχος survives when Android closes the app.
+# The chosen hymn survives when Android closes the app.
+tap 'Ήχος Α΄[^"]*'
 tap 'Βαρύς'
+adb exec-out screencap -p > emulator/choose.png
+tap 'Κατέλυσας τῷ Σταυρῷ σου[^"]*'
 wait_for 'Ήχος Βαρύς'
 adb shell am force-stop "$app"
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Ήχος Βαρύς'
 
 # The scales are there to practise, with their intervals.
-tap 'Κλίμακες και χρόες'
-wait_for 'Νη 12 Πα 10 Βου 8'
+tap 'Ήχος Βαρύς[^"]*'
+tap 'Εξάσκηση: κλίμακες και χρόες'
+tap 'Διατονική[^"]*'
+wait_for 'Διατονική Νη 12 Πα 10 Βου 8'
 
 # Reading a printed page asks for a photo, and leaving that without one changes nothing.
+tap 'Διατονική[^"]*'
+tap 'Α΄' # a short list, so what stands under it is in sight
 tap 'Διάβασε παρτιτούρα από φωτογραφία'
 opened=
 for _ in $(seq 20); do
@@ -76,15 +95,26 @@ done
 adb exec-out screencap -p > emulator/choose-photo.png
 [ "$opened" ] || { echo 'Android never offered a photo' >&2; exit 1; }
 adb shell input keyevent BACK
-wait_for 'Κλίμακες και χρόες'
+wait_for 'Διάβασε παρτιτούρα από φωτογραφία'
+adb shell input keyevent BACK # closes the panel, not the app
+wait_for 'Αναπαραγωγή'
 
-# Pictures to look at: the page with large system text, and the icon as Android draws it.
+# Pictures to look at: sideways, with large system text, in the dark theme, and the icon as Android draws it.
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 5
+adb exec-out screencap -p > emulator/sideways.png
+adb shell settings put system user_rotation 0
 adb shell settings put system font_scale 1.5
-adb shell pm clear "$app" # back to the first hymn; with large text its buttons are below the screen
+adb shell pm clear "$app" # back to the first hymn
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Τοῦ λίθου σφραγισθέντος ὑπὸ τῶν Ἰουδαίων'
 adb exec-out screencap -p > emulator/large-text.png
 adb shell settings put system font_scale 1.0
+adb shell cmd uimode night yes
+sleep 5
+adb exec-out screencap -p > emulator/dark.png
+adb shell cmd uimode night no
 adb shell am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
 wait_for 'Βυζαντινή Μουσική'
 adb exec-out screencap -p > emulator/icon.png

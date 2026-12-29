@@ -6,6 +6,8 @@ mode: 8
 style: heirmologic
 tempo: 168
 start: ga
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 395
+doubt: «ἡμῶν, Κύριε»: η δίεση στέκει στην ίδια τη βάση, ενώ αλλού στον ύμνο στέκει στον φθόγγο από κάτω. Γράφτηκε όπως είναι τυπωμένη.
 ---
 [ison:ga]
 ison+@diatonic:ni petasti apostrophos ison oligon+psifiston petasti-apostrophos+klasma

@@ -3,6 +3,7 @@ title: Άσκηση
 mode: 2
 style: sticheraric
 tempo: 108
+practice: yes
 ---
 ison+klasma  apostrophos apostrophos+klasma [vou]
 oligon oligon  oligon apostrophos+klasma [di]

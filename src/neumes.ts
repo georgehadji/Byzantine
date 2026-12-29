@@ -130,6 +130,12 @@ export interface Score {
   style: Style;
   tempo: number;
   start?: string;
+  /** A phrase written for practice, not a traditional melody. */
+  practice?: true;
+  /** Where it was read, for the user. */
+  source?: string;
+  /** Readings that a ψάλτης should judge, for the user. */
+  doubts?: string[];
   items: ScoreItem[];
   written: Written[];
 }
@@ -261,11 +267,13 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
 export function parseScore(text: string): Score {
   const [head, body, ...extra] = text.split(/^---\s*$/m);
   if (body === undefined || extra.length) throw new Error('A score needs one "---" line between header and neumes');
-  const fields = new Map<string, string>();
+  const fields = new Map<string, string>(), doubts: string[] = [];
   for (const line of head.replace(/#.*$/gm, '').split('\n').filter((l) => l.trim())) {
     const at = line.indexOf(':');
     if (at < 0) throw new Error(`Bad header line "${line.trim()}"`);
-    fields.set(line.slice(0, at).trim(), line.slice(at + 1).trim());
+    const key = line.slice(0, at).trim(), value = line.slice(at + 1).trim();
+    if (key === 'doubt') doubts.push(value);
+    else fields.set(key, value);
   }
   const mode = Number(fields.get('mode'));
   const style = fields.get('style') as Style;
@@ -273,5 +281,8 @@ export function parseScore(text: string): Score {
   if (!(Number.isInteger(mode) && mode >= 1 && mode <= 8)) throw new Error('mode must be 1 to 8');
   if (!STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
   if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
-  return { title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), ...parseNeumes(body) };
+  return {
+    title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), source: fields.get('source'),
+    ...(fields.get('practice') === 'yes' ? { practice: true } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
+  };
 }

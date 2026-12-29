@@ -34,6 +34,15 @@ test('every hymn has words that begin with its title', () => {
   }
 });
 
+test('every hymn says where it comes from, and nothing else does', () => {
+  for (const file of files) {
+    const { source, practice, doubts = [] } = read(file);
+    assert.equal(!!source, !practice, file);
+    if (source) assert.match(source, /, σ\. \d+(-\d+)?$/, file);
+    assert.ok(doubts.every((doubt) => doubt.length > 20), file);
+  }
+});
+
 test('every neume, note and μαρτυρία of every score is on the page and can be drawn', () => {
   for (const score of [...files.map(read), ...exercises().map((e) => e.score)]) {
     const played = perform(score);

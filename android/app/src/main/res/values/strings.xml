@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Βυζαντινή Μουσική</string>
     <string name="choose_photo">Φωτογραφία της παρτιτούρας</string>
+    <color name="page">#F6F7F8</color>
     <color name="icon_background">#F4E8CF</color>
 </resources>

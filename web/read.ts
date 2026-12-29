@@ -9,10 +9,11 @@ import type { ReadLine } from '../src/reader/index.ts';
 import type { ReadItem } from '../src/reader/layout.ts';
 import { PHTHORA_SIGNS, PHTHORES } from '../src/reader/score.ts';
 import { THEORIES } from '../src/theories/index.ts';
-import { MODE_NAMES, STYLE_NAMES, drawingOf, greek, placeDrawing, svg } from './draw.ts';
+import { $, MODE_NAMES, STYLE_NAMES, drawingOf, greek, placeDrawing, svg } from './draw.ts';
 import type { Drawn } from './draw.ts';
 import { canDraw, drawNeume } from './ez.ts';
 import { nameOf } from './names.ts';
+import { giveWay } from './panel.ts';
 import type { PageReply } from './reader-worker.ts';
 import { dropSheet, keepSheet, readSheet } from './sheets.ts';
 import type { Sheet, SheetLine } from './sheets.ts';
@@ -35,8 +36,6 @@ const SIGNS = [
 ];
 /** Of these a neume can have only one. */
 const ONE_OF = [['klasma', 'apli', 'dipli', 'tripli'], SIGNS.filter((s) => /gorgon|argon/.test(s)), SIGNS.filter((s) => /^(diesis|yfesi)/.test(s)), PHTHORA_SIGNS];
-
-const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
 
 interface Host {
   /** Shows and plays a finished sheet. */
@@ -317,7 +316,9 @@ function show(opened: Sheet) {
   $('player').hidden = true;
   $('reading').hidden = false;
   scrollTo(0, 0);
-  if (history.state !== 'reading') history.pushState('reading', '');
+  giveWay();
+  if (String(history.state).startsWith('panel')) history.replaceState('reading', '');
+  else if (history.state !== 'reading') history.pushState('reading', '');
   sheet.lines.forEach(addLine);
   changed();
 }

@@ -5,6 +5,9 @@ mode: 3
 style: sticheraric
 tempo: 100
 start: pa
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 107
+doubt: Η ύφεση στέκει δύο φορές στον Γα, στο «Σταυρῷ» και στο «γένος».
+doubt: Η γενική ύφεση στο «Σωτήρ» δεν ακούγεται.
 ---
 oligon-kentima-above ison-kentimata+psifiston apostrophos apostrophos+yfesi2 apostrophos-kentimata+gorgon apostrophos oligon+klasma oligon+vareia apostrophos+gorgon oligon
 > Τῷ σῷ Σταυ- _ ρῷ, _ Χρι- στὲ _ _

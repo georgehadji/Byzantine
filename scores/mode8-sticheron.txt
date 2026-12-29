@@ -4,6 +4,7 @@ title: Ἑσπερινὸν ὕμνον
 mode: 8
 style: sticheraric
 tempo: 100
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 387
 ---
 ison ison ison ison kentimata ison kentimata ison+klasma ison oligon+antikenoma apostrophos apostrophos
 > Ἑ- σπε- ρι- νὸν _ ὕ- _ μνον καὶ _ _ _

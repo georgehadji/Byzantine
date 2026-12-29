@@ -160,6 +160,21 @@ function reverb(mix: number): Sounder {
   };
 }
 
+/** Short knocks on wood, the same for every beat: the notation has no bars. */
+function knocks(times: number[], level: number): Sounder {
+  const length = Math.round(0.08 * SAMPLE_RATE);
+  const starts = times.map((seconds) => Math.round(seconds * SAMPLE_RATE));
+  return (out, offset) => {
+    for (const start of starts) {
+      for (let i = Math.max(0, start - offset); i < Math.min(out.length, start - offset + length); i++) {
+        const t = (offset + i - start) / SAMPLE_RATE;
+        const strike = Math.min(1, t / 0.001) * Math.exp(-t / 0.012);
+        out[i] += level * strike * (Math.sin(2 * Math.PI * 1150 * t) + 0.5 * Math.sin(2 * Math.PI * 1890 * t));
+      }
+    }
+  };
+}
+
 export interface RenderOptions {
   instrument: InstrumentName;
   /** Pitch of the middle Νη. The default puts Δι at 196 Hz, for male voices. */
@@ -171,7 +186,7 @@ export const DEFAULT_NI_HZ = 196 / 2 ** (42 / 72);
 
 /** The sound in stretches of about two seconds, so a long piece needs no more memory than a short one. */
 export function* renderChunks(
-  p: Performance, { instrument, niHz = DEFAULT_NI_HZ, ison = true }: RenderOptions,
+  p: Performance & { taps?: number[] }, { instrument, niHz = DEFAULT_NI_HZ, ison = true }: RenderOptions,
 ): Generator<Float32Array<ArrayBuffer>> {
   const seconds = (beats: number) => (beats * 60) / p.tempo;
   const player: Instrument = INSTRUMENTS[instrument];
@@ -193,6 +208,7 @@ export function* renderChunks(
     })), ISON, 0.12));
   }
   if (!dry) sounders.push(reverb(0.35));
+  if (p.taps?.length) sounders.push(knocks(p.taps.map(seconds), 0.16));
   const size = BLOCK * Math.round((2 * SAMPLE_RATE) / BLOCK);
   for (let offset = 0; offset < length; offset += size) {
     const out = new Float32Array(Math.min(size, length - offset));
@@ -201,7 +217,7 @@ export function* renderChunks(
   }
 }
 
-export function render(p: Performance, options: RenderOptions): Float32Array {
+export function render(p: Performance & { taps?: number[] }, options: RenderOptions): Float32Array {
   return join([...renderChunks(p, options)]);
 }
 

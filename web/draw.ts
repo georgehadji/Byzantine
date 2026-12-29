@@ -9,6 +9,16 @@ export const STYLE_NAMES: Record<Style, string> = { sticheraric: 'στιχηρα
 export const NOTES: Record<string, string> = { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' };
 export const greek = (name: string) => name.replace(/[a-z]+/, (n) => NOTES[n]).replaceAll("'", '΄').replace(',', '');
 
+export const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+
+/** An element with its text or its children. */
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', ...inside: (Node | string)[]): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  e.append(...inside);
+  return e;
+}
+
 export function svg(parent: Element, tag: string, attributes: Record<string, string | number>, text = '') {
   const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, String(v));

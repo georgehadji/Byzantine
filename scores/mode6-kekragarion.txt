@@ -4,6 +4,9 @@ title: Κύριε, ἐκέκραξα
 mode: 6
 style: sticheraric
 tempo: 100
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 263
+doubt: «Κύριε», στο τέλος: η τελεία δίπλα στη δίεση διαβάστηκε απλή. Αλλιώς το επόμενο γοργόν δεν έχει χρόνο να πάρει.
+doubt: «τῇ φωνῇ»: το βιβλίο τυπώνει «της φωνη».
 ---
 ison+dipli kentimata oligon-kentimata+psifiston apostrophos apostrophos apostrophos ison petasti-ypsili-right+klasma apostrophos apostrophos
 > Νε _ Κύ- ρι- _ ε, ἐ- κέ- κρα- _

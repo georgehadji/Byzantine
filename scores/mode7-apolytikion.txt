@@ -4,6 +4,7 @@ title: Κατέλυσας τῷ Σταυρῷ σου
 mode: 7
 style: heirmologic
 tempo: 168
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 326
 ---
 oligon petasti apostrophos ison ison apostrophos
 > Κα- τέ- λυ- σας τῷ Σταυ-

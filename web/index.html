@@ -10,54 +10,88 @@
 <body>
 <main id="player">
   <header>
-    <h1 id="title"></h1>
-    <p id="style"></p>
+    <h1><button id="open-choose" type="button" aria-haspopup="dialog"><span id="title"></span><small id="style"></small></button></h1>
+    <label class="tool boxed"><input type="checkbox" id="chart-view"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4M9 13h4M15 7h6"/></svg><b class="hidden">Γράφημα</b></span></label>
+    <button id="open-settings" type="button" class="tool boxed" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><b class="hidden">Ρυθμίσεις</b></button>
   </header>
 
-  <div id="choose">
-    <select id="scores" aria-label="Μέλος" hidden></select>
-    <fieldset id="views" class="joined">
-      <legend class="hidden">Προβολή</legend>
-    </fieldset>
-  </div>
-
-  <div id="photos">
-    <label class="file"><input type="file" id="photo" accept="image/*"><span>Διάβασε παρτιτούρα από φωτογραφία</span></label>
+  <div id="extra" class="fields" hidden>
+    <select id="drills" aria-label="Άσκηση" hidden></select>
     <button id="correct" type="button" class="quiet" hidden>Έλεγχος και διόρθωση</button>
   </div>
 
-  <select id="drills" aria-label="Άσκηση" hidden></select>
-
-  <section id="page" role="img"></section>
-  <section id="chart" aria-hidden="true">
+  <section id="page" aria-label="Νεύματα"></section>
+  <section id="chart" aria-hidden="true" hidden>
     <svg id="degrees"></svg>
     <div id="scroller"><svg id="melody"></svg></div>
   </section>
-  <p id="note" role="status"></p>
 
-  <details id="sound">
-    <summary><b>Ρυθμίσεις</b> <span id="summary"></span></summary>
-    <div class="controls">
-      <fieldset id="instruments" class="joined">
-        <legend class="hidden">Φωνή ή όργανο</legend>
-      </fieldset>
-      <label class="slider"><b>Ταχύτητα <output id="speed-text"></output></b><input type="range" id="speed" min="40" max="160" step="10"></label>
-      <label class="slider"><b>Ύψος <output id="pitch-text"></output></b><input type="range" id="pitch" min="-7" max="7" step="1"></label>
-      <label class="switch"><input type="checkbox" id="ison"><span>Ίσον</span></label>
-      <label class="switch"><input type="checkbox" id="attractions"><span>Έλξεις</span></label>
-      <label class="switch"><input type="checkbox" id="qualities"><span>Ποιότητες</span></label>
-    </div>
-  </details>
-  <div class="controls">
-    <label class="switch"><input type="checkbox" id="repeat"><span>Επανάληψη φράσης</span></label>
-    <label class="switch"><input type="checkbox" id="answer"><span>Άκουσε και απάντησε</span></label>
+  <div id="place">
+    <button id="to-start" type="button" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6l-7 6 7 6zM12 6l-7 6 7 6zM4 6v12"/></svg><b class="hidden">Από την αρχή</b></button>
+    <input type="range" id="seek" min="0" step="any" value="0" aria-label="Θέση στο μέλος">
+    <span id="now">0:00</span>
+    <p id="note" role="status"></p>
+    <span id="length"></span>
   </div>
-  <button id="play" type="button" class="main" disabled>Αναπαραγωγή</button>
 
-  <fieldset id="modes">
-    <legend class="hidden">Ήχος ή κλίμακα</legend>
-  </fieldset>
+  <div id="bar">
+    <label class="tool"><input type="checkbox" id="repeat"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><b><i class="hidden">Επανάληψη: </i><i id="repeat-what">Φράση</i></b></span></label>
+    <button id="back-phrase" type="button" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg><b>Πίσω<i class="hidden"> μία φράση</i></b></button>
+    <button id="play" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M8 4.5v15l12-7.5z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span class="hidden">Αναπαραγωγή</span></button>
+    <button id="on-phrase" type="button" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM18 6v12"/></svg><b>Μπροστά<i class="hidden"> μία φράση</i></b></button>
+    <label class="tool"><input type="checkbox" id="answer"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H8l-4 3zM20 9v9l-3-2h-6"/></svg><b><i class="hidden">Άκουσε και απάντησε: </i>Απάντηση</b></span></label>
+  </div>
 </main>
+
+<dialog id="choose" aria-labelledby="choose-title">
+  <header><h2 id="choose-title">Επιλογή</h2><button type="button" class="close" aria-label="Κλείσιμο">✕</button></header>
+  <fieldset id="modes">
+    <legend class="hidden">Ήχος ή εξάσκηση</legend>
+  </fieldset>
+  <div id="list"></div>
+  <label class="file"><input type="file" id="photo" accept="image/*"><span>Διάβασε παρτιτούρα από φωτογραφία</span></label>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <header><h2 id="about-title"></h2><button type="button" class="close" aria-label="Κλείσιμο">✕</button></header>
+  <div id="about-text"></div>
+</dialog>
+
+<dialog id="sign" aria-labelledby="sign-title">
+  <header><h2 id="sign-title"></h2><button type="button" class="close" aria-label="Κλείσιμο">✕</button></header>
+  <svg id="sign-picture" class="signs" aria-hidden="true"></svg>
+  <div id="sign-text"></div>
+  <div class="fields" id="sign-stretch">
+    <button type="button" class="quiet" id="from-here">Επανάληψη από εδώ</button>
+    <button type="button" class="quiet" id="to-here">Επανάληψη ως εδώ</button>
+  </div>
+</dialog>
+
+<dialog id="drone" aria-labelledby="drone-title">
+  <header><h2 id="drone-title">Ισοκράτημα</h2><button type="button" class="close" aria-label="Κλείσιμο">✕</button></header>
+  <p>Πατήστε έναν φθόγγο για να κρατηθεί, και ξανά για να σταματήσει. Το ύψος αλλάζει στις ρυθμίσεις.</p>
+  <div id="drone-notes"></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <header><h2 id="settings-title">Ρυθμίσεις</h2><button type="button" class="close" aria-label="Κλείσιμο">✕</button></header>
+  <h3>Φωνή</h3>
+  <fieldset id="instruments" class="joined">
+    <legend class="hidden">Φωνή ή όργανο</legend>
+  </fieldset>
+  <label class="slider"><b>Ταχύτητα <output id="speed-text"></output></b><input type="range" id="speed" min="40" max="160" step="10"></label>
+  <label class="slider"><b>Ύψος <output id="pitch-text"></output></b><input type="range" id="pitch" min="-7" max="7" step="1"></label>
+  <label class="switch"><input type="checkbox" role="switch" id="ison"><span><b>Ίσον</b><small>Ο φθόγγος που κρατιέται κάτω από τη μελωδία</small></span></label>
+  <label class="switch"><input type="checkbox" role="switch" id="attractions"><span><b>Έλξεις</b><small>Φθόγγοι που ανεβαίνουν ή κατεβαίνουν λίγο προς τον γειτονικό τους</small></span></label>
+  <label class="switch"><input type="checkbox" role="switch" id="qualities"><span><b>Ποιότητες</b><small>Βαρεία, ψηφιστόν, ομαλόν και τα όμοια: πού βαραίνει ή κυματίζει η φωνή</small></span></label>
+  <h3>Εξάσκηση</h3>
+  <label class="switch"><input type="checkbox" role="switch" id="countIn"><span><b>Μέτρημα πριν την αρχή</b><small>Τέσσερις χτύποι πριν ξεκινήσει η μελωδία</small></span></label>
+  <label class="switch"><input type="checkbox" role="switch" id="beat"><span><b>Χτύπος σε κάθε χρόνο</b><small>Ένας ελαφρύς χτύπος μαζί με τη μελωδία</small></span></label>
+  <label class="switch"><input type="checkbox" role="switch" id="ramp"><span><b>Από αργά στο κανονικό</b><small>Η φράση επαναλαμβάνεται πρώτα στο 60% της ταχύτητας και κάθε φορά λίγο πιο γρήγορα</small></span></label>
+  <h3>Σελίδα</h3>
+  <label class="switch"><input type="checkbox" role="switch" id="names"><span><b>Παραλλαγή</b><small>Νη, Πα, Βου κάτω από τα νεύματα, στη θέση των λόγων</small></span></label>
+  <label class="slider wide"><b>Μέγεθος <output id="size-text"></output></b><input type="range" id="size" min="70" max="200" step="10"><small>Αλλάζει και με δύο δάχτυλα πάνω στα νεύματα</small></label>
+</dialog>
 
 <main id="reading" hidden>
   <header>

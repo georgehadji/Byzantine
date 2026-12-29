@@ -4,6 +4,7 @@ title: Κύριε, ἐκέκραξα
 mode: 4
 style: sticheraric
 tempo: 100
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 159
 ---
 oligon-kentima-above+psifiston apostrophos apostrophos oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos apostrophos+gorgon
 > Κύ- ρι- ε, ἐ- κέ- κρα- _ ξα πρὸς _ _

@@ -4,6 +4,9 @@ title: Κύριε, ἐκέκραξα
 mode: 7
 style: sticheraric
 tempo: 100
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 314
+doubt: «πρόσχες»: πάνω στα κεντήματα έμεινε μόνο μια τελεία. Διαβάστηκε ως άκρη ενός γοργού.
+doubt: Το τελευταίο «μου»: μια παχιά άκρη στην απόστροφο, ίσως απλή, παραλείφθηκε.
 ---
 petasti-oligon+klasma elafron kentimata ison ison apostrophos-kentimata+gorgon apostrophos synecheia-elafron+klasma oligon+klasma
 > Κύ- ρι- _ ε, ἐ- κέ- _ κρα- ξα
