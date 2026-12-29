@@ -1,6 +1,7 @@
-// The player screen: choose an ήχος, see its phrase at true pitch, and hear it.
+// The player screen: choose an ήχος or a scale, see its melody at true pitch, and hear it.
 import { perform } from '../src/engine.ts';
 import type { Performance } from '../src/engine.ts';
+import { exercises } from '../src/exercises.ts';
 import { parseScore } from '../src/neumes.ts';
 import type { Score } from '../src/neumes.ts';
 import type { Style } from '../src/notes.ts';
@@ -9,6 +10,8 @@ import type { InstrumentName } from '../src/synth.ts';
 import type { ScoreEntry } from './build.ts';
 import type { Reply, Request } from './worker.ts';
 
+/** Where the exercises stand among the ήχοι, which are 1 to 8. */
+const PRACTICE = 9;
 const MODE_NAMES = ['Α΄', 'Β΄', 'Γ΄', 'Δ΄', 'πλ. Α΄', 'πλ. Β΄', 'Βαρύς', 'πλ. Δ΄'];
 const STYLE_NAMES: Record<Style, string> = { sticheraric: 'στιχηραρικό', heirmologic: 'ειρμολογικό', papadic: 'παπαδικό' };
 const NOTES: Record<string, string> = { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' };
@@ -29,7 +32,7 @@ let shown = -1;
 let context: AudioContext | undefined;
 let current: Playback | undefined;
 let lastId = 0;
-const chosen = { file: '', instrument: 'choir' as InstrumentName, ison: true, attractions: true };
+const chosen = { file: '', mode: 0, instrument: 'choir' as InstrumentName, ison: true, attractions: true };
 
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 
@@ -79,7 +82,13 @@ function draw() {
   shown = -1;
 }
 
-const legend = () => (chosen.attractions
+/** The notes from low to high with the μόρια between them. */
+function intervals() {
+  const notes = [...new Map(played.melody.map((n) => [n.moria, n.name]))].sort(([a], [b]) => a - b);
+  return notes.map(([moria, name], i) => (i ? `${moria - notes[i - 1][0]} ` : '') + greek(name)).join(' ');
+}
+
+const legend = () => (chosen.mode === PRACTICE ? 'Οι αριθμοί είναι τα μόρια ανάμεσα στους φθόγγους.' : chosen.attractions
   ? 'Με κόκκινο: φθόγγοι που αλλάζουν με έλξη.' : 'Χωρίς έλξεις: τα φυσικά διαστήματα.');
 
 function show(i: number) {
@@ -180,24 +189,32 @@ const load = async (path: string) => {
   if (!answer.ok) throw new Error(`${path}: ${answer.status}`);
   return answer;
 };
-const entries: ScoreEntry[] = await (await load('index.json')).json();
+/** Exercises come from the engine, melodies from files. */
+interface Entry extends ScoreEntry { score?: Score }
+const entries: Entry[] = [
+  ...await (await load('index.json')).json() as ScoreEntry[],
+  ...exercises().map(({ id, title, score }) => ({ file: id, title, mode: PRACTICE, score })),
+];
 
 /** Opens a score and lists the others of its ήχος. */
-async function open(entry: ScoreEntry) {
+async function open(entry: Entry) {
   stop();
   chosen.file = entry.file;
+  chosen.mode = entry.mode;
   save();
-  const text = await (await load(entry.file)).text();
+  const opened = entry.score ?? parseScore(await (await load(entry.file)).text());
   if (chosen.file !== entry.file) return; // another score was chosen meanwhile
-  score = parseScore(text);
-  $('title').textContent = entry.mode === 7 ? 'Ήχος Βαρύς' : `Ήχος ${MODE_NAMES[entry.mode - 1]}`;
-  $('style').textContent = `${entry.title}, ${STYLE_NAMES[score.style]}`;
+  score = opened;
+  const practice = entry.mode === PRACTICE;
+  $('title').textContent = practice ? 'Κλίμακες και χρόες' : entry.mode === 7 ? 'Ήχος Βαρύς' : `Ήχος ${MODE_NAMES[entry.mode - 1]}`;
+  $<HTMLInputElement>('attractions').disabled = practice; // a scale is heard as it is
   $('scroller').scrollLeft = 0;
   const siblings = entries.filter((other) => other.mode === entry.mode);
   const list = $<HTMLSelectElement>('scores');
   list.replaceChildren(...siblings.map((other) => new Option(other.title, other.file, false, other === entry)));
   list.hidden = siblings.length < 2;
   refresh();
+  $('style').textContent = practice ? intervals() : `${entry.title}, ${STYLE_NAMES[score.style]}`;
 }
 
 function radio(group: string, name: string, text: string, checked: boolean, choose: () => void) {
@@ -235,7 +252,7 @@ for (const name of ['ison', 'attractions'] as const) {
     refresh();
   });
 }
-MODE_NAMES.forEach((name, i) => {
+[...MODE_NAMES, 'Κλίμακες και χρόες'].forEach((name, i) => {
   const first = entries.find((entry) => entry.mode === i + 1);
   const input = radio('modes', 'mode', name, start.mode === i + 1, () => { if (first) void open(first); });
   input.disabled = !first;

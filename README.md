@@ -21,6 +21,7 @@ src/neumes.ts    reads a score; knows nothing about intervals
 src/theory.ts    what a school of theory must provide
 src/theories/    one file per school, only data and rules
 src/engine.ts    score + school = exact pitch and time
+src/exercises.ts practice of every scale and χρόα, made from the school's data
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 web/             the player screen, for any phone
 android/         a shell that shows the player
@@ -32,6 +33,7 @@ tools/           commands for the computer, such as the WAV samples
 | To add | Do this | Nothing else changes |
 |---|---|---|
 | A melody | Put a file in `scores/` | The app lists it under its ἦχος |
+| A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | An instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | An iPhone app | Run `node web/build.ts <folder>` and show that folder in a web view | |

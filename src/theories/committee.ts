@@ -5,19 +5,19 @@ import { always, beside, dwellsOn, falling, isPeak, rising, rule } from '../theo
 import type { Attraction, Mode, Theory } from '../theory.ts';
 
 const scales: Theory['scales'] = {
-  diatonic: { from: 'ni', steps: [12, 10, 8, 12, 12, 10, 8] }, // §7, §55
-  soft: { from: 'ni', steps: [8, 14, 8, 12, 8, 14, 8] }, // §65
-  hard: { from: 'pa', steps: [6, 20, 4, 12, 6, 20, 4] }, // §96
-  hardDiatonic: { from: 'pa', steps: [6, 20, 4, 12, 10, 8, 12] }, // §96 note 1: Δι upwards is diatonic
-  enharmonic: { from: 'ga', steps: [12, 12, 6, 12, 12, 12, 6] }, // §73, §104
-  diatonicEnharmonic: { from: 'pa', steps: [10, 8, 12, 12, 6, 12, 12] }, // §88, second scale
+  diatonic: { label: 'Διατονική', from: 'ni', steps: [12, 10, 8, 12, 12, 10, 8] }, // §7, §55
+  soft: { label: 'Μαλακή χρωματική', from: 'ni', steps: [8, 14, 8, 12, 8, 14, 8] }, // §65
+  hard: { label: 'Σκληρή χρωματική', from: 'pa', steps: [6, 20, 4, 12, 6, 20, 4] }, // §96
+  hardDiatonic: { label: 'Σκληρή χρωματική κάτω, διατονική άνω', from: 'pa', steps: [6, 20, 4, 12, 10, 8, 12] }, // §96 note 1: Δι upwards is diatonic
+  enharmonic: { label: 'Εναρμόνια', from: 'ga', steps: [12, 12, 6, 12, 12, 12, 6] }, // §73, §104
+  diatonicEnharmonic: { label: 'Διατονική κάτω, εναρμόνια άνω', from: 'pa', steps: [10, 8, 12, 12, 6, 12, 12] }, // §88, second scale
 };
 
 // §122
 const chroai: Theory['chroai'] = {
-  spathi: { '-1': -4, '0': 0, '1': 4 },
-  zygos: { '-4': -42, '-3': -24, '-2': -20, '-1': -4, '0': 0 },
-  kliton: { '-4': -42, '-3': -30, '-2': -16, '-1': -4, '0': 0 },
+  spathi: { label: 'Σπάθη', on: 'ke', moved: { '-1': -4, '0': 0, '1': 4 } },
+  zygos: { label: 'Ζυγός', on: 'di', moved: { '-4': -42, '-3': -24, '-2': -20, '-1': -4, '0': 0 } },
+  kliton: { label: 'Κλιτόν', on: 'di', moved: { '-4': -42, '-3': -30, '-2': -16, '-1': -4, '0': 0 } },
 };
 
 const plagalFourth: Attraction[] = [

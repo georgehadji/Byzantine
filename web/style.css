@@ -49,5 +49,6 @@ input:focus-visible + span, button:focus-visible, select:focus-visible { outline
 #play:disabled { opacity: .6; }
 #modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 #modes span { min-height: 52px; padding: 0 4px; font: 18px/1.1 "Noto Serif", Georgia, serif; white-space: nowrap; }
+#modes label:last-child { grid-column: 1 / -1; }
 @media (max-width: 340px) { #modes span { font-size: 15px; } }
 input:disabled + span { opacity: .4; }

@@ -64,7 +64,7 @@ function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora,
   const anchorMoria = pitchIn(current, step);
   if (phthora.kind === 'chroa') {
     const moved = new Map<number, number>();
-    for (const [offset, moria] of Object.entries(lookUp(theory.chroai, phthora.chroa, 'chroa'))) {
+    for (const [offset, moria] of Object.entries(lookUp(theory.chroai, phthora.chroa, 'chroa').moved)) {
       moved.set(step + Number(offset), anchorMoria + moria);
     }
     return { ...current, moved };

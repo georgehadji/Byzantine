@@ -55,3 +55,7 @@ wait_for 'Ήχος Βαρύς'
 adb shell am force-stop "$app"
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Ήχος Βαρύς'
+
+# The scales are there to practise, with their intervals.
+tap 'Κλίμακες και χρόες'
+wait_for 'Νη 12 Πα 10 Βου 8'

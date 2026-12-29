@@ -3,14 +3,26 @@ import { NOTE_NAMES, OCTAVE, mod7 } from './notes.ts';
 import type { NoteName, Style } from './notes.ts';
 
 /** Seven intervals in μόρια starting at `from`; the pattern repeats at the octave. */
-export interface Scale { from: NoteName; steps: number[] }
+export interface Scale {
+  /** Shown to the user. */
+  label: string;
+  from: NoteName;
+  steps: number[];
+}
+
+export interface Chroa {
+  label: string;
+  /** The note it usually stands on; the practice exercises put it there. */
+  on: NoteName;
+  /** Offsets in μόρια from the note that carries the sign, keyed by steps from it. */
+  moved: Record<string, number>;
+}
 
 export interface Theory {
   scales: Record<string, Scale>;
   /** The scale that fixes the pitch of every mode's base. */
   baseScale: string;
-  /** χρόες: offsets in μόρια from the note that carries the sign, keyed by steps from it. */
-  chroai: Record<string, Record<string, number>>;
+  chroai: Record<string, Chroa>;
   /** Modes 1-4 are the authentic ones, 5-8 are πλ. Α΄, πλ. Β΄, Βαρύς and πλ. Δ΄. */
   modes: Record<number, Record<Style, Mode>>;
 }
