@@ -5,8 +5,8 @@ style: papadic
 tempo: 92
 ---
 # times pieces | from | neumes | syllables
-7 2 | di | oligon+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [ga] | τα _ _ _ τα
-3 2 | zo | oligon-kentima+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [zo] | τα _ _ _ τα
+7 2 | di | oligon+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [ga] | τα _ _ _ _
+3 2 | zo | oligon-kentima+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [zo] | τα _ _ _ _
 2 2 | ga | oligon-kentima oligon ison-kentimata+gorgon-dot-right ison synecheia-elafron kentimata-oligon+gorgon elafron+gorgon oligon rest1 elafron+gorgon oligon rest1 elafron+gorgon oligon+klasma+omalon apostrophos+klasma+apli [ga] | τα τα τα _ τα _ _ τα _ _ _ _ _
 2 1 | ni' | apostrophos apostrophos+gorgon oligon+klasma+omalon apostrophos+klasma petasti-ison apostrophos oligon+gorgon+antikenoma apostrophos apostrophos oligon-kentimata oligon-kentimata elafron ison+omalon apostrophos+klasma [di] | τα _ _ _ _ _ _ _ _ τα τα τα _ _
 2 2 | zo | apostrophos-kentimata+psifiston apostrophos apostrophos apostrophos-kentimata+gorgon apostrophos yporroi+gorgon ison oligon-ypsili-left+vareia apostrophos+gorgon oligon-kentimata+gorgon+eteron elafron+klasma [ke] | τα _ _ τα _ _ τα τα _ _ τα

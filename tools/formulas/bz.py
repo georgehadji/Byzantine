@@ -32,7 +32,7 @@ BASES = table(NEUMES, '''6a apostrophos|73 oligon|61 ison|6b elafron|27 yporroi|
 76 chamili-elafron-apostrophos|2b chamili|2d elafron|5f oligon-kentima-above|47 petasti-ypsili-ypsili|67 oligon-ypsili-ypsili|5a petasti-chamili''')
 SIGNS = {key: value[0] for key, value in (table(NEUMES, '''75 klasma|69 klasma|49 klasma|91 klasma|55 klasma|72 gorgon|65 gorgon|d8 gorgon|d0 gorgon|45 gorgon|
 52 gorgon|e4 gorgon-dot-right|2f psifiston|6d antikenoma|4d antikenoma|2a apli|38 apli|39 dipli|28 dipli|30 tripli|29 tripli|3c omalon|2c omalon|
-fa eteron|3f eteron|f9 eteron|5e eteron|74 yfesi2|79 yfesi2|77 argon|57 argon|43 kentima''') | table(LOIPA, '''7d eteron|5d omalon|32 digorgon|a3 digorgon|
+fa eteron|3f eteron|f9 eteron|5e eteron|74 yfesi2|79 yfesi2|59 yfesi4|54 yfesi4|6e diesis4|62 diesis4|4e diesis6|42 diesis6|77 argon|57 argon|43 kentima''') | table(LOIPA, '''7d eteron|5d omalon|32 digorgon|a3 digorgon|
 a5 digorgon|5e trigorgon|a8 trigorgon|36 trigorgon|a6 trigorgon|a9 trigorgon|37 trigorgon|40 gorgon|ab gorgon|24 gorgon|25 gorgon|21 gorgon-dot-right|
 31 gorgon-dot-right|a2 gorgon-dot-right|7e gorgon-dot-left|aa gorgon-dot-left|60 gorgon-dot-left|a1 gorgon-dot-left|23 digorgon-dot-left|33 digorgon-dot-left|
 a7 digorgon-dot-left|26 digorgon-dot-above|34 digorgon-dot-above|ae digorgon-dot-above|71 diargon|7c apli''') | table(FTHORES, '''27 stavros|22 stavros|
@@ -40,9 +40,9 @@ a7 digorgon-dot-left|26 digorgon-dot-above|34 digorgon-dot-above|ae digorgon-dot
 4a @diatonic:di|6a @diatonic:di|6d @diatonic:di|4d @diatonic:di|6b @diatonic:ke|4b @diatonic:ke|2c @diatonic:ke|44 @diatonic:ni|64 @diatonic:ni|43 @diatonic:ni|
 63 @diatonic:ni|3a @diatonic:ni'|3b @diatonic:ni'|68 @diatonic:ga|48 @diatonic:ga|67 @diatonic:vou|47 @diatonic:vou|6c @diatonic:zo|4c @diatonic:zo|
 32 @soft:di|77 @soft:di|40 @soft:di|23 @soft:ke|33 @soft:ke|7c @soft:ke|45 @soft:ke|24 @hard:di|52 @hard:di|34 @hard:di|72 @hard:di|
-21 @hard:pa|31 @hard:pa|71 @hard:pa|51 @hard:pa|29 @enharmonic:ga|30 @enharmonic:ga|4f @enharmonic:ga|6f @enharmonic:ga|39 @zygos|49 @zygos|28 @zygos''')).items()}
+21 @hard:pa|31 @hard:pa|71 @hard:pa|51 @hard:pa|29 @enharmonic:ga|30 @enharmonic:ga|4f @enharmonic:ga|6f @enharmonic:ga|39 @zygos|49 @zygos|28 @zygos|5f @kliton|2d @kliton|60 @spathi|7e @spathi|3d diesis-geniki|2b diesis-geniki|5b diesis-geniki''')).items()}
 # The second sign of a μαρτυρία: it tells the scale. On a note of the diatonic scale it is that of its place in the tetrachord.
-KINDS = {(NEUMES, key): name for key, name in {0x21: 'pa', 0x23: 'ga', 0x25: 'chromatic', 0x26: 'di', 0x40: 'vou'}.items()}
+KINDS = {(NEUMES, key): name for key, name in {0x21: 'pa', 0x23: 'ga', 0x25: 'chromatic', 0x26: 'di', 0x40: 'vou', 0x24: 'chromatic'}.items()}
 DIATONIC = dict(zip(NOTES, ['di', 'pa', 'vou', 'ga', 'di', 'pa', 'vou']))
 # The dots and dashes of a μαρτυρία, breaths, bars, the numbers of beats, and what else has no part in the melody.
 SKIPPED = {(font, int(key, 16)) for font, keys in {
@@ -163,13 +163,15 @@ def read(row):
         near = [item for item in bases if 'name' in item or ('vareia' in item and sign in BEATS)]
         if not near:
             continue
-        item = min(near, key=away)
-        if sign == 'kentima':
-            if item['name'] == 'oligon':
-                item['name'] = 'oligon-kentima'  # put beside the ὀλίγον
+        if sign == 'kentima':  # one put at the right end of an ὀλίγον
+            near = [item for item in near if item['name'] in ('oligon', 'oligon-kentimata') and item['box'][0] < left < item['box'][1] + 9]
+            if near:
+                near[-1]['name'] = near[-1]['name'].replace('oligon', 'oligon-kentima')
             else:
-                item['unknown'] = sign
-        elif sign == 'stavros':
+                bases.append({'unknown': sign, 'box': (left, right)})
+            continue
+        item = min(near, key=away)
+        if sign == 'stavros':
             item['stavros'] = True
         else:
             item['signs'].append(sign)

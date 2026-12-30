@@ -5,9 +5,9 @@ style: heirmologic
 tempo: 168
 ---
 # times pieces | from | neumes | syllables
-41 30 | ni' | apostrophos apostrophos apostrophos kentimata oligon oligon+antikenoma apostrophos+klasma apostrophos+klasma [ke] | τα τα τά _ τα τα τά τα
+43 32 | ni' | apostrophos apostrophos apostrophos kentimata oligon oligon+antikenoma apostrophos+klasma apostrophos+klasma [ke] | τα τα τά _ τα τα τά τα
+36 32 | ni' | apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [ni'] | τα τά τα τα τα τά
 35 32 | ke | ison ison+psifiston apostrophos apostrophos oligon oligon-kentimata ison+vareia apostrophos ison+dipli [ke] | τα τά _ τα τα τά τα _ τα
-34 32 | ni' | apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [ni'] | τα τά τα τα τα τά
 29 26 | ni' | apostrophos petasti elafron oligon ison oligon+psifiston apostrophos apostrophos+klasma [ke] | τα τά τα τα τα τά τα τα
 15 9 | ke | ison+psifiston apostrophos apostrophos oligon oligon+klasma [ke] | τά τα τα τα τά
 14 8 | ni' | ison apostrophos apostrophos oligon ison oligon+psifiston apostrophos apostrophos+klasma [ke] | τα τά τα τα τα τά τα τα

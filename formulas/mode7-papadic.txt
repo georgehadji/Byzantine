@@ -5,7 +5,7 @@ style: papadic
 tempo: 92
 ---
 # times pieces | from | neumes | syllables
-7 3 | pa | apostrophos+vareia yporroi+gorgon kentimata+gorgon oligon+klasma+omalon apostrophos+klasma+eteron [zo,] | τα _ _ τα τα
+7 3 | pa | apostrophos+vareia yporroi+gorgon kentimata+gorgon oligon+klasma+omalon apostrophos+klasma+eteron [zo,] | τα _ _ τα _
 3 2 | ga | ison-kentimata+gorgon apostrophos yporroi+apli+gorgon stavros ison-kentimata+gorgon ison-kentimata+gorgon apostrophos-kentimata elafron+klasma [pa] | τα _ _ _ _ _ _
 2 2 | vou | oligon+psifiston yporroi+gorgon oligon-kentima+psifiston+gorgon apostrophos synecheia-elafron yporroi+gorgon+diesis2 kentimata+gorgon oligon+omalon+klasma [ni] | τα _ _ _ τα _ _ τα
 2 2 | di | apostrophos+dipli yporroi+gorgon+eteron yporroi+gorgon stavros apostrophos+diesis2 kentimata-oligon+argon+omalon apostrophos+klasma+eteron [zo,] | τα _ _ _ _ _

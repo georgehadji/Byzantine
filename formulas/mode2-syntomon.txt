@@ -7,11 +7,11 @@ tempo: 168
 # times pieces | from | neumes | syllables
 8 1 | di | ison-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+klasma [di] | τα _ _ τα
 5 1 | zo | ison apostrophos petasti-ison apostrophos ison+klasma [di] | τα τα τα τα τα
-4 1 | di | ison+psifiston apostrophos apostrophos ison ison kentimata-oligon+gorgon ison+klasma [di] | τα τα τα τα τα τα τα
+4 1 | di | ison+psifiston apostrophos apostrophos ison ison kentimata-oligon+gorgon ison+klasma [di] | τα τα τα τα τα _ τα
 3 1 | di | oligon oligon petasti apostrophos synecheia-elafron oligon+omalon+klasma [ke] | τα τα τα τα τα τα
 3 2 | di | apostrophos oligon oligon oligon+psifiston apostrophos apostrophos+klasma [di] | τα τα τα τα τα τα
 3 2 | ke | apostrophos apostrophos apostrophos oligon oligon+klasma [di] | τα τα τα τα τα
-2 2 | ga | oligon+klasma apostrophos oligon ison oligon oligon+psifiston apostrophos apostrophos ison ison petasti-ison synecheia-elafron oligon oligon kentimata+gorgon oligon+psifiston apostrophos synecheia-elafron oligon+klasma [di] | τα τα τα τα τα τα τα τα τα τα τα τα τα τα _ τα τα τα τα
-2 1 | zo | ison ison ison+psifiston apostrophos apostrophos oligon+vareia+omalon ison apostrophos ison apostrophos ison ison oligon+klasma elafron+klasma oligon oligon+klasma [di] | τα τα τα τα τα τα _ τα τα τα τα τα τα τα τα τα
-2 2 | zo | elafron ison petasti apostrophos synecheia-elafron oligon+dipli stavros kentimata-oligon+klasma+omalon apostrophos+dipli [di] | τα τα τα τα τα τα _ τα
+2 1 | zo | ison ison ison+psifiston apostrophos apostrophos oligon+vareia+omalon ison apostrophos ison apostrophos ison ison oligon+klasma elafron+klasma oligon oligon+klasma oligon-kentima-kentimata apostrophos petasti-ison+klasma apostrophos ison apostrophos petasti+klasma [ke] | τα τα τα _ τα τα _ τα τα τα τα τα τα τα τα τα τα τα τα τα τα τα τα
+2 2 | ga | oligon+klasma apostrophos oligon ison oligon oligon+psifiston apostrophos apostrophos ison ison petasti-ison synecheia-elafron oligon oligon kentimata+gorgon oligon+psifiston apostrophos synecheia-elafron oligon+klasma [di] | τα τα τα τα τα τα τα _ τα τα τα τα τα τα _ τα _ τα τα
+2 2 | zo | elafron ison petasti apostrophos synecheia-elafron oligon+dipli stavros kentimata-oligon+klasma+omalon apostrophos+dipli [di] | τα τα τα τα τα τα _ _
 2 2 | di | ison ison ison oligon ison synecheia-elafron oligon+klasma [di] | τα τα τα τα τα τα τα

@@ -84,16 +84,17 @@ def phrases(paths):
     return [(*piece, found) for piece, found in pieces.items()]
 
 
-VOWELS = set('αειουηω')
+VOWELS, CLOSING = set('αειουηω'), 'βγδζθκλμνξπρσςτφχψ'
 
 
 def held(neumes):
-    """For each neume whether it goes on with the syllable before. The books print its vowel again."""
+    """For each neume whether it goes on with the syllable before. The books print its vowel again, the last time with the consonant that closes it."""
     out, before = [], ''
     for item in neumes:
         text = item['under'].lower()
-        out.append(not text or bool(before) and set(text) <= VOWELS and before.endswith(text[-1]) and len(text) <= 2)
-        before = text or before
+        vowels = text.rstrip(CLOSING)
+        out.append(not text or bool(before) and bool(vowels) and set(vowels) <= VOWELS and before.endswith(vowels[-1]) and len(vowels) <= 2)
+        before = vowels or before
     return out
 
 

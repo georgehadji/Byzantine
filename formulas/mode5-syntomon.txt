@@ -11,7 +11,7 @@ tempo: 168
 3 1 | di | petasti-ison apostrophos synecheia-elafron ison oligon-kentima-above oligon ison+klasma [ke] | τα τα τα τα τα τα τα
 3 1 | ni' | apostrophos apostrophos apostrophos apostrophos+diesis2 oligon+klasma [di] | τα τα τα τα τα
 2 1 | ke | oligon-kentima ison oligon elafron oligon ison+psifiston apostrophos apostrophos apostrophos oligon-kentima-above ison elafron oligon-kentimata elafron+klasma [ke] | τα τα τα τα τα τα τα τα τα _ τα τα τα τα
-2 1 | zo | apostrophos ison+psifiston apostrophos apostrophos oligon oligon-kentimata ison elafron oligon+dipli [ke] | τα τα τα τα τα τα τα τα τα
+2 1 | zo | apostrophos ison+psifiston apostrophos apostrophos oligon oligon-kentimata ison elafron oligon+dipli [ke] | τα τα _ τα τα τα τα τα τα
 2 1 | ni' | ison+klasma apostrophos apostrophos apostrophos oligon-kentima-above+antikenoma apostrophos apostrophos oligon-kentimata elafron+klasma [ke] | τα τα τα τα _ τα τα τα τα
 2 1 | ni' | ison apostrophos ison apostrophos apostrophos oligon-kentimata+gorgon apostrophos apostrophos+klasma [di] | τα τα τα τα τα τα _ τα
 2 1 | ni' | ison ison apostrophos apostrophos oligon ison oligon+psifiston apostrophos apostrophos+klasma [ke] | τα τα τα τα τα τα τα τα τα
