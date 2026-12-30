@@ -6,6 +6,7 @@
 :root {
   --page: #f6f7f8; --panel: #ffffff; --ink: #16191d; --soft: #5a626c; --line: #d3d8de; --edge: #848c96; --mark: 20%; --reached: #1f7a3d; --near: #8a5a00;
   --red: #b3261e; --on-red: #ffffff;
+  --quick: .15s; /* every movement */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
@@ -31,11 +32,13 @@
   :root[data-theme=dark] { --page: #000; --panel: #0b0d0f; --ink: #fff; --soft: #dfe4ea; --line: #8b95a1; --edge: #b9c2cc; --red: #ffb0a5; --reached: #9df0b4; --near: #ffd166; }
 }
 * { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; }
-body { background: var(--page); color: var(--ink); font: 16px/1.4 Roboto, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overscroll-behavior: none; }
+html:has(#fix:not([hidden])) { scroll-padding-bottom: 60vh; } /* the panel of the reading screen covers no line that has the focus */
+body { background: var(--page); color: var(--ink); font: 16px/1.5 Roboto, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 h1 { font: 500 30px/1.15 "Noto Serif", Georgia, serif; }
 h2 { font: 500 22px/1.25 "Noto Serif", Georgia, serif; }
-h3 { font-size: 15px; font-weight: 500; color: var(--soft); }
+h1, h2, #title { text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 16px; font-weight: 500; color: var(--soft); }
 fieldset { border: 0; padding: 0; min-width: 0; }
 i { font-style: normal; }
 .hidden, input[type=radio], input[type=checkbox], input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
@@ -44,6 +47,14 @@ label { position: relative; display: block; }
 :focus-visible, input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
 
 /* What can be pressed. */
+button, select, summary, label { touch-action: manipulation; }
+:disabled, :disabled + span { cursor: not-allowed !important; }
+@media (hover: hover) {
+  button:hover:enabled, .joined span:hover, .file span:hover, #modes span:hover, .tool :not(:checked) + span:hover, summary:hover { background-color: color-mix(in srgb, var(--ink) 6%, var(--panel)); }
+  .main:hover:enabled, #play:hover:enabled { background: color-mix(in srgb, var(--ink) 12%, var(--red)); }
+}
+button:active:enabled, .joined span:active, .file span:active, #modes span:active, .tool span:active, .switch span:active, summary:active { background-color: color-mix(in srgb, var(--ink) 14%, var(--panel)); }
+.main:active:enabled, #play:active:enabled { background: color-mix(in srgb, var(--ink) 28%, var(--red)); }
 select, [type=text], .quiet, .joined span, .file span, #modes span { min-height: 48px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); color: inherit; font: inherit; }
 .quiet { cursor: pointer; }
 .joined span, .file span, #modes span { display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -70,8 +81,9 @@ input[type=range] { width: 100%; height: 48px; margin: 0; accent-color: var(--re
 #player h1 { flex: 1; min-width: 0; }
 #open-choose { display: block; width: 100%; min-height: 48px; padding: 0 4px; border: 0; border-radius: 10px; background: none; color: inherit; font: 500 24px/1.2 "Noto Serif", Georgia, serif; text-align: left; cursor: pointer; }
 #title::after { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 0 5px 10px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-#title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#style { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--soft); font: 15px/1.35 Roboto, system-ui, sans-serif; }
+#title { display: block; }
+#title.long { font-size: 18px; }
+#style { display: block; overflow-wrap: anywhere; color: var(--soft); font: 14px/1.35 Roboto, system-ui, sans-serif; }
 
 .tool, .tool span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 button.tool, .tool span { min-width: 52px; min-height: 52px; padding: 0 4px; border: 1px solid transparent; border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -81,8 +93,8 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 .tool :checked + span { border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, var(--page)); color: var(--red); }
 .tool :checked + span b { font-weight: 500; }
 
-@media (max-width: 380px) { #player > header { gap: 5px; } #open-choose { font-size: 21px; } }
-@media (max-width: 340px) { #open-choose { font-size: 18px; } }
+@media (max-width: 385px) { #open-choose { font-size: 22px; } .joined span { padding: 0 2px; font-size: 14px; } }
+@media (max-width: 340px) { #note { min-height: 2.9em; align-content: center; } #open-choose { font-size: 18px; } #instruments { flex-wrap: wrap; } #instruments span { margin: 0 -1px -1px 0; border: 1px solid var(--edge); border-radius: 0; } }
 
 #place { display: grid; grid: "start seek seek seek explain" auto "start now note length explain" auto / auto auto minmax(0, 1fr) auto auto; align-items: center; column-gap: 8px; color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; }
 #to-start { grid-area: start; min-width: 48px; min-height: 48px; color: var(--ink); }
@@ -91,25 +103,31 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 #seek { grid-area: seek; margin: -6px 0 -10px; } /* the finger's room is higher than the line */
 #now { grid-area: now; }
 #length { grid-area: length; }
-#note { grid-area: note; overflow: hidden; color: var(--ink); font-size: 15px; line-height: 1.5; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+#note { grid-area: note; min-width: 0; color: var(--ink); font-size: 14px; line-height: 1.45; text-align: center; text-wrap: balance; }
 #bar { display: flex; align-items: center; justify-content: space-between; max-width: 480px; width: 100%; justify-self: center; }
 #play { width: 66px; height: 66px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--red); cursor: pointer; }
 #play:disabled { opacity: .6; }
 #play svg { width: 32px; height: 32px; fill: var(--on-red); }
 #play .pause, #play.playing .start { display: none; }
 #play.playing .pause { display: inline; }
+/* The sound is being made. A short wait shows nothing, so that nothing flashes. */
+#play { position: relative; }
+#play[aria-busy=true]::after { content: ""; position: absolute; inset: -6px; border: 3px solid var(--line); border-top-color: var(--red); border-radius: 50%; opacity: 0; animation: wait 0s .3s forwards; }
+@keyframes wait { to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  #play[aria-busy=true]::after { animation: wait 0s .3s forwards, turn 1s .3s linear infinite; }
+  @keyframes turn { to { transform: rotate(1turn); } }
+}
 /* Very large system text leaves the signs of the bar, and a screen reader still says the words. The heading, large already, grows less. */
 .large-text #bar b { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 .large-text #open-choose { font-size: calc(30px / var(--text-scale, 1)); }
-.large-text #title { white-space: normal; }
-.large-text #style { overflow-wrap: anywhere; }
 .large-text #place { grid: "note note note" auto "start seek explain" auto "now . length" auto / auto minmax(0, 1fr) auto; }
 .large-text #seek { margin: 0; }
 
 @media (orientation: landscape) and (max-height: 560px) {
   #player { max-width: none; padding: 6px 10px; gap: 4px 10px; grid: "top bar" auto "extra bar" auto "page bar" minmax(0, 1fr) "place bar" auto / minmax(0, 1fr) auto; }
   #bar { flex-direction: column; justify-content: space-evenly; width: auto; min-width: 76px; }
-  #open-choose { min-height: 44px; font-size: 20px; }
+  #open-choose { min-height: 44px; font-size: 18px; }
   #title, #style { display: inline; }
   #style { margin-left: 10px; }
   #place { grid: "start now seek length note explain" auto / auto auto minmax(0, 1fr) auto minmax(0, 15em) auto; }
@@ -127,7 +145,7 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 .cell.now { background: color-mix(in srgb, var(--red) var(--mark), transparent); border-radius: 8px; box-shadow: inset 0 -4px var(--red); }
 .yours .cell.now { background: none; box-shadow: inset 0 0 0 2px var(--red); }
 /* How the singer reached a note: a colour and a sign, so that neither is needed alone. */
-.cell[data-sung]::after { content: attr(data-arrow); position: absolute; right: 1px; top: 0; padding: 0 3px; border-radius: 6px; font: 700 13px/16px Roboto, system-ui, sans-serif; color: var(--panel); background: var(--reached); }
+.cell[data-sung]::after { content: attr(data-arrow); position: absolute; right: 1px; top: 0; padding: 0 3px; border-radius: 6px; font: 700 14px/1.2 Roboto, system-ui, sans-serif; color: var(--panel); background: var(--reached); }
 .cell[data-sung=near]::after { background: var(--near); }
 .cell[data-sung=missed]::after { background: var(--red); }
 /* Android enlarges every text but these, which are drawings; the player tells by how much. */
@@ -143,7 +161,7 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 #degrees { width: 48px; flex: none; }
 #scroller { flex: 1; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
 #melody { display: block; }
-#chart text { font-size: 13px; fill: var(--ink); dominant-baseline: central; }
+#chart text { font-size: 14px; fill: var(--ink); dominant-baseline: central; }
 #chart .interval { fill: var(--red); font-size: 12px; }
 .degree { stroke: var(--edge); }
 .ison { stroke: var(--soft); stroke-width: 2; stroke-dasharray: 2 5; }
@@ -157,7 +175,7 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 #open-settings { position: relative; }
 
 /* Panels rise from the bottom, where the thumb is. */
-dialog { width: 100%; max-width: 600px; max-height: min(88%, 760px); margin: auto auto 0; padding: 0 16px 20px; overflow-y: auto; border: 0; border-radius: 18px 18px 0 0; background: var(--page); color: var(--ink); overscroll-behavior: contain; }
+dialog { width: 100%; max-width: 600px; max-height: min(88%, 760px); margin: auto auto 0; padding: 0 16px 20px; overflow-y: auto; border: 0; border-radius: 18px 18px 0 0; background: var(--page); color: var(--ink); overscroll-behavior: contain; scroll-padding: 68px 0 20px; }
 dialog[open] { display: flex; flex-direction: column; gap: 14px; }
 dialog > * { flex: none; }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
@@ -166,7 +184,7 @@ dialog h2 { flex: 1; }
 .close { width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 18px; cursor: pointer; }
 @media (min-height: 800px) and (min-width: 700px) { dialog { margin: auto; border-radius: 18px; } }
 @media (prefers-reduced-motion: no-preference) {
-  dialog[open] { animation: rise .18s ease-out; }
+  dialog[open] { animation: rise var(--quick) ease-out; }
   @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 }
 
@@ -193,7 +211,7 @@ dialog.whole legend, #apichimata legend { margin-bottom: 6px; font-weight: 500; 
 #list h3 { margin: 16px 0 4px; }
 .row { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
 .entry { flex: 1; min-width: 0; min-height: 60px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.entry b { display: block; font: 500 18px/1.3 "Noto Serif", Georgia, serif; }
+.entry b { display: block; overflow-wrap: anywhere; font: 500 18px/1.3 "Noto Serif", Georgia, serif; }
 .entry small { color: var(--soft); font-size: 14px; }
 .fold { border-bottom: 1px solid var(--line); }
 .fold summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 10px; border-radius: 10px; list-style: none; cursor: pointer; }
@@ -227,14 +245,14 @@ dialog.whole legend, #apichimata legend { margin-bottom: 6px; font-weight: 500; 
 
 .switch span { display: block; padding: 6px 60px 6px 0; min-height: 48px; cursor: pointer; }
 .switch b, .slider b { display: block; font-weight: 500; }
-dialog small { display: block; color: var(--soft); font-size: 14px; line-height: 1.35; }
+dialog small { display: block; color: var(--soft); font-size: 14px; line-height: 1.5; }
 /* A switch slides; a choice among several turns black. */
 .switch span::before { content: ""; position: absolute; right: 0; top: 10px; width: 48px; height: 28px; border: 2px solid var(--edge); border-radius: 14px; background: var(--panel); }
 .switch span::after { content: ""; position: absolute; right: 26px; top: 16px; width: 16px; height: 16px; border-radius: 50%; background: var(--edge); }
 .switch :checked + span::before { border-color: var(--red); background: var(--red); }
-.switch :checked + span::after { right: 6px; background: var(--on-red); }
+.switch :checked + span::after { transform: translateX(20px); background: var(--on-red); }
 .switch input:disabled + span { opacity: .45; }
-@media (prefers-reduced-motion: no-preference) { .switch span::after { transition: right .12s; } }
+@media (prefers-reduced-motion: no-preference) { .switch span::after { transition: transform var(--quick) ease-out; } }
 .slider output { float: right; color: var(--soft); font-weight: 400; }
 
 /* The reading screen. */
@@ -251,9 +269,13 @@ svg text { fill: var(--soft); }
 .file span { padding: 6px 12px; line-height: 1.2; text-align: center; }
 .quiet { cursor: pointer; }
 #back { min-height: 48px; margin-bottom: 10px; }
-#read-title { flex: 1 0 100%; }
-.fields select { flex: 1; min-width: 0; }
-#read-status { min-height: 2.8em; }
+/* A field has its name over it, or before it where there is little room. */
+.field { flex: 1; min-width: 0; color: var(--soft); font-size: 14px; }
+.field:has([hidden]) { display: none; }
+.field select, .field input { display: block; width: 100%; color: var(--ink); font-size: 16px; }
+.field:has(#read-title) { flex: 1 0 100%; }
+#extra .field { display: flex; align-items: center; gap: 8px; }
+#read-status { min-height: 3em; }
 #lines { display: flex; flex-direction: column; gap: 10px; }
 .read-line { padding: 8px 8px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 8px; }
 .read-line > svg { display: block; height: auto; cursor: pointer; font-size: 100px; }
@@ -268,9 +290,9 @@ svg text { fill: var(--soft); }
 #fix .fields:last-child button { flex: 1; }
 #fix-print { flex: 1; min-width: 0; height: 92px; overflow: hidden; background: var(--panel); border-radius: 10px; }
 #fix-back, #fix-on { width: 48px; font-size: 24px; }
-#fix-name { min-height: 2.8em; font-size: 15px; }
+#fix-name { min-height: 3em; }
 #fix-choices { max-height: 27vh; overflow-y: auto; }
-#sign-choices, #choices { display: flex; flex-wrap: wrap; gap: 6px; }
+#sign-choices, #choices { display: flex; flex-wrap: wrap; gap: 8px; }
 #choices { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .choice { min-width: 48px; min-height: 52px; padding: 0 5px; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); color: inherit; font: inherit; cursor: pointer; }
 .choice .signs, .choice text { font-size: 24px; }

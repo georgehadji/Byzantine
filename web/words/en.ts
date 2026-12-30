@@ -31,8 +31,9 @@ export const en: Words = {
     qualities: 'Signs of quality', qualitiesHelp: 'Vareia, psifiston, omalon and the like: where the voice grows heavier or waves',
     version: 'Version', autoUpdate: 'Check automatically', autoUpdateHelp: 'Once a day it asks GitHub whether there is a newer version. It sends nothing of yours.',
     about: 'About the app', privacy: 'Your photos and scores stay on the phone.',
+    voicesMade: 'The voices and instruments are computed by the app. No singer was recorded.',
     fonts: 'The neumes are drawn with the EZ fonts of St. Anthony’s Greek Orthodox Monastery, Arizona.',
-    leaveReading: '‹ Back', fromPhoto: 'From a photo', fromPhotoHelp: 'For printed scores. It reads the neumes, not the words.',
+    leaveReading: '‹ Back', fromPhoto: 'From a photo', fromPhotoHelp: 'For printed scores. The app reads the neumes, not the words. It can misread them, so check what it marks.',
     title: 'Title', mode: 'Mode', style: 'Style of melody', nextDoubt: 'Show the next one to check', addPage: 'Add a page',
     remove: 'Delete', listen: 'Listen to it', fix: 'Correction', before: 'Previous', next: 'Next', printed: 'The printed neume',
     addAfter: 'Add after', erase: 'Remove', done: 'Done',
@@ -47,7 +48,7 @@ export const en: Words = {
   styles: { sticheraric: 'sticheraric', heirmologic: 'heirmologic', papadic: 'papadic' },
 
   player: {
-    tapOrHold: 'Tap or hold a neume', numbersAreMoria: 'The numbers are moria', redIsMoved: 'Hollow red: moved by attraction', noneMoved: 'Without attractions',
+    tapOne: 'Tap a neume', numbersAreMoria: 'Numbers: moria', hollowIsMoved: 'Hollow: attracted', noneMoved: 'Without attractions',
     chartOf: (low, high) => `Chart of the melody, from ${low} to ${high}. The place in the melody moves with the line of time.`,
     timeOf: (now, all) => `${now} of ${all}`,
     moved: (moria) => `, attraction ${signed(moria)} moria`,

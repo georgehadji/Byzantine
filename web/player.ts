@@ -49,8 +49,8 @@ function clock(beat: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-const legend = () => (!chosen.chart ? say.tapOrHold : isPractice() ? say.numbersAreMoria
-  : chosen.attractions ? say.redIsMoved : say.noneMoved);
+const legend = () => (!chosen.chart ? say.tapOne : isPractice() ? say.numbersAreMoria
+  : chosen.attractions ? say.hollowIsMoved : say.noneMoved);
 
 /** Moves the clock and the line of time. */
 function showTime(beat: number) {
@@ -66,7 +66,8 @@ function show(next: Place, before = '') {
   for (const view of [neumes, chart]) view.light(next.lit, place.lit);
   place = next;
   const n = course.played.melody[place.lit];
-  const text = !n ? legend() : before + noteText(n.name) + (n.attraction ? say.moved(n.attraction) : '');
+  // Beside the answer of the singer there is no room for more.
+  const text = !n ? legend() : before + noteText(n.name) + (n.attraction && !before ? say.moved(n.attraction) : '');
   if ($('note').textContent !== text) $('note').textContent = text;
 }
 
@@ -91,6 +92,7 @@ function draw() {
 
 function showState() {
   const playing = playback.state() === 'playing';
+  if (!playing) $('play').ariaBusy = 'false';
   $('play').classList.toggle('playing', playing);
   $('play').lastElementChild!.textContent = playing ? say.pause : say.play;
   $('note').ariaLive = playing ? 'off' : 'polite'; // a screen reader must not speak every note over the music
@@ -141,6 +143,7 @@ export function play(beat = beatOf(course, place.from), opening = false) {
   };
   playback.start({ performance: arrangement, ison, instrument, niHz }, {
     at(now) {
+      $('play').ariaBusy = 'false';
       if (now < lead) {
         if (!seeking && $('note').textContent !== say.apichima) $('note').textContent = say.apichima;
         return;
@@ -155,7 +158,7 @@ export function play(beat = beatOf(course, place.from), opening = false) {
         const { begins, judged, off } = singer.hear(note, here.beat, sungNow());
         if (begins) neumes.clearMarks();
         mark(judged);
-        if (off !== undefined) $('note').textContent += say.sung(off);
+        if (off !== undefined) $('note').textContent = noteText(course.played.melody[note].name) + say.sung(off);
       }
       if (performance.now() < until) $('note').textContent = result;
       if (here.count) $('note').textContent = String(here.count);
@@ -171,6 +174,7 @@ export function play(beat = beatOf(course, place.from), opening = false) {
     },
   });
   showState();
+  $('play').ariaBusy = 'true'; // until the first sound
   shade();
 }
 
@@ -248,7 +252,7 @@ export async function open(entry: Entry) {
   place = START;
   choose({ file: entry.file, mode: entry.mode });
   const practice = isPractice();
-  write($('title'), practice ? titleOf(entry) : modeName(entry.mode));
+  write($('title'), practice ? titleOf(entry) : modeName(entry.mode)).classList.toggle('long', practice);
   write($('style'), practice ? intervals(perform(await scoreOf(plainOf(entry)))) : titleOf(entry));
   $('scroller').scrollLeft = 0;
   listDrills();

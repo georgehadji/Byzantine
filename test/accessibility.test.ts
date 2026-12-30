@@ -68,3 +68,11 @@ test('whoever cannot see, hold or tell colours apart misses nothing', () => {
   assert.match(css, /\.cell\.part \{[^}]*box-shadow/, 'the repeated part has a line, not only a tint');
   for (const id of ['sign-back', 'sign-on', 'play-here', 'explain']) assert.ok(html.includes(`id="${id}"`), `${id}: the way to a neume without holding it`);
 });
+
+test('no heading is cut off, and whatever is pressed shows it', () => {
+  for (const rule of [/#title(?:\.long)? \{([^}]*)\}/g, /#style \{([^}]*)\}/g, /h[12] \{([^}]*)\}/g]) {
+    for (const [, inside] of css.matchAll(rule)) assert.doesNotMatch(inside, /ellipsis|line-clamp|nowrap/);
+  }
+  assert.match(css, /button:active:enabled/);
+  assert.match(css, /dialog \{[^}]*scroll-padding/, 'what has the focus is not under the heading of its panel');
+});

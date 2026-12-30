@@ -13,6 +13,8 @@ The aim is WCAG 2.2, level AA, and Android's own advice (targets of 48 dp). What
 
 `test/accessibility.test.ts` measures the colours and looks for controls without a name.
 
+Of the 130 general guidelines that George sent on 30 December 2026, those that fit an app of this kind are kept too: no heading is cut off, whatever is pressed shows it, a wait for the sound longer than 0.3 seconds is shown, and every field has its name in sight. Two are left out on purpose: the fonts of the neumes do not "swap", because until they load a reader would see wrong letters in place of neumes, and nothing in the app is confirmed with a vibration.
+
 Known limits:
 
 - Most neumes are narrower than 48, as in print. The equal way to them is the button "i" with its two arrows.

@@ -18,7 +18,7 @@
   </header>
 
   <div id="extra" class="fields" hidden>
-    <select id="drills" data-t-label="drill" hidden></select>
+    <label class="field"><i data-t="drill"></i><select id="drills" hidden></select></label>
     <button id="correct" type="button" class="quiet" hidden data-t="correct"></button>
   </div>
 
@@ -126,6 +126,7 @@
   </section>
   <h3 data-t="about"></h3>
   <p data-t="privacy"></p>
+  <p data-t="voicesMade"></p>
   <p data-t="fonts"></p>
 </dialog>
 
@@ -136,9 +137,9 @@
     <p data-t="fromPhotoHelp"></p>
   </header>
   <div class="fields">
-    <input type="text" id="read-title" data-t-label="title" maxlength="80">
-    <select id="read-mode" data-t-label="mode"></select>
-    <select id="read-style" data-t-label="style"></select>
+    <label class="field"><i data-t="title"></i><input type="text" id="read-title" maxlength="80" autocomplete="off" enterkeyhint="done"></label>
+    <label class="field"><i data-t="mode"></i><select id="read-mode"></select></label>
+    <label class="field"><i data-t="style"></i><select id="read-style"></select></label>
   </div>
   <p id="read-status" role="status"></p>
   <p id="remove-status" class="hidden" role="status"></p>
