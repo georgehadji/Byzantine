@@ -1,6 +1,6 @@
 // Makes a score out of what was read: gives the φθορές and μαρτυρίες their notes and says where the melody
 // does not arrive at the printed μαρτυρία, which means that something between the two was misread.
-import { GROUPS, parseNeumes } from '../neumes.ts';
+import { ALONG, GROUPS, parseNeumes } from '../neumes.ts';
 import { NOTE_NAMES, mod7, noteName, parseNote } from '../notes.ts';
 import type { ReadItem } from './layout.ts';
 
@@ -32,6 +32,9 @@ const CHROAI = ['zygos', 'kliton', 'spathi'];
 /** Every φθορά and χρόα as the reader names it. */
 export const PHTHORA_SIGNS = [...Object.keys(PHTHORES), ...CHROAI];
 
+/** The letters over the neumes that name the ἴσον to hold from there on, or that let it follow the melody. */
+export const DRONE_SIGNS = [...NOTE_NAMES, ALONG].map((name) => `drone-${name}`);
+
 export const itemSteps = (item: ReadItem) =>
   item.kind === 'neume' && Object.hasOwn(GROUPS, item.name) ? GROUPS[item.name].moves.reduce((a, b) => a + b, 0) : 0;
 
@@ -57,7 +60,8 @@ export function writeScore(lines: ReadItem[][], base: string): ReadScore {
       reached[i] = noteName(step + shift);
       const here = [step + shift, step].find((s) => NOTE_NAMES[mod7(s)] === item.name);
       fit.fill(here !== undefined, from, i);
-      fit[i] = here !== undefined;
+      // Right after another μαρτυρία this one says where the next verse or hymn begins, so it can miss nothing.
+      fit[i] = here !== undefined || flat[i - 1]?.kind === 'martyria';
       from = i + 1;
       if (here !== undefined) return `[${noteName(here)}]`;
       // From here on the print is right again, whatever was misread before it.
@@ -67,7 +71,8 @@ export function writeScore(lines: ReadItem[][], base: string): ReadScore {
     }
     fit[i] = undefined;
     step += itemSteps(item);
-    const signs = item.signs.map((sign) => {
+    const before = shift;
+    const signs = item.signs.filter((sign) => !DRONE_SIGNS.includes(sign)).map((sign) => {
       if (CHROAI.includes(sign)) return `@${sign}`;
       if (!Object.hasOwn(PHTHORES, sign)) return sign;
       const { scale, notes } = PHTHORES[sign];
@@ -77,7 +82,12 @@ export function writeScore(lines: ReadItem[][], base: string): ReadScore {
       return `@${scale}:${note}`;
     });
     reached[i] = noteName(step + shift);
-    return [item.name, ...signs].join('+');
+    const neume = [item.name, ...signs].join('+'), drone = item.signs.find((sign) => DRONE_SIGNS.includes(sign))?.slice(6);
+    if (!drone) return neume;
+    if (drone === ALONG) return `[ison:${ALONG}] ${neume}`;
+    // The letter does not say which octave. The drone holds the middle one, or the lower if the melody is well under that.
+    const middle = parseNote(drone), held = step + shift < middle - 2 ? middle - 7 : middle;
+    return `[ison:${noteName(held - shift + before)}] ${neume}`; // the φθορά of this neume comes after it
   });
 
   const byLine = <T>(list: T[]) => { let at = 0; return lines.map((line) => line.map(() => list[at++])); };
@@ -89,7 +99,7 @@ function settle(items: ReadItem[]): { items: ReadItem[]; cut: boolean[] } {
   const fine = (words: string[]) => {
     try { return !!parseNeumes(words.join(' ')); } catch { return false; }
   };
-  const word = (name: string, signs: string[]) => [name, ...signs.map((sign) => (PHTHORA_SIGNS.includes(sign) ? '@home' : sign))].join('+');
+  const word = (name: string, signs: string[]) => [name, ...signs.filter((sign) => !DRONE_SIGNS.includes(sign)).map((sign) => (PHTHORA_SIGNS.includes(sign) ? '@home' : sign))].join('+');
   const after = ['oligon', 'oligon', 'oligon'];
   const words: string[] = [];
   const cut: boolean[] = [];

@@ -5,7 +5,8 @@ import torch.nn.functional as F
 CLASSES = """ison oligon petasti apostrophos elafron chamili yporroi kentimata kentima ypsili vareia klasma gorgon digorgon
 trigorgon argon psifiston omalon eteron antikenoma dot dots dots3 stavros diesis2 diesis4 yfesi2 yfesi4 yfesi-geniki
 ph-ni ph-pa ph-vou ph-ga ph-di ph-ke ph-zo ph-ni2 ph-soft-di ph-soft-pa ph-hard-di ph-hard-pa ph-enharmonic
-zygos kliton spathi m-ni m-pa m-vou m-ga m-di m-ke m-zo""".split()
+zygos kliton spathi m-ni m-pa m-vou m-ga m-di m-ke m-zo
+diesis6 yfesi6 drone-ni drone-pa drone-vou drone-ga drone-di drone-ke drone-zo drone-melody""".split()
 STRIDE = 4
 
 

@@ -58,7 +58,13 @@ export function layOut(all: Sign[]): ReadItem[] {
       if (kind === 'oligon' && groups.some((g) => g.parts.includes(main))) continue;
       const long = kind === 'oligon' ? 0.62 : 0.45; // under two signs the ὀλίγον is longer
       const over = (s: Sign, reach = long) => Math.abs(s.x - main.x) < reach && main.y - s.y > NEAR && main.y - s.y < 0.62;
-      const held = take((s) => (HELD.includes(s.name) && over(s)) || (kind === 'petasti' && s.name === 'oligon' && over(s, 0.3)));
+      // An ἀπόστροφος past the middle comes after it: the end of the line may rise where the page curls.
+      const held = take((s) => (HELD.includes(s.name) && over(s) && !(s.name === 'apostrophos' && s.x - main.x > 0.35)) || (kind === 'petasti' && s.name === 'oligon' && over(s, 0.3)));
+      // The ἀπόστροφος of a συνεχές ἐλαφρόν reaches out to the left of the ὀλίγον that holds the two.
+      const elafron = held.find((s) => s.name === 'elafron');
+      if (elafron && !held.some((s) => s.name === 'apostrophos')) {
+        held.push(...take((s) => s.name === 'apostrophos' && elafron.x - s.x > 0.3 && elafron.x - s.x < 0.74 && Math.abs(s.y - elafron.y) < 0.2));
+      }
       const small = take((s) => (s.name === 'kentimata' || s.name === 'kentima' || s.name === 'ypsili') && (over(s, long + 0.05)
         || (s.name !== 'ypsili' && s.y - main.y > NEAR && s.y - main.y < 0.35 && Math.abs(s.x - main.x) < 0.6)
         || (s.name === 'kentima' && Math.abs(s.y - main.y) <= NEAR && s.x > main.x && s.x - main.x < 0.8)));
@@ -66,12 +72,12 @@ export function layOut(all: Sign[]): ReadItem[] {
     }
   }
   // An ἀπόστροφος drawn into an ἐλαφρόν belongs to it, however near another one stands before them.
-  for (const main of take((s) => s.name === 'elafron' && Math.abs(s.y) < 0.45)) {
+  for (const main of take((s) => s.name === 'elafron' && Math.abs(s.y) < 0.55)) {
     const inside = [...left].filter((s) => s.name === 'apostrophos' && Math.abs(s.x - main.x) < 0.26 && Math.abs(s.y - main.y) < 0.3);
     for (const s of inside) left.delete(s);
     add(main, inside.slice(0, 1));
   }
-  for (const main of take((s) => BODIES.includes(s.name) && Math.abs(s.y) < 0.45)) {
+  for (const main of take((s) => BODIES.includes(s.name) && Math.abs(s.y) < 0.55)) {
     // Signs drawn as one: ἐλαφρόν with an ἀπόστροφος before or in it, χαμηλή with either under it, two joined ἀπόστροφοι.
     const partner = groups.find(({ main: a, parts }) => !parts.length && joined(a, main));
     if (partner) {
@@ -89,7 +95,9 @@ export function layOut(all: Sign[]): ReadItem[] {
 
   const alone: Group[] = [];
   for (const bar of take((s) => s.name === 'vareia')) {
-    const dots = take((s) => /^dots?3?$/.test(s.name) && s.x - bar.x > -0.05 && s.x - bar.x < 0.42 && s.y < 0.2);
+    // Dots right under a neume lengthen that one, however near the βαρεῖα stands before it.
+    const dots = take((s) => /^dots?3?$/.test(s.name) && s.x - bar.x > -0.05 && s.x - bar.x < 0.42 && s.y < 0.2
+      && !groups.some((g) => s.x > g.from && s.x < g.to && s.y - g.main.y > 0.1 && s.y - g.main.y < 0.45));
     const next = groups.find((g) => g.main.x > bar.x);
     if (dots.length) {
       const beats = dots.reduce((sum, d) => sum + beatsOf(d), 0);
@@ -118,6 +126,8 @@ export function layOut(all: Sign[]): ReadItem[] {
     left.delete(dot);
   }
   for (const mark of left) {
+    // The letter of the ἴσον stands over the neume where it begins, so one lower down is something else.
+    if (mark.name.startsWith('drone-') && mark.y > -0.2) continue;
     // Lengthening dots stand well under the middle of their neume. Dirt does not.
     if (beatsOf(mark) && (mark.y < 0.1 || mark.sure < 0.5)) continue;
     // Pieces of the words above and below look like small neumes.
