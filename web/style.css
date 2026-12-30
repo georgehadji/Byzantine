@@ -222,8 +222,9 @@ dialog p, dialog small, dialog li { max-width: 30em; } /* under 80 letters a lin
 @media (prefers-contrast: more) { dialog { border: 1px solid var(--edge); } }
 @media (min-height: 800px) and (min-width: 700px) { dialog { margin: auto; border-radius: 10px; box-shadow: none; } }
 
-/* The settings take the whole screen. */
-dialog.whole { max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 max(16px, calc(50% - 300px)) 28px; border-radius: 0; }
+/* The settings take the whole screen, but for one pixel, which their shadow fills. What fills it all and scrolls is taken by
+   Android's browser for the page itself, and a screen reader is then told every place in it wrong by as far as it has scrolled. */
+dialog.whole { max-width: none; height: calc(100% - 1px); max-height: none; margin: 0; padding: 0 max(16px, calc(50% - 300px)) 28px; border-radius: 0; box-shadow: 0 1px var(--page); }
 dialog.whole > .head { margin: 0 -16px; }
 dialog.whole > h3, #updates > h3 { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--red); }
 dialog.whole legend, #apichimata legend { margin-bottom: 6px; font-weight: 700; }

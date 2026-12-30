@@ -77,5 +77,6 @@ test('no heading is cut off, and whatever is pressed shows it', () => {
   assert.match(css, /button:active:enabled/);
   assert.match(css, /button\.pressed:enabled/);
   assert.match(css, /\.cell\.pressed/);
+  assert.match(css, /dialog\.whole \{[^}]*height: calc\(100% - 1px\)/, 'Android would tell a screen reader wrong places');
   assert.match(css, /dialog \{[^}]*scroll-padding/, 'what has the focus is not under the heading of its panel');
 });
