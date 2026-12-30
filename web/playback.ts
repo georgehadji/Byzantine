@@ -1,5 +1,7 @@
-// Plays one sound at a time: a melody or an ἴσον. It knows beats and nothing of the page.
+// Plays one sound at a time: a melody or an ἴσον. It knows beats and nothing of the page, and whoever uses it learns
+// nothing of the browser, so a phone's own player can take its place behind the same functions.
 import { SAMPLE_RATE } from '../src/synth.ts';
+import { audio } from './audio.ts';
 import { sounding } from './phone.ts';
 import type { Job, Reply, Request } from './worker.ts';
 
@@ -15,9 +17,8 @@ export interface Listener {
   /** The sound is over, or could not be made. A call of `end` does not come here. */
   over: (failed: boolean) => void;
 }
-interface Playback { id: number; audio: AudioContext; out: GainNode; tempo: number; listener: Listener; startsAt: number; until: number; paused: boolean; complete: boolean }
+interface Playback { id: number; out: GainNode; tempo: number; listener: Listener; startsAt: number; until: number; paused: boolean; complete: boolean }
 
-let context: AudioContext | undefined;
 let current: Playback | undefined;
 let lastId = 0;
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
@@ -28,11 +29,10 @@ export const state = (): 'none' | 'playing' | 'paused' => (!current ? 'none' : c
 /** Must be called inside a tap, or the phone keeps it silent. */
 export function start(job: Job, listener: Listener, loudness = 1) {
   end();
-  context ??= new AudioContext({ sampleRate: SAMPLE_RATE }); // the same rate, so stretches join without a click
-  void context.resume();
-  const out = new GainNode(context, { gain: LEVEL * loudness });
-  out.connect(context.destination);
-  current = { id: ++lastId, audio: context, out, tempo: job.performance.tempo, listener, startsAt: 0, until: 0, paused: false, complete: false };
+  void audio().resume();
+  const out = new GainNode(audio(), { gain: LEVEL * loudness });
+  out.connect(audio().destination);
+  current = { id: ++lastId, out, tempo: job.performance.tempo, listener, startsAt: 0, until: 0, paused: false, complete: false };
   ask({ id: current.id, job });
   for (let i = 1; i < CHUNKS_AHEAD; i++) ask({ id: current.id });
   sounding(true);
@@ -42,25 +42,25 @@ export function start(job: Job, listener: Listener, loudness = 1) {
 export function pause() {
   if (!current || current.paused) return;
   current.paused = true;
-  void current.audio.suspend();
+  void audio().suspend();
   sounding(false);
 }
 
 export function resume() {
   if (!current?.paused) return;
   current.paused = false;
-  void current.audio.resume();
+  void audio().resume();
   sounding(true);
   if (current.until) follow(current);
 }
 
 export function end() {
   if (!current) return;
-  const { out, audio, paused } = current;
+  const { out, paused } = current;
   current = undefined;
   sounding(false);
   if (paused) { out.disconnect(); return; }
-  out.gain.setTargetAtTime(0, audio.currentTime, FADE_SECONDS / 4);
+  out.gain.setTargetAtTime(0, audio().currentTime, FADE_SECONDS / 4);
   setTimeout(() => out.disconnect(), FADE_SECONDS * 1000 * 3);
 }
 
@@ -71,8 +71,8 @@ function finish(playback: Playback, failed: boolean) {
 
 function follow(playback: Playback) {
   if (playback !== current || playback.paused) return;
-  const { audio, startsAt, tempo, listener } = playback;
-  listener.at?.(Math.max(0, ((audio.currentTime - startsAt - (audio.outputLatency || 0)) * tempo) / 60));
+  const { startsAt, tempo, listener } = playback, { currentTime, outputLatency = 0 } = audio();
+  listener.at?.(Math.max(0, ((currentTime - startsAt - outputLatency) * tempo) / 60));
   requestAnimationFrame(() => follow(playback));
 }
 
@@ -80,13 +80,13 @@ worker.onmessage = ({ data: { id, samples } }: MessageEvent<Reply>) => {
   const playback = current;
   if (!playback || id !== playback.id) return; // ended meanwhile
   if (!samples) { playback.complete = true; return; }
-  const { audio, out } = playback;
-  const buffer = audio.createBuffer(1, samples.length, SAMPLE_RATE);
+  const { out } = playback, context = audio();
+  const buffer = context.createBuffer(1, samples.length, SAMPLE_RATE);
   buffer.copyToChannel(samples, 0);
-  const source = new AudioBufferSourceNode(audio, { buffer });
+  const source = new AudioBufferSourceNode(context, { buffer });
   source.connect(out);
   const first = playback.until === 0;
-  const soonest = Math.ceil((audio.currentTime + (first ? 0.05 : 0)) * SAMPLE_RATE) / SAMPLE_RATE;
+  const soonest = Math.ceil((context.currentTime + (first ? 0.05 : 0)) * SAMPLE_RATE) / SAMPLE_RATE;
   const at = Math.max(playback.until, soonest);
   // If the phone was too slow there is a gap, and the playhead waits with the sound.
   playback.startsAt += at - playback.until;

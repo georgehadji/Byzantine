@@ -2,10 +2,10 @@
 import { isokratima, isonNotes } from '../src/exercises.ts';
 import { DEFAULT_NI_HZ } from '../src/synth.ts';
 import { chosen } from './choices.ts';
-import { $, el, noteText } from './draw.ts';
+import { $, el } from './draw.ts';
 import { openPanel } from './panel.ts';
 import { end, start } from './playback.ts';
-import { words } from './words.ts';
+import { noteText, words } from './words.ts';
 
 /** The ἴσον is made to stay behind a melody; alone it is sung out. */
 const LOUDER = 2.2;

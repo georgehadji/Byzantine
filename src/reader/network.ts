@@ -16,6 +16,9 @@ export interface Weights {
 /** One output point stands for this many points of the picture. */
 export const STRIDE = 4;
 
+/** Every place the reader may run in has it. */
+declare function atob(text: string): string;
+
 export function unpack({ layers, data }: Weights): Layer[] {
   const text = atob(data), bytes = Uint8Array.from(text, (c) => c.charCodeAt(0));
   const view = new DataView(bytes.buffer);

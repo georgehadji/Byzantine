@@ -1,7 +1,16 @@
-// The names of the neumes, for the labels of the correction screen and for screen readers.
+// What things are called: the ἦχοι, the scales by their intervals, and the neumes, whose names serve screen readers too.
+import type { Performance } from '../src/engine.ts';
 import type { ReadItem } from '../src/reader/layout.ts';
-import { noteText } from './draw.ts';
-import { words } from './words.ts';
+import { PRACTICE } from './scores.ts';
+import { noteText, words } from './words.ts';
+
+export const modeName = (mode: number) => (mode === PRACTICE ? words.practiceMode : words.modeNames[mode - 1]);
+
+/** The notes from low to high with the μόρια between them. */
+export function intervals({ melody }: Performance) {
+  const notes = [...new Map(melody.map((n) => [n.moria, n.name]))].sort(([a], [b]) => a - b);
+  return notes.map(([moria, name], i) => (i ? `${moria - notes[i - 1][0]} ` : '') + noteText(name)).join(' ');
+}
 
 const { whole, parts, signs: signNames, martyria, phthora, rest: restOf, with: joined } = words.neumes;
 

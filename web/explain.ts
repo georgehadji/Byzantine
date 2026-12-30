@@ -4,9 +4,8 @@ import { GROUPS } from '../src/neumes.ts';
 import type { Cell, PhthoraSign } from '../src/page.ts';
 import { THEORIES } from '../src/theories/index.ts';
 import type { Family } from '../src/theory.ts';
-import { noteText } from './draw.ts';
 import { nameOf } from './names.ts';
-import { inLanguage, words } from './words.ts';
+import { inLanguage, noteText, words } from './words.ts';
 
 const say = words.explain;
 const { scales, chroai } = THEORIES.committee;

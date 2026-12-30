@@ -178,6 +178,28 @@ test('every mode has a style table and every score in scores/ plays to its last 
   }
 });
 
+test('a φθορά brings the έλξεις of the ἦχος it leads to (§118-119), and takes them away again', () => {
+  const moved = (mode: number, style: string, neumes: string, start = '') => perform(parseScore(`mode: ${mode}\nstyle: ${style}\ntempo: 60\n${start && `start: ${start}\n`}---\n${neumes}`))
+    .melody.map(({ name, attraction }) => (attraction ? `${name}${attraction}` : name));
+  // §111 with §114: πλ. Δ΄ on Γα keeps its own έλξεις, by the names the φθορά gives.
+  assert.deepEqual(moved(8, 'heirmologic', 'ison+@diatonic:ni oligon oligon oligon oligon', 'ga'), ['ni', 'pa4', 'vou2', 'ga4', 'di']);
+  // §68: the φθορά of Β΄ raises Γα on the way to Δι; in the εἱρμολογικόν it is that of πλ. Β΄ (§67 note 1, §99).
+  assert.deepEqual(moved(1, 'sticheraric', 'ison oligon+@soft:vou oligon oligon'), ['pa', 'vou', 'ga4', 'di']);
+  assert.deepEqual(moved(4, 'heirmologic', 'ison+@soft:vou oligon oligon+klasma'), ['vou', 'ga2', 'di']);
+  // §76: the φθορά of Γ΄ raises Βου on the way to Γα.
+  assert.deepEqual(moved(1, 'sticheraric', 'ison oligon oligon+@enharmonic:ga apostrophos oligon'), ['pa', 'vou', 'ga', 'vou2', 'ga']);
+  assert.deepEqual(moved(1, 'heirmologic', 'ison oligon+@soft:vou oligon oligon apostrophos apostrophos+@home oligon oligon'), ['pa', 'vou', 'ga', 'di', 'ga', 'vou2', 'ga8', 'di']);
+  // A χρόα says itself where the notes around it stand, and what is written on a note goes before any rule.
+  assert.deepEqual(moved(2, 'sticheraric', 'ison+@zygos apostrophos oligon'), ['di', 'ga', 'di']);
+  assert.deepEqual(moved(8, 'sticheraric', 'ison oligon+diesis2 oligon'), ['ni', 'pa', 'vou']);
+});
+
+test('in the εἱρμολογικόν of πλ. Α΄ a cadence on Πα lowers Ζω (§91)', () => {
+  const zo = (neumes: string) => perform(parseScore(`mode: 5\nstyle: heirmologic\ntempo: 60\n---\n${neumes}`)).melody[1];
+  assert.equal(zo('ison oligon apostrophos apostrophos apostrophos apostrophos apostrophos [pa]').attraction, -6);
+  assert.equal(zo('ison oligon apostrophos [ke]').attraction, 0);
+});
+
 test('signs of quality follow §29-33: force on the note, dying away after a ψηφιστόν, and joined notes', () => {
   const sung = (neumes: string, qualities = true) =>
     perform(parseScore(`mode: 1\nstyle: sticheraric\ntempo: 60\n---\n${neumes}`), { qualities }).melody;

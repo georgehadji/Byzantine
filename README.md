@@ -8,6 +8,7 @@ A music engine that turns Byzantine neumes into exact pitch and rhythm in the ei
 - [docs/reader.md](docs/reader.md): how photos of printed scores are read, how well, and what the reader learned from
 - [docs/voices.md](docs/voices.md): how the voices and the κανονάκι are made
 - [Where things go](#where-things-go): the parts, and how to add to them
+- [docs/architecture.md](docs/architecture.md): how the parts are built and why, and what was left out on purpose
 
 It needs Node 22.18 or newer and has no dependencies.
 
@@ -29,6 +30,9 @@ src/engine.ts    score + school = exact pitch and time
 src/exercises.ts practice of every scale, by step and by leaps, and of every χρόα, made from the school's data
 src/page.ts      what stands on the page: neumes, words, μαρτυρίες, signs of έλξεις; not how they look
 src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
+src/place.ts     where the user is in a melody, and every way to get somewhere
+src/pitch.ts     the pitch of a voice in a stretch of sound
+src/listen.ts    compares what the singer sings with what is written
 src/apichima.ts  the ἀπήχημα: which one a hymn takes, on what pitch, and how it leads into the melody
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 src/singer.ts    human voices, computed; see docs/voices.md
@@ -37,22 +41,25 @@ src/room.ts      the echo of a church
 src/sound.ts     what the makers of sound share
 src/reader/      a picture of a printed page = neumes; see docs/reader.md
 web/             the app's screens, for any phone
+web/main.ts      builds the parts of the app and connects them
 web/player.ts    the player screen: what is open, where the melody is, and the controls
 web/neume-view.ts, web/chart-view.ts   the two ways to see a melody
-web/library.ts   everything that can be opened, and the panel to choose from
+web/scores.ts, web/sheets.ts           every melody that can be opened, and where photographed ones are kept
+web/library.ts   the panel to choose a melody from
 web/settings.ts, web/choices.ts        what the user can set, and where it is kept
 web/words.ts, web/words/               everything the app says, one file per language
 web/updates.ts   looks for a newer version of the app
 web/playback.ts  plays, pauses and ends one sound; knows nothing of the page
-web/explain.ts   what a neume means, in plain words
+web/microphone.ts  hears the singer; the sound is measured and not kept
+web/sign-panel.ts, web/explain.ts      what a neume means, in plain words
 web/phone.ts     what the app asks of the phone: keep the screen on, pause for a call
-web/read.ts      the screen that reads a photo and lets the user correct it
+web/read.ts, web/photo.ts              the screen that reads a photo and lets the user correct it
 web/ez.ts        draws the page with the EZ neume fonts in web/fonts/
 android/         a shell that shows the player
 tools/           commands for the computer, such as the WAV samples and the training of the reader
 ```
 
-`src/` uses nothing from Node, Android or the browser. `test/modules.test.ts` fails if a part imports something it should not.
+`src/` uses nothing from Node, Android or the browser. `test/modules.test.ts` fails if a part, there or in `web/`, imports something it should not.
 
 | To add | Do this | Nothing else changes |
 |---|---|---|
@@ -64,14 +71,20 @@ tools/           commands for the computer, such as the WAV samples and the trai
 | A language | Add it to `src/label.ts` and write `web/words/<language>.ts`; `npx tsc` lists every label that still lacks it. The `doubt-en:` and `title-en:` lines of the scores are read in `src/neumes.ts` | The settings page offers it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/draw.ts` | |
-| A sign the photo reader should know | See the end of [docs/reader.md](docs/reader.md) | Its name goes in `SIGNS` in `web/read.ts` and in `web/names.ts` |
+| A sign the photo reader should know | See the end of [docs/reader.md](docs/reader.md) | Its name goes in `SIGNS` in `src/reader/sheet.ts` and in the word lists in `web/words/` |
 | An iPhone app | Run `node web/build.ts <folder>` and show that folder in a web view | |
 
 ## Android app
 
-`web/` is the player screen; it runs the engine above unchanged. `android/` is a small shell that shows it. The page can load nothing from outside, and photos come through the phone's camera app or gallery; the network serves only the app's own updates. The Android build copies the player in by itself. To see it in a browser, run `npm run web` and serve the `dist` folder.
+`web/` is the player screen; it runs the engine above unchanged. `android/` is a small shell that shows it. The page can load nothing from outside, photos come through the phone's camera app or gallery, and the microphone is open only while the user has asked the app to listen; the network serves only the app's own updates. The Android build copies the player in by itself. To see it in a browser, run `npm run web` and serve the `dist` folder.
 
 GitHub builds the app for every pull request and plays a score in an emulator. Download `byzantine-apk` from the run's page. To build it yourself you need Node, JDK 17, Gradle 9.6 or newer and the Android SDK: `gradle -p android assembleDebug`.
+
+### Listening to the singer
+
+With «Άκου τη φωνή μου» on, the app follows the voice through each «Απάντηση» and marks every note: reached within 2 μόρια (about 33 cents), near within 4, or missed, with an arrow for the way to go. The octave does not matter. The first 30% and the last 10% of a note are left out, because the voice is still on its way. The limits are at the top of `src/listen.ts`; they were set with computed voices, not with real singers.
+
+The phone's echo cancelling is off, because it bends held notes. So without headphones the microphone also hears the ἴσον.
 
 ### Updates
 

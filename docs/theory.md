@@ -88,7 +88,7 @@ An ἕλξις is an automatic shift that depends on where the melody goes. Plus
 | Δ΄ εἱρμ. (λέγετος) | Βου | Πα +6 rising *(mostly)*; Ζω −2 when touched before turning down | §83 |
 | Δ΄ παπ. (ἅγια) | Δι | Κε +2 *(mostly)*, +4 when the melody dwells on Ζω; Γα +8 rising | §83 |
 | πλ. Α΄ στιχ., παπ. | Πα | Ζω −6 falling, if the melody does not pass it | §91 |
-| πλ. Α΄ εἱρμ. | Κε as Πα | none automatic | §91 |
+| πλ. Α΄ εἱρμ. | Κε as Πα | Ζω −6 when the phrase ends on Πα | §91 |
 | πλ. Β΄ στιχ., παπ. | Πα | Γα +2 when the melody dwells on Δι, except falling | §99 |
 | Βαρύς στιχ., εἱρμ. | Γα | Κε +2 and Πα +2 rising *(mostly)*; Βου +2 rising | §107 |
 | Βαρύς παπ. | low Ζω, diatonic | Γα +6 rising; Κε +6 next to Ζω | §107 |
@@ -103,7 +103,10 @@ The εἱρμολογικόν of Β΄ uses the scale of πλ. Β΄ and the rever
 - **"Dwells on"** a note means the phrase spends more time on it than on any other.
 - Rules the book calls *mostly* are applied. Rules it calls *sometimes* are not: Γα −2 toward Βου in the λέγετος (§83) and Βου −4 toward Πα in Βαρύς παπαδικός (§107). A score can write them as accidentals.
 - A written δίεσις or ὕφεσις replaces the automatic ἕλξις on its note.
-- While a φθορά or χρόα is in force no automatic ἕλξις is applied, because the book gives them per ἦχος only.
+- **Under a φθορά** the ἕλξεις of the ἦχος it leads to apply, by the names it gives. The book calls a φθορά the passing of the melody from one ἦχος to another, or a change of base (§118), and lists which belong to each ἦχος (§119). It does not say in so many words that the ἕλξεις go along; the engine concludes it. A φθορά of the ἦχος's own scale only moves the base, so its own ἕλξεις stay: §111 names «Ἐξ ὕψους κατῆλθες» as πλ. Δ΄ on Γα with the intervals from Νη.
+- In the εἱρμολογικόν the φθορά of Β΄ brings the ἕλξεις of πλ. Β΄ and the reverse, as the ἦχοι themselves do there (§67 note 1).
+- **Under a χρόα** no automatic ἕλξις is applied, because the χρόα itself says where the notes around it stand.
+- **Some melodies have none.** §52 says that ἕλξεις are rarer in the στιχηραρικόν, and belong above all to the εἱρμολογικόν. For the στιχηραρικόν of Α΄ the book gives only Δι −4 (§60), so most of its melodies move no note.
 
 ## Φθορές and accidentals
 
@@ -149,14 +152,14 @@ The Committee's book does not cover it. The engine holds the base of the ἦχο
 4. Δ΄ ἅγια: when the melody stays on Ζω, is Κε raised by 4 in total, or by 4 on top of the usual 2? The wording allows both.
 5. Δ΄ λέγετος: do you want the diatonic tuning, or the one heard in most churches today?
 6. Which of the *mostly* and *sometimes* rules should always apply?
-7. Under a φθορά, should the ἕλξεις of the φθορά's own ἦχος apply?
+7. Under a φθορά the ἕλξεις of its own ἦχος apply. Is that right in every case?
 8. When should the ἴσον leave the base in each ἦχος?
 9. How much do the γενικὴ ὕφεσις and γενικὴ δίεσις move their notes?
 10. Are the signs of quality too strong, too weak, or right? Should the πεταστή have its flutter?
 
 ## Not covered yet
 
-Signs of quality (βαρεῖα, ψηφιστόν, ἀντικένωμα and the rest, §28-34) are read and kept but not heard. The flutter of the πεταστή, analyses of slow θέσεις, metre and accent, and sung words are also missing.
+The flutter of the πεταστή, analyses of slow θέσεις, metre and accent, and sung words are missing.
 
 ## Sources
 

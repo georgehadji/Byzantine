@@ -25,7 +25,10 @@ const ALLOWED: Record<string, string[]> = {
   'src/exercises.ts': ['src/label.ts', 'src/engine.ts', 'src/neumes.ts', 'src/notes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/page.ts': ['src/engine.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/turns.ts': ['src/engine.ts', 'src/neumes.ts'],
+  'src/place.ts': ['src/engine.ts', 'src/neumes.ts', 'src/turns.ts'],
   'src/apichima.ts': ['src/engine.ts', 'src/neumes.ts', 'src/notes.ts', 'src/turns.ts'],
+  'src/pitch.ts': [],
+  'src/listen.ts': ['src/engine.ts', 'src/notes.ts'],
   // The reader: a picture goes in, neumes come out. Only its last step knows music.
   'src/reader/image.ts': [],
   'src/reader/lines.ts': ['src/reader/image.ts'],
@@ -34,13 +37,28 @@ const ALLOWED: Record<string, string[]> = {
   'src/reader/signs.ts': ['src/reader/image.ts', 'src/reader/lines.ts', 'src/reader/network.ts', 'src/reader/weights.ts'],
   'src/reader/layout.ts': ['src/reader/signs.ts'],
   'src/reader/score.ts': ['src/reader/layout.ts', 'src/neumes.ts', 'src/notes.ts'],
-  'src/reader/index.ts': ['src/reader/'],
+  'src/reader/sheet.ts': ['src/reader/layout.ts', 'src/reader/score.ts', 'src/neumes.ts', 'src/notes.ts', 'src/page.ts', 'src/theory.ts', 'src/theories/index.ts'],
+  'src/reader/index.ts': ['src/reader/image.ts', 'src/reader/layout.ts', 'src/reader/lines.ts', 'src/reader/signs.ts'],
   'src/synth.ts': ['src/label.ts', 'src/engine.ts', 'src/sound.ts', 'src/singer.ts', 'src/plucked.ts', 'src/room.ts'],
   'src/sound.ts': [],
   'src/singer.ts': ['src/sound.ts'],
   'src/plucked.ts': ['src/sound.ts'],
   'src/room.ts': ['src/sound.ts'],
 };
+
+/** The screens, from the bottom up. A file may import what stands in a row below its own, and the engine. */
+const LAYERS = [
+  // The browser and the phone, each behind a few functions.
+  ['choices', 'phone', 'audio', 'worker', 'reader-worker', 'ez-metrics', 'sheets', 'gestures', 'words/el'],
+  ['words/en', 'ez', 'microphone', 'playback', 'photo', 'scores'],
+  ['words', 'draw'],
+  ['names', 'panel'],
+  // What the user sees. No screen knows another one.
+  ['explain', 'chart-view', 'neume-view', 'library', 'settings', 'drone', 'updates', 'read'],
+  ['sign-panel'],
+  ['player'],
+  ['main'],
+];
 
 const importsOf = (code: string) => [...code.matchAll(/\b(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((m) => m[1]);
 
@@ -56,6 +74,18 @@ test('the parts of the engine import only what they are allowed to, and nothing 
     for (const target of importsOf(readFileSync(join(root, file), 'utf8'))) {
       const path = target.startsWith('.') ? posix.join(posix.dirname(file), target) : target;
       assert.ok(allowed.some((a) => (a.endsWith('/') ? path.startsWith(a) : path === a)), `${file} imports ${target}`);
+    }
+  }
+});
+
+test('the screens import only what stands below them', () => {
+  const layerOf = (file: string) => LAYERS.findIndex((layer) => layer.includes(file.slice('web/'.length, -'.ts'.length)));
+  for (const file of filesIn('web').filter((f) => f.endsWith('.ts') && f !== 'web/build.ts')) {
+    assert.ok(layerOf(file) >= 0, `${file} is not listed`);
+    for (const target of importsOf(readFileSync(join(root, file), 'utf8'))) {
+      assert.ok(target.startsWith('.'), `${file} imports ${target}`);
+      const path = posix.join(posix.dirname(file), target);
+      assert.ok(path.startsWith('src/') || layerOf(path) < layerOf(file), `${file} imports ${target}`);
     }
   }
 });

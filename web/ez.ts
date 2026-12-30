@@ -181,11 +181,11 @@ export function drawNeume({ name, signs, phthora, count, attractions = [] }: Pic
   const printed = sheet.pieces.length;
   for (const { of, sign } of attractions) {
     if (!Object.hasOwn(MARKS, sign)) continue; // a school may move a note by an amount that has no sign
-    const { glyph: mark, side } = MARKS[sign];
+    const { glyph: mark, side, red } = MARKS[sign];
     const at = base.left + (base.right - base.left) * ((count ?? 1) > 1 ? 0.22 + 0.56 * of : side === 'above' ? ABOVE[name] ?? 0.5 : 0.5);
-    if (side === 'below') sheet.centre(mark, at, 'top', bottom - GAP);
-    else if (highest) sheet.put(mark, highest.right + GAP - metrics(mark)[1], highest.bottom - metrics(mark)[2]); // beside it: higher it would reach the words above
-    else sheet.centre(mark, at, 'bottom', top + GAP);
+    if (side === 'below') sheet.centre(mark, at, 'top', bottom - GAP, red);
+    else if (highest) sheet.put(mark, highest.right + GAP - metrics(mark)[1], highest.bottom - metrics(mark)[2], red); // beside it: higher it would reach the words above
+    else sheet.centre(mark, at, 'bottom', top + GAP, red);
   }
   for (const piece of sheet.pieces.slice(printed)) piece.added = true;
   return { pieces: sheet.pieces, width: (x + metrics(glyph)[0]) / EM };

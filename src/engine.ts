@@ -1,8 +1,8 @@
 // Turns a parsed score into notes with exact pitch and time.
 import { OCTAVE, noteName, parseNote } from './notes.ts';
 import { interval } from './theory.ts';
-import type { MelodicContext, Scale, Theory } from './theory.ts';
-import { THEORIES } from './theories/index.ts';
+import type { Attraction, MelodicContext, Mode, Scale, Theory } from './theory.ts';
+import { DEFAULT_THEORY, THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
 import { BEAT } from './neumes.ts';
 import type { Phthora, Score, WrittenNote } from './neumes.ts';
@@ -31,6 +31,8 @@ export interface HeldNote { name: string; moria: number; startBeat: number; beat
 export interface Station { name: string; scale: Scale }
 export interface Performance {
   title: string;
+  /** The school it follows, so that whoever explains the melody asks the same one. */
+  theory: TheoryName;
   tempo: number;
   beats: number;
   melody: PlayedNote[];
@@ -39,7 +41,7 @@ export interface Performance {
   stations: Station[];
 }
 export interface Options {
-  /** Apply the mode's έλξεις. On by default; signs written in the score always apply. */
+  /** Apply the έλξεις of the ἦχος and of the φθορές. On by default; signs written in the score always apply. */
   attractions?: boolean;
   /** Multiplies the written tempo. The pitches stay as they are. */
   speed?: number;
@@ -57,6 +59,8 @@ interface Tuning {
   anchorMoria: number;
   /** Notes moved by a χρόα, by written step. */
   moved: Map<number, number>;
+  /** The έλξεις that act in it, by the names it gives. */
+  attractions: Attraction[];
 }
 
 const pitchIn = (t: Tuning, step: number) =>
@@ -73,7 +77,7 @@ function lookUp<T>(table: Record<string, T>, name: string, what: string): T {
   return table[name];
 }
 
-function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
+function retune(theory: Theory, { mode, style }: Pick<Score, 'mode' | 'style'>, current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
   if (phthora.kind === 'home') return home;
   const anchorMoria = pitchIn(current, step);
   if (phthora.kind === 'chroa') {
@@ -81,8 +85,9 @@ function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora,
     for (const [offset, moria] of Object.entries(lookUp(theory.chroai, phthora.chroa, 'chroa').moved)) {
       moved.set(step + Number(offset), anchorMoria + moria);
     }
-    return { ...current, moved };
+    return { ...current, moved, attractions: [] }; // the χρόα itself says where the notes around it stand
   }
+  const own = theory.modes[mode][style];
   // §120: the note keeps its pitch, takes the φθορά's name, and the intervals around it change.
   return {
     scale: lookUp(theory.scales, phthora.scale, 'scale'),
@@ -90,6 +95,8 @@ function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora,
     anchorStep: step,
     anchorMoria,
     moved: new Map(),
+    // §118: a φθορά of the ἦχος's own scale only moves its base, as in §111; any other leads to another ἦχος, with its έλξεις.
+    attractions: (phthora.scale === own.scale ? own : theory.ledTo(phthora, style))?.attractions ?? [],
   };
 }
 
@@ -110,105 +117,113 @@ function colour(theory: Theory, melody: PlayedNote[], above: (i: number) => numb
 
 export const hertz = (moria: number, niHz: number) => niHz * 2 ** (moria / OCTAVE);
 
-export function perform(score: Score, { attractions = true, qualities = true, speed = 1, theory: school = 'committee' }: Options = {}): Performance {
-  const theory: Theory = THEORIES[school];
-  const mode = theory.modes[score.mode][score.style];
+/** A written note with where the melody stands on it. */
+interface Placed { written: WrittenNote; step: number; tuning: Tuning; start: number }
+interface IsonChange { tick: number; name: string; moria: number }
+interface Walked { notes: Placed[]; stations: Station[]; isonChanges: IsonChange[]; ticks: number }
+
+/** The scale of the ἦχος, laid so that its base has the pitch the school gives it. */
+function homeOf(theory: Theory, mode: Mode): Tuning {
   const base = parseNote(mode.base);
-  const baseNamed = mode.baseNamed ? parseNote(mode.baseNamed) : base;
-  const home: Tuning = {
+  return {
     scale: theory.scales[mode.scale],
-    shift: baseNamed - base,
+    shift: (mode.baseNamed ? parseNote(mode.baseNamed) : base) - base,
     anchorStep: base,
     anchorMoria: interval(theory.scales[theory.baseScale], 0, base),
     moved: new Map(),
+    attractions: mode.attractions,
   };
+}
 
-  // First pass: steps, tunings and times.
-  let step = score.start ? parseNote(score.start) : base;
+/** First pass: follows the neumes from note to note. Finds steps, tunings and times, and checks every μαρτυρία. */
+function walk(theory: Theory, score: Score, home: Tuning): Walked {
+  let step = score.start ? parseNote(score.start) : home.anchorStep;
   let tuning = home;
   let ticks = 0;
-  const notes: { written: WrittenNote; step: number; tuning: Tuning; start: number }[] = [];
+  const notes: Placed[] = [];
   const stations: Station[] = [{ name: noteName(step), scale: home.scale }];
-  const isonChanges = [{ tick: 0, name: noteName(base), moria: pitchIn(home, base) }];
+  const isonChanges: IsonChange[] = [{ tick: 0, name: noteName(home.anchorStep), moria: home.anchorMoria }];
+  /** What a φθορά adds to the written step to get the name it gives. */
+  const renamed = () => (tuning === home ? 0 : tuning.shift);
   for (const item of score.items) {
     if (item.kind === 'martyria') {
-      if (item.sets) step = parseNote(item.note) - (tuning === home ? 0 : tuning.shift);
-      const here = tuning === home ? step : step + tuning.shift;
+      const named = parseNote(item.note);
+      if (item.sets) step = named - renamed();
+      const here = step + renamed();
       // Under a φθορά the books write either the name it gives or the note's own name.
-      if (parseNote(item.note) === here) stations.push({ name: item.note, scale: tuning.scale });
-      else if (parseNote(item.note) === step) stations.push({ name: item.note, scale: home.scale });
-      else {
-        throw new Error(`After note ${notes.length} the score says [${item.note}] but the neumes lead to ${noteName(here)}`);
-      }
+      if (named === here) stations.push({ name: item.note, scale: tuning.scale });
+      else if (named === step) stations.push({ name: item.note, scale: home.scale });
+      else throw new Error(`After note ${notes.length} the score says [${item.note}] but the neumes lead to ${noteName(here)}`);
     } else if (item.kind === 'ison') {
-      const isonStep = parseNote(item.note) - (tuning === home ? 0 : tuning.shift);
-      const moria = pitchIn(tuning, isonStep);
-      const last = isonChanges.at(-1)!;
-      if (last.tick === ticks) isonChanges.pop();
-      isonChanges.push({ tick: ticks, name: item.note, moria });
+      if (isonChanges.at(-1)!.tick === ticks) isonChanges.pop();
+      isonChanges.push({ tick: ticks, name: item.note, moria: pitchIn(tuning, parseNote(item.note) - renamed()) });
     } else {
       if (item.kind === 'note') {
         step += item.move;
-        if (item.phthora) tuning = retune(theory, tuning, home, item.phthora, step);
+        if (item.phthora) tuning = retune(theory, score, tuning, home, item.phthora, step);
         notes.push({ written: item, step, tuning, start: ticks });
       }
       ticks += item.ticks;
     }
   }
-
-  // Second pass: attractions, which depend on where the melody goes next.
-  const phrases = new Map<number, { max: number; time: Map<number, number> }>();
-  for (const { written, step: s } of notes) {
-    const p = phrases.get(written.phrase) ?? { max: -Infinity, time: new Map() };
-    p.max = Math.max(p.max, s);
-    p.time.set(s, (p.time.get(s) ?? 0) + written.ticks);
-    phrases.set(written.phrase, p);
-  }
-  /** The nearest note before or after that is not a repeat. */
-  const neighbour = (i: number, way: 1 | -1) => {
-    let at = i + way;
-    while (notes[at]?.step === notes[i].step) at += way;
-    return notes[at];
-  };
-  const melody = notes.map(({ written, step: s, tuning: t, start }, i): PlayedNote => {
-    let found;
-    // The book gives έλξεις per mode, so none are guessed while a φθορά or χρόα is in force.
-    if (attractions && t === home && written.accidental === undefined) {
-      const phrase = phrases.get(written.phrase)!;
-      const dwell = [...phrase.time].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
-      const context: MelodicContext = {
-        step: s + t.shift,
-        previous: named(neighbour(i, -1)?.step, t),
-        next: named(neighbour(i, 1)?.step, t),
-        phraseMax: phrase.max + t.shift,
-        phraseDwell: dwell + t.shift,
-      };
-      const own = noteName(context.step).replace(/[,']/g, '');
-      found = mode.attractions.find((r) => r.note === own && r.when(context));
-    }
-    const accidental = written.accidental ?? 0;
-    const attraction = found?.moria ?? 0;
-    return {
-      name: noteName(t === home ? s : s + t.shift),
-      moria: pitchIn(t, s) + attraction + accidental,
-      attraction,
-      attractionSource: found?.source,
-      accidental,
-      startBeat: start / BEAT,
-      beats: written.ticks / BEAT,
-      expression: written.expression,
-      force: 0,
-    };
-  });
-  if (qualities) colour(theory, melody, (i) => pitchIn(notes[i].tuning, notes[i].step + 1), (i) => notes[i].step);
-
-  const ison = isonChanges.map((c, i): HeldNote => ({
-    name: c.name,
-    moria: c.moria,
-    startBeat: c.tick / BEAT,
-    beats: ((isonChanges[i + 1]?.tick ?? ticks) - c.tick) / BEAT,
-  }));
-  return { title: score.title, tempo: score.tempo * speed, beats: ticks / BEAT, melody, ison, stations };
+  return { notes, stations, isonChanges, ticks };
 }
 
-const named = (step: number | undefined, t: Tuning) => (step === undefined ? undefined : step + t.shift);
+/** Second pass: the έλξη of each note, if one acts. It depends on where the melody goes next and on its phrase. */
+function attract(notes: Placed[]): (Attraction | undefined)[] {
+  const phrases = new Map<number, { max: number; end: number; time: Map<number, number> }>();
+  for (const { written, step } of notes) {
+    const phrase = phrases.get(written.phrase) ?? { max: -Infinity, end: step, time: new Map() };
+    phrase.max = Math.max(phrase.max, step);
+    phrase.end = step;
+    phrase.time.set(step, (phrase.time.get(step) ?? 0) + written.ticks);
+    phrases.set(written.phrase, phrase);
+  }
+  /** The nearest note before or after that is not a repeat. */
+  const neighbour = (i: number, way: 1 | -1): number | undefined => {
+    let at = i + way;
+    while (notes[at]?.step === notes[i].step) at += way;
+    return notes[at]?.step;
+  };
+  return notes.map(({ written, step, tuning: { shift, attractions } }, i) => {
+    if (written.accidental !== undefined) return undefined; // what is written stands
+    const { max, end, time } = phrases.get(written.phrase)!;
+    const [dwell] = [...time].reduce((a, b) => (b[1] > a[1] ? b : a));
+    const previous = neighbour(i, -1), next = neighbour(i, 1);
+    // All by the names that hold for this note.
+    const context: MelodicContext = {
+      step: step + shift, previous: previous === undefined ? undefined : previous + shift, next: next === undefined ? undefined : next + shift,
+      phraseMax: max + shift, phraseDwell: dwell + shift, phraseEnd: end + shift,
+    };
+    const own = noteName(context.step).replace(/[,']/g, '');
+    return attractions.find((rule) => rule.note === own && rule.when(context));
+  });
+}
+
+function pitched({ written, step, tuning, start }: Placed, home: Tuning, found?: Attraction): PlayedNote {
+  const accidental = written.accidental ?? 0, attraction = found?.moria ?? 0;
+  return {
+    name: noteName(tuning === home ? step : step + tuning.shift),
+    moria: pitchIn(tuning, step) + attraction + accidental,
+    attraction,
+    attractionSource: found?.source,
+    accidental,
+    startBeat: start / BEAT,
+    beats: written.ticks / BEAT,
+    expression: written.expression,
+    force: 0,
+  };
+}
+
+const held = (changes: IsonChange[], ticks: number) => changes.map(({ tick, name, moria }, i): HeldNote =>
+  ({ name, moria, startBeat: tick / BEAT, beats: ((changes[i + 1]?.tick ?? ticks) - tick) / BEAT }));
+
+export function perform(score: Score, { attractions = true, qualities = true, speed = 1, theory: school = DEFAULT_THEORY }: Options = {}): Performance {
+  const theory: Theory = THEORIES[school], mode = theory.modes[score.mode][score.style];
+  const home = homeOf(theory, mode);
+  const { notes, stations, isonChanges, ticks } = walk(theory, score, home);
+  const moved = attractions && !score.plain ? attract(notes) : [];
+  const melody = notes.map((note, i) => pitched(note, home, moved[i]));
+  if (qualities) colour(theory, melody, (i) => pitchIn(notes[i].tuning, notes[i].step + 1), (i) => notes[i].step);
+  return { title: score.title, theory: school, tempo: score.tempo * speed, beats: ticks / BEAT, melody, ison: held(isonChanges, ticks), stations };
+}
