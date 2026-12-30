@@ -4,7 +4,6 @@ import type { Performance } from './engine.ts';
 import { parsePhthora } from './neumes.ts';
 import type { Score } from './neumes.ts';
 import { THEORIES } from './theories/index.ts';
-import type { TheoryName } from './theories/index.ts';
 import type { Family } from './theory.ts';
 
 /** A φθορά or χρόα as a sign: which kind, and the note it stands for. */
@@ -26,8 +25,8 @@ export interface MartyriaCell { kind: 'martyria'; note: string; family: Family }
 export type Cell = NeumeCell | MartyriaCell;
 
 /** The page opens with the μαρτυρία of the starting note, as a printed heading does. */
-export function page(score: Score, played: Performance, school: TheoryName = 'committee'): Cell[] {
-  const { scales } = THEORIES[school];
+export function page(score: Score, played: Performance): Cell[] {
+  const { scales } = THEORIES[played.theory];
   const stations = played.stations.map(({ name, scale }): MartyriaCell => ({ kind: 'martyria', note: name, family: scale.signs }));
   const home = stations[0].family;
   const cells: Cell[] = [stations.shift()!];

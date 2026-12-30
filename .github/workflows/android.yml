@@ -19,6 +19,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts typescript@7.1.2 @types/node@22.20.8
           npx tsc
+          npx tsc -p src # the core, without the browser
       - name: Build two test versions, the second to update the first
         run: |
           mkdir -p test-apk

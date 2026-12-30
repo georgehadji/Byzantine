@@ -3,13 +3,12 @@ import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
 import { page } from '../src/page.ts';
 import type { Cell } from '../src/page.ts';
-import { $, drawingOf, el, noteText, placeDrawing, svg } from './draw.ts';
+import { $, drawingOf, el, placeDrawing, svg } from './draw.ts';
+import { onGestures } from './gestures.ts';
+import { noteText } from './words.ts';
 
 /** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above. */
 const PAGE_TOP = 1.82, PAGE_BOTTOM = 0.34;
-const HOLD_MS = 450;
-/** A finger that moves further than this is scrolling. */
-const STILL = 10;
 
 interface Host {
   /** A tap on the neume that carries this note. */
@@ -18,7 +17,7 @@ interface Host {
   held: (sign: Cell) => void;
   resized: (size: number) => void;
 }
-let host: Host;
+let tapped: Host['tapped'];
 /** For each note, the neumes that carry it. */
 let cells: HTMLElement[] = [];
 let signs = new Map<Element, Cell>();
@@ -74,7 +73,7 @@ export function draw(score: Score, played: Performance, { names, attractions, ph
     if (first < 0) continue;
     const button = el('button', 'phrase', wordsOf(score, played, phrase));
     button.type = 'button';
-    button.addEventListener('click', (event) => { event.stopPropagation(); host.tapped(first); });
+    button.addEventListener('click', (event) => { event.stopPropagation(); tapped(first); });
     cells[first].append(button);
   }
 }
@@ -121,54 +120,23 @@ export function resize(size: number) {
   line = -1;
 }
 
-export function setUpPage(given: Host, [smallest, largest]: [number, number]) {
-  host = given;
-  let waiting: ReturnType<typeof setTimeout> | undefined, at = { x: 0, y: 0 };
-  /** The click that ends a long press is not a tap. */
-  let wasHeld = false;
-  const signAt = (event: Event) => (event.target as Element).closest('.cell');
-  const hold = (cell: Element | null) => {
-    const sign = cell && signs.get(cell);
-    if (!sign || wasHeld) return;
-    wasHeld = true;
-    host.held(sign);
-  };
-  const letGo = () => clearTimeout(waiting);
-  sheet.addEventListener('pointerdown', (event) => {
-    letGo();
-    wasHeld = false;
-    if (!event.isPrimary || event.button) return;
-    at = { x: event.clientX, y: event.clientY };
-    waiting = setTimeout(hold, HOLD_MS, signAt(event));
-  });
-  sheet.addEventListener('pointermove', ({ clientX, clientY }) => { if (Math.hypot(clientX - at.x, clientY - at.y) > STILL) letGo(); });
-  for (const end of ['pointerup', 'pointercancel', 'scroll']) sheet.addEventListener(end, letGo);
-  sheet.addEventListener('contextmenu', (event) => { event.preventDefault(); letGo(); hold(signAt(event)); });
-  sheet.addEventListener('click', (event) => {
-    if (wasHeld) { wasHeld = false; return; }
-    const note = cells.indexOf(signAt(event) as HTMLElement);
-    if (note >= 0) host.tapped(note);
-  });
-
-  // Two fingers change the size.
-  let pinch: { apart: number; size: number } | undefined;
-  const apart = ({ touches: [a, b] }: TouchEvent) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+export function setUpPage(host: Host, [smallest, largest]: [number, number]) {
+  tapped = host.tapped;
+  const cellAt = (target: Element) => target.closest<HTMLElement>('.cell');
   const sizeNow = () => Number(sheet.style.getPropertyValue('--size') || 1);
-  sheet.addEventListener('touchstart', (event) => {
-    if (event.touches.length !== 2) return;
-    letGo();
-    wasHeld = true;
-    event.preventDefault();
-    pinch = { apart: apart(event), size: sizeNow() };
-  }, { passive: false });
-  sheet.addEventListener('touchmove', (event) => {
-    if (!pinch || event.touches.length !== 2) return;
-    event.preventDefault();
-    resize(Math.min(largest, Math.max(smallest, (pinch.size * apart(event)) / pinch.apart)));
-  }, { passive: false });
-  sheet.addEventListener('touchend', () => {
-    if (!pinch) return;
-    pinch = undefined;
-    host.resized(sizeNow());
+  onGestures(sheet, {
+    tap(target) {
+      const note = cells.indexOf(cellAt(target)!);
+      if (note >= 0) host.tapped(note);
+    },
+    hold(target) {
+      const cell = cellAt(target), sign = cell && signs.get(cell);
+      if (sign) host.held(sign);
+      return !!sign;
+    },
+    pinch() {
+      const before = sizeNow();
+      return { by: (share) => resize(Math.min(largest, Math.max(smallest, before * share))), end: () => host.resized(sizeNow()) };
+    },
   });
 }

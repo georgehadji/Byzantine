@@ -6,7 +6,7 @@ import type { Performance } from './engine.ts';
 import type { Label } from './label.ts';
 import { noteName, parseNote } from './notes.ts';
 import { interval } from './theory.ts';
-import { THEORIES } from './theories/index.ts';
+import { DEFAULT_THEORY, THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
 
 export interface Exercise {
@@ -88,7 +88,7 @@ function write({ el: title }: Label, note: string, sign: string, path: number[][
   return parseScore(`title: ${title}\nmode: 8\nstyle: papadic\ntempo: ${TEMPO}\nstart: ${note}\n---\n${neumes}`);
 }
 
-export function exercises(school: TheoryName = 'committee'): Exercise[] {
+export function exercises(school: TheoryName = DEFAULT_THEORY): Exercise[] {
   const { scales, chroai } = THEORIES[school];
   return [
     ...Object.entries(scales).flatMap(([name, { label, from }]) =>
@@ -110,7 +110,7 @@ export function exercises(school: TheoryName = 'committee'): Exercise[] {
 }
 
 /** The notes an ἴσον can be held on, from the low Δι to the upper Νη, in μόρια above the middle Νη. */
-export function isonNotes(school: TheoryName = 'committee'): { name: string; moria: number }[] {
+export function isonNotes(school: TheoryName = DEFAULT_THEORY): { name: string; moria: number }[] {
   const { scales, baseScale } = THEORIES[school];
   return range(parseNote('di,'), parseNote("ni'")).map((step) => ({ name: noteName(step), moria: interval(scales[baseScale], 0, step) }));
 }
@@ -118,5 +118,5 @@ export function isonNotes(school: TheoryName = 'committee'): { name: string; mor
 const HOUR = 3600;
 /** An ἴσον alone, to sing over. It ends by itself if the phone is forgotten. */
 export function isokratima({ name, moria }: { name: string; moria: number }): Performance {
-  return { title: '', tempo: 60, beats: HOUR, melody: [], ison: [{ name, moria, startBeat: 0, beats: HOUR }], stations: [] };
+  return { title: '', theory: DEFAULT_THEORY, tempo: 60, beats: HOUR, melody: [], ison: [{ name, moria, startBeat: 0, beats: HOUR }], stations: [] };
 }

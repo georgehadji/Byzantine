@@ -1,0 +1,6 @@
+{
+  // The core alone, without the types of Node or the browser: what needs either does not compile here.
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "lib": ["ES2024"], "types": [] },
+  "include": ["."]
+}

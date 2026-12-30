@@ -1,74 +1,13 @@
-// Everything that can be opened, and the panel where the user finds it.
+// The panel where the user finds what can be opened.
 import { perform } from '../src/engine.ts';
-import type { Performance } from '../src/engine.ts';
-import { apichimaFor } from '../src/apichima.ts';
-import { exercises } from '../src/exercises.ts';
-import type { Drill } from '../src/exercises.ts';
-import { SIZES, parseScore } from '../src/neumes.ts';
-import type { Score, Size } from '../src/neumes.ts';
-import type { ScoreEntry } from './build.ts';
-import { $, el, noteText } from './draw.ts';
+import { SIZES } from '../src/neumes.ts';
+import type { Sheet } from '../src/reader/sheet.ts';
+import { $, el, radio } from './draw.ts';
+import { intervals, modeName } from './names.ts';
 import { closePanel, openPanel } from './panel.ts';
-import { allSheets, readSheet } from './sheets.ts';
-import type { Sheet } from './sheets.ts';
-import { inLanguage, same, words } from './words.ts';
-
-/** Where the exercises stand among the ἦχοι, which are 1 to 8. */
-export const PRACTICE = 9;
-
-/** Exercises come from the engine, melodies from files or from photos. */
-export interface Entry extends ScoreEntry { score?: Score; of?: string; kind?: 'scale' | 'chroa'; drill?: Drill; sheet?: Sheet }
-
-const load = async (path: string) => {
-  const answer = await fetch(new URL(`../scores/${path}`, import.meta.url));
-  if (!answer.ok) throw new Error(`${path}: ${answer.status}`);
-  return answer;
-};
-/** A score that was read from a photo stands with the others of its ἦχος. */
-const entryOf = (sheet: Sheet): Entry => ({ file: `sheet:${sheet.id}`, title: same(sheet.title), mode: sheet.mode, style: sheet.style, sheet });
-
-const entries: Entry[] = [
-  ...await (await load('index.json')).json() as ScoreEntry[],
-  ...exercises().map(({ id, ...exercise }): Entry => ({ ...exercise, file: id, mode: PRACTICE, style: exercise.score.style })),
-  ...(await allSheets()).filter((sheet) => sheet.lines.length).map(entryOf),
-];
-export const first = () => entries.find(({ apichima }) => !apichima)!;
-export const find = (file: string) => entries.find((entry) => entry.file === file);
-export const sheetCount = () => entries.filter(({ sheet }) => sheet).length;
-export const drillsOf = ({ of }: Entry) => entries.filter((entry) => entry.drill && entry.of === of);
-/** The scale itself, for one of its drills. */
-export const plainOf = ({ of, file }: Entry) => find(of ?? file)!;
-
-export function keepSheet(sheet: Sheet): Entry {
-  const entry = entryOf(sheet), old = entries.findIndex(({ file }) => file === entry.file);
-  if (old < 0) entries.push(entry);
-  else entries[old] = entry;
-  return entry;
-}
-export function dropSheet(sheet: Sheet) {
-  const old = entries.findIndex(({ file }) => file === entryOf(sheet).file);
-  if (old >= 0) entries.splice(old, 1);
-}
-
-export async function scoreOf(entry: Entry): Promise<Score> {
-  if (entry.sheet) return readSheet(entry.sheet).score;
-  return entry.score ??= parseScore(await (await load(entry.file)).text());
-}
-
-/** The ἀπήχημα that comes before this melody, if one does. */
-export async function apichimaBefore(entry: Entry, size: Size): Promise<{ score: Score; asWritten: boolean } | undefined> {
-  if (entry.apichima || entry.practice || entry.mode === PRACTICE) return undefined;
-  const found = apichimaFor(entry, size, entries);
-  return found && { score: await scoreOf(found.chosen), asWritten: found.asWritten };
-}
-
-export const modeName = (mode: number) => (mode === PRACTICE ? words.practiceMode : words.modeNames[mode - 1]);
-
-/** The notes from low to high with the μόρια between them. */
-export function intervals({ melody }: Performance) {
-  const notes = [...new Map(melody.map((n) => [n.moria, n.name]))].sort(([a], [b]) => a - b);
-  return notes.map(([moria, name], i) => (i ? `${moria - notes[i - 1][0]} ` : '') + noteText(name)).join(' ');
-}
+import { PRACTICE, entries, plainOf, scoreOf } from './scores.ts';
+import type { Entry } from './scores.ts';
+import { inLanguage, words } from './words.ts';
 
 /** The hymns of an ἦχος stand under it; the phrases written for practice stand with the scales. */
 const shelfOf = ({ mode, practice }: Entry) => (practice ? PRACTICE : mode);
@@ -100,7 +39,7 @@ const group = (title: string, rows: HTMLElement[]) => [el('h3', '', title), ...r
 
 function listShelf() {
   const list = $('list');
-  const here = entries.filter((entry) => shelfOf(entry) === shelf);
+  const here = entries().filter((entry) => shelfOf(entry) === shelf);
   if (shelf !== PRACTICE) {
     list.replaceChildren(
       ...here.filter(({ apichima }) => !apichima).map((entry) => rowOf(entry, undefined, entry.sheet ? words.library.fromPhoto : words.styles[entry.style])),
@@ -133,7 +72,7 @@ async function tellAbout(entry: Entry) {
 }
 
 /** Opens the panel at what is playing. */
-export function choose(entry: Entry) {
+export function openLibrary(entry: Entry) {
   opened = plainOf(entry).file;
   shelf = shelfOf(entry);
   $('modes').querySelectorAll('input')[shelf - 1].checked = true;
@@ -142,7 +81,7 @@ export function choose(entry: Entry) {
   $('list').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
 }
 
-export function setUpLibrary(given: Host, radio: (group: string, name: string, text: string, checked: boolean, choose: () => void) => HTMLInputElement) {
+export function setUpLibrary(given: Host) {
   host = given;
   [...words.modes, words.practiceShelf].forEach((name, i) => {
     radio('modes', 'mode', name, false, () => { shelf = i + 1; listShelf(); });
