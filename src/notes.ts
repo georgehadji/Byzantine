@@ -21,5 +21,9 @@ export function noteName(step: number): string {
   return NOTE_NAMES[mod7(step)] + (octave < 0 ? ','.repeat(-octave) : "'".repeat(octave));
 }
 
+/** In the chromatic scales the signs alternate from note to note: these take the signs of Δι, the others those of Πα. */
+export const LIKE_DI: readonly NoteName[] = NOTE_NAMES.filter((_, i) => i % 2 === 0);
+export const LIKE_PA: readonly NoteName[] = NOTE_NAMES.filter((_, i) => i % 2 === 1);
+
 export const STYLES = ['sticheraric', 'heirmologic', 'papadic'] as const;
 export type Style = (typeof STYLES)[number];

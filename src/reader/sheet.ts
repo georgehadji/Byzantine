@@ -1,7 +1,7 @@
 // A sheet: the lines read from photos, and every way to correct them. `edit` makes the next state out of the last one
 // and changes nothing itself; `review` says what is sung and what the user should look at.
 import type { Score } from '../neumes.ts';
-import { parseNeumes } from '../neumes.ts';
+import { DIVISIONS, LENGTHS, moriaOf, parseNeumes } from '../neumes.ts';
 import type { Style } from '../notes.ts';
 import type { MartyriaCell, NeumeCell } from '../page.ts';
 import { DEFAULT_THEORY, THEORIES } from '../theories/index.ts';
@@ -40,8 +40,11 @@ export const SIGNS = [
   'vareia', 'psifiston', 'antikenoma', 'omalon', 'eteron', 'diesis2', 'diesis4', 'diesis6', 'yfesi2', 'yfesi4', 'yfesi6', 'yfesi-geniki',
   ...PHTHORA_SIGNS, ...DRONE_SIGNS,
 ];
-/** Of these a neume can have only one. */
-const ONE_OF = [['klasma', 'apli', 'dipli', 'tripli'], SIGNS.filter((s) => /gorgon|argon/.test(s)), SIGNS.filter((s) => /^(diesis|yfesi)/.test(s)), PHTHORA_SIGNS, DRONE_SIGNS];
+/** Of each of these kinds a neume can have only one sign. */
+const ONE_OF: ((sign: string) => boolean)[] = [
+  (sign) => LENGTHS.includes(sign), (sign) => DIVISIONS.includes(sign), (sign) => sign === 'yfesi-geniki' || moriaOf(sign) !== undefined,
+  (sign) => PHTHORA_SIGNS.includes(sign), (sign) => DRONE_SIGNS.includes(sign),
+];
 
 /** One item, by its line and its place there. */
 export interface Spot { line: number; index: number }
@@ -77,8 +80,8 @@ export function edit(desk: Desk, change: Edit): Desk {
   switch (change.do) {
     case 'correct': return corrected(change.as);
     case 'turn sign': {
-      const { sign } = change, rivals = ONE_OF.find((group) => group.includes(sign)) ?? [];
-      return corrected({ signs: item.signs.includes(sign) ? item.signs.filter((s) => s !== sign) : [...item.signs.filter((s) => !rivals.includes(s)), sign] });
+      const { sign } = change, isRival = ONE_OF.find((kind) => kind(sign)) ?? (() => false);
+      return corrected({ signs: item.signs.includes(sign) ? item.signs.filter((s) => s !== sign) : [...item.signs.filter((s) => !isRival(s)), sign] });
     }
     case 'insert': {
       const from = item.to, to = items[at.index + 1]?.from ?? from + 0.6;

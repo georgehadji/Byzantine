@@ -10,7 +10,7 @@ export const BASELINE = 58;
 export const LINE_HEIGHT = 128;
 
 /** The longest side looked at. A page has about 14 signs across, so each is still over 60 points wide. */
-const LONGEST = 2600;
+export const LONGEST = 2600;
 
 export interface Line {
   /** The line alone: level, at the common size, black on white. */

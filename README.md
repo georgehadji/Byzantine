@@ -84,7 +84,7 @@ site/            the website, https://polytonik.co/terirem/; the live copy is pu
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
 | A voice or instrument | Add an entry to `INSTRUMENTS` in `src/instruments.ts` | The app shows a button for it |
 | A language | Add it to `src/label.ts` and write `web/words/<language>.ts`; `npx tsc` lists every label that still lacks it. The `doubt-en:` and `title-en:` lines of the scores are read in `src/neumes.ts` | The settings page offers it |
-| A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
+| A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts`; its `label` and `about` are what the app says of it | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/draw.ts` | |
 | A sign the photo reader should know | See the end of [docs/reader.md](docs/reader.md) | Its name goes in `SIGNS` in `src/reader/sheet.ts` and in the word lists in `web/words/` |
 | An iPhone app | Run `node web/build.ts <folder>` and show that folder in a web view | |
@@ -99,7 +99,7 @@ What it does for people who use a screen reader, a keyboard, large text or stron
 
 ### Listening to the singer
 
-With «Άκου τη φωνή μου» on, the app follows the voice through each «Απάντηση» and marks every note: reached within 2 μόρια (about 33 cents), near within 4, or missed, with an arrow for the way to go. The octave does not matter. The first 30% and the last 10% of a note are left out, because the voice is still on its way. The limits are at the top of `src/listen.ts`; they were set with computed voices, not with real singers.
+With «Άκου τη φωνή μου» on, the app follows the voice through each «Απάντηση» and marks every note: reached, near or missed, with an arrow for the way to go. The octave does not matter. The beginning and the end of a note are left out, because the voice is still on its way. How near is near enough stands at the top of `src/listen.ts`; the limits were set with computed voices, not with real singers.
 
 The phone's echo cancelling is off, because it bends held notes. So without headphones the microphone also hears the ἴσον.
 

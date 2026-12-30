@@ -3,9 +3,8 @@
 import type { Performance } from './engine.ts';
 import type { Apichima, Before, Size } from './neumes.ts';
 import type { Style } from './notes.ts';
+import { breathAt } from './turns.ts';
 import type { Arrangement } from './turns.ts';
-
-const BREATH_SECONDS = 0.8;
 
 /** Of these, the one for a hymn. Where an ἦχος has only the other size, that one. */
 export function apichimaFor<T extends { apichima?: Apichima }>(hymn: { mode: number; style: Style }, size: Size, all: T[]): { chosen: T; asWritten: boolean } | undefined {
@@ -27,7 +26,7 @@ export function onBaseOf(hymn: Performance, apichima: Performance): Performance 
 /** The ἀπήχημα, a breath, and then the rest, in the beats of the rest. `lead` is where the rest starts. */
 export function precede(apichima: Performance, rest: Arrangement): { arrangement: Arrangement; lead: number } {
   const pace = rest.tempo / apichima.tempo;
-  const own = apichima.beats * pace, lead = own + Math.max(1, Math.round((BREATH_SECONDS * rest.tempo) / 60));
+  const own = apichima.beats * pace, lead = own + breathAt(rest.tempo);
   const placed = <N extends { startBeat: number; beats: number }>(notes: N[]) =>
     notes.map((n) => ({ ...n, startBeat: n.startBeat * pace, beats: n.beats * pace }));
   const later = <N extends { startBeat: number }>(notes: N[]) => notes.map((n) => ({ ...n, startBeat: n.startBeat + lead }));

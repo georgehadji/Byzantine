@@ -41,7 +41,9 @@ jobs:
           gradle -p android --no-daemon assembleRelease lintRelease -Pnumber=${{ github.run_number }}
           rm -f "$RUNNER_TEMP/key.p12"
           mkdir release && cp android/app/build/outputs/apk/release/app-release.apk release/byzantine.apk
-          echo "{\"code\": ${{ github.run_number }}, \"name\": \"0.${{ github.run_number }}\", \"bytes\": $(stat -c %s release/byzantine.apk)}" > release/version.json
+          # What android/app/build.gradle called this version, as the app will read it.
+          jq --argjson bytes "$(stat -c %s release/byzantine.apk)" '.elements[0] | {code: .versionCode, name: .versionName, $bytes}' \
+            android/app/build/outputs/apk/release/output-metadata.json | tee release/version.json
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"/apksigner verify --print-certs release/byzantine.apk | grep SHA-256
       - uses: actions/upload-artifact@v7
         with:
@@ -76,4 +78,5 @@ jobs:
           SIGNED: ${{ secrets.SIGNING_KEY != '' }}
         run: |
           if [ "$SIGNED" != true ]; then echo '::warning::Not released: there is no SIGNING_KEY'; exit; fi
-          gh release create "v0.${{ github.run_number }}" byzantine.apk version.json --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Terirem 0.${{ github.run_number }}" --generate-notes
+          name=$(jq -er .name version.json)
+          gh release create "v$name" byzantine.apk version.json --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Terirem $name" --generate-notes

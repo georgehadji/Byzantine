@@ -1,8 +1,9 @@
 // The page of neumes with the words under them.
 import type { Performance } from '../src/engine.ts';
+import type { Verdict } from '../src/listen.ts';
 import { stretched } from '../src/motion.ts';
 import type { Score } from '../src/neumes.ts';
-import { page } from '../src/page.ts';
+import { page, words } from '../src/page.ts';
 import { $, el, inLine, write } from './draw.ts';
 import { onGestures, onOwnWay } from './gestures.ts';
 import type { Point } from './gestures.ts';
@@ -41,8 +42,7 @@ export interface PageOptions {
 /** The words of a phrase, or its notes if it has none. */
 export function wordsOf({ written }: Score, { melody }: Performance, [from, to]: [number, number]): string {
   const inside = written.flatMap((sign) => (sign.kind === 'neume' && sign.count && melody[sign.first].startBeat >= from && melody[sign.first].startBeat < to ? [sign] : []));
-  const words = inside.map(({ syllable }) => (syllable ? `${syllable} ` : '')).join('').replaceAll('- ', '').trim();
-  return words || inside.flatMap(({ first, count }) => melody.slice(first, first + count).map(({ name }) => noteText(name))).join(' ');
+  return words({ written: inside }) || inside.flatMap(({ first, count }) => melody.slice(first, first + count).map(({ name }) => noteText(name))).join(' ');
 }
 
 export function draw(score: Score, played: Performance, { names, attractions, phrases }: PageOptions) {
@@ -105,14 +105,15 @@ export function shade(isIn: (note: number) => boolean) {
   cells.forEach((cell, note) => cell.classList.toggle('part', isIn(note)));
 }
 
+type Sung = Exclude<Verdict, 'silent'>;
 /** Marks how the singer reached a note: a tick, or an arrow to where the voice should have gone. */
-export function mark(note: number, how: 'reached' | 'near' | 'missed' | undefined, arrow = '') {
+export function mark(note: number, how: Sung | undefined, arrow = '') {
   const cell = cells[note];
   if (!cell) return;
   if (!how) { delete cell.dataset.sung; delete cell.dataset.arrow; return; }
   // Of several notes on one neume the worst one shows.
-  const order = ['reached', 'near', 'missed'];
-  if (cell.dataset.sung && order.indexOf(cell.dataset.sung) > order.indexOf(how)) return;
+  const order: Sung[] = ['reached', 'near', 'missed'];
+  if (cell.dataset.sung && order.indexOf(cell.dataset.sung as Sung) > order.indexOf(how)) return;
   cell.dataset.sung = how;
   cell.dataset.arrow = how === 'reached' ? '✓' : arrow;
 }

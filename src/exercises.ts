@@ -1,11 +1,11 @@
 // Exercises made from a school's own data: every scale by step and by leaps, and every χρόα around its note.
 // A school that adds a scale or a χρόα gets its exercises without any change here.
-import { parseScore } from './neumes.ts';
+import { GROUPS, parseScore } from './neumes.ts';
 import type { Score } from './neumes.ts';
 import type { Performance } from './engine.ts';
 import type { Label } from './label.ts';
 import { noteName, parseNote } from './notes.ts';
-import { interval } from './theory.ts';
+import { truePitch } from './theory.ts';
 import { DEFAULT_THEORY, THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
 
@@ -65,11 +65,11 @@ export const DRILLS: Record<string, Drill> = {
   fan: { label: { el: 'Από δεύτερη ως οκτάβα', en: 'From second to octave' }, common: false, path: fan() },
 };
 
-/** The neume for a move of so many steps. */
-const UP = ['ison', 'oligon', 'oligon-kentima', 'oligon-kentima-above', 'oligon-ypsili-right', 'oligon-ypsili-left',
-  'oligon-kentima-ypsili-right', 'oligon-kentima-ypsili-above'];
-const DOWN = ['ison', 'apostrophos', 'elafron', 'elafron-apostrophos', 'chamili', 'chamili-apostrophos',
-  'chamili-elafron', 'chamili-elafron-apostrophos'];
+/** The neumes of the exercises, one for each move of up to an octave. */
+const PLAIN = ['ison', 'oligon', 'oligon-kentima', 'oligon-kentima-above', 'oligon-ypsili-right', 'oligon-ypsili-left',
+  'oligon-kentima-ypsili-right', 'oligon-kentima-ypsili-above', 'apostrophos', 'elafron', 'elafron-apostrophos', 'chamili',
+  'chamili-apostrophos', 'chamili-elafron', 'chamili-elafron-apostrophos'];
+const neumeFor = new Map(PLAIN.map((name) => [GROUPS[name].moves[0], name]));
 
 /** The path as a score. It starts and ends on the note that carries the sign. */
 function write({ el: title }: Label, note: string, sign: string, path: number[][]): Score {
@@ -77,7 +77,7 @@ function write({ el: title }: Label, note: string, sign: string, path: number[][
   const stretches = path.map((stretch) => stretch.map((degree) => {
     const move = degree - at;
     at = degree;
-    return move < 0 ? DOWN[-move] : UP[move];
+    return neumeFor.get(move);
   }).join(' '));
   const ends = path.map((stretch, i) => {
     const { length } = stretch, end = noteName(parseNote(note) + stretch[length - 1]);
@@ -111,8 +111,8 @@ export function exercises(school: TheoryName = DEFAULT_THEORY): Exercise[] {
 
 /** The notes an ἴσον can be held on, from the low Δι to the upper Νη, in μόρια above the middle Νη. */
 export function isonNotes(school: TheoryName = DEFAULT_THEORY): { name: string; moria: number }[] {
-  const { scales, baseScale } = THEORIES[school];
-  return range(parseNote('di,'), parseNote("ni'")).map((step) => ({ name: noteName(step), moria: interval(scales[baseScale], 0, step) }));
+  const theory = THEORIES[school];
+  return range(parseNote('di,'), parseNote("ni'")).map((step) => ({ name: noteName(step), moria: truePitch(theory, step) }));
 }
 
 const HOUR = 3600;

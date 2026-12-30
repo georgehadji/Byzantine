@@ -3,22 +3,29 @@ import { hertz } from './engine.ts';
 import type { Performance } from './engine.ts';
 import { INSTRUMENTS, holdIson } from './instruments.ts';
 import type { Instrument, InstrumentName } from './instruments.ts';
+import { OCTAVE, parseNote } from './notes.ts';
 import { knocks } from './knocks.ts';
 import { church } from './room.ts';
 import { BLOCK, SAMPLE_RATE } from './sound.ts';
 import type { Segment, Sounder } from './sound.ts';
+import { DEFAULT_THEORY, THEORIES } from './theories/index.ts';
+import { truePitch } from './theory.ts';
 
 /** A performance, with the times at which the beat is tapped. */
 export type Played = Performance & { taps?: number[] };
 
 export interface RenderOptions {
   instrument: InstrumentName;
-  /** Pitch of the middle Νη. The default puts Δι at 196 Hz, for male voices. */
+  /** Pitch of the middle Νη. */
   niHz?: number;
   ison?: boolean;
 }
 
-export const DEFAULT_NI_HZ = 196 / 2 ** (42 / 72);
+/** Where Δι stands, for male voices. */
+const DI_HZ = 196;
+export const DEFAULT_NI_HZ = DI_HZ / 2 ** (truePitch(THEORIES[DEFAULT_THEORY], parseNote('di')) / OCTAVE);
+/** The middle Νη so many semitones above its usual place. */
+export const niHzAt = (semitones: number) => DEFAULT_NI_HZ * 2 ** (semitones / 12);
 
 /** Seconds that are kept for the sound to die away, with the church and without. */
 const ECHO = 1.8, END = 0.2;

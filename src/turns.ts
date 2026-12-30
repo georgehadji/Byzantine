@@ -29,9 +29,13 @@ export interface Practice {
 /** Often enough to learn a phrase, and still an end if the phone is forgotten. */
 const REPEATS = 100;
 const BREATH_SECONDS = 0.8;
-const COUNT = 4;
-/** The first round of a ramp, and how much faster each next one is. */
-const RAMP_FROM = 0.6, RAMP_STEP = 0.1;
+/** Whole beats that leave time for a breath. */
+export const breathAt = (tempo: number) => Math.max(1, Math.round((BREATH_SECONDS * tempo) / 60));
+/** The taps before the start. */
+export const COUNT = 4;
+/** The first round of a ramp, as a share of the speed, and how much faster each next one is. */
+export const RAMP_FROM = 0.6;
+const RAMP_STEP = 0.1;
 
 /** Phrases to practise, as pairs of beats: they end at a μαρτυρία or at a comma or full stop in the words. */
 export function phrases(score: Score, { melody, beats }: Performance): [number, number][] {
@@ -54,7 +58,7 @@ export function phrases(score: Score, { melody, beats }: Performance): [number, 
 export function turns(score: Score, played: Performance, from: number, { repeat, answer, stretch, ramp, countIn }: Practice): Turn[] {
   const count: Turn[] = countIn ? [{ from, to: from, breath: COUNT, pace: 1, count: true }] : [];
   if (!repeat && !answer) return [...count, { from, to: played.beats, breath: 0, pace: 1 }];
-  const breath = Math.max(1, Math.round((BREATH_SECONDS * played.tempo) / 60));
+  const breath = breathAt(played.tempo);
   const rest = phrases(score, played).filter(([, to]) => to > from);
   const round = (pace: number) => (repeat ? [stretch ?? rest[0]] : rest).flatMap(([start, to]): Turn[] => {
     const turn = { from: start, to, breath, pace };

@@ -1,6 +1,6 @@
 // The panel that holds an ἴσον alone, to sing over.
 import { isokratima, isonNotes } from '../src/exercises.ts';
-import { DEFAULT_NI_HZ } from '../src/synth.ts';
+import { niHzAt } from '../src/synth.ts';
 import { chosen } from './choices.ts';
 import { $, el } from './draw.ts';
 import { openPanel } from './panel.ts';
@@ -32,7 +32,7 @@ export function setUpDrone() {
       const again = held === button;
       release();
       if (again) return;
-      start({ performance: isokratima(note), instrument: 'choir', niHz: DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12) }, { over: release }, LOUDER);
+      start({ performance: isokratima(note), instrument: 'choir', niHz: niHzAt(chosen.pitch) }, { over: release }, LOUDER);
       held = button;
       button.ariaPressed = 'true';
     });

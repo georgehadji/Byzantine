@@ -1,4 +1,5 @@
 // Everything the app says in English. Musical terms keep their Greek names, as English books on this music write them.
+import { COUNT, RAMP_FROM } from '../../src/turns.ts';
 import type { Words } from './el.ts';
 
 const signed = (moria: number) => `${moria > 0 ? '+' : '−'}${Math.abs(moria)}`;
@@ -18,14 +19,14 @@ export const en: Words = {
     apichima: 'Apichima before the hymn', noApichima: 'None', smallApichima: 'Short', largeApichima: 'Long',
     apichimaHelp: 'It gives the mode before the melody begins, when you play from the start. Where a mode has only one of the two, that one is heard.',
     practice: 'Practice', names: 'Note names (parallagi)', namesHelp: 'Ni, Pa, Vou under the neumes in place of the words',
-    countIn: 'Count-in', countInHelp: 'Four taps before the melody starts',
+    countIn: 'Count-in', countInHelp: `${COUNT} taps before the melody starts`,
     beat: 'Tap on every beat', beatHelp: 'A light tap along with the melody',
-    ramp: 'From slow to full speed', rampHelp: 'The phrase repeats at 60% of the speed first, then a little faster each time',
+    ramp: 'From slow to full speed', rampHelp: `The phrase repeats at ${Math.round(RAMP_FROM * 100)}% of the speed first, then a little faster each time`,
     listenIn: 'Listen to my voice', listenInHelp: 'In “Answer” it shows whether you reached each note. It hears better with headphones. The sound is not kept and never leaves the phone.',
     listenRefused: 'The microphone was not allowed. You can allow it in the phone’s settings, under the app’s permissions.',
     settings: 'Settings', look: 'Appearance', theme: 'Colours', themePhone: 'As the phone', themeLight: 'Light', themeDark: 'Dark',
     size: 'Size of the neumes', sizeHelp: 'Two fingers on the neumes change it too',
-    theory: 'Music theory', theoryHelp: 'Intervals and attractions follow the Patriarchal Music Committee of 1881-\u206083',
+    theory: 'Music theory',
     attractions: 'Attractions (elxeis)', attractionsHelp: 'Notes that lean a little towards the note beside them',
     attractionSigns: 'Signs of the attractions', attractionSignsHelp: 'A sharp or flat on every note that is attracted. The app adds them; the book does not print them. The small strokes across them count: none 2 moria, one 4, two 6, three 8.',
     qualities: 'Signs of quality', qualitiesHelp: 'Vareia, psifiston, omalon and the like: where the voice grows heavier or waves',
@@ -103,15 +104,15 @@ export const en: Words = {
       klasma: 'klasma', apli: 'apli', dipli: 'dipli', tripli: 'tripli', gorgon: 'gorgon', 'gorgon-dot-left': 'gorgon dotted on the left',
       'gorgon-dot-right': 'gorgon dotted on the right', digorgon: 'digorgon', 'digorgon-dot-left': 'digorgon dotted on the left',
       'digorgon-dot-above': 'digorgon dotted above', 'digorgon-dot-right': 'digorgon dotted on the right', trigorgon: 'trigorgon', argon: 'argon',
-      vareia: 'vareia', psifiston: 'psifiston', antikenoma: 'antikenoma', omalon: 'omalon', eteron: 'eteron', diesis2: 'sharp', diesis4: 'sharp of 4 moria', diesis6: 'sharp of 6 moria',
-      yfesi2: 'flat', yfesi4: 'flat of 4 moria', yfesi6: 'flat of 6 moria', 'yfesi-geniki': 'general flat', 'ph-ni2': 'fthora of the upper Ni',
+      vareia: 'vareia', psifiston: 'psifiston', antikenoma: 'antikenoma', omalon: 'omalon', eteron: 'eteron',
+      'yfesi-geniki': 'general flat', 'ph-ni2': 'fthora of the upper Ni',
       'ph-soft-di': 'soft chromatic fthora (Di)', 'ph-soft-pa': 'soft chromatic fthora (Ke)', 'ph-hard-di': 'hard chromatic fthora (Di)',
-      'ph-hard-pa': 'hard chromatic fthora (Pa)', 'ph-enharmonic': 'enharmonic fthora', zygos: 'zygos', kliton: 'kliton', spathi: 'spathi',
-      'drone-ni': 'ison on Ni', 'drone-pa': 'ison on Pa', 'drone-vou': 'ison on Vou', 'drone-ga': 'ison on Ga', 'drone-di': 'ison on Di',
-      'drone-ke': 'ison on Ke', 'drone-zo': 'ison on Zo', 'drone-melody': 'ison along with the melody',
+      'ph-hard-pa': 'hard chromatic fthora (Pa)', 'ph-enharmonic': 'enharmonic fthora', 'drone-melody': 'ison along with the melody',
     },
     martyria: (note) => `Martyria of ${note}`,
     phthora: (note) => `fthora of ${note}`,
+    accidental: (moria) => `${moria > 0 ? 'sharp' : 'flat'}${Math.abs(moria) > 2 ? ` of ${Math.abs(moria)} moria` : ''}`,
+    drone: (note) => `ison on ${note}`,
     rest: (count) => `Rest of ${count} ${count === 1 ? 'beat' : 'beats'}`,
     with: ' with ',
   },
@@ -123,7 +124,7 @@ export const en: Words = {
     move: (steps) => (!steps ? 'same note' : `${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'} ${steps > 0 ? 'up' : 'down'}`),
     beats: (n, text) => (n < 1 ? `${text} of a beat` : n === 1 ? `${text} beat` : `${text} beats`), decimal: '.',
     attraction: (note, moria, where) =>
-      `Attraction on ${note}, ${signed(moria)} moria: the note beside it draws it${where ? ` (Music Committee 1881-\u206083, ${where})` : ''}`,
+      `Attraction on ${note}, ${signed(moria)} moria: the note beside it draws it${where ? ` (${where})` : ''}`,
     accidental: (note, moria) => `${moria > 0 ? 'Sharp' : 'Flat'} on ${note}, ${signed(moria)} moria`,
     chroa: (name) => `${name}: changes the intervals around the note`,
     phthora: (scale) => `Fthora: from here the melody follows the ${scale} scale`,

@@ -2,6 +2,9 @@
 // What a change does elsewhere is not known here; whoever cares follows it with `onChoice`.
 import { INSTRUMENTS } from '../src/instruments.ts';
 import type { InstrumentName } from '../src/instruments.ts';
+import { SIZES } from '../src/neumes.ts';
+import type { Size } from '../src/neumes.ts';
+import { DEFAULT_THEORY, THEORIES } from '../src/theories/index.ts';
 import type { Label } from '../src/label.ts';
 import { LIMITS, choose, chosen, onChoice } from './choices.ts';
 import { $, radio } from './draw.ts';
@@ -36,7 +39,9 @@ function slider(name: 'speed' | 'pitch' | 'size', text: (value: number) => strin
   input.addEventListener('change', use);
 }
 
-type Switch = 'ison' | 'attractions' | 'qualities' | 'beat' | 'countIn' | 'ramp' | 'repeat' | 'answer' | 'names' | 'attractionSigns' | 'autoUpdate' | 'chart' | 'listen';
+/** Those that only turn their choice on and off. */
+const SWITCHES = ['ison', 'attractions', 'qualities', 'beat', 'countIn', 'ramp', 'repeat', 'answer', 'names', 'attractionSigns', 'autoUpdate', 'chart'] as const;
+type Switch = (typeof SWITCHES)[number] | 'listen';
 /** The parts of the page whose names were taken. */
 const ID: Partial<Record<Switch, string>> = { listen: 'listen-in', chart: 'chart-view' };
 function toggle(name: Switch, use: (on: boolean) => void = (on) => choose({ [name]: on })) {
@@ -51,8 +56,9 @@ export function setUpSettings() {
   for (const [name, { label }] of Object.entries(INSTRUMENTS) as [InstrumentName, { label?: Label }][]) {
     if (label) radio('instruments', 'instrument', inLanguage(label), name === chosen.instrument, () => choose({ instrument: name }));
   }
-  for (const [size, text] of [['', words.page.noApichima], ['small', words.page.smallApichima], ['large', words.page.largeApichima]] as const) {
-    radio('apichimata', 'apichima', text, size === chosen.apichima, () => choose({ apichima: size }));
+  const sizes: Record<Size, string> = { small: words.page.smallApichima, large: words.page.largeApichima };
+  for (const size of ['', ...SIZES] as const) {
+    radio('apichimata', 'apichima', size ? sizes[size] : words.page.noApichima, size === chosen.apichima, () => choose({ apichima: size }));
   }
   for (const [name, { name: own }] of Object.entries(LANGUAGES)) {
     radio('languages', 'language', own, name === language, () => choose({ language: name })).nextElementSibling!.setAttribute('lang', name);
@@ -60,13 +66,14 @@ export function setUpSettings() {
   for (const [theme, text] of [['', words.page.themePhone], ['light', words.page.themeLight], ['dark', words.page.themeDark]] as const) {
     radio('themes', 'theme', text, theme === chosen.theme, () => choose({ theme }));
   }
+  $('school').textContent = inLanguage(THEORIES[DEFAULT_THEORY].about);
   showTheme();
   onChoice(['theme'], showTheme);
   night.addEventListener('change', showTheme);
   slider('speed', percent);
   slider('pitch', key);
   slider('size', percent, true);
-  for (const name of ['ison', 'attractions', 'qualities', 'beat', 'countIn', 'ramp', 'repeat', 'answer', 'names', 'attractionSigns', 'autoUpdate', 'chart'] as const) toggle(name);
+  for (const name of SWITCHES) toggle(name);
   toggle('listen', async (on) => {
     const allowed = !on || await openMicrophone(); // asks the user; the player lets it go again until a melody plays
     $('listen-refused').hidden = allowed;

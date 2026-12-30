@@ -14,10 +14,12 @@ import java.io.FileNotFoundException;
 /** Shows Android's installer the one file that Updater downloaded, and nothing else of the app. */
 public class UpdateFile extends ContentProvider {
     static final String TYPE = "application/vnd.android.package-archive";
-    static final Uri ADDRESS = Uri.parse("content://" + BuildConfig.APPLICATION_ID + ".update/byzantine.apk");
+    /** What the app is called where GitHub keeps its releases, and here. */
+    static final String NAME = "byzantine.apk";
+    static final Uri ADDRESS = Uri.parse("content://" + BuildConfig.APPLICATION_ID + ".update/" + NAME);
 
     static File in(Context context) {
-        return new File(context.getCacheDir(), "update/byzantine.apk");
+        return new File(context.getCacheDir(), "update/" + NAME);
     }
 
     @Override
@@ -39,7 +41,7 @@ public class UpdateFile extends ContentProvider {
     @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] arguments, String order) {
         MatrixCursor answer = new MatrixCursor(new String[] {OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE});
-        answer.addRow(new Object[] {"byzantine.apk", in(getContext()).length()});
+        answer.addRow(new Object[] {NAME, in(getContext()).length()});
         return answer;
     }
 

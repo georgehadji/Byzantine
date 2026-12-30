@@ -42,7 +42,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/reader/score.ts': ['src/reader/layout.ts', 'src/neumes.ts', 'src/notes.ts'],
   'src/reader/sheet.ts': ['src/reader/layout.ts', 'src/reader/score.ts', 'src/neumes.ts', 'src/notes.ts', 'src/page.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/reader/index.ts': ['src/reader/image.ts', 'src/reader/layout.ts', 'src/reader/lines.ts', 'src/reader/signs.ts'],
-  'src/synth.ts': ['src/engine.ts', 'src/instruments.ts', 'src/knocks.ts', 'src/room.ts', 'src/sound.ts'],
+  'src/synth.ts': ['src/engine.ts', 'src/instruments.ts', 'src/knocks.ts', 'src/notes.ts', 'src/room.ts', 'src/sound.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/instruments.ts': ['src/label.ts', 'src/bowed.ts', 'src/plucked.ts', 'src/singer.ts', 'src/sound.ts'],
   'src/bowed.ts': ['src/sound.ts'],
   'src/knocks.ts': ['src/sound.ts'],

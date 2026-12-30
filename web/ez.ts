@@ -1,5 +1,8 @@
 // Draws neumes with the EZ fonts of St. Anthony's Monastery (web/fonts/).
 // Another neume font needs another file like this one; nothing else changes.
+import { restBeats } from '../src/neumes.ts';
+import { LIKE_DI } from '../src/notes.ts';
+import type { NoteName } from '../src/notes.ts';
 import type { MartyriaCell, NeumeCell, PhthoraSign } from '../src/page.ts';
 import type { Family } from '../src/theory.ts';
 import { METRICS } from './ez-metrics.ts';
@@ -76,8 +79,7 @@ const MARKS: Record<string, Mark> = {
   'drone-melody': { glyph: s2('/'), side: 'above', red: true },
 };
 
-/** In the soft and hard scales the signs alternate from note to note. */
-const alternates = (note: string) => ['ni', 'vou', 'di', 'zo'].includes(note);
+const isLikeDi = (note: string) => LIKE_DI.includes(note as NoteName);
 const plain = (note: string) => note.replace(/[,']/g, '');
 
 const DIATONIC: Record<string, Glyph> = {
@@ -90,8 +92,8 @@ function phthoraGlyph(sign: PhthoraSign): Glyph {
   const note = plain(sign.note);
   const byFamily: Record<Family, Glyph> = {
     diatonic: DIATONIC[sign.note] ?? DIATONIC[note],
-    soft: alternates(note) ? f('2') : f('4'),
-    hard: alternates(note) ? f('6') : f('1'),
+    soft: isLikeDi(note) ? f('2') : f('4'),
+    hard: isLikeDi(note) ? f('6') : f('1'),
     enharmonic: f('0'),
   };
   return byFamily[sign.family];
@@ -126,7 +128,7 @@ class Sheet {
 }
 
 /** Whether the fonts can draw it. */
-export const canDraw = (name: string) => Object.hasOwn(NEUMES, name.replace(/(?<=.)-kentimata$/, '')) || Object.hasOwn(NEUMES, name) || /^rest[1-9]$/.test(name);
+export const canDraw = (name: string) => Object.hasOwn(NEUMES, name.replace(/(?<=.)-kentimata$/, '')) || Object.hasOwn(NEUMES, name) || restBeats(name) !== undefined;
 
 /** Signs above stand over the part of the neume they belong to: a share of its width. */
 const ABOVE: Record<string, number> = { 'ison-kentimata': 0.82, 'elafron-kentimata': 0.84, 'apostrophos-kentimata': 0.78, 'synecheia-elafron': 0.65, 'apostrophos-syndesmos': 0.75 };
@@ -135,10 +137,10 @@ const HOLLOW: Record<string, number> = { ison: 330, 'synecheia-elafron': 0 };
 
 export function drawNeume({ name, signs, phthora, count, attractions = [] }: Pick<NeumeCell, 'name' | 'signs' | 'phthora' | 'attractions'> & { count?: number }): Drawing {
   const sheet = new Sheet();
-  const rest = /^rest([1-9])$/.exec(name);
+  const rest = restBeats(name);
   if (rest) { // βαρεῖα with one dot for each beat
     let { right } = sheet.put(p('\\'), 0, 0);
-    for (let i = 0; i < Number(rest[1]); i++) right = sheet.centre(p(';'), right + 170 + (i && 120), 'bottom', 1750).right;
+    for (let i = 0; i < rest; i++) right = sheet.centre(p(';'), right + 170 + (i && 120), 'bottom', 1750).right;
     return { pieces: sheet.pieces, width: (right + 150) / EM };
   }
   // Κεντήματα over a leap that has no glyph of its own with them.
@@ -203,8 +205,8 @@ const LETTERS: Record<string, Glyph> = { ni: p('c'), pa: p('v'), vou: p('b'), ga
 
 /** The sign under the letter, and whether two dots stand between them. */
 function station(note: string, family: Family): [Glyph, boolean] {
-  if (family === 'soft') return alternates(plain(note)) ? [p('?'), true] : [f('r'), false];
-  if (family === 'hard') return alternates(plain(note)) ? [p('M'), false] : [p('?'), false];
+  if (family === 'soft') return isLikeDi(plain(note)) ? [p('?'), true] : [f('r'), false];
+  if (family === 'hard') return isLikeDi(plain(note)) ? [p('M'), false] : [p('?'), false];
   const signs: Record<string, [Glyph, boolean]> = {
     ni: [p('C'), false], pa: [p('V'), false], vou: [p('B'), false], ga: [p('N'), false],
     di: [p('C'), true], ke: [p('V'), true], zo: [p('B'), false],

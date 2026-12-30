@@ -68,7 +68,7 @@ final class Updater {
                 HttpURLConnection connection = null;
                 try {
                     tellPercent(0);
-                    connection = open("byzantine.apk");
+                    connection = open(UpdateFile.NAME);
                     long all = connection.getContentLengthLong();
                     file().getParentFile().mkdirs();
                     try (OutputStream to = new FileOutputStream(file())) {
