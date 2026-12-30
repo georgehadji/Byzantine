@@ -13,7 +13,7 @@ A θέση is a short melodic formula. Traditional hymns are made of them, and e
 ## Sources
 
 - The lists: *Byzantine Music Formulae*, St. Anthony's Greek Orthodox Monastery, Arizona, version 2.0, © 2010, from the monastery's [page of formulas](https://stanthonysmonastery.org/pages/byzantine-music-formulae). The monastery collected more than 10,000 of them from the traditional books.
-- The papadic lists: the monastery's [Papadic Formulae](https://stanthonysmonastery.org/pages/papadic-formulae) gathered from 758 old compositions. Beside most formulas stands the hymn it was found in.
+- The papadic lists: the monastery's [Papadic Formulae](https://stanthonysmonastery.org/pages/papadic-formulae), gathered from 758 old compositions. Beside most formulas stands the hymn it was found in.
 - The monastery's scores: its own settings in Byzantine notation of Vespers, Orthros, the Menaion and [the Liturgy](https://stanthonysmonastery.org/pages/divine-liturgy-byzantine-notation), from the same site. Their words are English, set to the traditional formulas.
 - The books: Μέγας Ἑσπερινός and Θεία Λειτουργία, collected by Δημήτριος Παπαδόπουλος, Κιλκίς 2020. They hold old and recent melodies with Greek words. Only what recurs in them is here; some of the old melodies themselves are in [hymns.md](hymns.md).
 
