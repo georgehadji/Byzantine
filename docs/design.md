@@ -15,3 +15,13 @@ Rules for the words: say what a button does, keep the name of an action through 
 Movement only answers a touch: a panel rises or follows the finger, a switch slides, a ring turns while the sound is being made. How is in [interaction.md](interaction.md).
 
 The colours are in `web/style.css`; `test/accessibility.test.ts` measures their contrast. The grey-green and the walnut are also in `android/app/src/main/res/values/strings.xml`, for the phone's own bars.
+
+## The website
+
+The site in `site/` uses the same two typefaces, inks and grey-green. Its brown is the cover of the book. The values have names at the top of `site/style.css`:
+
+- **Space:** `--s1` to `--s9` (4, 8, 12, 16, 24, 32, 48, 72, 112 px). Every space between things is one of these.
+- **Text:** `--text` and `--small` are the app's 18 and 16 px, in `rem` so that they follow the browser's setting; `--head` is for small headings and `--measure` for the longest line.
+- **Edges:** `--edge` on phones, `--wide` as the outer edge on wide screens.
+- **Weight:** the name of the app is the largest thing and is written large once. All sections have headings of one size. What the app cannot do yet stands on the grey-green, as easy to find as the rest and no louder than the download.
+- **Signs:** a triangle means only "play". What opens has the app's chevron.

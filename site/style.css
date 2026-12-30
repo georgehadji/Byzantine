@@ -2,26 +2,30 @@
 @font-face { font-family: "GFS Didot"; font-display: swap; src: url(fonts/didot-greek.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
 @font-face { font-family: "GFS Didot"; font-display: swap; src: url(fonts/didot-greek-ext.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
 @font-face { font-family: "GFS Didot"; font-display: swap; src: url(fonts/didot-latin.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "GFS Neohellenic"; font-weight: 400; font-display: swap; src: url(fonts/neohellenic-greek-400.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
-@font-face { font-family: "GFS Neohellenic"; font-weight: 400; font-display: swap; src: url(fonts/neohellenic-greek-ext-400.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
-@font-face { font-family: "GFS Neohellenic"; font-weight: 400; font-display: swap; src: url(fonts/neohellenic-latin-400.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "GFS Neohellenic"; font-weight: 700; font-display: swap; src: url(fonts/neohellenic-greek-700.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
-@font-face { font-family: "GFS Neohellenic"; font-weight: 700; font-display: swap; src: url(fonts/neohellenic-greek-ext-700.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
-@font-face { font-family: "GFS Neohellenic"; font-weight: 700; font-display: swap; src: url(fonts/neohellenic-latin-700.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Noto Sans"; font-weight: 400; font-display: swap; src: url(fonts/noto-greek-400.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
+@font-face { font-family: "Noto Sans"; font-weight: 400; font-display: swap; src: url(fonts/noto-greek-ext-400.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
+@font-face { font-family: "Noto Sans"; font-weight: 400; font-display: swap; src: url(fonts/noto-latin-400.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; font-display: swap; src: url(fonts/noto-greek-700.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; font-display: swap; src: url(fonts/noto-greek-ext-700.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; font-display: swap; src: url(fonts/noto-latin-700.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
 
 :root {
   color-scheme: light dark;
   --cover: #c0966a; --on-cover: #17110c;
   --leaf: #ffffff; --ink: #17110c; --red: #a3180c; --on-red: #ffffff;
-  --desk: #e8ebe6; --night: #17110c; --on-night: #f3ebdd;
-  --book: "GFS Didot", "Noto Serif", Georgia, serif; --plain: "GFS Neohellenic", Roboto, system-ui, sans-serif;
+  --desk: #e8ebe6;
+  --book: "GFS Didot", "Noto Serif", Georgia, serif; --plain: "Noto Sans", Roboto, system-ui, sans-serif;
+  /* Every space between things is one of these. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  /* The app's sizes for text and small text, a size for small headings, and the longest line. */
+  --text: 1.125rem; --small: 1rem; --head: 1.25rem; --measure: 34em;
   --edge: 20px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --cover: #3a2a1d; --on-cover: #f3ebdd;
     --leaf: #1a1410; --ink: #f3ebdd; --red: #f2907a; --on-red: #17110c;
-    --desk: #2b211b; --night: #0d0906;
+    --desk: #2b211b;
   }
 }
 @media (min-width: 56.25em) { :root { --edge: 48px; --wide: max(48px, 50vw - 800px); } }
@@ -30,24 +34,24 @@
 html { -webkit-text-size-adjust: 100%; }
 /* While the bar floats over the top, what is jumped to or focused stops under it. */
 :root:has(.kept) { scroll-padding-top: 88px; }
-body { background: var(--leaf); color: var(--ink); font: 1.1875rem/1.5 var(--plain); overflow-x: hidden; }
+body { background: var(--leaf); color: var(--ink); font: var(--text)/1.5 var(--plain); overflow-x: hidden; }
 img { display: block; width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; }
 a, button, label, input { touch-action: manipulation; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.skip { position: absolute; left: var(--edge); top: 8px; z-index: 1; padding: 12px 20px; background: var(--ink); color: var(--leaf); }
+.skip { position: absolute; left: var(--edge); top: 8px; z-index: 1; padding: var(--s3) var(--s5); background: var(--ink); color: var(--leaf); }
 .skip:focus-visible { outline-color: var(--ink); }
 .skip:not(:focus) { clip-path: inset(50%); }
 h1, h2, h3 { font-weight: 400; }
 h2 { font: 400 clamp(1.875rem, 3.5vw, 3.25rem)/1.12 var(--book); text-wrap: balance; }
 /* Written in small letters in the page: with lang="el" the browser drops the accents as it sets the capitals. */
-h1, h2, footer .name { text-transform: uppercase; }
-h3 { font: 700 1.3125rem/1.3 var(--plain); }
+h1, h2 { text-transform: uppercase; }
+h3, dt { font: 700 var(--head)/1.3 var(--plain); }
 p { text-wrap: pretty; }
 /* An empty string, not none: VoiceOver stops calling a list a list when it is none. */
 ul, ol, dl, dd { padding: 0; margin: 0; list-style-type: ""; }
 
-.button { display: inline-block; padding: 14px 26px; background: var(--on-cover); color: var(--cover); font-weight: 700; font-size: 1.1875rem; text-decoration: none; transition: scale .15s, background-color .15s; }
+.button { display: inline-block; padding: var(--s3) var(--s5); background: var(--on-cover); color: var(--cover); font-weight: 700; font-size: var(--text); text-decoration: none; transition: scale .15s, background-color .15s; }
 .button:focus-visible { outline-color: var(--on-cover); }
 a { transition: text-decoration-thickness .15s; }
 /* A press answers at once and lets go slowly. */
@@ -60,39 +64,40 @@ a { transition: text-decoration-thickness .15s; }
 }
 
 /* The open book: the title page on the left, a page that sings on the right. */
-.cover { background: var(--cover); color: var(--on-cover); padding: 0 var(--edge) 32px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-nav { align-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; font-size: 1.0625rem; }
+.cover { background: var(--cover); color: var(--on-cover); padding: 0 var(--edge) var(--s6); text-align: center; display: flex; flex-direction: column; align-items: center; }
+nav { align-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s5); font-size: var(--small); }
 nav a { min-height: 48px; display: grid; place-items: center; }
 .top { align-self: stretch; display: flex; justify-content: space-between; position: relative; }
-.menu { font-size: 1.0625rem; }
+.menu { font-size: var(--small); }
 .menu summary { min-height: 48px; }
 .menu[open] nav { animation: unfold .18s ease-out; transform-origin: top right; }
 @keyframes unfold { from { opacity: 0; scale: .92; } }
-.menu nav { position: absolute; z-index: 2; right: 0; top: 48px; flex-direction: column; padding: 8px 24px; background: var(--on-cover); color: var(--cover); text-align: left; }
+.menu nav { position: absolute; z-index: 2; right: 0; top: 48px; flex-direction: column; padding: var(--s2) var(--s5); background: var(--on-cover); color: var(--cover); text-align: left; }
 .menu nav a { place-items: center start; }
 .scan { display: none; }
 h1 { align-self: stretch; }
-h1 span { display: block; font: 400 min(19vw, 5.75rem)/1 var(--book); scale: 1 1.1; margin-top: 18px; }
-h1 b { display: block; font: 700 clamp(1.625rem, 7.6vw, 2.75rem)/1.1 var(--plain); margin-top: 16px; }
-.says { max-width: 30em; margin: 16px 0 22px; line-height: 1.4; }
-.needs { margin-top: 10px; font-size: 1.0625rem; text-wrap: balance; }
+h1 span { display: block; font: 400 min(19vw, 5.75rem)/1 var(--book); scale: 1 1.1; margin-top: var(--s4); }
+h1 b { display: block; font: 700 clamp(1.625rem, 7.6vw, 2.75rem)/1.1 var(--plain); margin-top: var(--s4); }
+.says { max-width: var(--measure); margin: var(--s4) 0 var(--s5); line-height: 1.4; }
+.needs { margin-top: var(--s2); font-size: var(--small); text-wrap: balance; }
 .imprint { display: none; }
 
-.page { padding: 10px 0 36px; display: flex; flex-direction: column; }
+.page { padding: var(--s2) 0 var(--s6); display: flex; flex-direction: column; }
 .page nav { display: none; }
 /* When the hymn begins, the slider takes the place of the title and, on a phone, the voices that of the text. */
-.bar { background: var(--leaf); padding: 8px var(--edge); display: grid; grid-template-columns: auto 1fr auto; gap: 0 16px; align-items: center; }
+.bar { background: var(--leaf); padding: var(--s2) var(--edge); display: grid; grid-template-columns: auto 1fr auto; gap: 0 var(--s4); align-items: center; }
 .bar > h2, .bar > input { grid-area: 1 / 2; transition: opacity .2s, visibility .2s; }
 .page:not(.begun) .bar > input, .begun .bar > h2 { opacity: 0; }
 .begun .bar > h2 { pointer-events: none; }
 .page:not(.begun) .bar > input { visibility: hidden; }
 .about, .more, .failed, .bar fieldset { grid-column: 1 / -1; }
+.about { max-width: var(--measure); }
 /* The page of neumes is higher than a phone: the bar stays at the top while the page moves under it. */
 @media (min-height: 20em) { .page:is(.begun, .done) .bar { position: sticky; top: 0; z-index: 1; } }
 .page:is(.begun, .done) .bar::after { content: ""; position: absolute; inset: 100% 0 auto; height: 8px; background: linear-gradient(var(--leaf), transparent); pointer-events: none; }
 /* Past the page that sings: the page keeps the height that the bar had in it, so nothing jumps. */
-.page.away { padding-bottom: calc(36px + var(--bar)); }
-.page.away .bar { position: fixed; inset: 0 0 auto; z-index: 3; padding-block: 8px; }
+.page.away { padding-bottom: calc(var(--s6) + var(--bar)); }
+.page.away .bar { position: fixed; inset: 0 0 auto; z-index: 3; padding-block: var(--s2); }
 .away .bar :is(.about, .more, fieldset) { display: none; }
 .play { width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--red); color: var(--on-red); display: grid; place-items: center; position: relative; cursor: pointer; transition: scale .15s, background-color .15s; }
 .play:focus-visible { outline-color: var(--ink); }
@@ -104,42 +109,47 @@ h1 b { display: block; font: 700 clamp(1.625rem, 7.6vw, 2.75rem)/1.1 var(--plain
 .waiting .play::after { content: ""; position: absolute; inset: -5px; border: 3px solid var(--red); border-top-color: transparent; border-radius: 50%; opacity: 0; animation: turn .9s linear infinite, appear .15s .3s forwards; }
 @keyframes turn { to { rotate: 1turn; } }
 @keyframes appear { to { opacity: 1; } }
-.bar h2 { font: 700 1.3125rem/1.2 var(--plain); text-transform: none; }
-.time { font-size: 1.0625rem; white-space: nowrap; }
+.bar h2 { font: 700 var(--head)/1.3 var(--plain); text-transform: none; }
+.time { font-size: var(--small); white-space: nowrap; }
 .time b { font-weight: inherit; display: inline-block; min-width: 1.9em; text-align: right; }
-.about, .more p, .failed { padding: 4px 0 2px; font-size: 1.0625rem; line-height: 1.4; }
+.about, .more p, .failed { padding: var(--s1) 0 var(--s1); font-size: var(--small); line-height: 1.4; }
 .done .about { display: none; }
 .more p:not([hidden]), .needs [hidden] + p, .needs p:not([hidden]):last-child { animation: appear-now .25s ease-out; }
 @keyframes appear-now { from { opacity: 0; translate: 0 6px; } }
 .more a { font-weight: 700; }
-.controls { padding: 14px var(--edge) 0; }
+.controls { padding: var(--s3) var(--edge) 0; }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--red); cursor: pointer; }
 fieldset { border: 0; padding: 0; min-width: 0; }
-legend { padding: 0 0 6px; font-size: 1.0625rem; }
-.voices { display: flex; flex-wrap: wrap; gap: 6px; }
+legend { padding: 0 0 var(--s2); font-size: var(--small); }
+.voices { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .voices label { position: relative; display: block; }
 .voices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.voices span { display: grid; place-items: center; min-height: 46px; padding: 0 14px; background: var(--desk); transition: background-color .15s, color .15s; }
+.voices span { display: grid; place-items: center; min-height: 46px; padding: 0 var(--s3); background: var(--desk); transition: background-color .15s, color .15s; }
 .voices label { transition: scale .15s; }
 @media (max-width: 56.1875em) {
   .page:not(.begun, .done) .bar fieldset, .begun .about { display: none; }
-  .bar fieldset { padding-top: 6px; animation: appear-now .25s ease-out; }
+  .bar fieldset { padding-top: var(--s2); animation: appear-now .25s ease-out; }
   .bar legend { position: absolute; clip-path: inset(50%); }
-  .voices { gap: 4px; }
+  .voices { gap: var(--s1); }
   .voices label { flex: 1 0 auto; }
-  .voices span { padding: 0 5px; font-size: 1.0625rem; }
+  /* They grow to fill the row: with more than 2px the five Greek names need two rows on a phone 360px wide. */
+  .voices span { padding: 0 2px; font-size: var(--small); }
 }
 .voices :checked + span { background: var(--ink); color: var(--leaf); font-weight: 700; }
 .voices :focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
-summary { min-height: 44px; padding-top: 12px; font-size: 1.0625rem; cursor: pointer; }
-details p { max-width: 34em; margin-bottom: 10px; }
-footer a, .limits a { padding-block: .4em; }
+/* The app's chevron: on a page that sings, a triangle means only "play". */
+summary { display: flex; align-items: center; gap: var(--s3); width: fit-content; min-height: 44px; font-size: var(--small); cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 8px; height: 8px; border: solid; border-width: 0 2px 2px 0; translate: 0 -2px; rotate: 45deg; transition: rotate .15s, translate .15s; }
+[open] > summary::after { translate: 0 2px; rotate: 225deg; }
+details p { max-width: var(--measure); margin-bottom: var(--s2); }
+footer p:not(.credits) a, .limits a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* What the keyboard reaches must not stop under the bar. */
 .scroller, .controls summary { scroll-margin-top: 150px; }
 
 /* On a phone the page is wider than the screen and follows the singing. */
-.scroller { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 6px 0; }
+.scroller { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--s2) 0; }
 .hymn { position: relative; width: max(720px, 100% - 2 * var(--edge)); margin: 0 var(--edge); cursor: pointer; }
 .hymn img { mix-blend-mode: multiply; }
 .lit { position: absolute; background: color-mix(in srgb, var(--red) 20%, transparent); border-bottom: 4px solid var(--red); }
@@ -149,20 +159,22 @@ footer a, .limits a { padding-block: .4em; }
 
 @media (min-width: 56.25em) {
   .spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: max(100svh, 760px); }
-  .cover { padding-bottom: 36px; }
+  .cover { padding-bottom: var(--s6); }
   h1 { margin-top: auto; }
-  nav { justify-content: flex-start; padding-top: 14px; }
+  nav { justify-content: flex-start; padding-top: var(--s3); }
   .menu { display: none; }
   .page nav { display: flex; justify-content: flex-end; }
   h1 span { font-size: min(8.4vw, 17svh, 9.375rem); }
-  h1 b { font-size: min(3.1vw, 3rem); margin-top: 26px; }
-  .says { font-size: 1.3125rem; margin: 24px 0 30px; }
-  .scan { display: flex; align-items: center; gap: 18px; margin-top: 30px; text-align: left; font-size: 1.0625rem; line-height: 1.4; }
+  h1 b { font-size: min(3.1vw, 3rem); margin-top: var(--s5); }
+  .says { margin: var(--s5) 0 var(--s6); }
+  .scan { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s6); text-align: left; font-size: var(--small); line-height: 1.4; }
   .scan svg { flex: none; width: 112px; }
   .scan p { max-width: 15em; }
-  .imprint { display: block; margin-top: auto; padding-top: 28px; font: 400 1.3125rem/1.3 var(--book); }
-  .page { padding: 0 var(--edge) 36px; }
-  .scroller { margin: auto 0; padding: 20px 0; }
+  .imprint { display: block; margin-top: auto; padding-top: var(--s5); font: 400 var(--head)/1.3 var(--book); }
+  .page { padding: 0 var(--wide) var(--s6) var(--edge); }
+  /* The title page stays in the middle of its half; only its link keeps the edge of the sections. */
+  .top { margin-left: calc(var(--wide) - var(--edge)); }
+  .scroller { margin: auto 0; padding: var(--s5) 0; }
   .hymn { width: auto; max-width: calc(66svh * 1.227); margin: 0 auto; }
   .page nav, .scroller { order: -1; }
   .bar { padding: 0; grid-template-rows: 30px auto; }
@@ -170,101 +182,102 @@ footer a, .limits a { padding-block: .4em; }
   /* The line stands beside the button, under its title. */
   .about, .more { grid-column: 2 / -1; }
   .about, .more p { padding: 0; line-height: 1.35; min-height: 46px; }
-  .bar fieldset { margin-top: 16px; }
+  .bar fieldset { margin-top: var(--s4); }
   .bar > input { height: 30px; outline-offset: -1px; }
-  .page.away .bar { padding-inline: var(--edge); grid-template-rows: 64px; }
+  .page.away .bar { padding-inline: var(--wide); grid-template-rows: 64px; }
   .page.away .play { grid-row: 1; }
   .page.away .bar > input { height: 44px; }
-  .controls { padding: 6px 0 0; }
+  .controls { padding: var(--s2) 0 0; }
 }
 
-section { scroll-margin-top: 0; }
-.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 22px 28px; margin-top: 28px; }
+/* On a low window the page of neumes gives way, so that the voices are seen with it. */
+@media (min-width: 56.25em) and (max-height: 47.5em) {
+  .hymn { max-width: calc(66svh * 1.227 - 110px); }
+  .scroller { margin: 0; padding: 0 0 var(--s3); }
+}
+
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: var(--s5) var(--s5); margin-top: var(--s5); }
 .numbers dt { font: 400 3.375rem/1 var(--book); }
-.numbers dd { font-size: 1.0625rem; line-height: 1.4; margin-top: 6px; max-width: 30em; }
-.prose p { max-width: 34em; margin-top: 18px; }
+.numbers dd { font-size: var(--small); line-height: 1.4; margin-top: var(--s2); max-width: var(--measure); }
+.numbers dd p { margin-top: var(--s2); }
+.prose > p { max-width: var(--measure); margin-top: var(--s4); }
 
-.reading .prose { padding: 64px var(--edge) 48px; }
-.reading .shown { background: var(--desk); padding: 36px var(--edge); }
-.shown figcaption { font-size: 1.0625rem; line-height: 1.4; margin-top: 12px; max-width: 30em; text-wrap: balance; }
+/* First the picture, then what it shows. */
+.reading { display: grid; }
+.reading .prose { padding: var(--s8) var(--edge) var(--s7); }
+.reading .shown { order: -1; background: var(--desk); padding: var(--s6) var(--edge); }
+.shown figcaption { font-size: var(--small); line-height: 1.4; margin-top: var(--s3); max-width: var(--measure); text-wrap: balance; }
 @media (min-width: 56.25em) {
-  .reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reading .shown { order: -1; padding: 96px var(--edge); display: grid; align-content: center; }
-  .reading .prose { padding: 112px var(--edge); align-self: center; }
+  .reading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading .shown { padding: var(--s9) var(--edge) var(--s9) var(--wide); display: grid; align-content: center; }
+  .reading .prose { padding: var(--s9) var(--wide) var(--s9) var(--edge); align-self: center; }
 }
 
-.practice { padding: 64px var(--edge) 72px; }
-.practice > p { max-width: 34em; margin-top: 18px; }
-.practice .leaves { display: grid; gap: 40px; margin-top: 40px; }
-.practice dt { font: 700 1.3125rem/1.25 var(--plain); }
-.practice dd { margin-top: 2px; }
-.practice dl { display: grid; gap: 20px; }
-.practice picture { justify-self: center; width: min(100%, 340px); padding: 14px; background: var(--desk); }
+.practice { padding: var(--s8) var(--edge) var(--s8); }
+.practice > p { max-width: var(--measure); margin-top: var(--s4); }
+.practice .leaves { display: grid; gap: var(--s6); margin-top: var(--s6); }
+.practice dd { margin-top: var(--s1); }
+.practice dl { display: grid; gap: var(--s5); }
+.practice > .button { margin-top: var(--s7); }
+.practice picture { width: min(100%, 400px); padding: var(--s3); background: var(--desk); }
 @media (min-width: 37.5em) and (max-width: 56.1875em) {
   .practice .leaves { grid-template-columns: 1fr 1fr; }
-  .practice dl { order: 1; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+  .practice dl { order: 1; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s6); }
 }
 @media (min-width: 56.25em) {
-  .practice { padding: 112px var(--wide) 120px; }
-  .practice > p { font-size: 1.3125rem; }
-  .practice .leaves { grid-template-columns: 1fr 1.15fr 1fr; gap: 56px; align-items: center; margin-top: 64px; }
-  .practice picture:first-child { justify-self: start; }
+  .practice { padding: var(--s9) var(--wide) var(--s9); }
+  .practice .leaves { grid-template-columns: 1fr 1.15fr 1fr; gap: var(--s7); align-items: center; margin-top: var(--s8); }
+  .practice picture { max-width: 340px; }
   .practice picture:last-child { justify-self: end; }
 }
 
-.contents { padding: 64px var(--edge) 72px; display: grid; gap: 40px; }
-.contents h2 { font-size: min(11vw, 9.375rem); line-height: 1; }
+.contents { padding: var(--s8) var(--edge) var(--s8); display: grid; gap: var(--s6); }
 .contents figure { max-width: 240px; }
-.contents figcaption { font-size: 1.0625rem; line-height: 1.35; margin-top: 8px; }
-.modes { display: grid; gap: 36px; }
-.modes h3 { font: 400 1.75rem/1.2 var(--book); color: var(--red); }
-.modes li li { margin-top: 9px; line-height: 1.32; }
+.contents figcaption { font-size: var(--small); line-height: 1.35; margin-top: var(--s2); }
+.modes { display: grid; gap: var(--s6); }
+.modes h3 { font: 400 1.5rem/1.2 var(--book); color: var(--red); }
+.modes li li { margin-top: var(--s2); line-height: 1.32; }
 @media (min-width: 37.5em) {
-  .contents { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px 32px; }
-  .contents h2 { font-size: 7.4vw; }
+  .contents { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s7) var(--s6); }
   .contents figure { grid-area: 1 / 2 / span 2; }
-  .modes { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  .modes { grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s6); }
 }
 @media (min-width: 56.25em) {
-  .contents { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 72px 48px; padding: 112px var(--wide); }
-  .contents h2 { font-size: min(8.4vw, 9.375rem); }
-  .contents .prose p:nth-of-type(1) { font: 400 1.75rem/1.35 var(--book); margin-top: 32px; }
+  .contents { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--s8) var(--s7); padding: var(--s9) var(--wide); }
+  .contents .prose p:nth-of-type(1) { font: 400 1.75rem/1.35 var(--book); margin-top: var(--s6); }
   .contents figure { max-width: none; }
-  .modes { grid-template-columns: repeat(auto-fill, minmax(max(9em, 28%), 1fr)); gap: 48px 32px; }
+  .modes h3 { font-size: 1.75rem; }
+  .modes { grid-template-columns: repeat(auto-fill, minmax(max(9em, 28%), 1fr)); gap: var(--s7) var(--s6); }
 }
 
-.limits { background: var(--night); color: var(--on-night); padding: 64px var(--edge) 72px; }
-.limits ul { display: grid; gap: 28px; margin-top: 36px; }
-.limits li p { margin-top: 4px; max-width: 32em; }
-.limits li:last-child p { font-size: 1.3125rem; line-height: 1.35; margin: 0; }
+.limits { background: var(--desk); padding: var(--s8) var(--edge) var(--s8); }
+.limits ul { display: grid; gap: var(--s5); margin-top: var(--s6); }
+.limits li p { margin-top: var(--s1); max-width: var(--measure); }
 @media (min-width: 56.25em) {
-  .limits { padding: 112px var(--wide); }
-  .limits ul { grid-template-columns: repeat(3, 1fr); gap: 48px 32px; margin-top: 56px; }
+  .limits { padding: var(--s9) var(--wide); }
+  .limits ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 30%)), 1fr)); gap: var(--s7) var(--s6); margin-top: var(--s7); }
 }
 
-.questions { background: var(--desk); padding: 64px var(--edge) 72px; }
-.questions > div { display: grid; gap: 28px; margin-top: 32px; }
-.questions p { margin-top: 6px; max-width: 34em; }
+.questions { padding: var(--s8) var(--edge) var(--s8); }
+.questions > div { display: grid; gap: var(--s5); margin-top: var(--s6); }
+.questions p { margin-top: var(--s2); max-width: var(--measure); }
 @media (min-width: 56.25em) {
-  .questions { padding: 112px var(--wide); }
-  .questions > div { grid-template-columns: 1fr 1fr; gap: 48px 96px; margin-top: 48px; }
+  .questions { padding: var(--s9) var(--wide); }
+  .questions > div { grid-template-columns: 1fr 1fr; gap: var(--s7) var(--s9); margin-top: var(--s7); }
 }
 
-.install { background: var(--cover); color: var(--on-cover); padding: 64px var(--edge) 72px; }
-.install ol { list-style: decimal; padding-left: 1.3em; margin-top: 24px; display: grid; gap: 12px; max-width: 34em; }
-.install .button { margin-top: 30px; }
-.install .private { margin-top: 48px; }
-.install .private p { margin-top: 12px; max-width: 34em; }
+.install { background: var(--cover); color: var(--on-cover); padding: var(--s8) var(--edge) var(--s8); }
+.install ol { list-style: decimal; padding-left: 1.3em; margin-top: var(--s5); display: grid; gap: var(--s3); max-width: var(--measure); }
+.install .button { margin-top: var(--s6); }
 @media (min-width: 56.25em) {
-  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 0 96px; padding: 112px var(--wide); }
-  .install .private { margin-top: 0; padding-top: 76px; }
+  .install { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s5) var(--s9); padding: var(--s9) var(--wide); }
+  .install ol { margin-top: 0; align-content: start; }
 }
 
-footer { background: var(--cover); color: var(--on-cover); text-align: center; padding: 0 var(--edge) 40px; }
-footer .name { margin: 0; font: 400 clamp(3.625rem, 17.6vw, 17.5rem)/1 var(--book); letter-spacing: -.01em; }
-footer p { max-width: 40em; margin: 18px auto 0; }
-footer .meaning { font-size: 1.3125rem; margin-top: 32px; }
-footer .credits { font-size: 1.0625rem; line-height: 1.45; }
+footer { background: var(--cover); color: var(--on-cover); text-align: center; padding: 0 var(--edge) var(--s6); }
+footer p { max-width: var(--measure); margin: var(--s4) auto 0; }
+footer .meaning { margin-top: 0; }
+footer .credits { font-size: var(--small); line-height: 1.45; }
 
 /* Windows contrast themes take the colours away: the chosen voice and the lit neume keep theirs. */
 @media (forced-colors: active) {
