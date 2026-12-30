@@ -104,6 +104,24 @@ tap 'Εξάσκηση: κλίμακες και χρόες'
 tap 'Διατονική[^"]*'
 wait_for 'Διατονική Νη 12 Πα 10 Βου 8'
 
+# The app asks for the microphone only when the user wants to be heard, and then leaves room for the answer.
+granted() { adb shell dumpsys package "$app" | grep -q 'RECORD_AUDIO: granted=true'; }
+if granted; then echo 'The microphone was open before it was asked for' >&2; exit 1; fi
+tap 'Φωνή και εξάσκηση[^"]*'
+wait_for 'Παραλλαγή'
+for _ in 1 2; do adb shell input swipe 500 1900 500 700 300; done
+sleep 1
+adb exec-out screencap -p > emulator/listen.png
+tap 'Άκου τη φωνή μου[^"]*'
+tap 'While using the app'
+wait_for 'Άκου τη φωνή μου'
+granted || { echo 'Android did not give the microphone' >&2; exit 1; }
+adb shell input keyevent BACK
+tap 'Αναπαραγωγή'
+wait_for 'text="Εσείς: '
+adb exec-out screencap -p > emulator/answer.png
+tap 'Παύση'
+
 # Reading a printed page asks for a photo, and leaving that without one changes nothing.
 tap 'Διατονική[^"]*'
 tap 'Α΄' # a short list, so what stands under it is in sight
