@@ -131,7 +131,8 @@ function listener(niHz: number) {
       const hz = sungNow(context);
       if (hz) heard.push({ beat, moria: moriaOf(hz, niHz) });
       settle(beat);
-      if (!hz) return '';
+      const { startBeat, beats } = played.melody[note];
+      if (!hz || beat < startBeat + beats / 4) return ''; // the voice is still on its way
       const off = Math.round(offBy(moriaOf(hz, niHz), played.melody[note].moria));
       return say.sung(off);
     },
