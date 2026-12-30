@@ -14,7 +14,7 @@ A θέση is a short melodic formula. Traditional hymns are made of them, and e
 
 - The lists: *Byzantine Music Formulae*, St. Anthony's Greek Orthodox Monastery, Arizona, version 2.0, © 2010, from the monastery's [page of formulas](https://stanthonysmonastery.org/pages/byzantine-music-formulae). The monastery collected more than 10,000 of them from the traditional books.
 - The monastery's scores: its own settings in Byzantine notation of Vespers, Orthros and the Menaion, from the same site. Their words are English, set to the traditional formulas.
-- The books: Μέγας Ἑσπερινός and Θεία Λειτουργία, collected by Δημήτριος Παπαδόπουλος, Κιλκίς 2020. They hold old and recent melodies with Greek words. Only what recurs in them is here, no melody.
+- The books: Μέγας Ἑσπερινός and Θεία Λειτουργία, collected by Δημήτριος Παπαδόπουλος, Κιλκίς 2020. They hold old and recent melodies with Greek words. Only what recurs in them is here; some of the old melodies themselves are in [hymns.md](hymns.md).
 
 **Rights.** The monastery's site states no terms for using the formulas elsewhere, and the books state none either. Ask the monastery before the app goes to a store, together with the question about its fonts.
 
@@ -22,7 +22,7 @@ A θέση is a short melodic formula. Traditional hymns are made of them, and e
 
 `tools/formulas/pick.py` does all of it, and its first lines say how to run it again.
 
-1. The lists are typed in the EZ fonts and the books in the BZ fonts. `tools/formulas/ez.py` and `bz.py` turn the keys into the neume names of `scores/`. A phrase is used only if its neumes lead from its first μαρτυρία to its last: 9,699 of 10,204 phrases in the monastery's scores, and 2,674 of 2,795 in the books.
+1. The lists are typed in the EZ fonts and the books in the BZ fonts. `tools/formulas/ez.py` and `bz.py` turn the keys into the neume names of `scores/`. A phrase is used only if its neumes lead from its first μαρτυρία to its last: 9,699 of 10,204 phrases in the monastery's scores, and 2,696 of 2,795 in the books.
 2. **From the lists.** A formula counts where it ends a phrase, at a μαρτυρία or on a note of two beats or more. Two spellings of one melody are the same formula. Where several formulas end at one place, the longest counts. For each ἦχος and kind the sixteen most frequent are taken. They have five notes or more and stand in at least two pieces, and none is the end of another.
 3. **From the books** (`tools/formulas/books.py`), for the kinds that have no list. Every stretch of 5 to 24 notes that ends in the same way, and in the quick and slow heirmologic kinds begins with a syllable or after a rest, is compared with all the others. The one that covers most of the melodies is taken, then the next from what is left. It must come back three times, or twice if it has eight notes or more. The spelling shown is the most usual one.
 4. Where a φθορά leads out of the ἦχος, the books are not counted until the melody is back. The μαρτυρίες tell that too: their second sign gives the scale.

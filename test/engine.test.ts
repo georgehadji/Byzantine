@@ -178,6 +178,31 @@ test('every mode has a style table and every score in scores/ plays to its last 
   }
 });
 
+test('a φθορά that gives a note its own name back puts it in its place, however far the ones before it led', () => {
+  const pitches = (mode: number, start: string, neumes: string) => perform(parseScore(`mode: ${mode}\nstyle: papadic\ntempo: 60\nstart: ${start}\n---\n${neumes}`)).melody.map(({ moria }) => moria);
+  // Πα' named Δι in the hard chromatic brings Νη' to 80; the φθορά of Γα there is the way out, to 72.
+  assert.deepEqual(pitches(1, "pa'", 'ison+@hard:di apostrophos ison+@diatonic:ga apostrophos'), [84, 80, 72, 64]);
+  // The enharmonic φθορά on Ζω lowers it and leaves Κε where it is.
+  assert.deepEqual(pitches(1, 'ke', 'ison oligon+@enharmonic:zo apostrophos'), [54, 60, 54]);
+  assert.deepEqual(pitches(1, 'ke', 'ison oligon+@enharmonic:zo ison+@diatonic:zo'), [54, 60, 64]);
+});
+
+test('the drone sings along where the score says so, and comes back to its place after a chromatic passage', () => {
+  const drone = (neumes: string) => perform(parseScore(`mode: 1\nstyle: papadic\ntempo: 60\n---\n${neumes}`)).ison.map(({ name, moria, startBeat }) => `${name} ${moria} ${startBeat}`);
+  assert.deepEqual(drone('ison [ison:melody] oligon oligon [ison:pa] apostrophos apostrophos'), ['pa 12 0', 'vou 22 1', 'ga 30 2', 'pa 12 3']);
+  assert.deepEqual(drone('oligon oligon oligon+@hard:di [ison:vou] ison ison ison+@diatonic:di'), ['pa 12 0', 'vou 18 3', 'vou 22 5']);
+});
+
+test('a verse begins on the note it names, in the scale of its ἦχος', () => {
+  const { melody } = perform(parseScore("mode: 1\nstyle: heirmologic\ntempo: 60\n---\nison oligon oligon oligon+@hard:di apostrophos [verse:pa] ison oligon oligon"), { attractions: false });
+  assert.deepEqual(melody.slice(-3).map(({ name, moria }) => `${name} ${moria}`), ['pa 12', 'vou 22', 'ga 30']);
+});
+
+test('a δίεσις below two notes is for the lower one', () => {
+  const pitches = perform(parseScore('mode: 8\nstyle: papadic\ntempo: 60\nstart: ke,\n---\nison kentimata-oligon+diesis2 apostrophos-kentimata+diesis2'), { attractions: false }).melody.map(({ moria }) => moria);
+  assert.deepEqual(pitches, [-18, -6, 0, -6, 0]);
+});
+
 test('a φθορά brings the έλξεις of the ἦχος it leads to (§118-119), and takes them away again', () => {
   const moved = (mode: number, style: string, neumes: string, start = '') => perform(parseScore(`mode: ${mode}\nstyle: ${style}\ntempo: 60\n${start && `start: ${start}\n`}---\n${neumes}`))
     .melody.map(({ name, attraction }) => (attraction ? `${name}${attraction}` : name));

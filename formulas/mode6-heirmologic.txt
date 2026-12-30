@@ -7,8 +7,8 @@ tempo: 168
 # times pieces | from | neumes | syllables
 18 10 | di | oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma [di] | τα τά τα τα τά
 15 9 | di | ison+psifiston apostrophos apostrophos petasti-kentima-above apostrophos+klasma [di] | τα _ τα τά τα
+14 10 | di | apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma [vou] | τα τά τα τα τά
 14 7 | di | ison apostrophos oligon-kentima ison apostrophos apostrophos apostrophos+klasma [vou] | τα τα τά τα τα τα τα
-13 9 | di | apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma [vou] | τα τά τα τα τά
 7 5 | di | apostrophos petasti elafron oligon oligon+klasma [di] | τα τά τα τα τά
 6 6 | di | oligon+psifiston apostrophos apostrophos apostrophos petasti apostrophos+klasma [vou] | τά τα _ τα τά τα
 5 4 | di | oligon ison apostrophos ison-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+klasma [di] | τά τα τα τά _ _ τα

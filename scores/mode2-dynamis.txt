@@ -1,0 +1,35 @@
+# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+title: Δύναμις, ἀρχαῖον μέλος
+title-en: Dynamis, old melody
+mode: 2
+style: papadic
+tempo: 92
+start: di
+source: ἀρχαῖον μέλος. Από τη συλλογή του Δ. Παπαδόπουλου «Θεία Λειτουργία», Κιλκίς 2020, σ. 136
+doubt: Οι αλλαγές του ισοκρατήματος είναι του συλλέκτη, όχι του συνθέτη.
+doubt-en: The changes of the ison are those of the collector, not of the composer.
+---
+[ison:di] oligon-kentima+klasma+psifiston apostrophos+klasma apostrophos+klasma [di]
+> Δύ- να- μις
+[ison:melody] elafron ison oligon-kentima+psifiston apostrophos apostrophos+klasma kentimata-oligon+argon oligon+gorgon ison+vareia apostrophos+gorgon oligon-kentimata+gorgon apostrophos apostrophos ison+klasma [di]
+> Τὸν Σταυ- ρόν _ _ _ _ _ _ _ _ _ σου
+[ison:di] ison+klasma ison kentimata-oligon+gorgon ison+klasma stavros ison-kentimata+gorgon-dot-right ison yporroi+gorgon apostrophos+gorgon oligon-kentimata+gorgon-dot-right ison+klasma rest1+gorgon ison-kentimata+gorgon-dot-right ison yporroi+apli+gorgon apostrophos+klasma
+> προ- σκυ- _ νοῦ- _ _ _ _ _ _ _ _ _ _
+stavros [ison:melody] apostrophos-kentimata+gorgon elafron kentimata-oligon+gorgon [ison:di] oligon ison-kentimata+gorgon-dot-right ison elafron oligon-kentima+psifiston apostrophos apostrophos ison+vareia [ison:melody] apostrophos stavros petasti-oligon apostrophos
+> _ _ _ _ μεν _ _ _ _ _ _ _ Δέ- _
+ison+vareia elafron [ison:vou] kentimata-oligon kentimata-oligon stavros apostrophos+vareia apostrophos ison-kentimata+gorgon apostrophos apostrophos+gorgon ison+vareia apostrophos+gorgon oligon-kentimata+gorgon apostrophos apostrophos
+> _ _ _ _ σπο- _ _ _ _ _ _ _ _ _
+ison+klasma [vou]
+> τα
+[ison:melody] ison+gorgon ison+klasma oligon kentimata oligon+omalon+klasma apostrophos+klasma stavros [ison:di] oligon-kentimata ison+psifiston apostrophos apostrophos+klasma [ison:ga] oligon+gorgon+yfesi2 ison+psifiston apostrophos apostrophos+@diatonic:di
+> καὶ τὴν ἁ- _ γί- _ _ _ _ αν _ _ _ _
+kentimata-oligon oligon ison+vareia apostrophos+apli+gorgon apostrophos+klasma stavros ison+vareia+@hard:di apostrophos ison+psifiston yporroi+gorgon kentimata-oligon+argon+@hard:di rest1 [ga]
+> _ _ σου _ _ _ _ _ _ _
+ison+gorgon+@diatonic:di petasti-kentima-above+klasma apostrophos+vareia+@enharmonic:ga apostrophos oligon ison+vareia ison+omalon+gorgon ison+klasma [ke]
+> ἀ- νά- _ _ _ _ _ _
+[ison:ke,] elafron-apostrophos+klasma+diesis2 kentimata+gorgon+@hard:di oligon+psifiston apostrophos apostrophos apostrophos apostrophos+klasma [ni]
+> _ _ _ _ _ _ στα-
+[ison:melody] oligon-kentima-above kentimata ison+psifiston+@soft:di apostrophos apostrophos+klasma stavros oligon-kentimata ison+vareia+dipli apostrophos+eteron [ison:vou] petasti-oligon+eteron apostrophos-kentimata+gorgon ison+psifiston yporroi+gorgon apostrophos+gorgon ison+dipli+eteron
+> _ _ _ _ σιν δο- ξά- _ _ _ _ _ _ ζο-
+[ison:melody] oligon+antikenoma apostrophos+klasma stavros oligon kentimata [ison:di] oligon+vareia apostrophos+gorgon oligon+klasma oligon+psifiston yporroi+apli+gorgon stavros [ison:melody] apostrophos kentimata-oligon+klasma+omalon apostrophos+dipli [di]
+> _ _ _ _ μεν _ _ _ _ _ _ _

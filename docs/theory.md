@@ -111,6 +111,7 @@ The εἱρμολογικόν of Β΄ uses the scale of πλ. Β΄ and the rever
 ## Φθορές and accidentals
 
 - A φθορά keeps the pitch of its note, gives it a new name, and changes the intervals around it until it is released (§120).
+- **The way back.** The chromatic scales leave some notes higher or lower than the diatonic one has them, and in a long melody with many φθορές this would add up. So a diatonic φθορά that gives a note its own name, or leads out of a chromatic scale, puts the note at its true diatonic pitch. The enharmonic φθορά on Ζω lowers Ζω and leaves Κε in place. The book does not say this; the engine concludes it, because its μαρτυρίες name the true notes again.
 - The Committee's accidentals move one note by 2, 4, 6, 8 or 10 μόρια (§37).
 - The γενικὴ ὕφεσις and γενικὴ δίεσις (second §37) are **not implemented**: the book names the notes they act on but not by how much.
 
@@ -152,7 +153,7 @@ The Committee's book does not cover it. The engine holds the base of the ἦχο
 4. Δ΄ ἅγια: when the melody stays on Ζω, is Κε raised by 4 in total, or by 4 on top of the usual 2? The wording allows both.
 5. Δ΄ λέγετος: do you want the diatonic tuning, or the one heard in most churches today?
 6. Which of the *mostly* and *sometimes* rules should always apply?
-7. Under a φθορά the ἕλξεις of its own ἦχος apply. Is that right in every case?
+7. Under a φθορά the ἕλξεις of its own ἦχος apply. Is that right in every case? And does the melody return to the true pitch of its notes with the φθορά that leads out of a chromatic scale?
 8. When should the ἴσον leave the base in each ἦχος?
 9. How much do the γενικὴ ὕφεσις and γενικὴ δίεσις move their notes?
 10. Are the signs of quality too strong, too weak, or right? Should the πεταστή have its flutter?

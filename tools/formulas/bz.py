@@ -143,7 +143,7 @@ def read(row):
         elif (font, key) == (NEUMES, VAREIA):
             bases.append({'vareia': True, 'signs': [], 'box': box})
         elif (font, key) == PAUSE:
-            bases.append({'rest': 1, 'box': box})
+            bases.append({'rest': 1, 'signs': [], 'box': box})
         elif (font, key) in KINDS:
             marks.append((KINDS[font, key], box))
         elif (font, key) in SIGNS:
@@ -151,7 +151,8 @@ def read(row):
         else:
             bases.append({'unknown': f'{font} {key:02x}', 'box': box})
     bases.sort(key=lambda item: item['box'][0])
-    for sign, (left, right) in marks:
+    once = [(sign, box) for i, (sign, box) in enumerate(marks) if not any(sign == other and abs(box[0] - at[0]) < 3 for other, at in marks[:i])]  # a few are printed twice in one place
+    for sign, (left, right) in sorted(once, key=lambda mark: mark[0] not in BEATS):
         def away(item):
             a, b = item['box']
             return min(right, b) <= max(left, a), abs(left + right - a - b)
@@ -160,7 +161,7 @@ def read(row):
                 if 'note' in item and away(item)[1] < 28:
                     item['kind'] = sign
             continue
-        near = [item for item in bases if 'name' in item or ('vareia' in item and sign in BEATS)]
+        near = [item for item in bases if 'name' in item or 'gorgon' in sign and ('rest' in item or item.get('signs')) or 'vareia' in item and sign in BEATS]
         if not near:
             continue
         if sign == 'kentima':  # one put at the right end of an ὀλίγον
@@ -171,19 +172,24 @@ def read(row):
                 bases.append({'unknown': sign, 'box': (left, right)})
             continue
         item = min(near, key=away)
+        if sign.startswith('@'):  # over a μαρτυρία it acts where the melody stands there, on the neume before
+            over = [i for i, other in enumerate(bases) if 'note' in other and other['box'][0] - 2 < (left + right) / 2 < other['box'][1] + 2]
+            item = next((other for other in reversed(bases[:over[0]]) if 'name' in other), item) if over else item
         if sign == 'stavros':
             item['stavros'] = True
         else:
             item['signs'].append(sign)
+        if item['signs'].count('argon') == 2:
+            item['signs'] = [sign for sign in item['signs'] if sign != 'argon'] + ['diargon']
         for alike in ('gorgon', 'argon'), ('klasma',), ('apli', 'dipli', 'tripli'):
             if sum(one.split('-dot')[0].endswith(alike) for one in item['signs']) > 1:
                 item['unknown'] = alike[0]  # two that divide or lengthen, as over the two halves of a compound neume
     out, vareia = [], False
     for item in bases:
         if 'vareia' in item:
-            beats = sum(BEATS[sign] for sign in item['signs'])
+            beats = sum(BEATS.get(sign, 0) for sign in item['signs'])
             if beats:
-                out.append({'rest': beats})
+                out.append({'rest': beats, 'signs': [sign for sign in item['signs'] if sign not in BEATS], 'box': item['box']})
             vareia = not beats
             continue
         if vareia and 'name' in item:

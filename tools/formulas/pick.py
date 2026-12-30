@@ -115,7 +115,7 @@ def seen(formulas, scores):
 def written(line):
     """The formula in the notation of scores/, with τα for its syllables."""
     def token(item):
-        return f"rest{item['rest']}" if 'rest' in item else '+'.join([item['name'], *dict.fromkeys(item['signs'])])
+        return '+'.join([f"rest{item['rest']}", *item.get('signs', [])]) if 'rest' in item else '+'.join([item['name'], *dict.fromkeys(item['signs'])])
     neumes = [item for item in line[1:-1] if item.get('name') != 'stavros' and 'name' in item]
     syllables = [SYLLABLES[item['under'][0]] if item['under'] else '_' for item in neumes]
     return f"{line[0]['note']} | {' '.join(map(token, line[1:-1]))} [{line[-1]['note']}] | {' '.join(syllables)}"
@@ -124,7 +124,7 @@ def written(line):
 def mined(start, neumes):
     """The same for a phrase of the books, whose words are printed without accents."""
     def token(item):
-        return f"rest{item['rest']}" if 'rest' in item else '+'.join([item['name'], *dict.fromkeys(item['signs'])])
+        return '+'.join([f"rest{item['rest']}", *item.get('signs', [])]) if 'rest' in item else '+'.join([item['name'], *dict.fromkeys(item['signs'])])
     syllables = ['_' if i and goes_on or item['name'] == 'kentimata' else 'τα' for i, (item, goes_on) in enumerate(neumes) if 'name' in item and item['name'] != 'stavros']
     return f"{name_of(start)} | {' '.join(token(item) for item, _ in neumes)} [{{}}] | {' '.join(syllables)}"
 

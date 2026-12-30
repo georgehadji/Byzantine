@@ -58,6 +58,6 @@ onInterruption(() => { if (isHeld()) releaseDrone(); else pause(); });
 
 // A damaged sheet must not keep the app from opening.
 await open(find(chosen.file) ?? first()).catch(() => open(first()));
-$<HTMLButtonElement>('play').disabled = false;
+for (const id of ['play', 'open-choose']) $<HTMLButtonElement>(id).disabled = false;
 if (sessionStorage.getItem('open') === 'settings') openPanel('settings', true);
 sessionStorage.removeItem('open');

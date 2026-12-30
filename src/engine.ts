@@ -1,10 +1,10 @@
 // Turns a parsed score into notes with exact pitch and time.
 import { OCTAVE, noteName, parseNote } from './notes.ts';
 import { interval } from './theory.ts';
-import type { Attraction, MelodicContext, Mode, Scale, Theory } from './theory.ts';
+import type { Attraction, Family, MelodicContext, Mode, Scale, Theory } from './theory.ts';
 import { DEFAULT_THEORY, THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
-import { BEAT } from './neumes.ts';
+import { ALONG, BEAT } from './neumes.ts';
 import type { Phthora, Score, WrittenNote } from './neumes.ts';
 
 export interface PlayedNote {
@@ -77,6 +77,12 @@ function lookUp<T>(table: Record<string, T>, name: string, what: string): T {
   return table[name];
 }
 
+/**
+ * Scales whose notes have one place each. A φθορά of theirs that leaves a note its own name puts it there (Ζω stands
+ * lower in the enharmonic scale, and Κε does not move), and so does one that leads out of a chromatic scale.
+ */
+const SETTLED = new Set<Family>(['diatonic', 'enharmonic']);
+
 function retune(theory: Theory, { mode, style }: Pick<Score, 'mode' | 'style'>, current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
   if (phthora.kind === 'home') return home;
   const anchorMoria = pitchIn(current, step);
@@ -87,13 +93,17 @@ function retune(theory: Theory, { mode, style }: Pick<Score, 'mode' | 'style'>, 
     }
     return { ...current, moved, attractions: [] }; // the χρόα itself says where the notes around it stand
   }
-  const own = theory.modes[mode][style];
+  const own = theory.modes[mode][style], shift = nearestNamed(step, phthora.note) - step;
+  // A φθορά that gives a note back its own name undoes the ones before it: the melody is at home again, at its true pitch.
+  if (phthora.scale === own.scale && shift === home.shift) return { ...home }; // a copy, since the notes now go by the names it gives
+  const scale = lookUp(theory.scales, phthora.scale, 'scale');
+  const settled = SETTLED.has(scale.signs) && (shift === 0 || (current !== home && !SETTLED.has(current.scale.signs)));
   // §120: the note keeps its pitch, takes the φθορά's name, and the intervals around it change.
   return {
-    scale: lookUp(theory.scales, phthora.scale, 'scale'),
-    shift: nearestNamed(step, phthora.note) - step,
+    scale,
+    shift,
     anchorStep: step,
-    anchorMoria,
+    anchorMoria: settled ? interval(shift ? theory.scales[theory.baseScale] : scale, 0, step) : anchorMoria,
     moved: new Map(),
     // §118: a φθορά of the ἦχος's own scale only moves its base, as in §111; any other leads to another ἦχος, with its έλξεις.
     attractions: (phthora.scale === own.scale ? own : theory.ledTo(phthora, style))?.attractions ?? [],
@@ -119,7 +129,7 @@ export const hertz = (moria: number, niHz: number) => niHz * 2 ** (moria / OCTAV
 
 /** A written note with where the melody stands on it. */
 interface Placed { written: WrittenNote; step: number; tuning: Tuning; start: number }
-interface IsonChange { tick: number; name: string; moria: number }
+interface IsonChange { tick: number; name: string; step: number; moria: number }
 interface Walked { notes: Placed[]; stations: Station[]; isonChanges: IsonChange[]; ticks: number }
 
 /** The scale of the ἦχος, laid so that its base has the pitch the school gives it. */
@@ -142,12 +152,20 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
   let ticks = 0;
   const notes: Placed[] = [];
   const stations: Station[] = [{ name: noteName(step), scale: home.scale }];
-  const isonChanges: IsonChange[] = [{ tick: 0, name: noteName(home.anchorStep), moria: home.anchorMoria }];
+  const isonChanges: IsonChange[] = [{ tick: 0, name: noteName(home.anchorStep), step: home.anchorStep, moria: home.anchorMoria }];
   /** What a φθορά adds to the written step to get the name it gives. */
   const renamed = () => (tuning === home ? 0 : tuning.shift);
+  /** Whether the drone sings the melody. */
+  let along = false;
+  const drone = (name: string, step: number, offset = 0) => {
+    const change = { tick: ticks, name, step, moria: pitchIn(tuning, step) + offset };
+    if (isonChanges.at(-1)!.tick === ticks) isonChanges.pop();
+    if (isonChanges.at(-1)?.moria !== change.moria) isonChanges.push(change);
+  };
   for (const item of score.items) {
     if (item.kind === 'martyria') {
       const named = parseNote(item.note);
+      if (item.anew) tuning = home;
       if (item.sets) step = named - renamed();
       const here = step + renamed();
       // Under a φθορά the books write either the name it gives or the note's own name.
@@ -155,13 +173,19 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
       else if (named === step) stations.push({ name: item.note, scale: home.scale });
       else throw new Error(`After note ${notes.length} the score says [${item.note}] but the neumes lead to ${noteName(here)}`);
     } else if (item.kind === 'ison') {
-      if (isonChanges.at(-1)!.tick === ticks) isonChanges.pop();
-      isonChanges.push({ tick: ticks, name: item.note, moria: pitchIn(tuning, parseNote(item.note) - renamed()) });
+      along = item.note === ALONG;
+      if (!along) drone(item.note, parseNote(item.note) - renamed());
     } else {
       if (item.kind === 'note') {
         step += item.move;
-        if (item.phthora) tuning = retune(theory, score, tuning, home, item.phthora, step);
+        if (item.phthora) {
+          tuning = retune(theory, score, tuning, home, item.phthora, step);
+          const last = isonChanges.at(-1)!;
+          // A drone that begins with the φθορά is in its scale; one that began among chromatic notes comes back to its place with the melody.
+          if (last.tick === ticks || SETTLED.has(tuning.scale.signs)) drone(last.name, last.step);
+        }
         notes.push({ written: item, step, tuning, start: ticks });
+        if (along) drone(noteName(step + renamed()), step, item.accidental);
       }
       ticks += item.ticks;
     }

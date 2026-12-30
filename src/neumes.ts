@@ -13,6 +13,8 @@ interface Group {
   gorgon?: number;
   /** The note that lengthening signs belong to; missing where they are not allowed. */
   length?: number;
+  /** The note that a δίεσις is meant for: it stands below, by the lower one. Absent, the last. */
+  sharp?: number;
   /** A sign that carries a γοργόν without one being written. */
   impliedGorgon?: true;
 }
@@ -46,11 +48,11 @@ export const GROUPS: Record<string, Group> = {
   'petasti-elafron-apostrophos': single(-3),
   'ison-kentimata': thenKentimata(0),
   'oligon-kentimata': thenKentimata(1),
-  'apostrophos-kentimata': thenKentimata(-1),
+  'apostrophos-kentimata': { ...thenKentimata(-1), sharp: 0 },
   'elafron-kentimata': thenKentimata(-2),
   'elafron-apostrophos-kentimata': thenKentimata(-3),
   'synecheia-elafron-kentimata': { moves: [-1, -1, 1], gorgon: 2, length: 1 },
-  'kentimata-oligon': { moves: [1, 1], gorgon: 0, length: 1 }, // κεντήματα below the ολίγον sound first
+  'kentimata-oligon': { moves: [1, 1], gorgon: 0, length: 1, sharp: 0 }, // κεντήματα below the ολίγον sound first
   'yporroi-kentimata': { moves: [-1, -1, 1] },
 };
 // The ascending leaps have the same value on an ολίγον and on a πεταστή (§19).
@@ -105,10 +107,13 @@ export interface WrittenNote {
 export interface Rest { kind: 'rest'; ticks: number; phrase: number }
 /**
  * A μαρτυρία: checks that the melody has arrived where the score says. With `sets` it moves the melody there
- * instead, for a printed score with a neume before it that nobody could read yet.
+ * instead, for a printed score with a neume before it that nobody could read yet. With `anew` a verse begins there,
+ * in the scale of the ἦχος, whatever φθορά acted before it.
  */
-export interface Martyria { kind: 'martyria'; note: string; sets?: true }
+export interface Martyria { kind: 'martyria'; note: string; sets?: true; anew?: true }
+/** The drone from here on: a note, or `melody` where the drone voices sing along until the next change. */
 export interface IsonChange { kind: 'ison'; note: string }
+export const ALONG = 'melody';
 export type ScoreItem = WrittenNote | Rest | Martyria | IsonChange;
 
 /** What stands on the page, in order: one group of neumes, a rest, or a μαρτυρία. */
@@ -195,12 +200,12 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
   const add = (item: WrittenNote | Rest) => { items.push(item); timed.push(item); };
 
   const read = (token: string) => {
-    const mark = /^\[(ison:|=)?([a-z]+[,']*)\]$/.exec(token);
+    const mark = /^\[(ison:|verse:|=)?([a-z]+[,']*)\]$/.exec(token);
     if (mark) {
-      parseNote(mark[2]);
+      if (mark[1] !== 'ison:' || mark[2] !== ALONG) parseNote(mark[2]);
       if (mark[1] === 'ison:') items.push({ kind: 'ison', note: mark[2] });
       else {
-        items.push({ kind: 'martyria', note: mark[2], ...(mark[1] ? { sets: true as const } : {}) });
+        items.push({ kind: 'martyria', note: mark[2], ...(mark[1] ? { sets: true as const } : {}), ...(mark[1] === 'verse:' ? { anew: true as const } : {}) });
         written.push({ kind: 'martyria', note: mark[2] });
         phrase++;
       }
@@ -249,7 +254,8 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
       } else if (rest) throw new Error(`"${sign}" cannot stand on a rest (in "${token}")`);
       else {
         const last = timed.at(-1) as WrittenNote;
-        if (accidental) last.accidental = Number(accidental[2]) * (accidental[1] === 'diesis' ? 1 : -1);
+        if (accidental?.[1] === 'diesis') (timed[first + (group!.sharp ?? group!.moves.length - 1)] as WrittenNote).accidental = Number(accidental[2]);
+        else if (accidental) last.accidental = -Number(accidental[2]);
         else if (sign.startsWith('@')) last.phthora = parsePhthora(sign.slice(1));
         else if (EXPRESSION.includes(sign)) {
           // A βαρεία stands before the group and acts on its first note, the others under its main sign.
