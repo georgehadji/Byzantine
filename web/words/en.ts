@@ -51,7 +51,7 @@ export const en: Words = {
     tapOne: 'Tap a neume', numbersAreMoria: 'Numbers: moria', hollowIsMoved: 'Hollow: attracted', noneMoved: 'Without attractions',
     chartOf: (low, high) => `Chart of the melody, from ${low} to ${high}. The place in the melody moves with the line of time.`,
     timeOf: (now, all) => `${now} of ${all}`,
-    moved: (moria) => `, attraction ${signed(moria)} moria`,
+    moved: (moria) => `, elxis ${signed(moria)} moria`,
     stretch: 'Section', phrase: 'Phrase', apichima: 'Apichima', play: 'Play', pause: 'Pause', yours: 'You: ', noSound: 'The sound could not be made.',
     sung: (off) => (Math.abs(off) <= 1 ? ', right' : `, ${Math.abs(off)} moria too ${off > 0 ? 'high' : 'low'}`),
     reached: (right, all) => `You reached ${right} of the ${all} notes`,
