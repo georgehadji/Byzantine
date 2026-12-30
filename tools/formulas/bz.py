@@ -121,7 +121,7 @@ def lines(chars):
     for row in rows:
         y = row[0][3]
         items = read(row)
-        letters = {(round(c[2]), chr(c[1])) for c in words if y + 2 < c[3] < y + 14}  # the page prints each one twice
+        letters = {(round(c[2]), chr(c[1])) for c in words if y + 2 < c[3] < y + 20}  # the page prints each one twice
         neumes = [item for item in items if 'name' in item]
         for x, letter in sorted(letters):
             if neumes and letter.isalpha():
