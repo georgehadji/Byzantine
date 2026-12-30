@@ -58,7 +58,7 @@ writeFileSync(new URL('page-13.json', site), JSON.stringify(neumes));
 console.log(`${neumes.length} neumes, ${((played.beats * 60) / played.tempo).toFixed(1)} s`);
 
 mkdirSync(new URL('audio/', site), { recursive: true });
-for (const instrument of ['choir', 'man', 'woman', 'violin', 'kanonaki'] satisfies InstrumentName[]) {
+for (const instrument of ['choir', 'man', 'athos', 'petros', 'woman', 'violin', 'kanonaki'] satisfies InstrumentName[]) {
   const mp3 = ffmpeg(['-i', 'pipe:0', '-ac', '1', '-b:a', '72k', '-f', 'mp3'], toWav(render(played, { instrument })));
   writeFileSync(new URL(`audio/${instrument}.mp3`, site), mp3);
   console.log(`${instrument}.mp3`, `${Math.round(mp3.length / 1000)} kB`);
