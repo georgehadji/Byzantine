@@ -117,7 +117,7 @@ scroller.addEventListener('keydown', leaveAlone);
 let room = 0;
 function float() {
   if (!book.classList.contains('away')) book.style.setProperty('--bar', `${room = bar.offsetHeight}px`);
-  book.classList.toggle('away', book.classList.contains('kept') && book.getBoundingClientRect().bottom - 36 < room);
+  book.classList.toggle('away', book.classList.contains('kept') && book.getBoundingClientRect().bottom - 32 < room);
 }
 for (const name of ['scroll', 'resize']) addEventListener(name, float, { passive: true });
 

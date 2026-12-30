@@ -28,3 +28,13 @@ Movement only answers a touch: a panel rises or follows the finger, a switch sli
 **Browsers.** Android's WebView renews itself through the Play Store, so the target is what every browser has had for two and a half years (Baseline Widely available). The newest such feature in use is `light-dark()`: Chrome and WebView 123, Safari 17.5. The emulator that tests each version has 133. What is younger or not everywhere only adds something: `overscroll-behavior`, `accent-color`, `scrollbar-width`, `user-select` (with Safari's prefix) and `popover`, which `web/slide.ts` does without if it is missing.
 
 **Left out on purpose.** `font-display: swap` (until the font of the neumes is there, the letters under them would be wrong signs), `text-wrap: pretty` (it moves the ends of lines; not in Firefox), `text-box`, `@starting-style`, `closedby` and anchors (young, and the panels follow the finger by springs, which no style sheet can do).
+
+## The website
+
+The site in `site/` uses the same two typefaces, inks and grey-green. Its brown is the cover of the book. The values have names at the top of `site/style.css`:
+
+- **Space:** `--s1` to `--s9` (4, 8, 12, 16, 24, 32, 48, 72, 112 px). Every space between things is one of these.
+- **Text:** `--text` and `--small` are the app's 18 and 16 px, in `rem` so that they follow the browser's setting; `--head` is for small headings and `--measure` for the longest line.
+- **Edges:** `--edge` on phones, `--wide` as the outer edge on wide screens.
+- **Weight:** the name of the app is the largest thing and is written large once. All sections have headings of one size. What the app cannot do yet stands on the grey-green, as easy to find as the rest and no louder than the download.
+- **Signs:** a triangle means only "play". What opens has the app's chevron.
