@@ -25,3 +25,12 @@ export function waveCents({ touches, cents, seconds }: NonNullable<Segment['wave
 
 /** Adds to `out` the sound that starts at sample `offset`. Keeps its state, so call it for one stretch after another. */
 export type Sounder = (out: Float32Array, offset: number) => void;
+
+/** Numbers from -1 to 1 that look random and are the same every time. */
+export function chance(seed: number) {
+  let state = (seed * 0x9e3779b9) | 1;
+  return () => {
+    state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
+    return state / 0x80000000;
+  };
+}

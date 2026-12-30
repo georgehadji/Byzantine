@@ -1,12 +1,12 @@
 # Byzantine
 
-A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a simple choir, a man or a woman, or played by a violin. It also reads printed Byzantine notation from a photo. It is the core of an app that reads and plays it.
+A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a choir, a man or a woman, or played by a violin or a κανονάκι. It also reads printed Byzantine notation from a photo. It is the core of an app that reads and plays it.
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
 - [docs/apichimata.md](docs/apichimata.md): the small and large ἀπηχήματα, their source and which one comes before which hymn
 - [docs/reader.md](docs/reader.md): how photos of printed scores are read, how well, and what the reader learned from
-- [docs/voice.md](docs/voice.md): how the man's voice is made
+- [docs/voices.md](docs/voices.md): how the voices and the κανονάκι are made
 - [Where things go](#where-things-go): the parts, and how to add to them
 
 It needs Node 22.18 or newer and has no dependencies.
@@ -31,7 +31,8 @@ src/page.ts      what stands on the page: neumes, words, μαρτυρίες, sig
 src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
 src/apichima.ts  the ἀπήχημα: which one a hymn takes, on what pitch, and how it leads into the melody
 src/synth.ts     pitch and time = sound, in stretches of two seconds
-src/singer.ts    one human voice, computed; see docs/voice.md
+src/singer.ts    human voices, computed; see docs/voices.md
+src/plucked.ts   plucked strings, computed
 src/room.ts      the echo of a church
 src/sound.ts     what the makers of sound share
 src/reader/      a picture of a printed page = neumes; see docs/reader.md
