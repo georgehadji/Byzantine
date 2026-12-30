@@ -58,7 +58,7 @@ test('every neume, note and μαρτυρία of every score is on the page and c
   }
 });
 
-test('every έλξη has its sign beside the neume that carries it, and none is taken for a printed one', () => {
+test('every έλξη has its sign in red beside the neume that carries it, and none is taken for a printed one', () => {
   const signs = new Set<string>();
   for (const score of files.map(read)) {
     const played = perform(score);
@@ -69,6 +69,7 @@ test('every έλξη has its sign beside the neume that carries it, and none is 
       assert.deepEqual(shown, drawn.map((a) => (a ? `${a > 0 ? 'diesis' : 'yfesi'}${Math.abs(a)}` : '')), score.title);
       const { pieces } = drawNeume(cell), bare = drawNeume({ ...cell, attractions: undefined });
       assert.equal(pieces.filter(({ added }) => added).length, drawn.filter(Boolean).length, score.title);
+      assert.ok(pieces.every(({ added, red }) => !added || red), score.title);
       assert.deepEqual(pieces.filter(({ added }) => !added), bare.pieces);
       for (const sign of shown) signs.add(sign);
     }
