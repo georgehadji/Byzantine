@@ -1,5 +1,5 @@
 // One singer, made the way a voice is: pulses of the vocal folds and a little breath, shaped by the throat and mouth.
-// No recording is used. docs/voices.md says where the numbers come from.
+// No recording is played. docs/voices.md says where the numbers come from.
 import { BLOCK, SAMPLE_RATE, chance, waveCents } from './sound.ts';
 import type { Segment, Sounder } from './sound.ts';
 
@@ -18,6 +18,8 @@ export interface Singer {
   breath: number;
   vibratoCents: number;
   vibratoHz: number;
+  /** How quickly the voice moves from note to note; 48 takes about a twelfth of a second. */
+  agility: number;
 }
 
 const SILENT: Segment = { from: 0, to: 0, hz: 131 };
@@ -127,14 +129,14 @@ function unrest(seed: number, slowest: number) {
   return (t: number) => waves.reduce((sum, { w, at, size }) => sum + size * Math.sin(w * t + at), 0);
 }
 
-/** The voice starts towards the next note this long before it, and so arrives on time. */
-const AHEAD = 0.03;
 const STEP = BLOCK / SAMPLE_RATE;
 const toward = (seconds: number) => 1 - Math.exp(-STEP / seconds);
 
 /** Pitch is exactly the note's; vibrato and unrest move evenly around it. `seed` tells the singers of a group apart. */
 export function sing(segments: Segment[], singer: Singer, level: number, { cents = 0, seed = 1, wander = 3.5 } = {}): Sounder {
   const table = pulses();
+  /** The voice starts towards the next note this long before it, and so arrives on time. */
+  const ahead = 1.44 / singer.agility;
   const random = chance(seed), hiss = chance(seed + 101);
   const drift = unrest(seed + 7, 1.1), swellUnrest = unrest(seed + 13, 0.7), mouthUnrest = unrest(seed + 29, 0.6), rateUnrest = unrest(seed + 31, 0.4);
   const steady = segments.map((s) => {
@@ -159,7 +161,7 @@ export function sing(segments: Segment[], singer: Singer, level: number, { cents
     for (let start = 0; start < out.length; start += BLOCK) {
       const t = (offset + start) / SAMPLE_RATE;
       while (index < segments.length - 1 && t >= segments[index].to) index++;
-      while (aim < segments.length - 1 && t + AHEAD >= segments[aim].to) aim++;
+      while (aim < segments.length - 1 && t + ahead >= segments[aim].to) aim++;
       const seg = segments[index] ?? SILENT, held = steady[index];
       const sounding = t >= seg.from && t < seg.to;
       if (!sounding && gain < level * 1e-4) { gain = 0; voiced = 0; continue; }
@@ -168,7 +170,7 @@ export function sing(segments: Segment[], singer: Singer, level: number, { cents
       if (sounding && voiced === 0) { pitch = Math.log2(seg.hz) - 20 / 1200; speed = 0; softness = singer.softness + 0.8; vibratoPhase = 0; now.forEach((f, i) => Object.assign(f, held.formants[i])); }
       const next = segments[aim] ?? SILENT;
       const target = Math.log2(sounding && (aim === index || touches(aim)) ? next.hz : seg.hz);
-      const w = 48;
+      const w = singer.agility;
       for (let k = 0; k < 4; k++) { speed += (STEP / 4) * (w * w * (target - pitch) - 2 * 0.8 * w * speed); pitch += (STEP / 4) * speed; }
       const age = sounding ? t - seg.from : 0, left = sounding ? seg.to - t : 0;
 

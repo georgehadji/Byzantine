@@ -221,6 +221,7 @@ for _ in $(seq 20); do
   sleep 1
 done
 [ "$outside" ] || { echo 'The link opened nothing' >&2; exit 1; }
-adb shell am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
+# Not -W: while the browser is still opening for the first time, Android may never report that this screen is up.
+adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
 wait_for 'Terirem'
 adb exec-out screencap -p > emulator/icon.png
