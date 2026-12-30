@@ -14,7 +14,20 @@ Rules for the words: say what a button does, keep the name of an action through 
 
 Movement only answers a touch: a panel rises or follows the finger, a switch slides, a ring turns while the sound is being made. How is in [interaction.md](interaction.md).
 
-The colours are in `web/style.css`; `test/accessibility.test.ts` measures their contrast. The grey-green and the walnut are also in `android/app/src/main/res/values/strings.xml`, for the phone's own bars.
+## The style sheet
+
+`web/style.css` is written by these rules; `test/accessibility.test.ts` holds it to the ones marked *.
+
+- Every rule is in a layer: `reset, base, theme, components, utilities`.* A later layer wins, so nothing needs `!important`* or a longer selector. A choice that must win inside a layer gets new values for the colours it uses, as the chosen button does (`--panel`, `--edge`).
+- Each colour is named once, in `theme`, as `light-dark(day, night)` in `oklch()`.* The phone or the settings choose the side through `color-scheme`. More contrast is a second set, for both sides. The test measures the contrast of all four, and that the phone's own bars (`android/app/src/main/res`) have the colour of the page.*
+- A size that has a meaning has a name too (`--touch`, `--text`, `--small`, `--sheet`). Sizes of text are in `px`, because Android enlarges those by the size chosen in the phone.
+- Parts of a component are nested in it, two or three levels deep. Sides are named by the direction of the text (`inline-start`), except in drawings.
+- A panel and the reading screen are containers: what is in them asks for their width. The player asks for the screen's.
+- A state that the page already shows is read with `:has()`, not kept again in a class. Classes stay for what only the program knows: `playing`, `yours`, `long`, `pressed`, `large-text`.
+
+**Browsers.** Android's WebView renews itself through the Play Store, so the target is what every browser has had for two and a half years (Baseline Widely available). The newest such feature in use is `light-dark()`: Chrome and WebView 123, Safari 17.5. The emulator that tests each version has 133. What is younger or not everywhere only adds something: `overscroll-behavior`, `accent-color`, `scrollbar-width`, `user-select` (with Safari's prefix) and `popover`, which `web/slide.ts` does without if it is missing.
+
+**Left out on purpose.** `font-display: swap` (until the font of the neumes is there, the letters under them would be wrong signs), `text-wrap: pretty` (it moves the ends of lines; not in Firefox), `text-box`, `@starting-style`, `closedby` and anchors (young, and the panels follow the finger by springs, which no style sheet can do).
 
 ## The website
 

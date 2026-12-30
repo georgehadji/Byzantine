@@ -221,6 +221,7 @@ for _ in $(seq 20); do
   sleep 1
 done
 [ "$outside" ] || { echo 'The link opened nothing' >&2; exit 1; }
+wait_for 'package="com.android.chrome"' # on its first start it opens a second screen, which would cover the next one
 # Not -W: while the browser is still opening for the first time, Android may never report that this screen is up.
 adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
 wait_for 'Terirem'
