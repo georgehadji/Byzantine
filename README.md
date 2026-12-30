@@ -1,6 +1,6 @@
 # Terirem (Τεριρέμ)
 
-Made by [POLYTONIK](https://polytonik.co/work/antoine/).
+Made by [POLYTONIK](https://polytonik.co/).
 
 The name is what chanters sing where a melody has no words. Only what people see bears it: the repository, the package `io.github.georgehadji.byzantine`, the file `byzantine.apk`, the signing key and the app's database keep their names, or installed copies could not be updated and would lose their scores.
 
@@ -48,13 +48,14 @@ src/plucked.ts, src/bowed.ts   plucked and bowed strings, computed
 src/knocks.ts    the tapped beat
 src/room.ts      the echo of a church
 src/sound.ts     what the makers of sound share
+src/search.ts    finds a melody however its name is written
 src/reader/      a picture of a printed page = neumes; see docs/reader.md
 web/             the app's screens, for any phone
 web/main.ts      builds the parts of the app and connects them
 web/player.ts    the player screen: what is open, where the melody is, and the controls
 web/neume-view.ts, web/chart-view.ts   the two ways to see a melody
 web/scores.ts, web/sheets.ts           every melody that can be opened, and where photographed ones are kept
-web/library.ts   the panel to choose a melody from
+web/library.ts   the panel to choose a melody from: by ἦχος, by search, or from the user's own
 web/settings.ts, web/choices.ts        what the user can set, and where it is kept
 web/words.ts, web/words/               everything the app says, one file per language
 web/updates.ts   looks for a newer version of the app

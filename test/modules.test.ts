@@ -29,6 +29,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/place.ts': ['src/engine.ts', 'src/neumes.ts', 'src/turns.ts'],
   'src/apichima.ts': ['src/engine.ts', 'src/neumes.ts', 'src/notes.ts', 'src/turns.ts'],
   'src/pitch.ts': [],
+  'src/search.ts': [],
   'src/listen.ts': ['src/engine.ts', 'src/notes.ts'],
   // The reader: a picture goes in, neumes come out. Only its last step knows music.
   'src/reader/image.ts': [],

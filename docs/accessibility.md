@@ -4,10 +4,11 @@ The aim is WCAG 2.2, level AA, and Android's own advice (targets of 48 dp). What
 
 | Whoever | finds | Kept by |
 |---|---|---|
-| does not see the screen | a name on every control, each phrase as one button that reads its words, the neume under the button "i" explained in words with the ones before and after it, the notes and messages announced, Greek words marked as Greek in the English app | `web/index.html`, `web/neume-view.ts`, `web/sign-panel.ts`, `web/draw.ts` |
+| does not see the screen | a name on every control, each phrase as one button that reads its words, the neume under the button "i" explained in words with the ones before and after it, the notes, the messages and how many melodies a search found announced, Greek words marked as Greek in the English app | `web/index.html`, `web/neume-view.ts`, `web/sign-panel.ts`, `web/draw.ts` |
 | uses a keyboard or a switch | every action, in the order of the screen, with a ring on what has the focus; Space plays and pauses; the arrows walk through the phrases, so that they are one stop and not two hundred | the same, `web/main.ts`, `web/read.ts` |
 | sees poorly | words at 4.5 to 1 or better and edges at 3 to 1, 7 and 4.5 when the phone asks for more contrast; the phone's text size up to 200%; larger neumes by two fingers or in the settings | `web/style.css` |
 | does not tell colours apart | a line under the sounding neume and over the repeated part, hollow bars for the attracted notes, an arrow for "too high" and "too low" | `web/style.css` |
+| does not spell as the books do | a search that takes a melody without accents, with one ι for another, or in Latin letters | `src/search.ts` |
 | holds or drags with difficulty | the button "i" in place of a long press, targets of 48, no gesture without a button beside it, no message that runs away | `web/index.html` |
 | is disturbed by movement | no sliding when the phone asks for less | `web/style.css`, `web/read.ts` |
 

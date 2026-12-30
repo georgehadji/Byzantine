@@ -19,6 +19,8 @@ const usual = {
   speed: 1, pitch: 0,
   repeat: false, answer: false, countIn: false, beat: false, ramp: false, listen: false,
   names: false, size: 1,
+  /** Melodies by their file: those the user marked, and the last ones opened. */
+  favourites: [] as string[], recent: [] as string[],
 };
 export type Choices = typeof usual;
 /** From where to where a number goes, and in how many steps for each whole one. */
@@ -33,6 +35,7 @@ export function settled(before: Choices, change: Partial<Choices>): Choices {
   if (change.listen) now.answer = true; // it listens where the singer answers
   if (!Object.hasOwn(INSTRUMENTS, now.instrument)) now.instrument = usual.instrument;
   if (!SIZES.includes(now.apichima as Size)) now.apichima = '';
+  for (const name of ['favourites', 'recent'] as const) if (!Array.isArray(now[name])) now[name] = [];
   for (const name of ['speed', 'pitch', 'size'] as const) now[name] = within(LIMITS[name], now[name]);
   return now;
 }

@@ -8,6 +8,7 @@ import type { Judged, Result } from '../src/listen.ts';
 import type { Score } from '../src/neumes.ts';
 import { START, beatOf, beatsOf, courseOf, move, noteAt, repeated } from '../src/place.ts';
 import type { Course, Move, Place } from '../src/place.ts';
+import { withLatest } from '../src/search.ts';
 import { DEFAULT_NI_HZ } from '../src/synth.ts';
 import { page } from '../src/page.ts';
 import { arrange, placeAt, turns } from '../src/turns.ts';
@@ -26,6 +27,8 @@ import { inLanguage, noteText, words } from './words.ts';
 const say = words.player;
 /** How long the result of an answer stays in sight. */
 const RESULT_MS = 3500;
+/** How many of the melodies opened last are remembered. */
+const RECENT = 10;
 
 /** What is opened. */
 interface Opened {
@@ -250,7 +253,7 @@ export async function open(entry: Entry) {
   playback.end();
   opened = { entry, score, apichima };
   place = START;
-  choose({ file: entry.file, mode: entry.mode });
+  choose({ file: entry.file, mode: entry.mode, recent: withLatest(chosen.recent, plainOf(entry).file, RECENT) });
   const practice = isPractice();
   write($('title'), practice ? titleOf(entry) : modeName(entry.mode)).classList.toggle('long', practice);
   write($('style'), practice ? intervals(perform(await scoreOf(plainOf(entry)))) : titleOf(entry));
