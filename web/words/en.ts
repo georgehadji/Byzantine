@@ -32,7 +32,7 @@ export const en: Words = {
     version: 'Version', autoUpdate: 'Check automatically', autoUpdateHelp: 'Once a day it asks GitHub whether there is a newer version. It sends nothing of yours.',
     about: 'About the app', madeBy: 'Made by', privacy: 'Your photos and scores stay on the phone.',
     voicesMade: 'The voices and instruments are computed by the app. No singer was recorded.',
-    fonts: 'The neumes are drawn with the EZ fonts of St. Anthony’s Greek Orthodox Monastery, Arizona. The words are set in GFS Didot and GFS Neohellenic of the Greek Font Society.',
+    fonts: 'The neumes are drawn with the EZ fonts of St. Anthony’s Greek Orthodox Monastery, Arizona. The words are set in GFS Didot of the Greek Font Society, and the buttons in Noto Sans.',
     leaveReading: 'Back', fromPhoto: 'From a photo', fromPhotoHelp: 'For printed scores. The app reads the neumes, not the words. It can misread them, so check what it marks.',
     title: 'Title', mode: 'Mode', style: 'Style of melody', nextDoubt: 'Show the next one to check', addPage: 'Add a page',
     remove: 'Delete', listen: 'Listen to it', fix: 'Correction', before: 'Previous', next: 'Next', printed: 'The printed neume',

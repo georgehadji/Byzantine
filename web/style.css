@@ -3,21 +3,20 @@
 @font-face { font-family: "EZ fthora"; src: url(fonts/ez-fthora.ttf); }
 @font-face { font-family: "EZ special-1"; src: url(fonts/ez-special-1.ttf); }
 @font-face { font-family: "EZ special-2"; src: url(fonts/ez-special-2.ttf); }
-/* The type of the Greek music books of the 19th century, and the plain Greek of the 20th beside it. See fonts/README.md.
-   GFS Neohellenic draws small letters: 39% of its size, where Roboto's are 53%. It is enlarged here, once for all, until they are alike. */
+/* The type of the Greek music books of the 19th century, and a plain face beside it for buttons and help. See fonts/README.md. */
 @font-face { font-family: "GFS Didot"; src: url(fonts/gfs/didot-greek.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
 @font-face { font-family: "GFS Didot"; src: url(fonts/gfs/didot-greek-ext.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
 @font-face { font-family: "GFS Didot"; src: url(fonts/gfs/didot-latin.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 400; src: url(fonts/gfs/neohellenic-greek-400.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 400; src: url(fonts/gfs/neohellenic-greek-ext-400.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 400; src: url(fonts/gfs/neohellenic-latin-400.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 700; src: url(fonts/gfs/neohellenic-greek-700.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 700; src: url(fonts/gfs/neohellenic-greek-ext-700.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 700; src: url(fonts/gfs/neohellenic-latin-700.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Noto Sans"; font-weight: 400; src: url(fonts/noto/greek-400.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
+@font-face { font-family: "Noto Sans"; font-weight: 400; src: url(fonts/noto/greek-ext-400.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
+@font-face { font-family: "Noto Sans"; font-weight: 400; src: url(fonts/noto/latin-400.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; src: url(fonts/noto/greek-700.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; src: url(fonts/noto/greek-ext-700.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; src: url(fonts/noto/latin-700.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
 :root {
   --page: #e8ebe6; --panel: #ffffff; --ink: #1f1916; --soft: #57524c; --line: #cbcec7; --edge: #7c7a72; --mark: 20%; --reached: #1f7a3d; --near: #8a5a00;
   --red: #b0200f; --on-red: #ffffff;
-  --book: "GFS Didot", "Noto Serif", Georgia, serif; --plain: "GFS Neohellenic", Roboto, system-ui, sans-serif;
+  --book: "GFS Didot", "Noto Serif", Georgia, serif; --plain: "Noto Sans", Roboto, system-ui, sans-serif;
   --round: 5px;
   --quick: .15s; /* every movement */
 }
@@ -101,7 +100,7 @@ input[type=range] { width: 100%; height: 48px; margin: 0; accent-color: var(--re
 
 .tool, .tool span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 button.tool, .tool span { min-width: 52px; min-height: 52px; padding: 0 4px; border: 1px solid transparent; border-radius: var(--round); background: none; color: inherit; font: inherit; cursor: pointer; }
-.tool b { font-size: 14px; font-weight: 400; line-height: 1.45; white-space: nowrap; }
+.tool b { font-size: 15px; font-weight: 400; line-height: 1.45; white-space: nowrap; }
 .tool svg { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; }
 .tool :checked + span { border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, var(--page)); color: var(--red); }
@@ -109,9 +108,9 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; }
 
 /* Five voices do not fit in one row of a narrow phone. */
 @media (max-width: 480px) { #instruments { flex-wrap: wrap; } #instruments label { flex: 1 0 30%; } #instruments span { margin: 0 -1px -1px 0; border: 1px solid var(--edge); border-radius: 0; } .file span { font-size: 16px; } }
-@media (max-width: 385px) { #open-choose { font-size: 22px; } #style { font-size: 15px; } .joined span { padding: 0 2px; font-size: 15px; } .tool b { font-size: 13px; } }
-@media (max-width: 365px) { .tool b { font-size: 12px; } }
-@media (max-width: 340px) { #open-choose { font-size: 18px; } #style { font-size: 13px; } .tool b { font-size: 10px; } }
+@media (max-width: 385px) { #open-choose { font-size: 22px; } .joined span { padding: 0 2px; } .tool b { font-size: 14px; } }
+@media (max-width: 365px) { .tool b { font-size: 13px; } }
+@media (max-width: 340px) { #open-choose { font-size: 18px; } #style { font-size: 13px; } .tool b { font-size: 12px; } }
 
 #place { display: grid; grid: "start seek seek seek explain" auto "start now note length explain" auto / auto auto minmax(0, 1fr) auto auto; align-items: center; column-gap: 8px; color: var(--soft); font-size: 16px; font-variant-numeric: tabular-nums; }
 #to-start { grid-area: start; min-width: 48px; min-height: 48px; color: var(--ink); }
@@ -124,7 +123,6 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; }
 /* A narrow phone gives the note a line of its own width, so that it seldom breaks in two and moves the page. */
 @media (max-width: 430px) and (orientation: portrait) {
   #place { grid: "start seek explain" auto "now note length" auto / auto minmax(0, 1fr) auto; column-gap: 4px; }
-  #place, #note { font-size: 15px; }
   #now, #length { justify-self: center; }
 }
 #bar { display: flex; align-items: center; justify-content: space-between; max-width: 480px; width: 100%; justify-self: center; }
