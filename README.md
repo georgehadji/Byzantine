@@ -118,7 +118,8 @@ apostrophos apostrophos apostrophos+dipli [pa]
 - A line that starts with `>` holds the words of the neumes above it, one syllable for each group of neumes. `-` means the word goes on, `_` that the syllable before is held. A score has words for all its neumes or for none, and playback stops with an error if the numbers differ.
 - `[di]` is a μαρτυρία. It ends the phrase, and playback stops with an error if the melody is not on that note. Under a φθορά it may give the φθορά's name for the note or the note's own. `zo,` is the Ζω below Νη and `ni'` the upper Νη. `[=di]` moves the melody to that note instead of checking it; the photo reader writes it where it misread something before.
 - `+@hard:pa` places a φθορά (scale and the name the note takes), `+@zygos`, `+@kliton` and `+@spathi` a χρόα, and `+@home` returns to the ἦχος.
-- `rest1` is a silence, `stavros` a breath, and `[ison:di]` moves the drone.
+- `rest1` is a silence, `stavros` a breath, `[ison:di]` moves the drone, and `[ison:melody]` lets it sing along.
+- `[verse:pa]` begins a verse on that note, back in the scale of the ἦχος, wherever the one before it ended.
 
 `scores/mode1.txt` to `mode8.txt` are practice phrases written for this project. All other files are traditional melodies; [docs/hymns.md](docs/hymns.md) says where they come from and which readings are doubtful.
 

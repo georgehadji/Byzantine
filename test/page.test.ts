@@ -75,7 +75,7 @@ test('every έλξη has its sign in red beside the neume that carries it, and n
     }
     assert.ok(page(score, perform(score, { attractions: false })).every((cell) => cell.kind === 'martyria' || !cell.attractions));
   }
-  assert.deepEqual([...signs].filter(Boolean).sort(), ['diesis2', 'diesis4', 'diesis6', 'diesis8', 'yfesi2', 'yfesi6']);
+  assert.deepEqual([...signs].filter(Boolean).sort(), ['diesis2', 'diesis4', 'diesis6', 'diesis8', 'yfesi2', 'yfesi4', 'yfesi6']);
 });
 
 // The reader never names it: in the books a πεταστή has its κέντημα over it, which is another step.

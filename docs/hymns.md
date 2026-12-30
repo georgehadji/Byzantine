@@ -1,6 +1,8 @@
 # The traditional melodies
 
-Two for each ἦχος: the resurrectional ἀπολυτίκιον, in the short (σύντομον) melodies of the Patriarchal tradition, and a hymn of Saturday vespers in the sticheraric ones.
+This page has two parts: the sixteen melodies read from a scan of 1905, and [the thirty old melodies](#thirty-old-melodies-from-two-newer-books) read from two books of 2020.
+
+The sixteen are two for each ἦχος: the resurrectional ἀπολυτίκιον, in the short (σύντομον) melodies of the Patriarchal tradition, and a hymn of Saturday vespers in the sticheraric ones.
 
 **Source.** *Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον*, Πέτρου Λαμπαδαρίου τοῦ Πελοποννησίου and Ἰωάννου Πρωτοψάλτου, Patriarchal Press, Constantinople 1905: [scan at the Internet Archive](https://archive.org/details/anastasimatario00petrgoog), from the University of Michigan.
 
@@ -95,3 +97,43 @@ In the hymns of vespers:
 15. **Βαρύς, «πρόσχες».** Only a dot is left over the κεντήματα. It is read as the foot of a γοργόν.
 16. **Βαρύς, last «μου».** A thick spot at the end of the ἀπόστροφος may be an ἁπλῆ. Left out: it would put the accents that follow off the beat.
 17. **πλ. Β΄, «τῇ φωνῇ».** The book prints «της φωνη».
+
+# Thirty old melodies from two newer books
+
+**Source.** *Μέγας Ἑσπερινός* (2nd edition) and *Θεία Λειτουργία* (4th edition), collected by Δημήτριος Παπαδόπουλος, Κιλκίς 2020. Each melody names its composer and pages behind its «i».
+
+| Melody | By | Files | Pages |
+|---|---|---|---|
+| Psalm verses of vespers, eight ἦχοι | Ἰωάννης Πρωτοψάλτης, from the Ἀναστασιματάριον of 1905 | `-stichologia` | Vespers 46-168 |
+| Μακαρισμοί, eight ἦχοι | Πέτρος Ἐφέσιος | `-makarismoi` | Liturgy 17-53 |
+| Χερουβικόν, eight ἦχοι | Θεόδωρος Φωκαεύς | `-cherouvikon` | Liturgy 171-199 |
+| Ἀνοιξαντάρια, πλ. Δ΄ | Θεόδωρος Φωκαεύς | `mode8-anoixantaria` | Vespers 7-18 |
+| Μακάριος ἀνήρ, πλ. Δ΄ | Πέτρος Λαμπαδάριος, shortened by Μανουὴλ Πρωτοψάλτης | `mode8-makarios-anir` | Vespers 32-44 |
+| Ἄξιόν ἐστιν, Β΄ | Χουρμούζιος Χαρτοφύλαξ | `mode2-axion-chourmouziou` | Liturgy 227-228 |
+| Ἄξιόν ἐστιν, Β΄ | old melody | `mode2-axion-archaion` | Liturgy 229-230 |
+| Δύναμις, Β΄ | old melody | `mode2-dynamis` | Liturgy 136 |
+| Σῶμα Χριστοῦ, Α΄ | Πέτρος Λαμπαδάριος | `mode1-soma-christou` | Liturgy 467-469 |
+
+**Why these.** Their composers died in the 19th century or before. The books hold many melodies by recent composers too; those are left out, and so are the books, their fonts and their layout. The books state no terms of use, so the collector should be asked before the app goes into a store.
+
+## How they were read
+
+The neumes are typed characters in the books, not pictures, so `tools/formulas/melodies.py` reads them exactly, with their φθορές, accidentals, words and ἴσον. The words are printed without accents and with the vowel of a held syllable repeated. `tools/formulas/words/` holds each text as it is written, and the tool finds the neume that begins each syllable.
+
+- Every μαρτυρία is written in the score, and the engine refuses a score whose neumes do not arrive there.
+- After a φθορά has gone, the melody must stand at the true pitch of its notes again. All thirty do at their end.
+- Ten or so words are misprinted in the books («κον» for «σκων»); the tool lists them, and the app shows the right ones.
+- No ψάλτης has heard them yet.
+
+## What is not in the books
+
+- **Tempo.** Ours: 168 for the quick melodies, 120 for the ἀνοιξαντάρια and «Μακάριος ἀνήρ», 92 for the other slow ones.
+- **Ἴσον.** Where a book prints its letters, they are followed. They are the collector's, not the composer's; «(Μ)» means that the drone sings the melody. Elsewhere it holds the base.
+- **Scale of the quick melodies of Β΄ and πλ. Β΄.** The Μακαρισμοί take the exchanged scales of the εἱρμολογικόν (§67), the psalm verses those of the στιχηραρικόν, by the μαρτυρίες the book prints.
+
+## Where the app writes something else
+
+- A πεταστή that only carries descending signs is left out in a few places, where the fonts of the app cannot draw it. The notes stay the same.
+- Γ΄, psalm verses, pp. 80 and 82: a γενικὴ δίεσις is left out.
+- A δίεσις below κεντήματα that stand under an ὀλίγον, or below an ἀπόστροφος with κεντήματα, is taken for the lower of the two notes, by which it is printed.
+- Verses of the Μακαρισμοί whose words stand in the book without neumes are left out.

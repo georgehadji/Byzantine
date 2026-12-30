@@ -1,0 +1,43 @@
+# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+title: Ἄξιόν ἐστιν, ἀρχαῖον μέλος
+title-en: It is truly meet, old melody
+mode: 2
+style: papadic
+tempo: 92
+start: di
+source: ἀρχαῖον μέλος. Από τη συλλογή του Δ. Παπαδόπουλου «Θεία Λειτουργία», Κιλκίς 2020, σ. 229-230
+doubt: Οι αλλαγές του ισοκρατήματος είναι του συλλέκτη, όχι του συνθέτη.
+doubt-en: The changes of the ison are those of the collector, not of the composer.
+---
+[ison:di] petasti apostrophos ison synecheia-elafron oligon kentimata+gorgon ison stavros oligon-kentimata stavros petasti-ison+klasma synecheia-elafron+klasma ison-kentimata+gorgon apostrophos apostrophos+gorgon oligon-kentimata
+> Ἄ- ξι- ον ἐ- στὶν _ _ ὡς ἀ- λη- θῶς _ _ _
+stavros apostrophos-kentimata+gorgon-dot-right ison apostrophos+vareia apostrophos+gorgon oligon kentimata+gorgon oligon+vareia apostrophos+gorgon oligon-kentima apostrophos apostrophos apostrophos stavros ison apostrophos+vareia
+> μα- _ κα- _ _ _ ρί- _ _ ζειν _ σε τὴν Θε-
+apostrophos+gorgon oligon oligon+klasma elafron kentimata-oligon oligon+antikenoma apostrophos+klasma [di]
+> _ _ ο- τό- _ _ κον
+petasti apostrophos stavros ison synecheia-elafron ison kentimata-oligon+gorgon ison oligon-kentimata+gorgon apostrophos apostrophos apostrophos stavros apostrophos oligon kentimata+gorgon
+> τὴν ἀ- ει- μα- κά- _ ρι- _ στον _ _ καὶ πα- _
+ison oligon kentimata oligon+psifiston apostrophos synecheia-elafron-kentimata+gorgon ison apostrophos+gorgon ison-kentimata+gorgon apostrophos apostrophos+gorgon oligon kentimata stavros oligon+psifiston
+> _ να- _ μώ- _ μη- _ _ τον _ _ _ _ καὶ
+apostrophos apostrophos oligon-kentimata+gorgon apostrophos apostrophos apostrophos apostrophos stavros oligon kentimata+gorgon ison oligon kentimata oligon+psifiston apostrophos
+> _ μη- _ τέ- _ _ ρα τοῦ _ _ Θε- _ οῦ _
+synecheia-elafron-kentimata+gorgon ison apostrophos+gorgon ison-kentimata+gorgon apostrophos apostrophos+gorgon oligon-kentimata stavros ison-kentimata+gorgon apostrophos apostrophos+gorgon ison+klasma apostrophos+vareia apostrophos+gorgon oligon
+> ἡ- _ _ μῶν _ _ _ τὴν _ _ τι- μι- _ _
+ison-kentimata+gorgon-dot-right ison elafron kentimata-oligon oligon+antikenoma apostrophos+klasma [di]
+> ω- _ τέ- _ _ ραν
+oligon kentimata ison-kentimata+gorgon apostrophos synecheia-elafron-kentimata+gorgon ison apostrophos+gorgon ison-kentimata+gorgon apostrophos apostrophos+gorgon oligon kentimata stavros oligon+psifiston apostrophos
+> τῶν _ Χε- _ ρου- _ _ βὶμ _ _ _ _ καὶ _
+stavros petasti-apostrophos+klasma apostrophos+vareia apostrophos+gorgon oligon ison-kentimata+gorgon-dot-right ison elafron kentimata-oligon oligon-kentima+antikenoma+gorgon apostrophos apostrophos apostrophos apostrophos stavros ison
+> ἐν- δο- _ _ ξο- _ τέ- _ _ _ ραν _ ἀ- συγ-
+ison kentimata-oligon+gorgon ison+klasma oligon stavros kentimata oligon+psifiston apostrophos synecheia-elafron-kentimata+gorgon ison apostrophos+gorgon ison-kentimata+gorgon apostrophos apostrophos+gorgon oligon
+> κρί- _ τως τῶν _ Σε- _ ρα- _ _ φὶμ _ _ _
+kentimata stavros oligon+psifiston apostrophos stavros petasti-apostrophos+klasma apostrophos+vareia apostrophos+gorgon oligon ison-kentimata+gorgon-dot-right ison elafron kentimata-oligon oligon+antikenoma apostrophos apostrophos
+> _ τὴν _ ἀ- δι- _ _ α- _ φθό- _ _ ρως _
+apostrophos stavros apostrophos oligon-kentimata+gorgon apostrophos kentimata-oligon+gorgon oligon+antikenoma elafron+klasma stavros oligon oligon-kentima+antikenoma+gorgon apostrophos apostrophos+gorgon [ison:vou] petasti-ison apostrophos kentimata-oligon+psifiston+gorgon
+> _ Θε- ὸν _ _ Λό- γον τε- _ _ _ κοῦ- _ _
+yporroi+gorgon apostrophos+gorgon ison [vou]
+> _ _ σαν
+[ison:di] oligon-kentima petasti-oligon apostrophos synecheia-elafron apostrophos+gorgon oligon oligon stavros oligon-kentimata+gorgon apostrophos apostrophos ison+vareia apostrophos+apli+gorgon apostrophos stavros oligon-kentima-above+antikenoma
+> τὴν ὄ- _ ντως _ _ Θε- _ _ ο- τό- _ κον σὲ
+apostrophos+klasma oligon kentimata oligon+psifiston apostrophos synecheia-elafron-kentimata+gorgon ison apostrophos ison+vareia yporroi+digorgon oligon+klasma kentimata-oligon+klasma+omalon stavros apostrophos+dipli [di]
+> με- γα- _ λύ- _ νο- _ _ μεν _ _ _ _

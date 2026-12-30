@@ -128,7 +128,7 @@ def melody(line):
     at, out = step(line[0]['note']), []
     for item in line:
         if 'rest' in item:
-            out.append(['rest', item['rest'], ''])
+            out.append(['rest', item['rest'], next(iter(item.get('signs', [])), '')])
         if 'name' not in item:
             continue
         name, first = item['name'], len(out)
