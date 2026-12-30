@@ -1,10 +1,10 @@
 # The voices and the κανονάκι
 
-All sound is computed, not recorded. No voice imitates a particular singer, and no recording was used to make or to tune anything. The methods are in `src/singer.ts` and `src/plucked.ts`, and the numbers that make each voice and instrument are in `src/instruments.ts`.
+All sound is computed, not recorded. Only the man follows a real voice, that of a chanter who gave it for this app. No other voice imitates a particular singer, and no recording was used to make or to tune them. The methods are in `src/singer.ts` and `src/plucked.ts`, and the numbers that make each voice and instrument are in `src/instruments.ts`.
 
-## The man
+## Athos
 
-`MAN` in `src/instruments.ts`.
+`ATHOS` in `src/instruments.ts`. The name is for the character of the voice: he is nobody in particular.
 
 | Part | What it does | Where it comes from |
 |---|---|---|
@@ -16,9 +16,23 @@ All sound is computed, not recorded. No voice imitates a particular singer, and 
 | Unrest | Small uneven movements of pitch, strength and mouth. Vibrato only on long notes, 18 cents | Our choice |
 | Church | An echo that loses its high notes first | Our choice |
 
+## The man
+
+`MAN`, by the same method, with numbers measured from 35 seconds of chant that a chanter recorded for this app. The recording itself is neither in the app nor in this repository.
+
+- **Resonances, softness and breath:** fitted to the strength of the harmonics in four held «α», on notes from 239 to 282 Hz. Up to 4 kHz the finished sound keeps within about 4 dB of them in each band. Above 5 kHz it is much weaker than the recording.
+- **Vibrato:** 5.6 swings a second, 34 cents, from the longest held notes.
+- **From note to note:** about a quarter quicker than Athos, from the steepness of 70 steps.
+
+Lower notes than those are our guess, because the recording has no held «α» there.
+
+## Petros
+
+`PETROS`, by the same method: a younger, brighter lead chanter, and also nobody in particular. His throat is a tenth shorter than that of Athos, his ring is stronger, his folds close more sharply, he has less breath, and he moves from note to note about a quarter quicker. All of this is our choice, made so that the two are easy to tell apart.
+
 ## The woman
 
-`WOMAN`, by the same method, an octave above the men. Her two lowest resonances start from the averages for altos on the vowel of "hard" (830 and 1160 Hz) in Smith and Wolfe's group, [SATB.pdf](https://www.phys.unsw.edu.au/jw/reprints/SATB.pdf). From about 340 Hz up the lowest one leans towards the second harmonic, as in their study of [Bulgarian women's singing](https://www.phys.unsw.edu.au/jw/reprints/bulgariansinging.pdf). The ring is weaker than the man's, and the voice softer.
+`WOMAN`, by the same method, an octave above the men. Her two lowest resonances start from the averages for altos on the vowel of "hard" (830 and 1160 Hz) in Smith and Wolfe's group, [SATB.pdf](https://www.phys.unsw.edu.au/jw/reprints/SATB.pdf). From about 340 Hz up the lowest one leans towards the second harmonic, as in their study of [Bulgarian women's singing](https://www.phys.unsw.edu.au/jw/reprints/bulgariansinging.pdf). The ring is weaker than that of Athos, and the voice softer.
 
 ## The choir
 
