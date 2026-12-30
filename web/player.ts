@@ -39,8 +39,8 @@ let seeking = false;
 const seek = $<HTMLInputElement>('seek');
 const beatOf = (note: number) => played.melody[note]?.startBeat ?? 0;
 const endOf = (note: number) => played.melody[note + 1]?.startBeat ?? played.beats;
-const noteAt = (beat: number) => played.melody.findLastIndex((n) => n.startBeat <= beat + 1e-6);
-const partAt = (beat: number) => parts.findLastIndex(([start]) => start <= beat + 1e-6);
+const noteAt = (beat: number) => played.melody.findLastIndex((n) => n.startBeat <= beat + 1e-9);
+const partAt = (beat: number) => parts.findLastIndex(([start]) => start <= beat + 1e-9);
 
 function clock(beat: number) {
   const seconds = Math.round((beat * 60) / played.tempo);
