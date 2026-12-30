@@ -16,6 +16,7 @@ timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" !
 
 screen() { adb exec-out uiautomator dump /dev/tty 2>/dev/null || true; }
 wait_for() { # text, tries
+  echo "$(date +%T) waiting for: $1" # shows how far the test came if the emulator itself fails
   for _ in $(seq "${2:-30}"); do
     screen > emulator/screen.xml
     grep -q "$1" emulator/screen.xml && return
