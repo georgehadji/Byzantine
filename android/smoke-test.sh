@@ -34,6 +34,9 @@ tap() {
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
+# The emulator's software graphics twice crashed on the host while a panel rose; without animations it draws less.
+for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$scale" 0; done
+
 adb install android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Αναπαραγωγή'

@@ -142,7 +142,8 @@ dialog h2 { flex: 1; }
 .entry small { color: var(--soft); font-size: 14px; }
 .entry[aria-current] { border-radius: 0; box-shadow: inset 4px 0 var(--red); }
 .entry[aria-current] b { color: var(--red); }
-.more { width: 48px; height: 48px; flex: none; border: 0; background: radial-gradient(circle, var(--panel) 15px, var(--edge) 15.5px 16px, transparent 16.5px); color: inherit; font: 500 16px/1 "Noto Serif", Georgia, serif; cursor: pointer; }
+.more { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 0; background: none; color: inherit; font: 500 16px/1 "Noto Serif", Georgia, serif; cursor: pointer; }
+.more span { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 50%; background: var(--panel); }
 
 #about ul { padding-left: 20px; }
 #about-text, #sign-text { display: flex; flex-direction: column; gap: 8px; }

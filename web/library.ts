@@ -79,7 +79,7 @@ function row(title: string, small: string, use: () => void, isOpen = false) {
 function rowOf(entry: Entry, title = entry.title, small = '') {
   const line = row(title, small, () => { closePanel('choose'); host.open(entry); }, entry.file === opened);
   if (!entry.sheet && (entry.mode === PRACTICE || entry.practice)) return line;
-  const more = el('button', 'more', entry.sheet ? '✎' : 'i');
+  const more = el('button', 'more', el('span', '', entry.sheet ? '✎' : 'i'));
   more.type = 'button';
   more.ariaLabel = `${entry.sheet ? 'Διόρθωση' : 'Πληροφορίες'}: ${title}`;
   more.addEventListener('click', () => (entry.sheet ? host.correct(entry.sheet) : void tellAbout(entry)));
