@@ -28,12 +28,12 @@ const THROAT = [
 /** «α» of a man who chants, from averages over many chanters. */
 const MAN: Singer = {
   formants: [{ hz: 560, width: 75 }, { hz: 1020, width: 90 }, ...THROAT],
-  at: 131, opening: 0.25, leaning: 220, softness: 1.1, breath: 0.03, vibratoCents: 18, vibratoHz: 5.2,
+  at: 131, opening: 0.25, leaning: 220, softness: 1.1, breath: 0.03, vibratoCents: 18, vibratoHz: 5.2, agility: 48,
 };
 /** «ου», softer, to stay behind the melody. */
 const MAN_ISON: Singer = {
   formants: [{ hz: 340, width: 70 }, { hz: 760, width: 90 }, ...THROAT],
-  at: 131, opening: 0.1, leaning: 220, softness: 1.5, breath: 0.03, vibratoCents: 5, vibratoHz: 4.9,
+  at: 131, opening: 0.1, leaning: 220, softness: 1.5, breath: 0.03, vibratoCents: 5, vibratoHz: 4.9, agility: 48,
 };
 /** «α» of a woman, from averages over altos: a shorter throat, and above it a gentler ring than a man's. */
 const WOMAN: Singer = {
@@ -41,12 +41,19 @@ const WOMAN: Singer = {
     { hz: 800, width: 90 }, { hz: 1180, width: 110 }, { hz: 2850, width: 190 }, { hz: 3500, width: 220 }, { hz: 4100, width: 300 },
     { hz: 5200, width: 380 }, { hz: 6500, width: 500 }, { hz: 7900, width: 650 },
   ],
-  at: 262, opening: 0.2, leaning: 340, softness: 1.35, breath: 0.035, vibratoCents: 17, vibratoHz: 5.5,
+  at: 262, opening: 0.2, leaning: 340, softness: 1.35, breath: 0.035, vibratoCents: 17, vibratoHz: 5.5, agility: 48,
 };
 /** Another man: `size` is the length of the throat against the first. */
 const manOf = (size: number, softness: number, vibratoHz: number): Singer => ({
   ...MAN, formants: MAN.formants.map(({ hz, width }) => ({ hz: hz / size, width })), softness, vibratoHz, vibratoCents: 13,
 });
+
+/** A young lead chanter: a shorter throat with a stronger ring, brighter folds, quicker steps. Nobody in particular. */
+const PETROS: Singer = {
+  ...manOf(0.9, 0.8, 5.8),
+  formants: manOf(0.9, 0.8, 5.8).formants.map((f, i) => (i > 1 && i < 5 ? { ...f, width: 0.75 * f.width } : f)),
+  breath: 0.018, vibratoCents: 15, agility: 60,
+};
 
 /** The choir: each man a little off the note, by cents. */
 const MEN = [
@@ -77,6 +84,7 @@ export const INSTRUMENTS = {
   choir: { label: { el: 'Χορός', en: 'Choir' }, play: (melody) => singTogether(melody, MEN, 0.3, APART) },
   /** Called Athos at George's wish. The key stays `man`, because phones have it saved as the chosen voice. */
   man: { label: { el: 'Άθως', en: 'Athos' }, play: (melody) => sing(melody, MAN, 0.3) },
+  petros: { label: { el: 'Πέτρος', en: 'Petros' }, play: (melody) => sing(melody, PETROS, 0.3) },
   /** Sounds an octave above the men, as when women sing the same melody. */
   woman: { label: { el: 'Γυναίκα', en: 'Woman' }, octave: 2, play: (melody) => sing(melody, WOMAN, 0.3) },
   /** Sounds an octave above the men. */
