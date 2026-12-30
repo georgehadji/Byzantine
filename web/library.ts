@@ -109,9 +109,8 @@ function ownRows() {
 
 /** Lists what is looked for in place of the shelves. */
 function look() {
-  const query = $<HTMLInputElement>('search').value.trim(), panel = $('choose');
-  panel.classList.toggle('searching', !!query);
-  $('clear').hidden = !query;
+  const query = $<HTMLInputElement>('search').value.trim();
+  $('clear').hidden = !query; // style.css puts the shelves away while it is there
   if (!query) {
     $('found').textContent = '';
     listShelf();
@@ -123,7 +122,7 @@ function look() {
   const found = search(query, melodies);
   $('found').textContent = found.length ? words.library.found(found.length) : words.library.nothing;
   $('list').replaceChildren(...found.map(({ entry }) => rowFromAnywhere(entry)));
-  panel.scrollTop = 0;
+  $('choose').scrollTop = 0;
 }
 
 function listShelf() {
