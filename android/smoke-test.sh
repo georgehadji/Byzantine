@@ -150,7 +150,10 @@ tap 'Λήψη και εγκατάσταση'
 wait_for 'text="Update"'
 adb exec-out screencap -p > emulator/install.png
 tap 'Update'
-tap 'Open'
+# Android redraws its last dialog while it appears, so a tap on "Open" can land on "Done". Either is fine this way.
+tap 'Done'
+for _ in $(seq 20); do adb shell dumpsys activity activities | grep -q 'topResumedActivity.*InstallSuccess' || break; sleep 1; done
+adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Διατονική Νη 12 Πα 10 Βου 8'
 adb shell dumpsys package "$app" | grep -q 'versionCode=2 ' || { echo 'The update was not installed' >&2; exit 1; }
 

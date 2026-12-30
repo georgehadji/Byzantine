@@ -159,7 +159,7 @@ The Committee's book does not cover it. The engine holds the base of the ἦχο
 
 ## Not covered yet
 
-Signs of quality (βαρεῖα, ψηφιστόν, ἀντικένωμα and the rest, §28-34) are read and kept but not heard. The flutter of the πεταστή, analyses of slow θέσεις, metre and accent, and sung words are also missing.
+The flutter of the πεταστή, analyses of slow θέσεις, metre and accent, and sung words are missing.
 
 ## Sources
 
