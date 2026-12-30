@@ -244,7 +244,9 @@ function openSign(sign: Cell) {
 const probe = el('span', 'hidden', 'Α');
 probe.style.cssText = 'height: auto; font: 20px/20px serif';
 document.body.append(probe);
-document.documentElement.classList.toggle('large-text', probe.offsetHeight > 24);
+const textScale = probe.offsetHeight / 20;
+document.documentElement.style.setProperty('--text-scale', String(textScale));
+document.documentElement.classList.toggle('large-text', textScale > 1.2);
 probe.remove();
 
 neumes.setUpPage({
