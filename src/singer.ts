@@ -1,14 +1,17 @@
 // One singer, made the way a voice is: pulses of the vocal folds and a little breath, shaped by the throat and mouth.
-// No recording is used. docs/voice.md says where the numbers come from.
-import { BLOCK, SAMPLE_RATE, waveCents } from './sound.ts';
+// No recording is used. docs/voices.md says where the numbers come from.
+import { BLOCK, SAMPLE_RATE, chance, waveCents } from './sound.ts';
 import type { Segment, Sounder } from './sound.ts';
 
 interface Formant { hz: number; width: number }
 export interface Singer {
-  /** The resonances of the vowel for a note at `REFERENCE_HZ`, lowest first. */
+  /** The resonances of the vowel for a note at `at` Hz, lowest first. */
   formants: Formant[];
+  at: number;
   /** How far the two lowest resonances rise with the note: 0 stay, 1 follow it. */
   opening: number;
+  /** From this note up, in Hz, the lowest resonance leans on the second harmonic. */
+  leaning: number;
   /** The folds, as Fant's Rd: 0.7 is pressed and bright, 1 full, 2 soft and breathy. */
   softness: number;
   /** Strength of the breath in the voice. */
@@ -17,8 +20,7 @@ export interface Singer {
   vibratoHz: number;
 }
 
-const REFERENCE_HZ = 131;
-const SILENT: Segment = { from: 0, to: 0, hz: REFERENCE_HZ };
+const SILENT: Segment = { from: 0, to: 0, hz: 131 };
 
 // ---- The folds: one cycle of the Liljencrants-Fant model for several degrees of softness.
 
@@ -94,12 +96,12 @@ const liftAt = (hz: number) => (1 + 2 * LIFT * (1 + LIFT) * (1 - Math.cos((2 * M
 
 /** The mouth for a note. High notes open it, and there its first resonance leans on a harmonic, as chanters do. */
 function mouth(singer: Singer, hz: number, force: number): Formant[] {
-  const rise = (hz / REFERENCE_HZ) ** singer.opening * (1 + 0.008 * force);
+  const rise = (hz / singer.at) ** singer.opening * (1 + 0.008 * force);
   return singer.formants.map((f, i) => {
     if (i > 1) return f;
     const at = f.hz * rise;
     if (i > 0) return { hz: at, width: f.width };
-    const lean = 0.6 * Math.min(1, Math.max(0, (hz - 220) / 60));
+    const lean = 0.6 * Math.min(1, Math.max(0, (hz - singer.leaning) / 60));
     const second = 2 * hz;
     return { hz: at + lean * Math.max(-0.2 * at, Math.min(0.2 * at, second - at)), width: f.width };
   });
@@ -118,15 +120,6 @@ function loudness(formants: Formant[], hz: number, softness: number): number {
 
 // ---- The singer.
 
-/** Numbers from -1 to 1 that look random and are the same every time. */
-function chance(seed: number) {
-  let state = (seed * 0x9e3779b9) | 1;
-  return () => {
-    state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
-    return state / 0x80000000;
-  };
-}
-
 /** A slow unrest between -1 and 1 that returns to 0 within a second or two, so the note keeps its pitch. */
 function unrest(seed: number, slowest: number) {
   const next = chance(seed);
@@ -140,7 +133,7 @@ const STEP = BLOCK / SAMPLE_RATE;
 const toward = (seconds: number) => 1 - Math.exp(-STEP / seconds);
 
 /** Pitch is exactly the note's; vibrato and unrest move evenly around it. `seed` tells the singers of a group apart. */
-export function sing(segments: Segment[], singer: Singer, level: number, { cents = 0, seed = 1 } = {}): Sounder {
+export function sing(segments: Segment[], singer: Singer, level: number, { cents = 0, seed = 1, wander = 3.5 } = {}): Sounder {
   const table = pulses();
   const random = chance(seed), hiss = chance(seed + 101);
   const drift = unrest(seed + 7, 1.1), swellUnrest = unrest(seed + 13, 0.7), mouthUnrest = unrest(seed + 29, 0.6), rateUnrest = unrest(seed + 31, 0.4);
@@ -148,12 +141,12 @@ export function sing(segments: Segment[], singer: Singer, level: number, { cents
     const force = s.force ?? 0;
     const softness = singer.softness * 2 ** (-force / 14);
     const formants = mouth(singer, s.hz, force);
-    return { softness, formants, gain: (level * 10 ** (force / 20) * (s.hz / REFERENCE_HZ) ** 0.1) / loudness(formants, s.hz, softness) };
+    return { softness, formants, gain: (level * 10 ** (force / 20) * (s.hz / singer.at) ** 0.1) / loudness(formants, s.hz, softness) };
   });
   const touches = (i: number) => i > 0 && segments[i].from - segments[i - 1].to < 1e-3;
 
   let index = 0, aim = 0;
-  let pitch = Math.log2(segments[0]?.hz ?? REFERENCE_HZ), speed = 0;
+  let pitch = Math.log2(segments[0]?.hz ?? SILENT.hz), speed = 0;
   let gain = 0, voiced = 0, softness = singer.softness + 0.8;
   let phase = 0, vibratoPhase = random(), jitter = 0, shimmer = 1, increment = 2 ** pitch / SAMPLE_RATE;
   let smooth = 0;
@@ -195,7 +188,7 @@ export function sing(segments: Segment[], singer: Singer, level: number, { cents
       vibratoPhase += STEP * singer.vibratoHz * (1 + 0.06 * rateUnrest(t));
       const vibrato = singer.vibratoCents * grown * (1 + 0.25 * swellUnrest(t + 11)) * Math.sin(2 * Math.PI * vibratoPhase);
       const wave = sounding && seg.wave ? waveCents(seg.wave, left) : 0;
-      const hz = 2 ** (pitch + (cents + vibrato + 3.5 * drift(t) + wave) / 1200);
+      const hz = 2 ** (pitch + (cents + vibrato + wander * drift(t) + wave) / 1200);
       const nextIncrement = hz / SAMPLE_RATE;
 
       const [low, mix] = between(softness);
@@ -237,4 +230,19 @@ export function sing(segments: Segment[], singer: Singer, level: number, { cents
       increment = nextIncrement;
     }
   };
+}
+
+/** Several singers of one melody. They start each note up to `apart` seconds early or late, and wander more than one alone. */
+export function singTogether(segments: Segment[], singers: { singer: Singer; cents: number }[], level: number, apart: number): Sounder {
+  const all = singers.map(({ singer, cents }, i) => {
+    const random = chance(300 + i);
+    const shifts = segments.map(() => apart * random());
+    const own = segments.map((s, k) => {
+      const next = segments[k + 1];
+      const end = next && next.from - s.to < 1e-3 ? shifts[k + 1] : shifts[k];
+      return { ...s, from: s.from + shifts[k], to: s.to + end };
+    });
+    return sing(own, singer, level / Math.sqrt(singers.length), { cents, seed: 60 + i, wander: 6 });
+  });
+  return (out, offset) => { for (const one of all) one(out, offset); };
 }

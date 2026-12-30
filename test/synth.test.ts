@@ -31,7 +31,7 @@ test('the sound has the pitches the engine computed', () => {
   // Hard chromatic Πα Βου Γα Δι, two beats each at 60: intervals a piano cannot play.
   const played = perform(parseScore(
     'mode: 6\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma'));
-  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 3], ['woman', 2, 4]] as const) {
+  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 3], ['woman', 2, 4], ['kanonaki', 2, 2]] as const) {
     const sound = render(played, { instrument, ison: false });
     for (const n of played.melody) {
       const from = Math.round((n.startBeat + 0.3) * SAMPLE_RATE);
@@ -49,16 +49,26 @@ test('the ἴσον behind the man has the pitch the engine computed', () => {
   assert.ok(Math.abs(cents) <= 4, `${cents} cents off`);
 });
 
-test('the man sings high and low notes about equally strongly, and never too loud', () => {
+test('every voice sings high and low notes about equally strongly, and nothing is too loud', () => {
   const played = perform(parseScore(
     'mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma'));
-  const sound = render(played, { instrument: 'man', ison: false });
-  const levels = played.melody.map(({ startBeat }) => {
-    const x = sound.subarray((startBeat + 0.5) * SAMPLE_RATE, (startBeat + 1.5) * SAMPLE_RATE);
-    return 10 * Math.log10(x.reduce((sum, v) => sum + v * v, 0) / x.length);
-  });
-  assert.ok(Math.max(...levels) - Math.min(...levels) < 3, levels.join(' '));
-  assert.ok(sound.every((x) => Math.abs(x) < 2.4), 'the player leaves room for 2.4');
+  for (const [instrument, spread] of [['man', 3], ['woman', 3], ['choir', 4], ['kanonaki', 6]] as const) {
+    const sound = render(played, { instrument });
+    const levels = played.melody.map(({ startBeat }) => {
+      const x = sound.subarray((startBeat + 0.5) * SAMPLE_RATE, (startBeat + 1.5) * SAMPLE_RATE);
+      return 10 * Math.log10(x.reduce((sum, v) => sum + v * v, 0) / x.length);
+    });
+    assert.ok(Math.max(...levels) - Math.min(...levels) < spread, `${instrument}: ${levels.join(' ')}`);
+    assert.ok(sound.every((x) => Math.abs(x) < 2.4), `${instrument}: the player leaves room for 2.4`);
+  }
+});
+
+test('the κανονάκι plucks a long note again on every beat, and then falls silent', () => {
+  const played = perform(parseScore('mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+dipli'));
+  const sound = render(played, { instrument: 'kanonaki', ison: false });
+  const loudness = (from: number) => sound.subarray(from * SAMPLE_RATE, (from + 0.08) * SAMPLE_RATE).reduce((sum, x) => sum + x * x, 0);
+  for (const beat of [1, 2]) assert.ok(loudness(beat + 0.01) > 2 * loudness(beat - 0.1), `beat ${beat}`);
+  assert.ok(loudness(4.6) < 1e-3 * loudness(0.01));
 });
 
 test('speed changes the time, not the pitch', () => {

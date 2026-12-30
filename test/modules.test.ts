@@ -39,9 +39,10 @@ const ALLOWED: Record<string, string[]> = {
   'src/reader/score.ts': ['src/reader/layout.ts', 'src/neumes.ts', 'src/notes.ts'],
   'src/reader/sheet.ts': ['src/reader/layout.ts', 'src/reader/score.ts', 'src/neumes.ts', 'src/notes.ts', 'src/page.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/reader/index.ts': ['src/reader/image.ts', 'src/reader/layout.ts', 'src/reader/lines.ts', 'src/reader/signs.ts'],
-  'src/synth.ts': ['src/label.ts', 'src/engine.ts', 'src/sound.ts', 'src/singer.ts', 'src/room.ts'],
+  'src/synth.ts': ['src/label.ts', 'src/engine.ts', 'src/sound.ts', 'src/singer.ts', 'src/plucked.ts', 'src/room.ts'],
   'src/sound.ts': [],
   'src/singer.ts': ['src/sound.ts'],
+  'src/plucked.ts': ['src/sound.ts'],
   'src/room.ts': ['src/sound.ts'],
 };
 
@@ -91,7 +92,7 @@ test('the screens import only what stands below them', () => {
 
 test('sound made in stretches is the same as sound made at once', () => {
   const played = perform(parseScore(readFileSync(join(root, 'scores/mode1.txt'), 'utf8')));
-  for (const instrument of ['violin', 'man'] as const) {
+  for (const instrument of ['violin', 'man', 'choir', 'kanonaki'] as const) {
     const chunks = [...renderChunks(played, { instrument })];
     assert.ok(chunks.length > 5);
     assert.ok(chunks.every((c) => c.length <= 2.1 * 44100));
