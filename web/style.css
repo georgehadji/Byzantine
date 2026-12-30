@@ -203,6 +203,11 @@ dialog small { display: block; color: var(--soft); font-size: 14px; line-height:
 svg text { fill: var(--soft); }
 .fields { display: flex; flex-wrap: wrap; gap: 8px; }
 .file { flex: 1; }
+/* Under a long list it stays in sight, as the heading does, unless the screen is too low for both. */
+@media (min-height: 480px) {
+  #choose { scroll-padding: 64px 0 88px; }
+  #choose > .file { position: sticky; bottom: -20px; z-index: 1; margin: 0 -16px -20px; padding: 10px 16px 20px; background: var(--page); }
+}
 .file span { padding: 6px 12px; line-height: 1.2; text-align: center; }
 .quiet { cursor: pointer; }
 #back { min-height: 40px; margin-bottom: 10px; }

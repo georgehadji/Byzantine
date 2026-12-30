@@ -124,7 +124,7 @@ tap 'Παύση'
 
 # Reading a printed page asks for a photo, and leaving that without one changes nothing.
 tap 'Διατονική[^"]*'
-tap 'Α΄' # a short list, so what stands under it is in sight
+tap 'Α΄' # a long list; the button under it stays in sight
 tap 'Διάβασε παρτιτούρα από φωτογραφία'
 opened=
 for _ in $(seq 20); do
