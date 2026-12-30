@@ -90,6 +90,19 @@ export function shade(isIn: (note: number) => boolean) {
   cells.forEach((cell, note) => cell.classList.toggle('part', isIn(note)));
 }
 
+/** Marks how the singer reached a note: a tick, or an arrow to where the voice should have gone. */
+export function mark(note: number, how: 'reached' | 'near' | 'missed' | undefined, arrow = '') {
+  const cell = cells[note];
+  if (!cell) return;
+  if (!how) { delete cell.dataset.sung; delete cell.dataset.arrow; return; }
+  // Of several notes on one neume the worst one shows.
+  const order = ['reached', 'near', 'missed'];
+  if (cell.dataset.sung && order.indexOf(cell.dataset.sung) > order.indexOf(how)) return;
+  cell.dataset.sung = how;
+  cell.dataset.arrow = how === 'reached' ? '✓' : arrow;
+}
+export const clearMarks = () => cells.forEach((_, note) => mark(note, undefined));
+
 /** Keeps the line that is sung in the upper part of the page. */
 export function follow(note: number) {
   const cell = cells[note];

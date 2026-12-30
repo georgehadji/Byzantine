@@ -11,7 +11,7 @@ const FADE_SECONDS = 0.03;
 
 export interface Listener {
   /** The beat that is heard now, about sixty times a second. */
-  at?: (beat: number) => void;
+  at?: (beat: number, context: AudioContext) => void;
   /** The sound is over, or could not be made. A call of `end` does not come here. */
   over: (failed: boolean) => void;
 }
@@ -72,7 +72,7 @@ function finish(playback: Playback, failed: boolean) {
 function follow(playback: Playback) {
   if (playback !== current || playback.paused) return;
   const { audio, startsAt, tempo, listener } = playback;
-  listener.at?.(Math.max(0, ((audio.currentTime - startsAt - (audio.outputLatency || 0)) * tempo) / 60));
+  listener.at?.(Math.max(0, ((audio.currentTime - startsAt - (audio.outputLatency || 0)) * tempo) / 60), audio);
   requestAnimationFrame(() => follow(playback));
 }
 

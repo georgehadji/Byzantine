@@ -1,11 +1,13 @@
 package io.github.georgehadji.byzantine;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
@@ -18,6 +20,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -36,7 +39,7 @@ public class MainActivity extends Activity {
             "html", "text/html", "js", "text/javascript", "css", "text/css", "txt", "text/plain", "json", "application/json",
             "ttf", "font/ttf");
 
-    private static final int PHOTO = 1;
+    private static final int PHOTO = 1, MICROPHONE = 2;
 
     private WebView web;
     /** Shows its colour behind the phone's own bars. */
@@ -44,6 +47,8 @@ public class MainActivity extends Activity {
     private Updater updater;
     /** Waits for the photo that the page asked for. */
     private ValueCallback<Uri[]> waiting;
+    /** Waits for the user to allow the microphone. */
+    private PermissionRequest listening;
     /** Where the camera app puts a new photo: in the user's gallery. */
     private Uri taken;
 
@@ -95,6 +100,17 @@ public class MainActivity extends Activity {
                 waiting = callback;
                 choosePhoto();
                 return true;
+            }
+
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                if (!java.util.List.of(request.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) {
+                    request.deny();
+                    return;
+                }
+                listening = request;
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) answerListening(true);
+                else requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, MICROPHONE);
             }
         });
         updater = new Updater(this, news -> {
@@ -179,6 +195,19 @@ public class MainActivity extends Activity {
     /** Pauses the melody at its place. */
     private void interrupt() {
         web.evaluateJavascript("dispatchEvent(new Event('interrupted'))", null);
+    }
+
+    private void answerListening(boolean allowed) {
+        if (listening == null) return;
+        if (allowed) listening.grant(new String[] {PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else listening.deny();
+        listening = null;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request == MICROPHONE) answerListening(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
     }
 
     /** Offers the pictures on the phone and the camera. Both belong to other apps, so no permission is needed. */

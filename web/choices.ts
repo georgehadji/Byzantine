@@ -16,7 +16,7 @@ export const chosen = {
   apichima: '' as '' | Size,
   /** The pitch is in semitones from the usual one. */
   speed: 1, pitch: 0,
-  repeat: false, answer: false, countIn: false, beat: false, ramp: false,
+  repeat: false, answer: false, countIn: false, beat: false, ramp: false, listen: false,
   names: false, size: 1,
 };
 try {
