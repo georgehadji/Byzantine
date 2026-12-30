@@ -39,3 +39,5 @@ The site in `site/` uses the same two typefaces, inks and grey-green. Its brown 
 - **Edges:** `--edge` on phones, `--wide` as the outer edge on wide screens.
 - **Weight:** the name of the app is the largest thing and is written large once. All sections have headings of one size. What the app cannot do yet stands on the grey-green, as easy to find as the rest and no louder than the download.
 - **Signs:** a triangle means only "play". What opens has the app's chevron.
+
+Its style sheet is built like the app's: the same layers and browsers, each colour named once with both its sides, the parts of a component nested in it, sides named by the direction of the text. Its colours stay in hex, because the share pictures and the `theme-color` of the pages have the same values. Nothing hides what runs off the side of the screen: at twice the text size a long word breaks instead.

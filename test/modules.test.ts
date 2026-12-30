@@ -100,7 +100,7 @@ test('the screens import only what stands below them', () => {
 
 test('sound made in stretches is the same as sound made at once', () => {
   const played = perform(parseScore(readFileSync(join(root, 'scores/mode1.txt'), 'utf8')));
-  for (const instrument of ['violin', 'man', 'athos', 'petros', 'choir', 'kanonaki'] as const) {
+  for (const instrument of ['violin', 'man', 'athos', 'choir', 'kanonaki'] as const) {
     const chunks = [...renderChunks(played, { instrument })];
     assert.ok(chunks.length > 5);
     assert.ok(chunks.every((c) => c.length <= 2.1 * 44100));

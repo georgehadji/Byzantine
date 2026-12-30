@@ -1,3 +1,6 @@
+/* How this file is built, and which browsers it needs: docs/design.md. */
+@layer reset, base, theme, components, utilities;
+
 /* The two typefaces of the app, under the SIL Open Font License: see fonts/. */
 @font-face { font-family: "GFS Didot"; font-display: swap; src: url(fonts/didot-greek.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
 @font-face { font-family: "GFS Didot"; font-display: swap; src: url(fonts/didot-greek-ext.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
@@ -9,282 +12,347 @@
 @font-face { font-family: "Noto Sans"; font-weight: 700; font-display: swap; src: url(fonts/noto-greek-ext-700.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
 @font-face { font-family: "Noto Sans"; font-weight: 700; font-display: swap; src: url(fonts/noto-latin-700.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
 
-:root {
-  color-scheme: light dark;
-  --cover: #c0966a; --on-cover: #17110c;
-  --leaf: #ffffff; --ink: #17110c; --red: #a3180c; --on-red: #ffffff;
-  --desk: #e8ebe6;
-  --book: "GFS Didot", "Noto Serif", Georgia, serif; --plain: "Noto Sans", Roboto, system-ui, sans-serif;
-  /* Every space between things is one of these. */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
-  /* The app's sizes for text and small text, a size for small headings, and the longest line. */
-  --text: 1.125rem; --small: 1rem; --head: 1.25rem; --measure: 34em;
-  --edge: 20px;
+@layer reset {
+  * { box-sizing: border-box; }
+  :where(body, h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, input) { margin: 0; }
+  /* An empty string, not none: VoiceOver stops calling a list a list when it is none. */
+  ul, ol, dl, dd { padding: 0; list-style-type: ""; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  img { display: block; width: 100%; height: auto; }
 }
-@media (prefers-color-scheme: dark) {
+
+@layer theme {
   :root {
-    --cover: #3a2a1d; --on-cover: #f3ebdd;
-    --leaf: #1a1410; --ink: #f3ebdd; --red: #f2907a; --on-red: #17110c;
-    --desk: #2b211b;
+    color-scheme: light dark;
+    --cover: light-dark(#c0966a, #3a2a1d); --on-cover: light-dark(#17110c, #f3ebdd);
+    --leaf: light-dark(#ffffff, #1a1410); --ink: light-dark(#17110c, #f3ebdd); --red: light-dark(#a3180c, #f2907a); --on-red: light-dark(#ffffff, #17110c);
+    --desk: light-dark(#e8ebe6, #2b211b);
+    --book: "GFS Didot", "Noto Serif", Georgia, serif; --plain: "Noto Sans", Roboto, system-ui, sans-serif;
+    /* Every space between things is one of these. */
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+    /* The app's sizes for text and small text, a size for small headings, and the longest line. */
+    --text: 1.125rem; --small: 1rem; --head: 1.25rem; --measure: 34em;
+    /* The inner and the outer edge, one on a phone, and the space above and under a section. */
+    --edge: 20px; --wide: var(--edge); --room: var(--s8);
+    @media (width >= 56.25em) { --edge: 48px; --wide: max(48px, 50vw - 800px); --room: var(--s9); }
   }
 }
-@media (min-width: 56.25em) { :root { --edge: 48px; --wide: max(48px, 50vw - 800px); } }
 
-* { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; }
-/* While the bar floats over the top, what is jumped to or focused stops under it. */
-:root:has(.kept) { scroll-padding-top: 88px; }
-body { background: var(--leaf); color: var(--ink); font: var(--text)/1.5 var(--plain); overflow-x: hidden; }
-img { display: block; width: 100%; height: auto; }
-a { color: inherit; text-underline-offset: .2em; }
-a, button, label, input { touch-action: manipulation; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.skip { position: absolute; left: var(--edge); top: 8px; z-index: 1; padding: var(--s3) var(--s5); background: var(--ink); color: var(--leaf); }
-.skip:focus-visible { outline-color: var(--ink); }
-.skip:not(:focus) { clip-path: inset(50%); }
-h1, h2, h3 { font-weight: 400; }
-h2 { font: 400 clamp(1.875rem, 3.5vw, 3.25rem)/1.12 var(--book); text-wrap: balance; }
-/* Written in small letters in the page: with lang="el" the browser drops the accents as it sets the capitals. */
-h1, h2 { text-transform: uppercase; }
-h3, dt { font: 700 var(--head)/1.3 var(--plain); }
-p { text-wrap: pretty; }
-/* An empty string, not none: VoiceOver stops calling a list a list when it is none. */
-ul, ol, dl, dd { padding: 0; margin: 0; list-style-type: ""; }
-
-.button { display: inline-block; padding: var(--s3) var(--s5); background: var(--on-cover); color: var(--cover); font-weight: 700; font-size: var(--text); text-decoration: none; transition: scale .15s, background-color .15s; }
-.button:focus-visible { outline-color: var(--on-cover); }
-a { transition: text-decoration-thickness .15s; }
-/* A press answers at once and lets go slowly. */
-.button:active, .play:active, .voices label:active { scale: .96; transition-duration: 40ms; }
-@media (hover: hover) {
-  .button:hover { text-decoration: underline; }
-  .play:hover { background: color-mix(in srgb, var(--red) 86%, var(--ink)); }
-  .voices label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--desk) 88%, var(--ink)); }
-  nav a:hover, footer a:hover { text-decoration-thickness: 3px; }
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  /* While the bar floats over the top, what is jumped to or focused stops under it. */
+  :root:has(.kept) { scroll-padding-top: 88px; }
+  /* In very large text a long word breaks before it widens the page. */
+  body { background: var(--leaf); color: var(--ink); font: var(--text)/1.5 var(--plain); overflow-wrap: anywhere; }
+  a { color: inherit; text-underline-offset: .2em; transition: text-decoration-thickness .15s; }
+  a, button, label, input { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  h2 { font: 400 clamp(1.875rem, 3.5vw, 3.25rem)/1.12 var(--book); text-wrap: balance; }
+  /* Written in small letters in the page: with lang="el" the browser drops the accents as it sets the capitals. */
+  h1, h2 { text-transform: uppercase; }
+  h3, dt { font: 700 var(--head)/1.3 var(--plain); }
+  p { text-wrap: pretty; }
 }
 
-/* The open book: the title page on the left, a page that sings on the right. */
-.cover { background: var(--cover); color: var(--on-cover); padding: 0 var(--edge) var(--s6); text-align: center; display: flex; flex-direction: column; align-items: center; }
-nav { align-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s5); font-size: var(--small); }
-nav a { min-height: 48px; display: grid; place-items: center; }
-.top { align-self: stretch; display: flex; justify-content: space-between; position: relative; }
-.menu { font-size: var(--small); }
-.menu summary { min-height: 48px; }
-.menu[open] nav { animation: unfold .18s ease-out; transform-origin: top right; }
-@keyframes unfold { from { opacity: 0; scale: .92; } }
-.menu nav { position: absolute; z-index: 2; right: 0; top: 48px; flex-direction: column; padding: var(--s2) var(--s5); background: var(--on-cover); color: var(--cover); text-align: left; }
-.menu nav a { place-items: center start; }
-.scan { display: none; }
-h1 { align-self: stretch; }
-h1 span { display: block; font: 400 min(19vw, 5.75rem)/1 var(--book); scale: 1 1.1; margin-top: var(--s4); }
-h1 b { display: block; font: 700 clamp(1.375rem, 6.4vw, 2.375rem)/1.1 var(--plain); margin-top: var(--s4); }
-.says { max-width: var(--measure); margin: var(--s4) 0 var(--s5); line-height: 1.4; text-wrap: balance; }
-.needs { margin-top: var(--s2); font-size: var(--small); text-wrap: balance; }
-.imprint { display: none; }
+@layer components {
+  .skip {
+    position: absolute; inset-inline-start: var(--edge); top: var(--s2); z-index: 1; padding: var(--s3) var(--s5); background: var(--ink); color: var(--leaf);
+    &:focus-visible { outline-color: var(--ink); }
+    &:not(:focus) { clip-path: inset(50%); }
+  }
+  .button {
+    display: inline-block; padding: var(--s3) var(--s5); background: var(--on-cover); color: var(--cover); font-weight: 700; font-size: var(--text); text-decoration: none; transition: scale .15s, background-color .15s;
+    &:focus-visible { outline-color: var(--on-cover); }
+  }
+  /* A press answers at once and lets go slowly. */
+  .button:active, .play:active, .voices label:active { scale: .96; transition-duration: 40ms; }
+  @media (hover: hover) {
+    .button:hover { text-decoration: underline; }
+    .play:hover { background: color-mix(in srgb, var(--red) 86%, var(--ink)); }
+    .voices label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--desk) 88%, var(--ink)); }
+    nav a:hover, footer a:hover { text-decoration-thickness: 3px; }
+  }
 
-.page { padding: var(--s2) 0 var(--s6); display: flex; flex-direction: column; }
-.page nav { display: none; }
-/* When the hymn begins, the slider takes the place of the title and, on a phone, the voices that of the text. */
-.bar { background: var(--leaf); padding: var(--s2) var(--edge); display: grid; grid-template-columns: auto 1fr auto; gap: 0 var(--s4); align-items: center; }
-.bar > h2, .bar > input { grid-area: 1 / 2; transition: opacity .2s, visibility .2s; }
-.page:not(.begun) .bar > input, .begun .bar > h2 { opacity: 0; }
-.begun .bar > h2 { pointer-events: none; }
-.page:not(.begun) .bar > input { visibility: hidden; }
-.about, .more, .failed, .bar fieldset { grid-column: 1 / -1; }
-.about { max-width: var(--measure); }
-/* The page of neumes is higher than a phone: the bar stays at the top while the page moves under it. */
-@media (min-height: 20em) { .page:is(.begun, .done) .bar { position: sticky; top: 0; z-index: 1; } }
-.page:is(.begun, .done) .bar::after { content: ""; position: absolute; inset: 100% 0 auto; height: 8px; background: linear-gradient(var(--leaf), transparent); pointer-events: none; }
-/* Past the page that sings: the page keeps the height that the bar had in it, so nothing jumps. */
-.page.away { padding-bottom: calc(var(--s6) + var(--bar)); }
-.page.away .bar { position: fixed; inset: 0 0 auto; z-index: 3; padding-block: var(--s2); }
-.away .bar :is(.about, .more, fieldset) { display: none; }
-.play { width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--red); color: var(--on-red); display: grid; place-items: center; position: relative; cursor: pointer; transition: scale .15s, background-color .15s; }
-.play:focus-visible { outline-color: var(--ink); }
-.play svg { width: 24px; fill: currentColor; }
-.play svg { grid-area: 1 / 1; transition: opacity .15s, scale .15s; }
-.play .stop, .playing .play .go { opacity: 0; scale: .6; }
-.playing .play .stop { opacity: 1; scale: 1; }
-/* The sound is on its way: seen only when it takes longer than a moment. */
-.waiting .play::after { content: ""; position: absolute; inset: -5px; border: 3px solid var(--red); border-top-color: transparent; border-radius: 50%; opacity: 0; animation: turn .9s linear infinite, appear .15s .3s forwards; }
-@keyframes turn { to { rotate: 1turn; } }
-@keyframes appear { to { opacity: 1; } }
-.bar h2 { font: 700 var(--head)/1.3 var(--plain); text-transform: none; }
-.time { font-size: var(--small); white-space: nowrap; }
-.time b { font-weight: inherit; display: inline-block; min-width: 1.9em; text-align: right; }
-.about, .more p, .failed { padding: var(--s1) 0 var(--s1); font-size: var(--small); line-height: 1.4; }
-.done .about { display: none; }
-.more p:not([hidden]), .needs [hidden] + p, .needs p:not([hidden]):last-child { animation: appear-now .25s ease-out; }
-@keyframes appear-now { from { opacity: 0; translate: 0 6px; } }
-.more a { font-weight: 700; }
-.controls { padding: var(--s3) var(--edge) 0; }
-input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--red); cursor: pointer; }
-fieldset { border: 0; padding: 0; min-width: 0; }
-legend { padding: 0 0 var(--s2); font-size: var(--small); }
-.voices { display: flex; flex-wrap: wrap; gap: var(--s2); }
-/* The singers, and under them the instruments. */
-.voices + .voices { margin-top: var(--s2); }
-.voices label { position: relative; display: block; }
-.voices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.voices span { display: grid; place-items: center; min-height: 46px; padding: 0 var(--s3); background: var(--desk); transition: background-color .15s, color .15s; }
-.voices label { transition: scale .15s; }
-@media (max-width: 56.1875em) {
-  .page:not(.begun, .done) .bar fieldset, .begun .about { display: none; }
-  .bar fieldset { padding-top: var(--s2); animation: appear-now .25s ease-out; }
-  .bar legend { position: absolute; clip-path: inset(50%); }
-  .voices { gap: var(--s1); }
-  .voices + .voices { margin-top: var(--s1); }
-  .voices label { flex: 1 0 auto; }
-  /* They grow to fill the row: with more than 2px the five Greek names need two rows on a phone 360px wide. */
-  .voices span { padding: 0 2px; font-size: var(--small); }
-}
-.voices :checked + span { background: var(--ink); color: var(--leaf); font-weight: 700; }
-.voices :focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
-/* The app's chevron: on a page that sings, a triangle means only "play". */
-summary { display: flex; align-items: center; gap: var(--s3); width: fit-content; min-height: 44px; font-size: var(--small); cursor: pointer; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; width: 8px; height: 8px; border: solid; border-width: 0 2px 2px 0; translate: 0 -2px; rotate: 45deg; transition: rotate .15s, translate .15s; }
-[open] > summary::after { translate: 0 2px; rotate: 225deg; }
-details p { max-width: var(--measure); margin-bottom: var(--s2); }
-footer p:not(.credits) a, .limits a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* The open book: the title page on the left, a page that sings on the right. */
+  @media (width >= 56.25em) { .spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: max(100svh, 760px); } }
+  @media (width < 56.25em) { .scan, .imprint, .page nav { display: none; } }
+  .cover { background: var(--cover); color: var(--on-cover); padding: 0 var(--edge) var(--s6); text-align: center; display: flex; flex-direction: column; align-items: center; }
+  nav {
+    align-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s5); font-size: var(--small);
+    a { min-height: 48px; display: grid; place-items: center; }
+    @media (width >= 56.25em) { justify-content: flex-start; padding-top: var(--s3); }
+  }
+  .top {
+    align-self: stretch; display: flex; justify-content: space-between; position: relative;
+    /* The title page stays in the middle of its half; only its link keeps the edge of the sections. */
+    @media (width >= 56.25em) { margin-inline-start: calc(var(--wide) - var(--edge)); }
+  }
+  .menu {
+    font-size: var(--small);
+    summary { min-height: 48px; }
+    nav {
+      position: absolute; z-index: 2; inset-inline-end: 0; top: 48px; flex-direction: column; padding: var(--s2) var(--s5); background: var(--on-cover); color: var(--cover); text-align: start;
+      a { place-items: center start; }
+    }
+    &[open] nav { animation: unfold .18s ease-out; transform-origin: top right; }
+    @media (width >= 56.25em) { display: none; }
+  }
+  @keyframes unfold { from { opacity: 0; scale: .92; } }
+  h1 {
+    align-self: stretch; font-weight: 400;
+    span { display: block; font: 400 min(19vw, 5.75rem)/1 var(--book); scale: 1 1.1; overflow-wrap: normal; margin-top: var(--s4); }
+    b { display: block; font: 700 clamp(1.375rem, 6.4vw, 2.375rem)/1.1 var(--plain); margin-top: var(--s4); }
+    @media (width >= 56.25em) {
+      margin-top: auto;
+      span { font-size: min(8.4vw, 17svh, 9.375rem); }
+      b { font-size: min(2.65vw, 2.5625rem); margin-top: var(--s5); }
+    }
+  }
+  .says {
+    max-width: var(--measure); margin: var(--s4) 0 var(--s5); line-height: 1.4; text-wrap: balance;
+    @media (width >= 56.25em) { margin: var(--s5) 0 var(--s6); }
+  }
+  .needs { margin-top: var(--s2); font-size: var(--small); text-wrap: balance; }
+  .scan {
+    align-items: center; gap: var(--s4); margin-top: var(--s6); text-align: start; font-size: var(--small); line-height: 1.4;
+    svg { flex: none; width: 112px; }
+    p { max-width: 15em; }
+    @media (width >= 56.25em) { display: flex; }
+  }
+  .imprint { margin-top: auto; padding-top: var(--s5); font: 400 var(--head)/1.3 var(--book); }
 
-/* What the keyboard reaches must not stop under the bar. */
-.scroller, .controls summary { scroll-margin-top: 150px; }
-
-/* On a phone the page is wider than the screen and follows the singing. */
-.scroller { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--s2) 0; }
-.hymn { position: relative; width: max(720px, 100% - 2 * var(--edge)); margin: 0 var(--edge); cursor: pointer; }
-.hymn img { mix-blend-mode: multiply; }
-.lit { position: absolute; background: color-mix(in srgb, var(--red) 20%, transparent); border-bottom: 4px solid var(--red); }
-/* The neume under the finger or the pointer. */
-.near { position: absolute; background: color-mix(in srgb, var(--ink) 12%, transparent); }
-@media (prefers-color-scheme: dark) { .hymn img { filter: invert(1); mix-blend-mode: screen; } }
-
-@media (min-width: 56.25em) {
-  .spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: max(100svh, 760px); }
-  .cover { padding-bottom: var(--s6); }
-  h1 { margin-top: auto; }
-  nav { justify-content: flex-start; padding-top: var(--s3); }
-  .menu { display: none; }
-  .page nav { display: flex; justify-content: flex-end; }
-  h1 span { font-size: min(8.4vw, 17svh, 9.375rem); }
-  h1 b { font-size: min(2.65vw, 2.5625rem); margin-top: var(--s5); }
-  .says { margin: var(--s5) 0 var(--s6); }
-  .scan { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s6); text-align: left; font-size: var(--small); line-height: 1.4; }
-  .scan svg { flex: none; width: 112px; }
-  .scan p { max-width: 15em; }
-  .imprint { display: block; margin-top: auto; padding-top: var(--s5); font: 400 var(--head)/1.3 var(--book); }
-  .page { padding: 0 var(--wide) var(--s6) var(--edge); }
-  /* The title page stays in the middle of its half; only its link keeps the edge of the sections. */
-  .top { margin-left: calc(var(--wide) - var(--edge)); }
-  .scroller { margin: auto 0; padding: 0 0 var(--s3); }
-  /* As large as leaves room for the player under it (20rem), so that the voices are seen with the page. */
-  .hymn { width: auto; max-width: max(400px, (100svh - 20rem) * 1.227); margin: 0 auto; }
-  .page nav, .scroller { order: -1; }
-  .bar { padding: 0; grid-template-rows: 30px auto; }
-  .play { width: 64px; height: 64px; grid-row: 1 / 3; }
+  .page {
+    padding: var(--s2) 0 var(--s6); display: flex; flex-direction: column;
+    @media (width >= 56.25em) {
+      padding: 0 0 var(--s6); padding-inline: var(--edge) var(--wide);
+      nav { justify-content: flex-end; }
+      nav, .scroller { order: -1; }
+    }
+  }
+  input[type=range] { width: 100%; height: 44px; accent-color: var(--red); cursor: pointer; }
+  /* When the hymn begins, the slider takes the place of the title and, on a phone, the voices that of the text. */
+  .bar {
+    background: var(--leaf); padding: var(--s2) var(--edge); display: grid; grid-template-columns: auto 1fr auto; gap: 0 var(--s4); align-items: center;
+    > h2, > input { grid-area: 1 / 2; transition: opacity .2s, visibility .2s; }
+    h2 { font: 700 var(--head)/1.3 var(--plain); text-transform: none; overflow-wrap: normal; }
+    @media (width >= 56.25em) {
+      padding: 0; grid-template-rows: 30px auto;
+      fieldset { margin-top: var(--s4); }
+      > input { height: 30px; outline-offset: -1px; }
+    }
+  }
+  .page:not(.begun) .bar > input, .begun .bar > h2 { opacity: 0; }
+  .begun .bar > h2 { pointer-events: none; }
+  .page:not(.begun) .bar > input { visibility: hidden; }
+  .about, .more, .failed, .bar fieldset { grid-column: 1 / -1; }
+  .about { max-width: var(--measure); }
+  .about, .more p, .failed { padding: var(--s1) 0; font-size: var(--small); line-height: 1.4; }
+  .done .about { display: none; }
+  .more p:not([hidden]), .needs [hidden] + p, .needs p:not([hidden]):last-child { animation: appear-now .25s ease-out; }
+  @keyframes appear-now { from { opacity: 0; translate: 0 6px; } }
+  .more a { font-weight: 700; }
   /* The line stands beside the button, under its title. */
-  .about, .more { grid-column: 2 / -1; }
-  .about, .more p { padding: 0; line-height: 1.35; min-height: 46px; }
-  .bar fieldset { margin-top: var(--s4); }
-  .bar > input { height: 30px; outline-offset: -1px; }
-  .page.away .bar { padding-inline: var(--wide); grid-template-rows: 64px; }
-  .page.away .play { grid-row: 1; }
-  .page.away .bar > input { height: 44px; }
-  .controls { padding: var(--s2) 0 0; }
+  @media (width >= 56.25em) {
+    .about, .more { grid-column: 2 / -1; }
+    .about, .more p { padding: 0; line-height: 1.35; min-height: 46px; }
+  }
+  /* The page of neumes is higher than a phone: the bar stays at the top while the page moves under it. */
+  .page:is(.begun, .done) .bar {
+    @media (height >= 20em) { position: sticky; top: 0; z-index: 1; }
+    &::after { content: ""; position: absolute; inset: 100% 0 auto; height: 8px; background: linear-gradient(var(--leaf), transparent); pointer-events: none; }
+  }
+  /* Past the page that sings: the page keeps the height that the bar had in it, so nothing jumps. */
+  .page.away {
+    padding-bottom: calc(var(--s6) + var(--bar));
+    .bar { position: fixed; inset: 0 0 auto; z-index: 3; padding-block: var(--s2); }
+    .bar :is(.about, .more, fieldset) { display: none; }
+    @media (width >= 56.25em) {
+      .bar { padding-inline: var(--wide); grid-template-rows: 64px; }
+      .play { grid-row: 1; }
+      .bar > input { height: 44px; }
+    }
+  }
+  .play {
+    width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--red); color: var(--on-red); display: grid; place-items: center; position: relative; cursor: pointer; transition: scale .15s, background-color .15s;
+    &:focus-visible { outline-color: var(--ink); }
+    svg { grid-area: 1 / 1; width: 24px; fill: currentColor; transition: opacity .15s, scale .15s; }
+    @media (width >= 56.25em) { width: 64px; height: 64px; grid-row: 1 / 3; }
+  }
+  .play .stop, .playing .play .go { opacity: 0; scale: .6; }
+  .playing .play .stop { opacity: 1; scale: 1; }
+  /* The sound is on its way: seen only when it takes longer than a moment. */
+  .waiting .play::after { content: ""; position: absolute; inset: -5px; border: 3px solid var(--red); border-top-color: transparent; border-radius: 50%; opacity: 0; animation: turn .9s linear infinite, appear .15s .3s forwards; }
+  @keyframes turn { to { rotate: 1turn; } }
+  @keyframes appear { to { opacity: 1; } }
+  .time {
+    font-size: var(--small); overflow-wrap: normal;
+    b { font-weight: inherit; display: inline-block; min-width: 1.9em; text-align: end; }
+  }
+  legend { padding: 0 0 var(--s2); font-size: var(--small); }
+  .controls {
+    padding: var(--s3) var(--edge) 0;
+    @media (width >= 56.25em) { padding: var(--s2) 0 0; }
+  }
+  .voices {
+    display: flex; flex-wrap: wrap; gap: var(--s2);
+    /* The singers, and under them the instruments. */
+    & + & { margin-top: var(--s2); }
+    label { position: relative; display: block; transition: scale .15s; }
+    input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    span { display: grid; place-items: center; min-height: 46px; padding: 0 var(--s3); background: var(--desk); transition: background-color .15s, color .15s; }
+    @media (width < 56.25em) {
+      gap: var(--s1);
+      & + & { margin-top: var(--s1); }
+      label { flex: 1 0 auto; }
+      /* They grow to fill the row: with more than 2px the five Greek names need two rows on a phone 360px wide. */
+      span { padding: 0 2px; font-size: var(--small); }
+    }
+    :checked + span { background: var(--ink); color: var(--leaf); font-weight: 700; }
+    :focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+  }
+  @media (width < 56.25em) {
+    .page:not(.begun, .done) .bar fieldset, .begun .about { display: none; }
+    .bar fieldset { padding-top: var(--s2); animation: appear-now .25s ease-out; }
+    .bar legend { position: absolute; clip-path: inset(50%); }
+  }
+  /* The app's chevron: on a page that sings, a triangle means only "play". */
+  summary {
+    display: flex; align-items: center; gap: var(--s3); width: fit-content; min-height: 44px; font-size: var(--small); cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: ""; width: 8px; height: 8px; border: solid; border-width: 0 2px 2px 0; translate: 0 -2px; rotate: 45deg; transition: rotate .15s, translate .15s; }
+    [open] > &::after { translate: 0 2px; rotate: 225deg; }
+  }
+  details p { max-width: var(--measure); margin-bottom: var(--s2); }
+  footer p:not(.credits) a, .limits a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* What the keyboard reaches must not stop under the bar. */
+  .scroller, .controls summary { scroll-margin-top: 150px; }
+
+  /* On a phone the page is wider than the screen and follows the singing. */
+  .scroller {
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--s2) 0;
+    @media (width >= 56.25em) { margin: auto 0; padding: 0 0 var(--s3); }
+    /* Lower than the title page needs: the player stays close under the neumes. */
+    @media (width >= 56.25em) and (height <= 47.5em) { margin: 0; }
+  }
+  .hymn {
+    position: relative; width: max(720px, 100% - 2 * var(--edge)); margin: 0 var(--edge); cursor: pointer;
+    /* As large as leaves room for the player under it (20rem), so that the voices are seen with the page. */
+    @media (width >= 56.25em) { width: auto; max-width: max(400px, (100svh - 20rem) * 1.227); margin: 0 auto; }
+    img {
+      mix-blend-mode: multiply;
+      @media (prefers-color-scheme: dark) { filter: invert(1); mix-blend-mode: screen; }
+    }
+  }
+  .lit { position: absolute; background: color-mix(in srgb, var(--red) 20%, transparent); border-bottom: 4px solid var(--red); }
+  /* The neume under the finger or the pointer. */
+  .near { position: absolute; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+
+  .numbers {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: var(--s5); margin-top: var(--s5);
+    dt { font: 400 3.375rem/1 var(--book); }
+    dd { font-size: var(--small); line-height: 1.4; margin-top: var(--s2); max-width: var(--measure); }
+    dd p { margin-top: var(--s2); }
+  }
+  .prose > p { max-width: var(--measure); margin-top: var(--s4); }
+
+  /* First the picture, then what it shows. */
+  .reading {
+    display: grid;
+    .prose { padding: var(--s8) var(--edge) var(--s7); }
+    .shown { order: -1; background: var(--desk); padding: var(--s6) var(--edge); }
+    @media (width >= 56.25em) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      .shown { padding-block: var(--room); padding-inline: var(--wide) var(--edge); display: grid; align-content: center; }
+      .prose { padding-block: var(--room); padding-inline: var(--edge) var(--wide); align-self: center; }
+    }
+  }
+  .shown figcaption { font-size: var(--small); line-height: 1.4; margin-top: var(--s3); max-width: var(--measure); text-wrap: balance; }
+
+  .practice, .contents, .limits, .questions, .install { padding: var(--room) var(--wide); }
+  .practice {
+    > p { max-width: var(--measure); margin-top: var(--s4); }
+    > .button { margin-top: var(--s7); }
+    .leaves { display: grid; gap: var(--s6); margin-top: var(--s6); }
+    dl { display: grid; gap: var(--s5); }
+    dd { margin-top: var(--s1); }
+    picture { width: min(100%, 400px); padding: var(--s3); background: var(--desk); }
+    @media (37.5em <= width < 56.25em) {
+      .leaves { grid-template-columns: 1fr 1fr; }
+      dl { order: 1; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s6); }
+    }
+    @media (width >= 56.25em) {
+      .leaves { grid-template-columns: 1fr 1.15fr 1fr; gap: var(--s7); align-items: center; margin-top: var(--s8); }
+      picture { max-width: 340px; }
+      picture:last-child { justify-self: end; }
+    }
+  }
+
+  .contents {
+    display: grid; gap: var(--s6);
+    figure { max-width: 240px; }
+    figcaption { font-size: var(--small); line-height: 1.35; margin-top: var(--s2); }
+    @media (width >= 37.5em) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s7) var(--s6);
+      figure { grid-area: 1 / 2 / span 2; }
+    }
+    @media (width >= 56.25em) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--s8) var(--s7);
+      .prose p:nth-of-type(1) { font: 400 1.75rem/1.35 var(--book); margin-top: var(--s6); }
+      figure { max-width: none; }
+    }
+  }
+  .modes {
+    display: grid; gap: var(--s6);
+    h3 { font: 400 1.5rem/1.2 var(--book); color: var(--red); }
+    li li { margin-top: var(--s2); line-height: 1.32; }
+    @media (width >= 37.5em) { grid-template-columns: 1fr 1fr; }
+    @media (width >= 56.25em) {
+      grid-template-columns: repeat(auto-fill, minmax(max(9em, 28%), 1fr)); gap: var(--s7) var(--s6);
+      h3 { font-size: 1.75rem; }
+    }
+  }
+
+  .limits {
+    background: var(--desk);
+    ul { display: grid; gap: var(--s5); margin-top: var(--s6); }
+    li p { margin-top: var(--s1); max-width: var(--measure); }
+    @media (width >= 56.25em) { ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 30%)), 1fr)); gap: var(--s7) var(--s6); margin-top: var(--s7); } }
+  }
+  .questions {
+    > div { display: grid; gap: var(--s5); margin-top: var(--s6); }
+    p { margin-top: var(--s2); max-width: var(--measure); }
+    @media (width >= 56.25em) { > div { grid-template-columns: 1fr 1fr; gap: var(--s7) var(--s9); margin-top: var(--s7); } }
+  }
+  .install {
+    background: var(--cover); color: var(--on-cover);
+    ol { list-style: decimal; padding-inline-start: 1.3em; margin-top: var(--s5); display: grid; gap: var(--s3); max-width: var(--measure); }
+    .button { margin-top: var(--s6); }
+    @media (width >= 56.25em) {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s5) var(--s9);
+      ol { margin-top: 0; align-content: start; }
+    }
+  }
+
+  footer {
+    background: var(--cover); color: var(--on-cover); text-align: center; padding: 0 var(--edge) var(--s6);
+    p { max-width: var(--measure); margin: var(--s4) auto 0; }
+    .meaning { margin-top: 0; }
+    .credits { font-size: var(--small); line-height: 1.45; }
+  }
 }
 
-/* Lower than the title page needs: the player stays close under the neumes. */
-@media (min-width: 56.25em) and (max-height: 47.5em) { .scroller { margin: 0; } }
-
-.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: var(--s5) var(--s5); margin-top: var(--s5); }
-.numbers dt { font: 400 3.375rem/1 var(--book); }
-.numbers dd { font-size: var(--small); line-height: 1.4; margin-top: var(--s2); max-width: var(--measure); }
-.numbers dd p { margin-top: var(--s2); }
-.prose > p { max-width: var(--measure); margin-top: var(--s4); }
-
-/* First the picture, then what it shows. */
-.reading { display: grid; }
-.reading .prose { padding: var(--s8) var(--edge) var(--s7); }
-.reading .shown { order: -1; background: var(--desk); padding: var(--s6) var(--edge); }
-.shown figcaption { font-size: var(--small); line-height: 1.4; margin-top: var(--s3); max-width: var(--measure); text-wrap: balance; }
-@media (min-width: 56.25em) {
-  .reading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reading .shown { padding: var(--s9) var(--edge) var(--s9) var(--wide); display: grid; align-content: center; }
-  .reading .prose { padding: var(--s9) var(--wide) var(--s9) var(--edge); align-self: center; }
+@layer utilities {
+  /* Windows contrast themes take the colours away: the chosen voice and the lit neume keep theirs. */
+  @media (forced-colors: active) {
+    .button, .play, .voices span { border: 2px solid; }
+    .voices :checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .lit, .near { forced-color-adjust: none; border: 3px solid Highlight; background: none; }
+    .near { border-width: 1px; }
+  }
+  /* A sound that is on its way is still shown, by a ring that stands still. */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none; animation: none; }
+    .waiting .play::after { animation: appear 0s .3s forwards; }
+  }
 }
-
-.practice { padding: var(--s8) var(--edge) var(--s8); }
-.practice > p { max-width: var(--measure); margin-top: var(--s4); }
-.practice .leaves { display: grid; gap: var(--s6); margin-top: var(--s6); }
-.practice dd { margin-top: var(--s1); }
-.practice dl { display: grid; gap: var(--s5); }
-.practice > .button { margin-top: var(--s7); }
-.practice picture { width: min(100%, 400px); padding: var(--s3); background: var(--desk); }
-@media (min-width: 37.5em) and (max-width: 56.1875em) {
-  .practice .leaves { grid-template-columns: 1fr 1fr; }
-  .practice dl { order: 1; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s6); }
-}
-@media (min-width: 56.25em) {
-  .practice { padding: var(--s9) var(--wide) var(--s9); }
-  .practice .leaves { grid-template-columns: 1fr 1.15fr 1fr; gap: var(--s7); align-items: center; margin-top: var(--s8); }
-  .practice picture { max-width: 340px; }
-  .practice picture:last-child { justify-self: end; }
-}
-
-.contents { padding: var(--s8) var(--edge) var(--s8); display: grid; gap: var(--s6); }
-.contents figure { max-width: 240px; }
-.contents figcaption { font-size: var(--small); line-height: 1.35; margin-top: var(--s2); }
-.modes { display: grid; gap: var(--s6); }
-.modes h3 { font: 400 1.5rem/1.2 var(--book); color: var(--red); }
-.modes li li { margin-top: var(--s2); line-height: 1.32; }
-@media (min-width: 37.5em) {
-  .contents { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s7) var(--s6); }
-  .contents figure { grid-area: 1 / 2 / span 2; }
-  .modes { grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s6); }
-}
-@media (min-width: 56.25em) {
-  .contents { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--s8) var(--s7); padding: var(--s9) var(--wide); }
-  .contents .prose p:nth-of-type(1) { font: 400 1.75rem/1.35 var(--book); margin-top: var(--s6); }
-  .contents figure { max-width: none; }
-  .modes h3 { font-size: 1.75rem; }
-  .modes { grid-template-columns: repeat(auto-fill, minmax(max(9em, 28%), 1fr)); gap: var(--s7) var(--s6); }
-}
-
-.limits { background: var(--desk); padding: var(--s8) var(--edge) var(--s8); }
-.limits ul { display: grid; gap: var(--s5); margin-top: var(--s6); }
-.limits li p { margin-top: var(--s1); max-width: var(--measure); }
-@media (min-width: 56.25em) {
-  .limits { padding: var(--s9) var(--wide); }
-  .limits ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 30%)), 1fr)); gap: var(--s7) var(--s6); margin-top: var(--s7); }
-}
-
-.questions { padding: var(--s8) var(--edge) var(--s8); }
-.questions > div { display: grid; gap: var(--s5); margin-top: var(--s6); }
-.questions p { margin-top: var(--s2); max-width: var(--measure); }
-@media (min-width: 56.25em) {
-  .questions { padding: var(--s9) var(--wide); }
-  .questions > div { grid-template-columns: 1fr 1fr; gap: var(--s7) var(--s9); margin-top: var(--s7); }
-}
-
-.install { background: var(--cover); color: var(--on-cover); padding: var(--s8) var(--edge) var(--s8); }
-.install ol { list-style: decimal; padding-left: 1.3em; margin-top: var(--s5); display: grid; gap: var(--s3); max-width: var(--measure); }
-.install .button { margin-top: var(--s6); }
-@media (min-width: 56.25em) {
-  .install { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s5) var(--s9); padding: var(--s9) var(--wide); }
-  .install ol { margin-top: 0; align-content: start; }
-}
-
-footer { background: var(--cover); color: var(--on-cover); text-align: center; padding: 0 var(--edge) var(--s6); }
-footer p { max-width: var(--measure); margin: var(--s4) auto 0; }
-footer .meaning { margin-top: 0; }
-footer .credits { font-size: var(--small); line-height: 1.45; }
-
-/* Windows contrast themes take the colours away: the chosen voice and the lit neume keep theirs. */
-@media (forced-colors: active) {
-  .voices :checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-  .lit, .near { forced-color-adjust: none; border: 3px solid Highlight; background: none; }
-  .near { border-width: 1px; }
-  .button, .play, .voices span { border: 2px solid; }
-}
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; } }
