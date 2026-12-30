@@ -1,4 +1,4 @@
-import { SAMPLE_RATE } from '../src/synth.ts';
+import { SAMPLE_RATE } from '../src/sound.ts';
 
 /** 16-bit mono WAV, normalised to leave a little headroom. */
 export function toWav(samples: Float32Array): Buffer {

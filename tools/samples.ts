@@ -4,8 +4,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { perform } from '../src/engine.ts';
 import { parseScore } from '../src/neumes.ts';
 import type { Score } from '../src/neumes.ts';
-import { SAMPLE_RATE, join, render } from '../src/synth.ts';
-import type { InstrumentName } from '../src/synth.ts';
+import { SAMPLE_RATE } from '../src/sound.ts';
+import { join, render } from '../src/synth.ts';
+import type { InstrumentName } from '../src/instruments.ts';
 import { toWav } from './wav.ts';
 
 const up = 'oligon '.repeat(6) + 'oligon+klasma ';

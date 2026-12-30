@@ -1,7 +1,7 @@
 // What the user has chosen. It outlives the page: Android may close or rebuild it at any time.
 // Everyone may read `chosen`; only `choose` changes it, keeps it, and tells whoever follows that choice.
-import { INSTRUMENTS } from '../src/synth.ts';
-import type { InstrumentName } from '../src/synth.ts';
+import { INSTRUMENTS } from '../src/instruments.ts';
+import type { InstrumentName } from '../src/instruments.ts';
 import { SIZES } from '../src/neumes.ts';
 import type { Size } from '../src/neumes.ts';
 

@@ -38,8 +38,10 @@ src/pitch.ts     the pitch of a voice in a stretch of sound
 src/listen.ts    compares what the singer sings with what is written
 src/apichima.ts  the ἀπήχημα: which one a hymn takes, on what pitch, and how it leads into the melody
 src/synth.ts     pitch and time = sound, in stretches of two seconds
+src/instruments.ts   every voice and instrument, by its numbers
 src/singer.ts    human voices, computed; see docs/voices.md
-src/plucked.ts   plucked strings, computed
+src/plucked.ts, src/bowed.ts   plucked and bowed strings, computed
+src/knocks.ts    the tapped beat
 src/room.ts      the echo of a church
 src/sound.ts     what the makers of sound share
 src/reader/      a picture of a printed page = neumes; see docs/reader.md
@@ -71,7 +73,7 @@ tools/           commands for the computer, such as the WAV samples, the choice 
 | An ἀπήχημα | The same as for a melody, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
-| A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
+| A voice or instrument | Add an entry to `INSTRUMENTS` in `src/instruments.ts` | The app shows a button for it |
 | A language | Add it to `src/label.ts` and write `web/words/<language>.ts`; `npx tsc` lists every label that still lacks it. The `doubt-en:` and `title-en:` lines of the scores are read in `src/neumes.ts` | The settings page offers it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/draw.ts` | |

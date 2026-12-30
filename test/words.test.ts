@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { DRILLS } from '../src/exercises.ts';
 import { GROUPS, parseScore } from '../src/neumes.ts';
-import { INSTRUMENTS } from '../src/synth.ts';
+import { INSTRUMENTS } from '../src/instruments.ts';
 import { THEORIES } from '../src/theories/index.ts';
 import { el } from '../web/words/el.ts';
 import { en } from '../web/words/en.ts';

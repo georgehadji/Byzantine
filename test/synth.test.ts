@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { hertz, perform } from '../src/engine.ts';
 import { parseScore } from '../src/neumes.ts';
-import { DEFAULT_NI_HZ, SAMPLE_RATE, render } from '../src/synth.ts';
+import { SAMPLE_RATE } from '../src/sound.ts';
+import { DEFAULT_NI_HZ, render } from '../src/synth.ts';
 import { toWav } from '../tools/wav.ts';
 
 /** Strength of one frequency in a stretch of sound (Hann window). */

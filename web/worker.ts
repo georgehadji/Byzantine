@@ -1,9 +1,8 @@
 // Makes the sound off the main thread, one stretch per request, so a long piece never fills the memory.
 import { renderChunks } from '../src/synth.ts';
-import type { RenderOptions } from '../src/synth.ts';
-import type { Performance } from '../src/engine.ts';
+import type { Played, RenderOptions } from '../src/synth.ts';
 
-export interface Job extends RenderOptions { performance: Performance & { taps?: number[] } }
+export interface Job extends RenderOptions { performance: Played }
 /** A request with a job starts it; one without asks for the next stretch. */
 export interface Request { id: number; job?: Job }
 /** No samples means the piece is over. */
