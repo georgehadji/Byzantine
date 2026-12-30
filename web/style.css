@@ -4,16 +4,16 @@
 @font-face { font-family: "EZ special-1"; src: url(fonts/ez-special-1.ttf); }
 @font-face { font-family: "EZ special-2"; src: url(fonts/ez-special-2.ttf); }
 /* The type of the Greek music books of the 19th century, and the plain Greek of the 20th beside it. See fonts/README.md.
-   GFS Neohellenic draws its letters a quarter smaller than other fonts of the same size, so it is enlarged here, once for all. */
+   GFS Neohellenic draws small letters: 39% of its size, where Roboto's are 53%. It is enlarged here, once for all, until they are alike. */
 @font-face { font-family: "GFS Didot"; src: url(fonts/gfs/didot-greek.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
 @font-face { font-family: "GFS Didot"; src: url(fonts/gfs/didot-greek-ext.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
 @font-face { font-family: "GFS Didot"; src: url(fonts/gfs/didot-latin.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 125%; font-weight: 400; src: url(fonts/gfs/neohellenic-greek-400.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 125%; font-weight: 400; src: url(fonts/gfs/neohellenic-greek-ext-400.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 125%; font-weight: 400; src: url(fonts/gfs/neohellenic-latin-400.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 125%; font-weight: 700; src: url(fonts/gfs/neohellenic-greek-700.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 125%; font-weight: 700; src: url(fonts/gfs/neohellenic-greek-ext-700.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
-@font-face { font-family: "GFS Neohellenic"; size-adjust: 125%; font-weight: 700; src: url(fonts/gfs/neohellenic-latin-700.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 400; src: url(fonts/gfs/neohellenic-greek-400.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
+@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 400; src: url(fonts/gfs/neohellenic-greek-ext-400.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
+@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 400; src: url(fonts/gfs/neohellenic-latin-400.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 700; src: url(fonts/gfs/neohellenic-greek-700.woff2); unicode-range: U+20, U+A0, U+374-375, U+37A, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3D1, U+3D5-3D6, U+3D8-3DC, U+3DE-3E1; }
+@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 700; src: url(fonts/gfs/neohellenic-greek-ext-700.woff2); unicode-range: U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE; }
+@font-face { font-family: "GFS Neohellenic"; size-adjust: 140%; font-weight: 700; src: url(fonts/gfs/neohellenic-latin-700.woff2); unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
 :root {
   --page: #e8ebe6; --panel: #ffffff; --ink: #1f1916; --soft: #57524c; --line: #cbcec7; --edge: #7c7a72; --mark: 20%; --reached: #1f7a3d; --near: #8a5a00;
   --red: #b0200f; --on-red: #ffffff;
@@ -47,7 +47,7 @@
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overscroll-behavior: none; }
 html:has(#fix:not([hidden])) { scroll-padding-bottom: 60vh; } /* the panel of the reading screen covers no line that has the focus */
-body { background: var(--page); color: var(--ink); font: 18px/1.6 var(--plain); font-synthesis: none; -webkit-tap-highlight-color: transparent; }
+body { background: var(--page); color: var(--ink); font: 18px/1.7 var(--plain); font-synthesis: none; -webkit-tap-highlight-color: transparent; }
 h1 { font: 400 30px/1.15 var(--book); }
 h2 { font: 400 22px/1.25 var(--book); }
 h1, h2, #title { text-wrap: balance; overflow-wrap: anywhere; }
@@ -96,19 +96,21 @@ input[type=range] { width: 100%; height: 48px; margin: 0; accent-color: var(--re
 #title::after { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 0 5px 10px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 #title { display: block; }
 #title.long { font-size: 18px; }
-#style { display: block; overflow-wrap: anywhere; color: var(--soft); font: 16px/1.5 var(--plain); }
+#style { display: block; overflow-wrap: anywhere; color: var(--soft); font: 16px/1.6 var(--plain); }
 
 .tool, .tool span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 button.tool, .tool span { min-width: 52px; min-height: 52px; padding: 0 4px; border: 1px solid transparent; border-radius: var(--round); background: none; color: inherit; font: inherit; cursor: pointer; }
-.tool b { font-size: 14px; font-weight: 400; line-height: 1.3; white-space: nowrap; }
+.tool b { font-size: 14px; font-weight: 400; line-height: 1.45; white-space: nowrap; }
 .tool svg { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; }
 .tool :checked + span { border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, var(--page)); color: var(--red); }
 .tool :checked + span b { font-weight: 700; }
 
-@media (max-width: 430px) { #style { font-size: 14px; } #instruments span { padding: 0 1px; font-size: 14px; } .file span { font-size: 16px; } }
-@media (max-width: 385px) { #open-choose { font-size: 22px; } .joined span { padding: 0 1px; font-size: 14px; } #instruments span { font-size: 13px; } }
-@media (max-width: 340px) { .tool b { font-size: 12px; } #note { min-height: 2.9em; align-content: center; } #open-choose { font-size: 18px; } #instruments { flex-wrap: wrap; } #instruments span { margin: 0 -1px -1px 0; border: 1px solid var(--edge); border-radius: 0; } }
+/* Five voices do not fit in one row of a narrow phone. */
+@media (max-width: 480px) { #instruments { flex-wrap: wrap; } #instruments label { flex: 1 0 30%; } #instruments span { margin: 0 -1px -1px 0; border: 1px solid var(--edge); border-radius: 0; } .file span { font-size: 16px; } }
+@media (max-width: 385px) { #open-choose { font-size: 22px; } #style { font-size: 15px; } .joined span { padding: 0 2px; font-size: 15px; } .tool b { font-size: 13px; } }
+@media (max-width: 365px) { .tool b { font-size: 12px; } }
+@media (max-width: 340px) { #open-choose { font-size: 18px; } #style { font-size: 13px; } .tool b { font-size: 10px; } }
 
 #place { display: grid; grid: "start seek seek seek explain" auto "start now note length explain" auto / auto auto minmax(0, 1fr) auto auto; align-items: center; column-gap: 8px; color: var(--soft); font-size: 16px; font-variant-numeric: tabular-nums; }
 #to-start { grid-area: start; min-width: 48px; min-height: 48px; color: var(--ink); }
@@ -117,11 +119,11 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; }
 #seek { grid-area: seek; margin: -6px 0 -10px; } /* the finger's room is higher than the line */
 #now { grid-area: now; }
 #length { grid-area: length; }
-#note { grid-area: note; min-width: 0; color: var(--ink); font-size: 16px; line-height: 1.6; text-align: center; text-wrap: balance; }
+#note { grid-area: note; min-width: 0; color: var(--ink); font-size: 16px; line-height: 1.7; text-align: center; text-wrap: balance; }
 /* A narrow phone gives the note a line of its own width, so that it seldom breaks in two and moves the page. */
 @media (max-width: 430px) and (orientation: portrait) {
   #place { grid: "start seek explain" auto "now note length" auto / auto minmax(0, 1fr) auto; column-gap: 4px; }
-  #place, #note { font-size: 14px; }
+  #place, #note { font-size: 15px; }
   #now, #length { justify-self: center; }
 }
 #bar { display: flex; align-items: center; justify-content: space-between; max-width: 480px; width: 100%; justify-self: center; }
@@ -141,6 +143,8 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; }
 /* Very large system text leaves the signs of the bar, and a screen reader still says the words. The heading, large already, grows less. */
 .large-text #bar b { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 .large-text #open-choose { font-size: calc(30px / var(--text-scale, 1)); }
+.large-text #style { font-size: 11px; }
+.large-text #place { font-size: 13px; }
 @media (max-width: 345px) { .large-text #style { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } } /* else no room is left for the page */
 .large-text #place { grid: "note note note" auto "start seek explain" auto "now . length" auto / auto minmax(0, 1fr) auto; }
 .large-text #seek { margin: 0; }
@@ -283,7 +287,7 @@ a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px
 
 .switch span { display: block; padding: 6px 60px 6px 0; min-height: 48px; cursor: pointer; }
 .switch b, .slider b { display: block; font-weight: 700; }
-dialog small { display: block; color: var(--soft); font-size: 16px; line-height: 1.6; }
+dialog small { display: block; color: var(--soft); font-size: 16px; line-height: 1.7; }
 /* A switch slides; a choice among several turns black. */
 .switch span::before { content: ""; position: absolute; right: 0; top: 10px; width: 48px; height: 28px; border: 2px solid var(--edge); border-radius: 14px; background: var(--panel); }
 .switch span::after { content: ""; position: absolute; right: 26px; top: 16px; width: 16px; height: 16px; border-radius: 50%; background: var(--edge); }
