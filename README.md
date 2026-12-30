@@ -5,6 +5,7 @@ A music engine that turns Byzantine neumes into exact pitch and rhythm in the ei
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
 - [docs/reader.md](docs/reader.md): how photos of printed scores are read, how well, and what the reader learned from
+- [docs/voice.md](docs/voice.md): how the man's voice is made
 - [Where things go](#where-things-go): the parts, and how to add to them
 
 It needs Node 22.18 or newer and has no dependencies.
@@ -27,6 +28,9 @@ src/exercises.ts practice of every scale, by step and by leaps, and of every χ�
 src/page.ts      what stands on the page: neumes, words, μαρτυρίες; not how they look
 src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
 src/synth.ts     pitch and time = sound, in stretches of two seconds
+src/singer.ts    one human voice, computed; see docs/voice.md
+src/room.ts      the echo of a church
+src/sound.ts     what the makers of sound share
 src/reader/      a picture of a printed page = neumes; see docs/reader.md
 web/             the app's screens, for any phone
 web/player.ts    the player screen: what is open, where the melody is, and the controls

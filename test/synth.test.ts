@@ -31,7 +31,7 @@ test('the sound has the pitches the engine computed', () => {
   // Hard chromatic Πα Βου Γα Δι, two beats each at 60: intervals a piano cannot play.
   const played = perform(parseScore(
     'mode: 6\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma'));
-  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 4], ['woman', 2, 4]] as const) {
+  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 3], ['woman', 2, 4]] as const) {
     const sound = render(played, { instrument, ison: false });
     for (const n of played.melody) {
       const from = Math.round((n.startBeat + 0.3) * SAMPLE_RATE);
@@ -39,6 +39,26 @@ test('the sound has the pitches the engine computed', () => {
       assert.ok(Math.abs(cents) <= tolerance, `${instrument} ${n.name} is ${cents} cents off`);
     }
   }
+});
+
+test('the ἴσον behind the man has the pitch the engine computed', () => {
+  const played = perform(parseScore('mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+dipli'));
+  const sound = render(played, { instrument: 'man' }), alone = render(played, { instrument: 'man', ison: false });
+  const held = sound.map((x, i) => x - alone[i]).subarray(SAMPLE_RATE, 2.6 * SAMPLE_RATE);
+  const cents = measuredCents(held, hertz(played.ison[0].moria, DEFAULT_NI_HZ));
+  assert.ok(Math.abs(cents) <= 4, `${cents} cents off`);
+});
+
+test('the man sings high and low notes about equally strongly, and never too loud', () => {
+  const played = perform(parseScore(
+    'mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma'));
+  const sound = render(played, { instrument: 'man', ison: false });
+  const levels = played.melody.map(({ startBeat }) => {
+    const x = sound.subarray((startBeat + 0.5) * SAMPLE_RATE, (startBeat + 1.5) * SAMPLE_RATE);
+    return 10 * Math.log10(x.reduce((sum, v) => sum + v * v, 0) / x.length);
+  });
+  assert.ok(Math.max(...levels) - Math.min(...levels) < 3, levels.join(' '));
+  assert.ok(sound.every((x) => Math.abs(x) < 2.4), 'the player leaves room for 2.4');
 });
 
 test('speed changes the time, not the pitch', () => {

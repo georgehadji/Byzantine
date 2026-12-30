@@ -1,9 +1,13 @@
-// A small additive synthesizer, good enough to judge the intervals by ear.
+// Turns a performance into sound. The man is a modelled voice; the others are a small additive synthesizer.
 import { hertz } from './engine.ts';
 import type { Performance } from './engine.ts';
+import { church } from './room.ts';
+import { sing } from './singer.ts';
+import type { Singer } from './singer.ts';
+import { BLOCK, SAMPLE_RATE, waveCents } from './sound.ts';
+import type { Segment, Sounder } from './sound.ts';
 
-export const SAMPLE_RATE = 44100;
-const BLOCK = 128; // pitch and timbre are updated this often, about every 3 ms
+export { SAMPLE_RATE };
 
 interface Resonance { hz: number; width: number; gain: number }
 interface Instrument {
@@ -22,17 +26,15 @@ interface Instrument {
   resonances: Resonance[];
   glide: number;
 }
+/** A single voice that must sound like a person. Its ίσον is held by singers of the same kind. */
+interface Soloist { label: string; octave?: number; singer: Singer; ison: Singer }
 
 /** Vowel "αα" for a choir of men; "ου" keeps the ίσον behind the melody. */
 const AA: Resonance[] = [
   { hz: 700, width: 110, gain: 1 }, { hz: 1120, width: 120, gain: 0.6 },
   { hz: 2500, width: 200, gain: 0.35 }, { hz: 2900, width: 220, gain: 0.3 }, { hz: 3400, width: 300, gain: 0.12 },
 ];
-/** The same vowel from one man and one woman. A woman's shorter throat resonates higher. */
-const AA_MAN: Resonance[] = [
-  { hz: 640, width: 80, gain: 1 }, { hz: 1080, width: 90, gain: 0.55 },
-  { hz: 2550, width: 130, gain: 0.42 }, { hz: 2850, width: 140, gain: 0.4 }, { hz: 3250, width: 180, gain: 0.12 },
-];
+/** The same vowel from one woman, whose shorter throat resonates higher. */
 const AA_WOMAN: Resonance[] = [
   { hz: 840, width: 110, gain: 1 }, { hz: 1240, width: 120, gain: 0.55 },
   { hz: 2850, width: 190, gain: 0.2 }, { hz: 3650, width: 230, gain: 0.12 }, { hz: 4500, width: 300, gain: 0.04 },
@@ -45,43 +47,39 @@ const STRING: Resonance[] = [
   { hz: 2600, width: 900, gain: 0.7 },
 ];
 
+/** The resonances above the vowel: the third to fifth stand close together, which gives a trained voice its ring. */
+const THROAT = [
+  { hz: 2480, width: 130 }, { hz: 2820, width: 150 }, { hz: 3250, width: 200 }, { hz: 4300, width: 250 },
+  { hz: 5400, width: 320 }, { hz: 6600, width: 450 }, { hz: 7900, width: 600 },
+];
+/** «α» of a man who chants, from averages over many chanters. */
+const MAN: Singer = {
+  formants: [{ hz: 560, width: 75 }, { hz: 1020, width: 90 }, ...THROAT],
+  opening: 0.25, softness: 1.1, breath: 0.03, vibratoCents: 18, vibratoHz: 5.2,
+};
+/** «ου», softer, to stay behind the melody. */
+const MAN_ISON: Singer = {
+  formants: [{ hz: 340, width: 70 }, { hz: 760, width: 90 }, ...THROAT],
+  opening: 0.1, softness: 1.5, breath: 0.03, vibratoCents: 5, vibratoHz: 4.9,
+};
+
 export const INSTRUMENTS = {
   choir: { label: 'Χορός', players: [0, -5, 5, -2, 2], vibratoCents: 14, tilt: 0.9, floor: 0.04, resonances: AA, glide: 0.028 },
-  man: { label: 'Άνδρας', players: [0], vibratoCents: 16, driftCents: 3, tilt: 0.85, floor: 0.025, resonances: AA_MAN, glide: 0.032 },
+  man: { label: 'Άνδρας', singer: MAN, ison: MAN_ISON },
   /** Sounds an octave above the men, as when women sing the same melody. */
   woman: { label: 'Γυναίκα', octave: 2, players: [0], vibratoCents: 20, driftCents: 3, tilt: 1, floor: 0.03, resonances: AA_WOMAN, glide: 0.03 },
   /** Sounds an octave above the men. */
   violin: { label: 'Βιολί', octave: 2, players: [0], vibratoCents: 11, tilt: 0.8, floor: 0.12, resonances: STRING, glide: 0.018 },
   /** Steady and exact, for measuring. */
   tone: { players: [0], vibratoCents: 0, tilt: 2, floor: 1, resonances: [], glide: 0.004 },
-} satisfies Record<string, Instrument>;
+} satisfies Record<string, Instrument | Soloist>;
 export type InstrumentName = keyof typeof INSTRUMENTS;
+/** The men who hold the ίσον behind a soloist are never quite together. */
+const ISON_CENTS = [0, -4, 4];
 const ISON: Instrument = { players: [0, -5, 5], vibratoCents: 6, tilt: 0.9, floor: 0.03, resonances: OU, glide: 0.06 };
 
 const TABLE_SIZE = 4096;
 const SINE = Float32Array.from({ length: TABLE_SIZE }, (_, i) => Math.sin((2 * Math.PI * i) / TABLE_SIZE));
-
-interface Segment {
-  from: number;
-  to: number;
-  hz: number;
-  /** The same pitch as the note before, so it needs a clear new start. */
-  repeated?: boolean;
-  joined?: boolean;
-  /** In decibels. */
-  force?: number;
-  wave?: { touches: number; cents: number; seconds: number };
-}
-
-/** How far the voice is from the note, `left` seconds before the wave ends: quick touches with rests between them. */
-function waveCents({ touches, cents, seconds }: NonNullable<Segment['wave']>, left: number): number {
-  const turn = touches * (1 - left / seconds);
-  if (turn <= 0 || turn >= touches) return 0;
-  return cents * Math.max(0, -Math.cos(2 * Math.PI * turn)) ** 1.5;
-}
-
-/** Adds to `out` the sound that starts at sample `offset`. Keeps its state, so call it for one stretch after another. */
-type Sounder = (out: Float32Array, offset: number) => void;
 
 function voice(segments: Segment[], instrument: Instrument, level: number): Sounder {
   const players = instrument.players.map((cents, player): Sounder => {
@@ -189,10 +187,11 @@ export function* renderChunks(
   p: Performance & { taps?: number[] }, { instrument, niHz = DEFAULT_NI_HZ, ison = true }: RenderOptions,
 ): Generator<Float32Array<ArrayBuffer>> {
   const seconds = (beats: number) => (beats * 60) / p.tempo;
-  const player: Instrument = INSTRUMENTS[instrument];
-  const dry = player.resonances.length === 0;
+  const player: Instrument | Soloist = INSTRUMENTS[instrument];
+  const solo = 'singer' in player;
+  const dry = !solo && player.resonances.length === 0;
   const length = Math.ceil((seconds(p.beats) + (dry ? 0.2 : 1.8)) * SAMPLE_RATE);
-  const sounders = [voice(p.melody.map((n, i) => ({
+  const melody = p.melody.map((n, i) => ({
     from: seconds(n.startBeat),
     to: seconds(n.startBeat + n.beats),
     hz: hertz(n.moria, niHz) * (player.octave ?? 1),
@@ -201,13 +200,16 @@ export function* renderChunks(
     force: n.force,
     // The wave runs over the last beat of a long note.
     wave: n.wave && { touches: n.wave.touches, cents: 1200 * Math.log2(hertz(n.wave.moria, 1)), seconds: seconds(Math.min(1, n.beats)) },
-  })), player, 0.3)];
+  }));
+  const sounders = [solo ? sing(melody, player.singer, 0.3) : voice(melody, player, 0.3)];
   if (ison) {
-    sounders.push(voice(p.ison.map((n) => ({
+    const held = p.ison.map((n) => ({
       from: seconds(n.startBeat), to: seconds(n.startBeat + n.beats), hz: hertz(n.moria, niHz),
-    })), ISON, 0.12));
+    }));
+    if (solo) ISON_CENTS.forEach((cents, i) => sounders.push(sing(held, player.ison, 0.07, { cents, seed: 40 + i })));
+    else sounders.push(voice(held, ISON, 0.12));
   }
-  if (!dry) sounders.push(reverb(0.35));
+  if (!dry) sounders.push(solo ? church(0.17, 1.7) : reverb(0.35));
   if (p.taps?.length) sounders.push(knocks(p.taps.map(seconds), 0.16));
   const size = BLOCK * Math.round((2 * SAMPLE_RATE) / BLOCK);
   for (let offset = 0; offset < length; offset += size) {
