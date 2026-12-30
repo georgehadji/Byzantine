@@ -83,7 +83,7 @@ function draw() {
   $('chart').hidden = !chosen.chart;
   if (chosen.chart) chart.draw(played, { ison: chosen.ison, intervals: opened.mode === PRACTICE, tapped: goTo });
   // Practice is παραλλαγή: the notes are sung by name.
-  else neumes.draw(score, played, { names: chosen.names || opened.mode === PRACTICE, phrases: parts });
+  else neumes.draw(score, played, { names: chosen.names || opened.mode === PRACTICE, attractions: chosen.attractionSigns, phrases: parts });
   const lit = shown;
   shown = -1;
   show(lit);

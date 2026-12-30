@@ -29,6 +29,8 @@ const sheet = $('page');
 export interface PageOptions {
   /** Write the names of the notes in place of the words. */
   names: boolean;
+  /** Show the δίεση or ὕφεση of every έλξη. */
+  attractions: boolean;
   /** The phrases, in beats. Each is offered to a screen reader as one button. */
   phrases: [number, number][];
 }
@@ -40,14 +42,14 @@ export function wordsOf({ written }: Score, { melody }: Performance, [from, to]:
   return words || inside.flatMap(({ first, count }) => melody.slice(first, first + count).map(({ name }) => noteText(name))).join(' ');
 }
 
-export function draw(score: Score, played: Performance, { names, phrases }: PageOptions) {
+export function draw(score: Score, played: Performance, { names, attractions, phrases }: PageOptions) {
   cells = [];
   signs = new Map();
   line = -1;
   sheet.replaceChildren();
   for (const sign of page(score, played)) {
     const cell = el('span', 'cell'), syllable = el('span', 'syllable');
-    const drawing = drawingOf(sign);
+    const drawing = drawingOf(attractions || sign.kind === 'martyria' ? sign : { ...sign, attractions: undefined });
     const picture = svg(cell, 'svg', { class: 'signs', width: `${drawing.width}em`, height: `${PAGE_TOP - PAGE_BOTTOM}em` });
     placeDrawing(picture, drawing, 0, PAGE_TOP, 1, 'em');
     for (const part of [picture, syllable]) part.ariaHidden = 'true';

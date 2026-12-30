@@ -5,18 +5,18 @@
 @font-face { font-family: "EZ special-2"; src: url(fonts/ez-special-2.ttf); }
 :root {
   --page: #f6f7f8; --panel: #ffffff; --ink: #16191d; --soft: #5a626c; --line: #d3d8de; --edge: #848c96;
-  --red: #b3261e; --on-red: #ffffff;
+  --red: #b3261e; --on-red: #ffffff; --added: #1a5fb4;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
     --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79;
-    --red: #ff8a7a; --on-red: #2b0905;
+    --red: #ff8a7a; --on-red: #2b0905; --added: #8fc0ff;
     --print: invert(.92); color-scheme: dark;
   }
 }
 :root[data-theme=dark] {
   --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79;
-  --red: #ff8a7a; --on-red: #2b0905;
+  --red: #ff8a7a; --on-red: #2b0905; --added: #8fc0ff;
   --print: invert(.92); color-scheme: dark;
 }
 :root[data-theme=light] { color-scheme: light; }
@@ -111,6 +111,7 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 .signs text { font-size: calc(30px * var(--text-scale, 1)); fill: var(--ink); dominant-baseline: auto; }
 #page .signs, #page .signs text { font-size: calc(33px * var(--size) * var(--text-scale, 1)); }
 .signs .red { fill: var(--red); }
+.signs .added { fill: var(--added); }
 .syllable { min-height: 1.35em; padding: 0 3px; font: calc(18px * var(--size))/1.35 "Noto Serif", Georgia, serif; white-space: nowrap; }
 .held { align-self: stretch; margin: 0 2px; border-bottom: 1px solid var(--soft); height: .8em; min-height: 0; }
 /* A screen reader gets each phrase as one button that reads its words; a finger goes through it to the neumes. */

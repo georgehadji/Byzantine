@@ -92,7 +92,7 @@ export function setUpSettings(host: Host) {
   showSize = slider('size', 0.01, percent, host.size, true);
   for (const [name, changed] of [
     ...(['ison', 'attractions', 'qualities', 'beat', 'countIn', 'ramp', 'repeat', 'answer'] as const).map((n) => [n, host.sound] as const),
-    ['names', host.page] as const, ['autoUpdate', () => undefined] as const,
+    ['names', host.page] as const, ['attractionSigns', host.page] as const, ['autoUpdate', () => undefined] as const,
   ]) {
     const input = $<HTMLInputElement>(name);
     input.checked = chosen[name];

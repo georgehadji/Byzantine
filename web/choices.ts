@@ -9,7 +9,7 @@ export const chosen = {
   autoUpdate: true,
   file: '', mode: 0,
   chart: false,
-  instrument: 'choir' as InstrumentName, ison: true, attractions: true, qualities: true,
+  instrument: 'choir' as InstrumentName, ison: true, attractions: true, attractionSigns: true, qualities: true,
   /** The pitch is in semitones from the usual one. */
   speed: 1, pitch: 0,
   repeat: false, answer: false, countIn: false, beat: false, ramp: false,

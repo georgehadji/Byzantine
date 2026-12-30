@@ -58,6 +58,25 @@ test('every neume, note and μαρτυρία of every score is on the page and c
   }
 });
 
+test('every έλξη has its sign beside the neume that carries it, and none is taken for a printed one', () => {
+  const signs = new Set<string>();
+  for (const score of files.map(read)) {
+    const played = perform(score);
+    for (const cell of page(score, played)) {
+      if (cell.kind !== 'neume') continue;
+      const drawn = played.melody.slice(cell.first, cell.first + cell.count).map(({ attraction }) => attraction);
+      const shown = drawn.map((_, i) => cell.attractions?.find(({ of }) => of === i)?.sign ?? '');
+      assert.deepEqual(shown, drawn.map((a) => (a ? `${a > 0 ? 'diesis' : 'yfesi'}${Math.abs(a)}` : '')), score.title);
+      const { pieces } = drawNeume(cell), bare = drawNeume({ ...cell, attractions: undefined });
+      assert.equal(pieces.filter(({ added }) => added).length, drawn.filter(Boolean).length, score.title);
+      assert.deepEqual(pieces.filter(({ added }) => !added), bare.pieces);
+      for (const sign of shown) signs.add(sign);
+    }
+    assert.ok(page(score, perform(score, { attractions: false })).every((cell) => cell.kind === 'martyria' || !cell.attractions));
+  }
+  assert.deepEqual([...signs].filter(Boolean).sort(), ['diesis2', 'diesis4', 'diesis6', 'diesis8', 'yfesi2', 'yfesi6']);
+});
+
 // The reader never names it: in the books a πεταστή has its κέντημα over it, which is another step.
 test('the EZ fonts lack only one of the neumes the engine knows', () => {
   const missing = Object.keys(GROUPS).filter((name) => {

@@ -26,12 +26,12 @@ export function svg(parent: Element, tag: string, attributes: Record<string, str
   return e;
 }
 
-export type Drawn = Pick<NeumeCell, 'kind' | 'name' | 'signs' | 'phthora'> | Pick<MartyriaCell, 'kind' | 'note' | 'family'>;
+export type Drawn = Pick<NeumeCell, 'kind' | 'name' | 'signs' | 'phthora' | 'attractions'> & { count?: number } | Pick<MartyriaCell, 'kind' | 'note' | 'family'>;
 export const drawingOf = (sign: Drawn): Drawing => (sign.kind === 'martyria' ? drawMartyria(sign) : drawNeume(sign));
 
 /** Puts a drawing into an SVG. `size` is one em in units of the parent, or a length such as "1em". */
 export function placeDrawing(parent: Element, { pieces }: Drawing, left: number, baseline: number, size: number, unit = '') {
-  for (const { font, text, x, y, red } of pieces) {
-    svg(parent, 'text', { ...(unit ? {} : { style: `font-size:${size}px` }), class: red ? 'red' : '', 'font-family': `EZ ${font}`, x: `${left + x * size}${unit}`, y: `${baseline - y * size}${unit}` }, text);
+  for (const { font, text, x, y, red, added } of pieces) {
+    svg(parent, 'text', { ...(unit ? {} : { style: `font-size:${size}px` }), class: added ? 'added' : red ? 'red' : '', 'font-family': `EZ ${font}`, x: `${left + x * size}${unit}`, y: `${baseline - y * size}${unit}` }, text);
   }
 }

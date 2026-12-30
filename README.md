@@ -26,7 +26,7 @@ src/theory.ts    what a school of theory must provide
 src/theories/    one file per school, only data and rules
 src/engine.ts    score + school = exact pitch and time
 src/exercises.ts practice of every scale, by step and by leaps, and of every χρόα, made from the school's data
-src/page.ts      what stands on the page: neumes, words, μαρτυρίες; not how they look
+src/page.ts      what stands on the page: neumes, words, μαρτυρίες, signs of έλξεις; not how they look
 src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 src/singer.ts    one human voice, computed; see docs/voice.md

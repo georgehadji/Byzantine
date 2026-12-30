@@ -23,6 +23,7 @@ export const en: Words = {
     size: 'Size of the neumes', sizeHelp: 'Two fingers on the neumes change it too',
     theory: 'Music theory', theoryHelp: 'Intervals and attractions follow the Patriarchal Music Committee of 1881-83',
     attractions: 'Attractions (elxeis)', attractionsHelp: 'Notes that lean a little towards the note beside them',
+    attractionSigns: 'Signs of the attractions', attractionSignsHelp: 'A blue sharp or flat on every note that is attracted. The app adds them; the book does not print them. The small strokes across them count: none 2 moria, one 4, two 6, three 8.',
     qualities: 'Signs of quality', qualitiesHelp: 'Vareia, psifiston, omalon and the like: where the voice grows heavier or waves',
     version: 'Version', autoUpdate: 'Check automatically', autoUpdateHelp: 'Once a day it asks GitHub whether there is a newer version. It sends nothing of yours.',
     about: 'About the app', privacy: 'Your photos and scores stay on the phone.',
