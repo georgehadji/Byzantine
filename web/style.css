@@ -4,18 +4,18 @@
 @font-face { font-family: "EZ special-1"; src: url(fonts/ez-special-1.ttf); }
 @font-face { font-family: "EZ special-2"; src: url(fonts/ez-special-2.ttf); }
 :root {
-  --page: #f6f7f8; --panel: #ffffff; --ink: #16191d; --soft: #5a626c; --line: #d3d8de; --edge: #848c96;
+  --page: #f6f7f8; --panel: #ffffff; --ink: #16191d; --soft: #5a626c; --line: #d3d8de; --edge: #848c96; --reached: #1f7a3d; --near: #8a5a00;
   --red: #b3261e; --on-red: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
-    --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79;
+    --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79; --reached: #6fd08c; --near: #f0b429;
     --red: #ff8a7a; --on-red: #2b0905;
     --print: invert(.92); color-scheme: dark;
   }
 }
 :root[data-theme=dark] {
-  --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79;
+  --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79; --reached: #6fd08c; --near: #f0b429;
   --red: #ff8a7a; --on-red: #2b0905;
   --print: invert(.92); color-scheme: dark;
 }
@@ -106,6 +106,10 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 .cell.part { background: color-mix(in srgb, var(--ink) 7%, transparent); border-radius: 0; }
 .cell.now { background: color-mix(in srgb, var(--red) 20%, transparent); border-radius: 8px; }
 .yours .cell.now { background: none; box-shadow: inset 0 0 0 2px var(--red); }
+/* How the singer reached a note: a colour and a sign, so that neither is needed alone. */
+.cell[data-sung]::after { content: attr(data-arrow); position: absolute; right: 1px; top: 0; padding: 0 3px; border-radius: 6px; font: 700 13px/16px Roboto, system-ui, sans-serif; color: var(--panel); background: var(--reached); }
+.cell[data-sung=near]::after { background: var(--near); }
+.cell[data-sung=missed]::after { background: var(--red); }
 /* Android enlarges every text but these, which are drawings; the player tells by how much. */
 .signs { display: block; overflow: visible; font-size: calc(30px * var(--text-scale, 1)); }
 .signs text { font-size: calc(30px * var(--text-scale, 1)); fill: var(--ink); dominant-baseline: auto; }

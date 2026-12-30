@@ -21,6 +21,8 @@ interface Host {
   size: (size: number) => void;
   /** Everything the app says changes. */
   language: () => void;
+  /** Asks for the microphone, or lets it go. False if it was refused. */
+  listen: (on: boolean) => Promise<boolean>;
 }
 
 const night = matchMedia('(prefers-color-scheme: dark)');
@@ -60,7 +62,7 @@ function slider(name: 'speed' | 'pitch' | 'size', unit: number, text: (value: nu
 }
 
 /** Shows a switch as it stands now. */
-export const showSwitch = (name: 'repeat' | 'ramp') => { $<HTMLInputElement>(name).checked = chosen[name]; };
+export const showSwitch = (name: 'repeat' | 'answer') => { $<HTMLInputElement>(name).checked = chosen[name]; };
 export let showSize: (size: number) => void;
 export const sizeLimits = (): [number, number] => [Number($<HTMLInputElement>('size').min) / 100, Number($<HTMLInputElement>('size').max) / 100];
 
@@ -99,6 +101,20 @@ export function setUpSettings(host: Host) {
   slider('speed', 0.01, percent, host.sound);
   slider('pitch', 1, key, host.sound);
   showSize = slider('size', 0.01, percent, host.size, true);
+  const listen = $<HTMLInputElement>('listen-in');
+  listen.checked = chosen.listen;
+  listen.addEventListener('change', async () => {
+    const allowed = await host.listen(listen.checked);
+    chosen.listen = listen.checked && allowed;
+    listen.checked = chosen.listen;
+    $('listen-refused').hidden = allowed;
+    if (chosen.listen) { // it listens where the singer answers
+      chosen.answer = true;
+      showSwitch('answer');
+    }
+    save();
+    host.sound();
+  });
   for (const [name, changed] of [
     ...(['ison', 'attractions', 'qualities', 'beat', 'countIn', 'ramp', 'repeat', 'answer'] as const).map((n) => [n, host.sound] as const),
     ['names', host.page] as const, ['attractionSigns', host.page] as const, ['autoUpdate', () => undefined] as const,

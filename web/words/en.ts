@@ -21,6 +21,8 @@ export const en: Words = {
     countIn: 'Count-in', countInHelp: 'Four taps before the melody starts',
     beat: 'Tap on every beat', beatHelp: 'A light tap along with the melody',
     ramp: 'From slow to full speed', rampHelp: 'The phrase repeats at 60% of the speed first, then a little faster each time',
+    listenIn: 'Listen to my voice', listenInHelp: 'In “Answer” it shows whether you reached each note. It hears better with headphones. The sound is not kept and never leaves the phone.',
+    listenRefused: 'The microphone was not allowed. You can allow it in the phone’s settings, under the app’s permissions.',
     settings: 'Settings', look: 'Appearance', theme: 'Colours', themePhone: 'As the phone', themeLight: 'Light', themeDark: 'Dark',
     size: 'Size of the neumes', sizeHelp: 'Two fingers on the neumes change it too',
     theory: 'Music theory', theoryHelp: 'Intervals and attractions follow the Patriarchal Music Committee of 1881-83',
@@ -49,6 +51,8 @@ export const en: Words = {
     timeOf: (now, all) => `${now} of ${all}`,
     moved: (moria) => `, attraction ${signed(moria)} moria`,
     stretch: 'Section', phrase: 'Phrase', apichima: 'Apichima', play: 'Play', pause: 'Pause', yours: 'You: ', noSound: 'The sound could not be made.',
+    sung: (off) => (Math.abs(off) <= 1 ? ', right' : `, ${Math.abs(off)} moria too ${off > 0 ? 'high' : 'low'}`),
+    reached: (right, all) => `You reached ${right} of the ${all} notes`,
     common: 'Most used', rare: 'Less common',
   },
 

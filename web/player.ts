@@ -4,6 +4,8 @@ import { perform } from '../src/engine.ts';
 import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
 import type { Cell } from '../src/page.ts';
+import { judge, moriaOf, offBy } from '../src/listen.ts';
+import type { Heard } from '../src/listen.ts';
 import { DEFAULT_NI_HZ } from '../src/synth.ts';
 import { arrange, phrases, placeAt, turns } from '../src/turns.ts';
 import * as chart from './chart-view.ts';
@@ -13,6 +15,7 @@ import { isHeld, openDrone, releaseDrone, setUpDrone } from './drone.ts';
 import { explain } from './explain.ts';
 import { PRACTICE, apichimaBefore, choose as chooseMelody, drillsOf, dropSheet, find, first, intervals, keepSheet, modeName, plainOf, scoreOf, setUpLibrary, sheetCount } from './library.ts';
 import type { Entry } from './library.ts';
+import { closeMicrophone, openMicrophone, sungNow } from './microphone.ts';
 import * as neumes from './neume-view.ts';
 import { closePanel, openPanel } from './panel.ts';
 import { onInterruption } from './phone.ts';
@@ -25,6 +28,8 @@ import { inLanguage, words } from './words.ts';
 const say = words.player;
 /** Within this time of its start, «Πίσω» goes to the phrase before. */
 const JUST_BEGUN = 1.5;
+/** How long the result of an answer stays in sight. */
+const RESULT_MS = 3500;
 
 let opened: Entry;
 let score: Score;
@@ -100,9 +105,50 @@ function showState() {
   $('note').ariaLive = playing ? 'off' : 'polite'; // a screen reader must not speak every note over the music
 }
 
+/** Follows the singer through the answers of one playing. */
+function listener(niHz: number) {
+  let heard: Heard[] = [], next = -1, last = -1, right = 0, all = 0;
+  const settle = (upTo: number) => {
+    for (; next >= 0 && next <= last && endOf(next) <= upTo; next++) {
+      const { verdict, off } = judge(next, played.melody[next], heard);
+      all++;
+      if (verdict === 'silent') continue;
+      if (verdict === 'reached') right++;
+      neumes.mark(next, verdict, off > 0 ? '↓' : '↑');
+    }
+  };
+  return {
+    /** The singer's turn, at a beat of the melody. Returns what to say about the voice. */
+    hear(beat: number, context: AudioContext): string {
+      const note = noteAt(beat);
+      if (next < 0) {
+        neumes.clearMarks();
+        next = note;
+        heard = [];
+        right = all = 0;
+      }
+      last = note;
+      const hz = sungNow(context);
+      if (hz) heard.push({ beat, moria: moriaOf(hz, niHz) });
+      settle(beat);
+      if (!hz) return '';
+      const off = Math.round(offBy(moriaOf(hz, niHz), played.melody[note].moria));
+      return say.sung(off);
+    },
+    /** The singer's turn is over. Returns the result once. */
+    result(): string {
+      if (next < 0) return '';
+      settle(Infinity);
+      next = -1;
+      return say.reached(right, all);
+    },
+  };
+}
+
 /** Ends the sound. The next one starts from the chosen note. */
 function halt() {
   playback.end();
+  closeMicrophone();
   $('page').classList.remove('yours');
   chart.follow();
   showState();
@@ -124,11 +170,14 @@ function play(beat: number, opening = false) {
     repeat: chosen.repeat, answer: chosen.answer, ramp: chosen.ramp, countIn: opening && chosen.countIn,
     stretch: stretch && [beatOf(stretch[0]), endOf(stretch[1])],
   });
-  const { ison, instrument } = chosen;
+  const { ison, instrument } = chosen, niHz = DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12);
+  const voice = chosen.listen && chosen.answer ? listener(niHz) : undefined;
+  let result = '', until = 0;
+  if (voice) void openMicrophone(); // open only while a melody plays
   const first = opening && from < 0 ? sungFirst() : undefined, melody = arrange(played, list, chosen.beat);
   const { arrangement, lead } = first ? precede(first, melody) : { arrangement: melody, lead: 0 };
-  playback.start({ performance: arrangement, ison, instrument, niHz: DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12) }, {
-    at(now) {
+  playback.start({ performance: arrangement, ison, instrument, niHz }, {
+    at(now, context) {
       if (now < lead) {
         if (!seeking && $('note').textContent !== say.apichima) $('note').textContent = say.apichima;
         return;
@@ -136,7 +185,12 @@ function play(beat: number, opening = false) {
       const place = placeAt(list, now - lead);
       if (!place || seeking) return; // afterwards the echo is still sounding
       $('page').classList.toggle('yours', place.yours);
+      const said = place.yours && voice?.hear(place.beat, context);
+      const total = !place.yours && voice?.result();
+      if (total) { result = total; until = performance.now() + RESULT_MS; }
       show(noteAt(place.beat), place.yours ? say.yours : '');
+      if (said) $('note').textContent += said;
+      if (performance.now() < until) $('note').textContent = result;
       if (place.count) $('note').textContent = String(place.count);
       showTime(place.beat);
       if (chosen.chart) chart.follow(place.beat);
@@ -144,6 +198,8 @@ function play(beat: number, opening = false) {
     },
     over(failed) {
       halt();
+      result = voice?.result() || (performance.now() < until ? result : '');
+      if (result) $('note').textContent = result;
       if (failed) $('note').textContent = say.noSound;
     },
   });
@@ -153,6 +209,7 @@ function play(beat: number, opening = false) {
 
 function pause() {
   playback.pause();
+  closeMicrophone();
   showState();
 }
 
@@ -293,6 +350,11 @@ setUpSettings({
     sessionStorage.setItem('open', 'settings'); // every text is written once, when the page loads
     location.reload();
   },
+  async listen(on) {
+    if (on) return openMicrophone(); // asks the user; it is let go again until the melody plays
+    neumes.clearMarks();
+    return true;
+  },
 });
 setUpUpdates();
 neumes.resize(chosen.size);
@@ -339,7 +401,11 @@ await open(start).catch(() => open(first()));
 const playButton = $<HTMLButtonElement>('play');
 playButton.addEventListener('click', () => {
   if (playback.state() === 'playing') pause();
-  else if (playback.state() === 'paused') { playback.resume(); showState(); }
+  else if (playback.state() === 'paused') {
+    if (chosen.listen && chosen.answer) void openMicrophone();
+    playback.resume();
+    showState();
+  }
   else play(beatOf(from), true);
 });
 playButton.disabled = false;
