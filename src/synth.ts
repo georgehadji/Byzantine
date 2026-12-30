@@ -5,6 +5,7 @@ import { INSTRUMENTS, holdIson } from './instruments.ts';
 import type { Instrument, InstrumentName } from './instruments.ts';
 import { knocks } from './knocks.ts';
 import { church } from './room.ts';
+import type { Church } from './room.ts';
 import { BLOCK, SAMPLE_RATE } from './sound.ts';
 import type { Segment, Sounder } from './sound.ts';
 
@@ -20,8 +21,10 @@ export interface RenderOptions {
 
 export const DEFAULT_NI_HZ = 196 / 2 ** (42 / 72);
 
-/** Seconds that are kept for the sound to die away, with the church and without. */
-const ECHO = 1.8, END = 0.2;
+/** Where an instrument is heard that names no other place. */
+const CHURCH: Church = { mix: 0.17, seconds: 1.7, hardness: 0.62 };
+/** Seconds that are kept for the sound to die away, after the echo of a church and without one. */
+const AFTER_ECHO = 0.1, END = 0.2;
 /** How long one stretch is, in samples: about two seconds. */
 const STRETCH = BLOCK * Math.round((2 * SAMPLE_RATE) / BLOCK);
 
@@ -42,15 +45,15 @@ function melodyOf(p: Played, niHz: number, seconds: (beats: number) => number): 
 /** The sound in stretches of about two seconds, so a long piece needs no more memory than a short one. */
 export function* renderChunks(p: Played, { instrument, niHz = DEFAULT_NI_HZ, ison = true }: RenderOptions): Generator<Float32Array<ArrayBuffer>> {
   const seconds = (beats: number) => (beats * 60) / p.tempo;
-  const { octave = 1, dry, play }: Instrument = INSTRUMENTS[instrument];
+  const { octave = 1, room = CHURCH, play }: Instrument = INSTRUMENTS[instrument];
   // The order matters: the church answers what stands before it, and the beat is tapped beside the singer.
   const sounders: Sounder[] = [
     play(melodyOf(p, niHz * octave, seconds), seconds(1)),
     ...ison ? holdIson(p.ison.map((n) => ({ from: seconds(n.startBeat), to: seconds(n.startBeat + n.beats), hz: hertz(n.moria, niHz) }))) : [],
-    ...dry ? [] : [church(0.17, 1.7)],
+    ...room ? [church(room)] : [],
     ...p.taps?.length ? [knocks(p.taps.map(seconds), 0.16)] : [],
   ];
-  const length = Math.ceil((seconds(p.beats) + (dry ? END : ECHO)) * SAMPLE_RATE);
+  const length = Math.ceil((seconds(p.beats) + (room ? room.seconds + AFTER_ECHO : END)) * SAMPLE_RATE);
   for (let offset = 0; offset < length; offset += STRETCH) {
     const out = new Float32Array(Math.min(STRETCH, length - offset));
     for (const sound of sounders) sound(out, offset);

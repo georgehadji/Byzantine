@@ -5,6 +5,7 @@ import type { Bowed } from './bowed.ts';
 import type { Label } from './label.ts';
 import { pluck } from './plucked.ts';
 import type { Plucked } from './plucked.ts';
+import type { Church } from './room.ts';
 import { sing, singTogether } from './singer.ts';
 import type { Singer } from './singer.ts';
 import type { Segment, Sounder } from './sound.ts';
@@ -14,8 +15,8 @@ export interface Instrument {
   label?: Label;
   /** Multiplies the written pitch. */
   octave?: number;
-  /** Heard without the church. */
-  dry?: true;
+  /** Where it is heard; null is nowhere at all. An instrument that names no church is heard in the usual one. */
+  room?: Church | null;
   /** Makes the sound of a melody. `beat` is the length of one beat in seconds. */
   play: (melody: Segment[], beat: number) => Sounder;
 }
@@ -28,12 +29,12 @@ const THROAT = [
 /** «α» of a man who chants, from averages over many chanters. */
 const MAN: Singer = {
   formants: [{ hz: 560, width: 75 }, { hz: 1020, width: 90 }, ...THROAT],
-  at: 131, opening: 0.25, leaning: 220, softness: 1.1, breath: 0.03, vibratoCents: 18, vibratoHz: 5.2,
+  at: 131, opening: 0.25, leaning: 220, softness: 1.1, breath: 0.03, vibratoCents: 18, vibratoHz: 5.2, roughness: 1, agility: 48,
 };
 /** «ου», softer, to stay behind the melody. */
 const MAN_ISON: Singer = {
   formants: [{ hz: 340, width: 70 }, { hz: 760, width: 90 }, ...THROAT],
-  at: 131, opening: 0.1, leaning: 220, softness: 1.5, breath: 0.03, vibratoCents: 5, vibratoHz: 4.9,
+  at: 131, opening: 0.1, leaning: 220, softness: 1.5, breath: 0.03, vibratoCents: 5, vibratoHz: 4.9, roughness: 1, agility: 48,
 };
 /** «α» of a woman, from averages over altos: a shorter throat, and above it a gentler ring than a man's. */
 const WOMAN: Singer = {
@@ -41,12 +42,15 @@ const WOMAN: Singer = {
     { hz: 800, width: 90 }, { hz: 1180, width: 110 }, { hz: 2850, width: 190 }, { hz: 3500, width: 220 }, { hz: 4100, width: 300 },
     { hz: 5200, width: 380 }, { hz: 6500, width: 500 }, { hz: 7900, width: 650 },
   ],
-  at: 262, opening: 0.2, leaning: 340, softness: 1.35, breath: 0.035, vibratoCents: 17, vibratoHz: 5.5,
+  at: 262, opening: 0.2, leaning: 340, softness: 1.35, breath: 0.035, vibratoCents: 17, vibratoHz: 5.5, roughness: 1, agility: 48,
 };
 /** Another man: `size` is the length of the throat against the first. */
 const manOf = (size: number, softness: number, vibratoHz: number): Singer => ({
   ...MAN, formants: MAN.formants.map(({ hz, width }) => ({ hz: hz / size, width })), softness, vibratoHz, vibratoCents: 13,
 });
+
+/** An old monk: a long, dark throat, more breath, and a voice that moves slowly and is no longer quite even. He is nobody in particular. */
+const ATHOS: Singer = { ...manOf(1.13, 1.55, 4.6), breath: 0.07, vibratoCents: 24, roughness: 2.4, agility: 38 };
 
 /** The choir: each man a little off the note, by cents. */
 const MEN = [
@@ -73,9 +77,13 @@ const KANONAKI: Plucked = {
   body: [{ hz: 290, width: 70, gain: 0.7 }, { hz: 520, width: 110, gain: 0.8 }, { hz: 1150, width: 260, gain: 0.5 }, { hz: 2600, width: 700, gain: 0.8 }],
 };
 
+/** The church of a monastery: larger and harder than the usual one. */
+const STONE: Church = { mix: 0.13, seconds: 3.2, hardness: 0.78 };
+
 export const INSTRUMENTS = {
   choir: { label: { el: 'Χορός', en: 'Choir' }, play: (melody) => singTogether(melody, MEN, 0.3, APART) },
   man: { label: { el: 'Άνδρας', en: 'Man' }, play: (melody) => sing(melody, MAN, 0.3) },
+  athos: { label: { el: 'Άθως', en: 'Athos' }, room: STONE, play: (melody) => sing(melody, ATHOS, 0.31, { wander: 4.5 }) },
   /** Sounds an octave above the men, as when women sing the same melody. */
   woman: { label: { el: 'Γυναίκα', en: 'Woman' }, octave: 2, play: (melody) => sing(melody, WOMAN, 0.3) },
   /** Sounds an octave above the men. */
@@ -83,7 +91,7 @@ export const INSTRUMENTS = {
   /** Sounds an octave above the men, with the men's octave softly below it. */
   kanonaki: { label: { el: 'Κανονάκι', en: 'Kanonaki' }, octave: 2, play: (melody, beat) => pluck(melody, KANONAKI, 1.1, beat) },
   /** For measuring. */
-  tone: { dry: true, play: (melody) => bow(melody, TONE, 0.3) },
+  tone: { room: null, play: (melody) => bow(melody, TONE, 0.3) },
 } satisfies Record<string, Instrument>;
 export type InstrumentName = keyof typeof INSTRUMENTS;
 
