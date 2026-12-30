@@ -18,7 +18,7 @@ On 30 December 2026 George sent 17 groups of rules for interfaces that feel like
 | Materials and depth | The dark behind a panel, and edges where the list fades instead of being cut. **No glass or blur**: the app looks like paper, and blurring costs the phone what it needs to compute the sound |
 | Several senses | Sound and light go together, as they did. **No vibration**: nothing in the app is confirmed with one |
 | Less motion | When the phone asks for it, panels fade in place, the page and the chart jump, and nothing springs. With more contrast, panels have a line around them |
-| Letters | Large Didot headings stand a little closer. **The phone's own font is not used**: George chose GFS Didot and GFS Neohellenic, enlarged to the size of Roboto |
+| Letters | Large Didot headings stand a little closer. **The phone's own font is not used**: the app brings GFS Didot and Noto Sans, so that it looks the same everywhere and has every old accent |
 | The eight principles | Kept as `docs/design.md` and `docs/accessibility.md` tell. The way back is always there: ✕, the back button, a tap beside, or a pull |
 | How to work | Tried with real touches in a browser and in the emulator; not yet with a hand on a phone |
 
