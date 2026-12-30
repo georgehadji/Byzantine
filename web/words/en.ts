@@ -5,7 +5,7 @@ const signed = (moria: number) => `${moria > 0 ? '+' : '−'}${Math.abs(moria)}`
 
 export const en: Words = {
   page: {
-    app: 'Byzantine Music', close: 'Close',
+    app: 'Terirem', close: 'Close',
     chart: 'Chart', openSound: 'Voice and practice', openSettings: 'Settings',
     drill: 'Exercise', correct: 'Check and correct', neumes: 'Neumes',
     toStart: 'From the start', explain: 'Explain this neume', signBefore: 'Previous neume', signAfter: 'Next neume', playHere: 'Play from here', seek: 'Place in the melody', repeat: 'Repeat: ',

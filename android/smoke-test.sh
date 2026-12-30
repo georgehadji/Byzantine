@@ -189,5 +189,5 @@ for _ in $(seq 20); do
 done
 [ "$outside" ] || { echo 'The link opened nothing' >&2; exit 1; }
 adb shell am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
-wait_for 'Byzantine Music'
+wait_for 'Terirem'
 adb exec-out screencap -p > emulator/icon.png

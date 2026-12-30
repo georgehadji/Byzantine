@@ -8,7 +8,7 @@ const signed = (moria: number) => `${moria > 0 ? '+' : '−'}${Math.abs(moria)}`
 export const el = {
   /** The texts of index.html, by their `data-t`. */
   page: {
-    app: 'Βυζαντινή Μουσική', close: 'Κλείσιμο',
+    app: 'Τεριρέμ', close: 'Κλείσιμο',
     chart: 'Γράφημα', openSound: 'Φωνή και εξάσκηση', openSettings: 'Ρυθμίσεις',
     drill: 'Άσκηση', correct: 'Έλεγχος και διόρθωση', neumes: 'Νεύματα',
     toStart: 'Από την αρχή', explain: 'Εξήγησε αυτό το νεύμα', signBefore: 'Προηγούμενο νεύμα', signAfter: 'Επόμενο νεύμα', playHere: 'Παίξε από εδώ', seek: 'Θέση στο μέλος', repeat: 'Επανάληψη: ',

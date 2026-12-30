@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Byzantine Music</string>
+    <string name="app_name">Terirem</string>
     <string name="choose_photo">Photo of the score</string>
     <color name="page_light">#E8EBE6</color>
     <color name="page_dark">#2B211B</color>
