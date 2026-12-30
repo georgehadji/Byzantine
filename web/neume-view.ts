@@ -2,25 +2,28 @@
 import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
 import { page } from '../src/page.ts';
-import type { Cell } from '../src/page.ts';
-import { $, el, inLine } from './draw.ts';
+import { $, el, inLine, write } from './draw.ts';
 import { onGestures } from './gestures.ts';
 import { noteText } from './words.ts';
 
 interface Host {
   /** A tap on the neume that carries this note. */
   tapped: (note: number) => void;
-  /** A long press on a sign. */
-  held: (sign: Cell) => void;
+  /** A long press on a sign, by its place on the page. */
+  held: (sign: number) => void;
   resized: (size: number) => void;
 }
 let tapped: Host['tapped'];
 /** For each note, the neumes that carry it. */
 let cells: HTMLElement[] = [];
-let signs = new Map<Element, Cell>();
+let signs = new Map<Element, number>();
+let offered: HTMLElement[] = [];
 /** Where the followed line stands on the page. */
 let line = -1;
 const sheet = $('page');
+
+/** The letter that opens a hymn, as in the books: large, red, and before the first neume. */
+const INITIAL = /^(\P{L}*\p{L}\p{M}*)(.*)$/u;
 
 export interface PageOptions {
   /** Write the names of the notes in place of the words. */
@@ -40,14 +43,15 @@ export function wordsOf({ written }: Score, { melody }: Performance, [from, to]:
 
 export function draw(score: Score, played: Performance, { names, attractions, phrases }: PageOptions) {
   cells = [];
+  offered = [];
   signs = new Map();
   line = -1;
   sheet.replaceChildren();
-  for (const sign of page(score, played)) {
+  for (const [at, sign] of page(score, played).entries()) {
     const cell = el('span', 'cell'), syllable = el('span', 'syllable');
     syllable.ariaHidden = 'true';
     cell.append(inLine(attractions || sign.kind === 'martyria' ? sign : { ...sign, attractions: undefined }), syllable);
-    signs.set(cell, sign);
+    signs.set(cell, at);
     if (sign.kind === 'martyria') { // never alone at the start of a line
       const before = sheet.lastElementChild;
       const pair = el('span', 'pair');
@@ -57,19 +61,33 @@ export function draw(score: Score, played: Performance, { names, attractions, ph
       continue;
     }
     const notes = played.melody.slice(sign.first, sign.first + sign.count);
-    syllable.textContent = names ? notes.map(({ name }) => noteText(name)).join(' ') : sign.syllable ?? '';
+    write(syllable, names ? notes.map(({ name }) => noteText(name)).join(' ') : sign.syllable ?? '');
     if (!names && sign.syllable === '') syllable.classList.add('held');
     for (let i = 0; i < sign.count; i++) cells[sign.first + i] = cell;
     sheet.append(cell);
   }
+  if (!names) openWithInitial();
   for (const phrase of phrases) {
     const first = played.melody.findIndex(({ startBeat }) => startBeat >= phrase[0]);
     if (first < 0) continue;
-    const button = el('button', 'phrase', wordsOf(score, played, phrase));
+    const button = write(el('button', 'phrase'), wordsOf(score, played, phrase)) as HTMLButtonElement;
     button.type = 'button';
+    button.tabIndex = offered.length ? -1 : 0;
+    offered.push(button);
     button.addEventListener('click', (event) => { event.stopPropagation(); tapped(first); });
     cells[first].append(button);
   }
+}
+
+function openWithInitial() {
+  const first = cells[0], syllable = first?.querySelector<HTMLElement>('.syllable'), [, letter, rest] = INITIAL.exec(syllable?.textContent ?? '') ?? [];
+  if (!letter) return;
+  const initial = write(el('span', 'initial'), letter);
+  initial.ariaHidden = 'true';
+  syllable!.textContent = rest === '-' ? '' : rest;
+  const pair = el('span', 'pair opening'), before = first.previousElementSibling;
+  first.replaceWith(pair);
+  pair.append(...before ? [before] : [], initial, first);
 }
 
 /** Lights one note in place of another. */
@@ -114,7 +132,24 @@ export function resize(size: number) {
   line = -1;
 }
 
+/** With a keyboard the page is one stop on the way to the buttons; the arrows go from phrase to phrase in it. */
+function walkWithKeys() {
+  const ways: Record<string, (at: number) => number> = {
+    ArrowRight: (at) => at + 1, ArrowDown: (at) => at + 1, ArrowLeft: (at) => at - 1, ArrowUp: (at) => at - 1, Home: () => 0, End: () => offered.length - 1,
+  };
+  sheet.addEventListener('keydown', (event) => {
+    const at = offered.indexOf(event.target as HTMLElement), way = ways[event.key];
+    if (at < 0 || !way) return;
+    event.preventDefault();
+    offered[Math.min(offered.length - 1, Math.max(0, way(at)))].focus();
+  });
+  sheet.addEventListener('focusin', ({ target }) => {
+    if (offered.includes(target as HTMLElement)) for (const button of offered) button.tabIndex = button === target ? 0 : -1;
+  });
+}
+
 export function setUpPage(host: Host, [smallest, largest]: [number, number]) {
+  walkWithKeys();
   tapped = host.tapped;
   const cellAt = (target: Element) => target.closest<HTMLElement>('.cell');
   const sizeNow = () => Number(sheet.style.getPropertyValue('--size') || 1);
@@ -124,9 +159,10 @@ export function setUpPage(host: Host, [smallest, largest]: [number, number]) {
       if (note >= 0) host.tapped(note);
     },
     hold(target) {
-      const cell = cellAt(target), sign = cell && signs.get(cell);
-      if (sign) host.held(sign);
-      return !!sign;
+      const cell = cellAt(target), sign = signs.get(cell!);
+      if (sign === undefined || !cell) return false;
+      host.held(sign);
+      return true;
     },
     pinch() {
       const before = sizeNow();

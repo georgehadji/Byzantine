@@ -40,6 +40,11 @@ onChoice(['language'], () => { // every text is written once, when the page load
   location.reload();
 });
 
+addEventListener('keydown', (event) => { // as in every player, unless something else is meant
+  if (event.key !== ' ' || event.target !== document.body || $('player').hidden) return;
+  event.preventDefault();
+  $('play').click();
+});
 $('open-choose').addEventListener('click', () => openLibrary(openedEntry()));
 $('open-sound').addEventListener('click', () => openPanel('sound'));
 $('open-settings').addEventListener('click', () => openPanel('settings'));
@@ -58,6 +63,6 @@ onInterruption(() => { if (isHeld()) releaseDrone(); else pause(); });
 
 // A damaged sheet must not keep the app from opening.
 await open(find(chosen.file) ?? first()).catch(() => open(first()));
-for (const id of ['play', 'open-choose']) $<HTMLButtonElement>(id).disabled = false;
+for (const id of ['play', 'open-choose', 'explain']) $<HTMLButtonElement>(id).disabled = false;
 if (sessionStorage.getItem('open') === 'settings') openPanel('settings', true);
 sessionStorage.removeItem('open');

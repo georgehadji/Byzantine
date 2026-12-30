@@ -5,7 +5,8 @@ import { judge, listenTo, moriaOf, offBy } from '../src/listen.ts';
 import type { Heard } from '../src/listen.ts';
 import { parseScore } from '../src/neumes.ts';
 import { pitchOf, windowFor } from '../src/pitch.ts';
-import { DEFAULT_NI_HZ, SAMPLE_RATE, render } from '../src/synth.ts';
+import { SAMPLE_RATE } from '../src/sound.ts';
+import { DEFAULT_NI_HZ, render } from '../src/synth.ts';
 
 const cents = (a: number, b: number) => 1200 * Math.log2(a / b);
 

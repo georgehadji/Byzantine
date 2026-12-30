@@ -1,10 +1,10 @@
 # The voices and the κανονάκι
 
-All sound is computed, not recorded. No voice imitates a particular singer, and no recording was used to make or to tune anything. The methods are in `src/singer.ts` and `src/plucked.ts`, and the numbers that make each voice and instrument are in `src/synth.ts`.
+All sound is computed, not recorded. No voice imitates a particular singer, and no recording was used to make or to tune anything. The methods are in `src/singer.ts` and `src/plucked.ts`, and the numbers that make each voice and instrument are in `src/instruments.ts`.
 
 ## The man
 
-`MAN` in `src/synth.ts`.
+`MAN` in `src/instruments.ts`.
 
 | Part | What it does | Where it comes from |
 |---|---|---|

@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { DRILLS } from '../src/exercises.ts';
 import { GROUPS, parseScore } from '../src/neumes.ts';
-import { INSTRUMENTS } from '../src/synth.ts';
+import { INSTRUMENTS } from '../src/instruments.ts';
 import { THEORIES } from '../src/theories/index.ts';
 import { el } from '../web/words/el.ts';
 import { en } from '../web/words/en.ts';
@@ -29,7 +29,7 @@ test('the page holds no text of its own, and every text it asks for exists', () 
   assert.ok(asked.length > 60);
   for (const key of asked) assert.ok(Object.hasOwn(el.page, key), key);
   assert.deepEqual(Object.keys(el.page).filter((key) => key !== 'app' && !asked.includes(key)), ['noApichima', 'smallApichima', 'largeApichima', 'themePhone', 'themeLight', 'themeDark']);
-  assert.deepEqual(html.split('\n').filter((line) => GREEK.test(line)).map((line) => line.trim()), ['<legend>Γλώσσα · Language</legend>']);
+  assert.deepEqual(html.split('\n').filter((line) => GREEK.test(line)).map((line) => line.trim()), ['<legend>Γλώσσα / Language</legend>']);
 });
 
 test('what the engine and the scores tell the user is in both languages', () => {

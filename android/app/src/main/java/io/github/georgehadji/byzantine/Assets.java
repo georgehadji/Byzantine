@@ -12,7 +12,7 @@ final class Assets {
     static final String ORIGIN = "https://appassets.androidplatform.net";
     private static final Map<String, String> TYPES = Map.of(
             "html", "text/html", "js", "text/javascript", "css", "text/css", "txt", "text/plain", "json", "application/json",
-            "ttf", "font/ttf");
+            "ttf", "font/ttf", "woff2", "font/woff2");
 
     private final AssetManager files;
 

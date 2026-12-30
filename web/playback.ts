@@ -1,6 +1,6 @@
 // Plays one sound at a time: a melody or an ἴσον. It knows beats and nothing of the page, and whoever uses it learns
 // nothing of the browser, so a phone's own player can take its place behind the same functions.
-import { SAMPLE_RATE } from '../src/synth.ts';
+import { SAMPLE_RATE } from '../src/sound.ts';
 import { audio } from './audio.ts';
 import { sounding } from './phone.ts';
 import type { Job, Reply, Request } from './worker.ts';

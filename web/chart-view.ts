@@ -1,7 +1,7 @@
 // The melody as a chart of its true pitches over time.
 import type { Performance } from '../src/engine.ts';
 import { $, svg } from './draw.ts';
-import { noteText } from './words.ts';
+import { noteText, words } from './words.ts';
 
 const BEAT_WIDTH = 34;
 /** Two lines closer than this leave no room for a number between them. */
@@ -37,6 +37,7 @@ export function draw(played: Performance, { ison, intervals, tapped }: ChartOpti
       svg(degrees, 'text', { class: 'interval', x: 40, y: y((moria + below) / 2), 'text-anchor': 'end' }, String(moria - below));
     }
   });
+  $('scroller').ariaLabel = words.player.chartOf(noteText(natural[0][1]), noteText(natural.at(-1)![1]));
   if (ison) {
     for (const n of played.ison) {
       svg(melody, 'line', {

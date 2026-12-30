@@ -9,10 +9,11 @@ import type { Score } from '../src/neumes.ts';
 import { START, beatOf, beatsOf, courseOf, move, noteAt, repeated } from '../src/place.ts';
 import type { Course, Move, Place } from '../src/place.ts';
 import { DEFAULT_NI_HZ } from '../src/synth.ts';
+import { page } from '../src/page.ts';
 import { arrange, placeAt, turns } from '../src/turns.ts';
 import * as chart from './chart-view.ts';
 import { LIMITS, choose, chosen, onChoice } from './choices.ts';
-import { $ } from './draw.ts';
+import { $, write } from './draw.ts';
 import { closeMicrophone, openMicrophone, sungNow } from './microphone.ts';
 import { intervals, modeName, titleOf } from './names.ts';
 import * as neumes from './neume-view.ts';
@@ -48,8 +49,8 @@ function clock(beat: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-const legend = () => (!chosen.chart ? say.tapOrHold : isPractice() ? say.numbersAreMoria
-  : chosen.attractions ? say.redIsMoved : say.noneMoved);
+const legend = () => (!chosen.chart ? say.tapOne : isPractice() ? say.numbersAreMoria
+  : chosen.attractions ? say.hollowIsMoved : say.noneMoved);
 
 /** Moves the clock and the line of time. */
 function showTime(beat: number) {
@@ -65,7 +66,8 @@ function show(next: Place, before = '') {
   for (const view of [neumes, chart]) view.light(next.lit, place.lit);
   place = next;
   const n = course.played.melody[place.lit];
-  const text = !n ? legend() : before + noteText(n.name) + (n.attraction ? say.moved(n.attraction) : '');
+  // Beside the answer of the singer there is no room for more.
+  const text = !n ? legend() : before + noteText(n.name) + (n.attraction && !before ? say.moved(n.attraction) : '');
   if ($('note').textContent !== text) $('note').textContent = text;
 }
 
@@ -90,6 +92,7 @@ function draw() {
 
 function showState() {
   const playing = playback.state() === 'playing';
+  if (!playing) $('play').ariaBusy = 'false';
   $('play').classList.toggle('playing', playing);
   $('play').lastElementChild!.textContent = playing ? say.pause : say.play;
   $('note').ariaLive = playing ? 'off' : 'polite'; // a screen reader must not speak every note over the music
@@ -140,6 +143,7 @@ export function play(beat = beatOf(course, place.from), opening = false) {
   };
   playback.start({ performance: arrangement, ison, instrument, niHz }, {
     at(now) {
+      $('play').ariaBusy = 'false';
       if (now < lead) {
         if (!seeking && $('note').textContent !== say.apichima) $('note').textContent = say.apichima;
         return;
@@ -154,7 +158,7 @@ export function play(beat = beatOf(course, place.from), opening = false) {
         const { begins, judged, off } = singer.hear(note, here.beat, sungNow());
         if (begins) neumes.clearMarks();
         mark(judged);
-        if (off !== undefined) $('note').textContent += say.sung(off);
+        if (off !== undefined) $('note').textContent = noteText(course.played.melody[note].name) + say.sung(off);
       }
       if (performance.now() < until) $('note').textContent = result;
       if (here.count) $('note').textContent = String(here.count);
@@ -170,6 +174,7 @@ export function play(beat = beatOf(course, place.from), opening = false) {
     },
   });
   showState();
+  $('play').ariaBusy = 'true'; // until the first sound
   shade();
 }
 
@@ -247,24 +252,38 @@ export async function open(entry: Entry) {
   place = START;
   choose({ file: entry.file, mode: entry.mode });
   const practice = isPractice();
-  $('title').textContent = practice ? titleOf(entry) : modeName(entry.mode);
-  $('style').textContent = practice ? intervals(perform(await scoreOf(plainOf(entry)))) : titleOf(entry);
+  write($('title'), practice ? titleOf(entry) : modeName(entry.mode)).classList.toggle('long', practice);
+  write($('style'), practice ? intervals(perform(await scoreOf(plainOf(entry)))) : titleOf(entry));
   $('scroller').scrollLeft = 0;
   listDrills();
   refresh();
   $('page').scrollTop = 0;
 }
+/** Opens the panel about one sign of the page. */
+const explainFrom = (at: number) => openSign(page(opened.score, course.played), at, course.played, {
+  play(note) {
+    tapped(note);
+    if (playback.state() !== 'playing') play();
+  },
+  repeat(to) {
+    show(move(place, to, course));
+    choose({ repeat: true });
+    go({ to: 'note', note: place.from });
+  },
+});
+/** The sign that carries the note of the place, or the first that has one. */
+function explainHere() {
+  const note = Math.max(0, place.lit, place.from);
+  explainFrom(page(opened.score, course.played).findIndex((sign) => sign.kind === 'neume' && note >= sign.first && note < sign.first + sign.count));
+}
+
 /** What is opened now. */
 export const openedEntry = () => opened.entry;
 
 export function setUpPlayer() {
   neumes.setUpPage({
     tapped,
-    held: (sign) => openSign(sign, course.played, (to) => {
-      show(move(place, to, course));
-      choose({ repeat: true });
-      go({ to: 'note', note: place.from });
-    }),
+    held: explainFrom,
     resized(size) {
       choose({ size });
       neumes.resize(chosen.size); // it goes by steps, and the fingers do not
@@ -290,6 +309,7 @@ export function setUpPlayer() {
       showState();
     } else play(undefined, true);
   });
+  $('explain').addEventListener('click', explainHere);
   $('to-start').addEventListener('click', () => {
     go({ to: 'beginning' });
     $('page').scrollTop = 0;

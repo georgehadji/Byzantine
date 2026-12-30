@@ -1,4 +1,8 @@
-# Byzantine
+# Terirem (Τεριρέμ)
+
+Made by [POLYTONIK](https://polytonik.co/work/antoine/).
+
+The name is what chanters sing where a melody has no words. Only what people see bears it: the repository, the package `io.github.georgehadji.byzantine`, the file `byzantine.apk`, the signing key and the app's database keep their names, or installed copies could not be updated and would lose their scores.
 
 A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a choir, a man or a woman, or played by a violin or a κανονάκι. It also reads printed Byzantine notation from a photo. It is the core of an app that reads and plays it.
 
@@ -38,8 +42,10 @@ src/pitch.ts     the pitch of a voice in a stretch of sound
 src/listen.ts    compares what the singer sings with what is written
 src/apichima.ts  the ἀπήχημα: which one a hymn takes, on what pitch, and how it leads into the melody
 src/synth.ts     pitch and time = sound, in stretches of two seconds
+src/instruments.ts   every voice and instrument, by its numbers
 src/singer.ts    human voices, computed; see docs/voices.md
-src/plucked.ts   plucked strings, computed
+src/plucked.ts, src/bowed.ts   plucked and bowed strings, computed
+src/knocks.ts    the tapped beat
 src/room.ts      the echo of a church
 src/sound.ts     what the makers of sound share
 src/reader/      a picture of a printed page = neumes; see docs/reader.md
@@ -71,7 +77,7 @@ tools/           commands for the computer, such as the WAV samples, the choice 
 | An ἀπήχημα | The same as for a melody, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
-| A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
+| A voice or instrument | Add an entry to `INSTRUMENTS` in `src/instruments.ts` | The app shows a button for it |
 | A language | Add it to `src/label.ts` and write `web/words/<language>.ts`; `npx tsc` lists every label that still lacks it. The `doubt-en:` and `title-en:` lines of the scores are read in `src/neumes.ts` | The settings page offers it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/draw.ts` | |
@@ -83,6 +89,8 @@ tools/           commands for the computer, such as the WAV samples, the choice 
 `web/` is the player screen; it runs the engine above unchanged. `android/` is a small shell that shows it. The page can load nothing from outside, photos come through the phone's camera app or gallery, and the microphone is open only while the user has asked the app to listen; the network serves only the app's own updates. The Android build copies the player in by itself. To see it in a browser, run `npm run web` and serve the `dist` folder.
 
 GitHub builds the app for every pull request and plays a score in an emulator. Download `byzantine-apk` from the run's page. To build it yourself you need Node, JDK 17, Gradle 9.6 or newer and the Android SDK: `gradle -p android assembleDebug`.
+
+What it does for people who use a screen reader, a keyboard, large text or strong contrast is in [docs/accessibility.md](docs/accessibility.md). Why it looks as it does is in [docs/design.md](docs/design.md).
 
 ### Listening to the singer
 

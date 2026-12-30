@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Byzantine Music</title>
+<title>Terirem</title>
 <link rel="stylesheet" href="style.css">
 <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.chosen).theme; } catch { /* the phone's */ }</script>
 </head>
@@ -18,18 +18,19 @@
   </header>
 
   <div id="extra" class="fields" hidden>
-    <select id="drills" data-t-label="drill" hidden></select>
+    <label class="field"><i data-t="drill"></i><select id="drills" hidden></select></label>
     <button id="correct" type="button" class="quiet" hidden data-t="correct"></button>
   </div>
 
   <section id="page" data-t-label="neumes"></section>
-  <section id="chart" aria-hidden="true" hidden>
-    <svg id="degrees"></svg>
-    <div id="scroller"><svg id="melody"></svg></div>
+  <section id="chart" hidden>
+    <svg id="degrees" aria-hidden="true"></svg>
+    <div id="scroller" role="img" tabindex="0"><svg id="melody"></svg></div>
   </section>
 
   <div id="place">
     <button id="to-start" type="button" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6l-7 6 7 6zM12 6l-7 6 7 6zM4 6v12"/></svg><b class="hidden" data-t="toStart"></b></button>
+    <button id="explain" type="button" disabled class="tool more"><span aria-hidden="true">i</span><b class="hidden" data-t="explain"></b></button>
     <input type="range" id="seek" min="0" step="any" value="0" data-t-label="seek">
     <span id="now">0:00</span>
     <p id="note" role="status"></p>
@@ -46,7 +47,7 @@
 </main>
 
 <dialog id="choose" aria-labelledby="choose-title">
-  <header><h2 id="choose-title" data-t="choose"></h2><button type="button" class="close" data-t-label="close">✕</button></header>
+  <div class="head"><h2 id="choose-title" data-t="choose"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
   <fieldset id="modes">
     <legend class="hidden" data-t="modeOrPractice"></legend>
   </fieldset>
@@ -55,33 +56,38 @@
 </dialog>
 
 <dialog id="about" aria-labelledby="about-title">
-  <header><h2 id="about-title"></h2><button type="button" class="close" data-t-label="close">✕</button></header>
+  <div class="head"><h2 id="about-title"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
   <div id="about-text"></div>
 </dialog>
 
 <dialog id="sign" aria-labelledby="sign-title">
-  <header><h2 id="sign-title"></h2><button type="button" class="close" data-t-label="close">✕</button></header>
-  <svg id="sign-picture" class="signs" aria-hidden="true"></svg>
-  <div id="sign-text"></div>
+  <div class="head"><h2 id="sign-title"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
+  <div class="fields" id="sign-walk">
+    <button type="button" class="quiet" id="sign-back" data-t-label="signBefore">‹</button>
+    <svg id="sign-picture" class="signs" aria-hidden="true"></svg>
+    <button type="button" class="quiet" id="sign-on" data-t-label="signAfter">›</button>
+  </div>
+  <div id="sign-text" role="status"></div>
   <div class="fields" id="sign-stretch">
+    <button type="button" class="quiet" id="play-here" data-t="playHere"></button>
     <button type="button" class="quiet" id="from-here" data-t="fromHere"></button>
     <button type="button" class="quiet" id="to-here" data-t="toHere"></button>
   </div>
 </dialog>
 
 <dialog id="drone" aria-labelledby="drone-title">
-  <header><h2 id="drone-title" data-t="drone"></h2><button type="button" class="close" data-t-label="close">✕</button></header>
+  <div class="head"><h2 id="drone-title" data-t="drone"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
   <p data-t="droneHelp"></p>
   <div id="drone-notes"></div>
 </dialog>
 
 <dialog id="sound" aria-labelledby="sound-title">
-  <header><h2 id="sound-title" data-t="openSound"></h2><button type="button" class="close" data-t-label="close">✕</button></header>
+  <div class="head"><h2 id="sound-title" data-t="openSound"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
   <fieldset id="instruments" class="joined">
     <legend class="hidden" data-t="voiceOrInstrument"></legend>
   </fieldset>
-  <label class="slider"><b><i data-t="speed"></i> <output id="speed-text"></output></b><input type="range" id="speed"></label>
-  <label class="slider"><b><i data-t="pitch"></i> <output id="pitch-text"></output></b><input type="range" id="pitch"></label>
+  <label class="slider" for="speed"><b><i data-t="speed"></i> <output id="speed-text"></output></b><input type="range" id="speed"></label>
+  <label class="slider" for="pitch"><b><i data-t="pitch"></i> <output id="pitch-text"></output></b><input type="range" id="pitch"></label>
   <label class="switch"><input type="checkbox" role="switch" id="ison"><span><b data-t="ison"></b><small data-t="isonHelp"></small></span></label>
   <fieldset id="apichimata" class="joined">
     <legend data-t="apichima"></legend>
@@ -97,15 +103,15 @@
 </dialog>
 
 <dialog id="settings" class="whole" aria-labelledby="settings-title">
-  <header><h2 id="settings-title" data-t="settings"></h2><button type="button" class="close" data-t-label="close">✕</button></header>
+  <div class="head"><h2 id="settings-title" data-t="settings"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
   <fieldset id="languages" class="joined">
-    <legend>Γλώσσα · Language</legend>
+    <legend>Γλώσσα / Language</legend>
   </fieldset>
   <h3 data-t="look"></h3>
   <fieldset id="themes" class="joined">
     <legend data-t="theme"></legend>
   </fieldset>
-  <label class="slider wide"><b><i data-t="size"></i> <output id="size-text"></output></b><input type="range" id="size"><small data-t="sizeHelp"></small></label>
+  <label class="slider wide" for="size"><b><i data-t="size"></i> <output id="size-text"></output></b><input type="range" id="size"><small data-t="sizeHelp"></small></label>
   <h3 data-t="theory"></h3>
   <p class="soft" data-t="theoryHelp"></p>
   <label class="switch"><input type="checkbox" role="switch" id="attractions"><span><b data-t="attractions"></b><small data-t="attractionsHelp"></small></span></label>
@@ -119,7 +125,9 @@
     <label class="switch"><input type="checkbox" role="switch" id="autoUpdate"><span><b data-t="autoUpdate"></b><small data-t="autoUpdateHelp"></small></span></label>
   </section>
   <h3 data-t="about"></h3>
+  <p><i data-t="madeBy"></i> <a href="https://polytonik.co/work/antoine/" target="_blank" rel="noopener" lang="en">POLYTONIK</a></p>
   <p data-t="privacy"></p>
+  <p data-t="voicesMade"></p>
   <p data-t="fonts"></p>
 </dialog>
 
@@ -130,11 +138,12 @@
     <p data-t="fromPhotoHelp"></p>
   </header>
   <div class="fields">
-    <input type="text" id="read-title" data-t-label="title" maxlength="80">
-    <select id="read-mode" data-t-label="mode"></select>
-    <select id="read-style" data-t-label="style"></select>
+    <label class="field"><i data-t="title"></i><input type="text" id="read-title" maxlength="80" autocomplete="off" enterkeyhint="done"></label>
+    <label class="field"><i data-t="mode"></i><select id="read-mode"></select></label>
+    <label class="field"><i data-t="style"></i><select id="read-style"></select></label>
   </div>
   <p id="read-status" role="status"></p>
+  <p id="remove-status" class="hidden" role="status"></p>
   <button id="next-doubt" type="button" class="quiet" hidden data-t="nextDoubt"></button>
   <div id="lines"></div>
   <div class="fields">

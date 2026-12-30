@@ -75,4 +75,4 @@ jobs:
           SIGNED: ${{ secrets.SIGNING_KEY != '' }}
         run: |
           if [ "$SIGNED" != true ]; then echo '::warning::Not released: there is no SIGNING_KEY'; exit; fi
-          gh release create "v0.${{ github.run_number }}" byzantine.apk version.json --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "0.${{ github.run_number }}" --generate-notes
+          gh release create "v0.${{ github.run_number }}" byzantine.apk version.json --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Terirem 0.${{ github.run_number }}" --generate-notes

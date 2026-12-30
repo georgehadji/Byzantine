@@ -21,7 +21,8 @@ The rules are checked, not only written down. `test/modules.test.ts` lists what 
 | Practice | `src/exercises.ts`, `src/turns.ts`, `src/apichima.ts` | Functional: a performance in, another performance out | They combine freely, because each result is again a performance |
 | Place in a melody | `src/place.ts` | **One update function**: place and move in, next place out | Every button, tap and key goes the same way, and all of it is tested without a screen |
 | Hearing the singer | `src/pitch.ts`, `src/listen.ts` | A **stream** of moments in, verdicts out | Tested with computed voices, without a microphone |
-| Sound | `src/synth.ts` and its helpers | **Pipes and filters** on stretches of samples, made one at a time by a generator; one Strategy per voice | A long piece never fills the memory |
+| Sound | `src/synth.ts` and its helpers | **Pipes and filters** on stretches of samples, made one at a time by a generator | A long piece never fills the memory |
+| Voices and instruments | `src/instruments.ts` | **Strategy**: each entry names its way of making sound and gives it its numbers | The mixer plays all of them alike. A new one is an entry in the table |
 | Reading a page | `src/reader/` | A **pipeline**: picture, lines, signs, neumes, score. `sheet.ts` holds every correction in one update function | A better step replaces the old one alone |
 | Workers | `web/worker.ts`, `web/reader-worker.ts` | **Message passing**, numbered requests and replies | Late answers to an ended melody are recognised and dropped |
 | Sound output | `web/playback.ts`, `web/audio.ts` | A **port**: start, pause, resume, end, and the beat that is heard | Nothing of the browser shows through, so a native player can take its place |

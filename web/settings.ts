@@ -1,7 +1,7 @@
 // The settings page, the panel of voice and practice, and the switches of the bar: each one shows a choice and changes it.
 // What a change does elsewhere is not known here; whoever cares follows it with `onChoice`.
-import { INSTRUMENTS } from '../src/synth.ts';
-import type { InstrumentName } from '../src/synth.ts';
+import { INSTRUMENTS } from '../src/instruments.ts';
+import type { InstrumentName } from '../src/instruments.ts';
 import type { Label } from '../src/label.ts';
 import { LIMITS, choose, chosen, onChoice } from './choices.ts';
 import { $, radio } from './draw.ts';
