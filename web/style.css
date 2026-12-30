@@ -46,8 +46,8 @@
 
     --book: "GFS Didot", "Noto Serif", Georgia, serif;
     --plain: "Noto Sans", Roboto, system-ui, sans-serif;
-    --text: 18px;
-    --small: 16px;
+    --text: 18px; /* all that is read, and every button */
+    --small: 16px; /* the second line in a list, the name of a field, and what stands around the neumes */
 
     --touch: 48px; /* nothing to press is smaller */
     --round: 5px;
@@ -88,7 +88,7 @@
   h1 { font: 400 30px/1.15 var(--book); letter-spacing: -.01em; }
   h2 { font: 400 22px/1.25 var(--book); }
   h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
-  h3 { font-size: var(--small); font-weight: 700; color: var(--soft); }
+  h3 { font-size: inherit; font-weight: 700; color: var(--soft); }
   a { display: inline-flex; align-items: center; min-width: var(--touch); min-height: var(--touch); color: var(--red); text-underline-offset: 3px; }
   label { position: relative; display: block; }
   button, select, summary, label { touch-action: manipulation; }
@@ -289,7 +289,7 @@
     > * { flex: none; }
     h2 { flex: 1; }
     p, small, li { max-width: 30em; } /* under 80 letters a line */
-    small { display: block; color: var(--soft); font-size: var(--small); line-height: 1.7; }
+    small { display: block; color: var(--soft); font-size: inherit; line-height: inherit; } /* help is as large as any other text; its colour sets it apart */
     @media (prefers-contrast: more) { border: 1px solid var(--edge); }
     @media (height >= 800px) and (width >= 700px) { margin: auto; border-radius: 10px; box-shadow: none; }
 
@@ -395,7 +395,7 @@
   /* A switch slides; a choice among several turns black. */
   .switch {
     span { display: block; padding-block: 6px; padding-inline: 0 60px; min-height: var(--touch); cursor: pointer; }
-    span::before { content: ""; position: absolute; inset-block-start: 10px; inset-inline-end: 0; width: 48px; height: 28px; border: 2px solid var(--edge); border-radius: 14px; background: var(--panel); }
+    span::before { content: ""; box-sizing: border-box; position: absolute; inset-block-start: 10px; inset-inline-end: 0; width: 48px; height: 28px; border: 2px solid var(--edge); border-radius: 14px; background: var(--panel); }
     span::after { content: ""; position: absolute; inset-block-start: 16px; inset-inline-end: 26px; width: 16px; height: 16px; border-radius: 50%; background: var(--edge); }
     :checked + span::before { border-color: var(--red); background: var(--red); }
     :checked + span::after { translate: 20px; background: var(--on-red); }
@@ -461,7 +461,6 @@
 
   /* A panel and the reading screen ask for their own width, not for the screen's. */
   @container panel (width <= 448px) {
-    .file span { font-size: var(--small); }
     /* The voices do not fit in one row. */
     #instruments {
       flex-wrap: wrap;
