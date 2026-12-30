@@ -41,6 +41,18 @@ const firstDiphonic = rule('di', -4, (c) => dwellsOn('ga')(c) && c.phraseMax <= 
 const hardGa = rule('ga', 2, (c) => dwellsOn('di')(c) && !falling(c), '§99');
 
 const first: Mode = { base: 'pa', scale: 'diatonic', attractions: [firstDiphonic] };
+const firstHeirmologic = [
+  rule('vou', 2, rising, '§59'),
+  rule('ga', 8, rising, '§59'),
+  rule('zo', -6, (c) => isPeak(c) || falling(c), '§59'),
+];
+/**
+ * The one place where the app goes beyond the book, by the user's choice: it gives these for the εἱρμολογικόν only.
+ * Where the melody dwells on Γα its own rule (§60) lowers Δι, so Γα stays; both together would leave no step between them.
+ */
+const borrowed = firstHeirmologic.map((r): Attraction => ({
+  ...r, source: 'taken over from the εἱρμολογικόν', when: (c) => r.when(c) && !(r.note === 'ga' && dwellsOn('ga')(c)),
+}));
 const second: Mode = { base: 'di', scale: 'soft', attractions: [rule('ga', 4, rising, '§68')] };
 const third: Mode = { base: 'ga', scale: 'enharmonic', attractions: [rule('vou', 2, rising, '§76')] };
 const plagalFirst: Mode = {
@@ -60,15 +72,11 @@ const plagalFourthMode: Mode = { base: 'ni', scale: 'diatonic', attractions: pla
 
 const modes: Theory['modes'] = {
   1: {
-    sticheraric: first,
+    sticheraric: { ...first, attractions: [firstDiphonic, ...borrowed] },
     papadic: first,
     heirmologic: {
       base: 'pa', scale: 'diatonic',
-      attractions: [
-        rule('vou', 2, rising, '§59'),
-        rule('ga', 8, rising, '§59'),
-        rule('zo', -6, (c) => isPeak(c) || falling(c), '§59'),
-      ],
+      attractions: firstHeirmologic,
     },
   },
   2: {

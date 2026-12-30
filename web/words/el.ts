@@ -11,7 +11,7 @@ export const el = {
     app: 'Βυζαντινή Μουσική', close: 'Κλείσιμο',
     chart: 'Γράφημα', openSound: 'Φωνή και εξάσκηση', openSettings: 'Ρυθμίσεις',
     drill: 'Άσκηση', correct: 'Έλεγχος και διόρθωση', neumes: 'Νεύματα',
-    toStart: 'Από την αρχή', seek: 'Θέση στο μέλος', repeat: 'Επανάληψη: ',
+    toStart: 'Από την αρχή', explain: 'Εξήγησε αυτό το νεύμα', signBefore: 'Προηγούμενο νεύμα', signAfter: 'Επόμενο νεύμα', playHere: 'Παίξε από εδώ', seek: 'Θέση στο μέλος', repeat: 'Επανάληψη: ',
     back: 'Πίσω', on: 'Μπροστά', onePhrase: ' μία φράση', listenAndAnswer: 'Άκουσε και απάντησε: ', answer: 'Απάντηση',
     choose: 'Επιλογή', modeOrPractice: 'Ήχος ή εξάσκηση', photo: 'Διάβασε παρτιτούρα από φωτογραφία',
     fromHere: 'Επανάληψη από εδώ', toHere: 'Επανάληψη ως εδώ',
@@ -51,7 +51,8 @@ export const el = {
   styles: { sticheraric: 'στιχηραρικό', heirmologic: 'ειρμολογικό', papadic: 'παπαδικό' } as Record<Style, string>,
 
   player: {
-    tapOrHold: 'Πατήστε ή κρατήστε ένα νεύμα', numbersAreMoria: 'Οι αριθμοί είναι μόρια', redIsMoved: 'Κόκκινο: με έλξη', noneMoved: 'Χωρίς έλξεις',
+    tapOrHold: 'Πατήστε ή κρατήστε ένα νεύμα', numbersAreMoria: 'Οι αριθμοί είναι μόρια', redIsMoved: 'Κόκκινο περίγραμμα: με έλξη', noneMoved: 'Χωρίς έλξεις',
+    chartOf: (low: string, high: string) => `Γράφημα του μέλους, από ${low} έως ${high}. Η θέση στο μέλος αλλάζει με τη γραμμή του χρόνου.`,
     timeOf: (now: string, all: string) => `${now} από ${all}`,
     moved: (moria: number) => `, έλξη ${signed(moria)} μόρια`,
     stretch: 'Τμήμα', phrase: 'Φράση', apichima: 'Απήχημα', play: 'Αναπαραγωγή', pause: 'Παύση', yours: 'Εσείς: ', noSound: 'Ο ήχος δεν μπόρεσε να δημιουργηθεί.',
@@ -138,7 +139,7 @@ export const el = {
   },
 
   reading: {
-    line: 'Τυπωμένη γραμμή και από κάτω όσα διαβάστηκαν', putBack: 'Βάλε ξανά τη γραμμή', leaveOut: 'Βγάλε τη γραμμή',
+    line: (number: number, neumes: number) => `Γραμμή ${number}, ${neumes} νεύματα: το τυπωμένο και από κάτω όσα διαβάστηκαν. Ανοίγει τη διόρθωση`, putBack: 'Βάλε ξανά τη γραμμή', leaveOut: 'Βγάλε τη γραμμή',
     toCheck: (doubts: number, misfits: number) => `Για έλεγχο: ${[
       doubts && `${doubts} ${doubts === 1 ? 'αβέβαιο νεύμα' : 'αβέβαια νεύματα'}`,
       misfits && `${misfits} ${misfits === 1 ? 'μαρτυρία που δεν βγαίνει' : 'μαρτυρίες που δεν βγαίνουν'}`,

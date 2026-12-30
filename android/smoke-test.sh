@@ -163,7 +163,7 @@ adb shell settings put system user_rotation 1
 sleep 5
 adb exec-out screencap -p > emulator/sideways.png
 adb shell settings put system user_rotation 0
-adb shell settings put system font_scale 1.5
+adb shell settings put system font_scale 2.0
 adb shell pm clear "$app" # back to the first hymn
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Τοῦ λίθου σφραγισθέντος ὑπὸ τῶν Ἰουδαίων'

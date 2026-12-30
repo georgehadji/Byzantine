@@ -79,7 +79,8 @@ An ἕλξις is an automatic shift that depends on where the melody goes. Plus
 
 | Ἦχος | Base | Ἕλξεις applied | Source |
 |---|---|---|---|
-| Α΄ στιχ., παπ. | Πα | Δι −4 when the melody dwells on Γα and does not pass Δι | §60 |
+| Α΄ παπ. | Πα | Δι −4 when the melody dwells on Γα and does not pass Δι | §60 |
+| Α΄ στιχ. | Πα | The same, and those of the εἱρμολογικόν, except Γα +8 where the melody dwells on Γα | §60; **not in the book** (see below) |
 | Α΄ εἱρμ. | Πα | Βου +2 and Γα +8 rising; Ζω −6 as the peak, and falling from above | §59 |
 | Β΄ στιχ., παπ. | Δι | Γα +4 rising | §68 |
 | Γ΄ | Γα | Βου +2 rising | §76 |
@@ -106,7 +107,8 @@ The εἱρμολογικόν of Β΄ uses the scale of πλ. Β΄ and the rever
 - **Under a φθορά** the ἕλξεις of the ἦχος it leads to apply, by the names it gives. The book calls a φθορά the passing of the melody from one ἦχος to another, or a change of base (§118), and lists which belong to each ἦχος (§119). It does not say in so many words that the ἕλξεις go along; the engine concludes it. A φθορά of the ἦχος's own scale only moves the base, so its own ἕλξεις stay: §111 names «Ἐξ ὕψους κατῆλθες» as πλ. Δ΄ on Γα with the intervals from Νη.
 - In the εἱρμολογικόν the φθορά of Β΄ brings the ἕλξεις of πλ. Β΄ and the reverse, as the ἦχοι themselves do there (§67 note 1).
 - **Under a χρόα** no automatic ἕλξις is applied, because the χρόα itself says where the notes around it stand.
-- **Some melodies have none.** §52 says that ἕλξεις are rarer in the στιχηραρικόν, and belong above all to the εἱρμολογικόν. For the στιχηραρικόν of Α΄ the book gives only Δι −4 (§60), so most of its melodies move no note.
+- **Some melodies have none.** §52 says that ἕλξεις are rarer in the στιχηραρικόν, and belong above all to the εἱρμολογικόν. For the στιχηραρικόν and the παπαδικόν of Α΄ the book gives only Δι −4 (§60), so most papadic melodies of Α΄ move no note.
+- **Beyond the book, in one place.** George chose on 30 December 2026 that the στιχηραρικόν of Α΄ takes over the ἕλξεις of its εἱρμολογικόν (§59). Where the melody dwells on Γα, Γα stays: raised by 8 while Δι is lowered by 4 (§60), it would meet Δι.
 
 ## Φθορές and accidentals
 

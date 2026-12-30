@@ -13,6 +13,15 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = ''
   return e;
 }
 
+const GREEK = /[\u0370-\u03ff\u1f00-\u1fff]/;
+/** Writes a text that may be Greek in an app that speaks another language, so that a screen reader says it in Greek. */
+export function write(e: HTMLElement, text: string) {
+  e.textContent = text;
+  if (GREEK.test(text) && document.documentElement.lang !== 'el') e.lang = 'el';
+  else e.removeAttribute('lang');
+  return e;
+}
+
 /** One of several choices, put into its group. */
 export function radio(group: string, name: string, text: string, checked: boolean, choose: () => void) {
   const input = el('input');

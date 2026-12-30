@@ -9,10 +9,11 @@ import type { Score } from '../src/neumes.ts';
 import { START, beatOf, beatsOf, courseOf, move, noteAt, repeated } from '../src/place.ts';
 import type { Course, Move, Place } from '../src/place.ts';
 import { DEFAULT_NI_HZ } from '../src/synth.ts';
+import { page } from '../src/page.ts';
 import { arrange, placeAt, turns } from '../src/turns.ts';
 import * as chart from './chart-view.ts';
 import { LIMITS, choose, chosen, onChoice } from './choices.ts';
-import { $ } from './draw.ts';
+import { $, write } from './draw.ts';
 import { closeMicrophone, openMicrophone, sungNow } from './microphone.ts';
 import { intervals, modeName, titleOf } from './names.ts';
 import * as neumes from './neume-view.ts';
@@ -247,24 +248,38 @@ export async function open(entry: Entry) {
   place = START;
   choose({ file: entry.file, mode: entry.mode });
   const practice = isPractice();
-  $('title').textContent = practice ? titleOf(entry) : modeName(entry.mode);
-  $('style').textContent = practice ? intervals(perform(await scoreOf(plainOf(entry)))) : titleOf(entry);
+  write($('title'), practice ? titleOf(entry) : modeName(entry.mode));
+  write($('style'), practice ? intervals(perform(await scoreOf(plainOf(entry)))) : titleOf(entry));
   $('scroller').scrollLeft = 0;
   listDrills();
   refresh();
   $('page').scrollTop = 0;
 }
+/** Opens the panel about one sign of the page. */
+const explainFrom = (at: number) => openSign(page(opened.score, course.played), at, course.played, {
+  play(note) {
+    tapped(note);
+    if (playback.state() !== 'playing') play();
+  },
+  repeat(to) {
+    show(move(place, to, course));
+    choose({ repeat: true });
+    go({ to: 'note', note: place.from });
+  },
+});
+/** The sign that carries the note of the place, or the first that has one. */
+function explainHere() {
+  const note = Math.max(0, place.lit, place.from);
+  explainFrom(page(opened.score, course.played).findIndex((sign) => sign.kind === 'neume' && note >= sign.first && note < sign.first + sign.count));
+}
+
 /** What is opened now. */
 export const openedEntry = () => opened.entry;
 
 export function setUpPlayer() {
   neumes.setUpPage({
     tapped,
-    held: (sign) => openSign(sign, course.played, (to) => {
-      show(move(place, to, course));
-      choose({ repeat: true });
-      go({ to: 'note', note: place.from });
-    }),
+    held: explainFrom,
     resized(size) {
       choose({ size });
       neumes.resize(chosen.size); // it goes by steps, and the fingers do not
@@ -290,6 +305,7 @@ export function setUpPlayer() {
       showState();
     } else play(undefined, true);
   });
+  $('explain').addEventListener('click', explainHere);
   $('to-start').addEventListener('click', () => {
     go({ to: 'beginning' });
     $('page').scrollTop = 0;

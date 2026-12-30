@@ -100,7 +100,10 @@ test('attractions of each mode (moria, twice the printed τμήματα)', () =>
   // §59: Ζω -3 when it is the peak; natural on the way to Νη, -3 on the way back.
   assert.deepEqual(pitches(1, 'heirmologic', 'ison oligon apostrophos', 'ke'), [54, 58, 54]);
   assert.deepEqual(pitches(1, 'heirmologic', 'ison oligon oligon apostrophos apostrophos', 'ke'), [54, 64, 72, 58, 54]);
-  // §60: πρώτος δίφωνος, Δι -2.
+  // Beyond the book: the στιχηραρικόν of Α΄ takes them over too, the παπαδικόν does not.
+  assert.deepEqual(pitches(1, 'sticheraric', 'ison oligon oligon oligon+tripli apostrophos'), [12, 24, 38, 42, 30]);
+  assert.deepEqual(pitches(1, 'papadic', 'ison oligon oligon oligon+tripli apostrophos'), [12, 22, 30, 42, 30]);
+  // §60: πρώτος δίφωνος, Δι -2. There Γα is not raised.
   assert.deepEqual(pitches(1, 'sticheraric', 'ison+tripli oligon apostrophos', 'ga'), [30, 38, 30]);
   // §68, §76
   assert.deepEqual(pitches(2, 'sticheraric', 'ison oligon oligon apostrophos apostrophos', 'vou'), [22, 34, 42, 30, 22]);
@@ -212,7 +215,7 @@ test('a φθορά brings the έλξεις of the ἦχος it leads to (§118-1
   assert.deepEqual(moved(1, 'sticheraric', 'ison oligon+@soft:vou oligon oligon'), ['pa', 'vou', 'ga4', 'di']);
   assert.deepEqual(moved(4, 'heirmologic', 'ison+@soft:vou oligon oligon+klasma'), ['vou', 'ga2', 'di']);
   // §76: the φθορά of Γ΄ raises Βου on the way to Γα.
-  assert.deepEqual(moved(1, 'sticheraric', 'ison oligon oligon+@enharmonic:ga apostrophos oligon'), ['pa', 'vou', 'ga', 'vou2', 'ga']);
+  assert.deepEqual(moved(1, 'sticheraric', 'ison oligon oligon+@enharmonic:ga apostrophos oligon'), ['pa', 'vou2', 'ga', 'vou2', 'ga']);
   assert.deepEqual(moved(1, 'heirmologic', 'ison oligon+@soft:vou oligon oligon apostrophos apostrophos+@home oligon oligon'), ['pa', 'vou', 'ga', 'di', 'ga', 'vou2', 'ga8', 'di']);
   // A χρόα says itself where the notes around it stand, and what is written on a note goes before any rule.
   assert.deepEqual(moved(2, 'sticheraric', 'ison+@zygos apostrophos oligon'), ['di', 'ga', 'di']);

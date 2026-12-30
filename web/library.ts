@@ -5,7 +5,7 @@ import type { Kind } from '../src/formulas.ts';
 import { SIZES } from '../src/neumes.ts';
 import { page } from '../src/page.ts';
 import type { Sheet } from '../src/reader/sheet.ts';
-import { $, el, inLine, radio } from './draw.ts';
+import { $, el, inLine, radio, write } from './draw.ts';
 import { intervals, modeName, titleOf } from './names.ts';
 import { closePanel, openPanel } from './panel.ts';
 import { PRACTICE, entries, plainOf, scoreOf } from './scores.ts';
@@ -24,7 +24,7 @@ let shelf = 1;
 let opened = '';
 
 function row(title: string, small: string, use: () => void, isOpen = false) {
-  const button = el('button', 'entry', el('b', '', title), ...small ? [el('small', '', small)] : []);
+  const button = el('button', 'entry', write(el('b'), title), ...small ? [write(el('small'), small)] : []);
   button.type = 'button';
   if (isOpen) button.ariaCurrent = 'true';
   button.addEventListener('click', use);
@@ -93,7 +93,7 @@ function listShelf() {
 /** Where a hymn was read, and what is not certain about it. */
 async function tellAbout(entry: Entry) {
   const { source, doubts, tempo, style } = await scoreOf(entry);
-  $('about-title').textContent = titleOf(entry);
+  write($('about-title'), titleOf(entry));
   $('about-text').replaceChildren(...entry.formula ? [
     el('p', '', words.formulas.what(modeName(entry.mode), words.formulas.kinds[entry.formula.kind])),
     el('p', '', words.formulas.counted(entry.formula.times, entry.formula.pieces)),
@@ -102,7 +102,7 @@ async function tellAbout(entry: Entry) {
     el('p', 'soft', words.library.unheard),
   ] : [
     el('p', '', words.library.hymn(modeName(entry.mode), words.styles[style], tempo)),
-    ...source ? [el('h3', '', words.library.source), el('p', '', `${source.replace('σ.', words.library.page)}.`)] : [],
+    ...source ? [el('h3', '', words.library.source), write(el('p'), `${source.replace('σ.', words.library.page)}.`)] : [],
     el('h3', '', words.library.doubts),
     doubts ? el('ul', '', ...doubts.map((doubt) => el('li', '', inLanguage(doubt)))) : el('p', '', words.library.noDoubts),
     el('p', 'soft', words.library.unheard),

@@ -50,6 +50,7 @@ const verdictOf = (line: number, index: number): Verdict => result?.verdicts[lin
 function drawLine(line: SheetLine, row: number) {
   const { root, read, leave } = drawn[row], { at } = desk;
   root.classList.toggle('off', !!line.off);
+  root.firstElementChild!.ariaLabel = texts.line(row + 1, line.items.filter(({ kind }) => kind === 'neume').length);
   leave.textContent = line.off ? texts.putBack : texts.leaveOut;
   read.replaceChildren();
   line.items.forEach((item, index) => {
@@ -67,7 +68,7 @@ function drawLine(line: SheetLine, row: number) {
 /** Puts a line on the screen. Its print stays; `drawLine` draws what was read. */
 function addLine({ print, left, wide }: SheetLine, row: number) {
   const root = el('div', 'read-line');
-  const picture = svg(root, 'svg', { viewBox: `0 0 ${wide * UNIT} ${PRINT_HEIGHT + READ_HEIGHT}`, role: 'img', 'aria-label': texts.line });
+  const picture = svg(root, 'svg', { viewBox: `0 0 ${wide * UNIT} ${PRINT_HEIGHT + READ_HEIGHT}`, role: 'button', tabindex: 0 });
   svg(picture, 'image', { href: print, x: 0, y: 0, width: wide * UNIT, height: PRINT_HEIGHT, preserveAspectRatio: 'none' });
   const read = svg(picture, 'g', { class: 'signs' });
   picture.addEventListener('click', (event) => {
@@ -76,6 +77,13 @@ function addLine({ print, left, wide }: SheetLine, row: number) {
     const off = ({ from, to }: ReadItem) => Math.abs(x - (from + to) / 2);
     const index = items.reduce((nearest, item, i) => (off(item) < off(items[nearest]) ? i : nearest), 0);
     if (items.length) look({ line: row, index });
+  });
+  picture.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (!desk.sheet.lines[row].items.length) return;
+    look({ line: row, index: 0 });
+    $('fix-on').focus();
   });
   const leave = el('button', 'quiet');
   leave.type = 'button';
@@ -127,7 +135,7 @@ function look(at: Desk['at']) {
   desk = edit(desk, { do: 'look', at });
   drawLines();
   drawPanel();
-  if (at) drawn[at.line].root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  if (at) drawn[at.line].root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 
 function choice(parent: Element, sign: Drawn, label: string, on: boolean, choose: () => void) {
@@ -263,13 +271,17 @@ export function setUpReading(given: Host) {
     const button = $('remove');
     if (button.dataset.asked !== 'yes') {
       button.dataset.asked = 'yes';
-      button.textContent = texts.removeSure;
-      setTimeout(() => { button.dataset.asked = ''; button.textContent = texts.remove; }, 4000);
+      button.textContent = $('remove-status').textContent = texts.removeSure;
       return;
     }
     void removeSheet(desk.sheet).catch(() => undefined);
     desk = { sheet: { ...desk.sheet, lines: [] } };
     history.back();
+  });
+  $('remove').addEventListener('blur', () => { // the user turned to something else
+    $('remove').dataset.asked = '';
+    $('remove').textContent = texts.remove;
+    $('remove-status').textContent = '';
   });
   const step = (way: 1 | -1, among = spotsOf(desk.sheet)) => { if (among.length) look(nextSpot(among, desk.at, way)); };
   $('next-doubt').addEventListener('click', () => {

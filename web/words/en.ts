@@ -8,7 +8,7 @@ export const en: Words = {
     app: 'Byzantine Music', close: 'Close',
     chart: 'Chart', openSound: 'Voice and practice', openSettings: 'Settings',
     drill: 'Exercise', correct: 'Check and correct', neumes: 'Neumes',
-    toStart: 'From the start', seek: 'Place in the melody', repeat: 'Repeat: ',
+    toStart: 'From the start', explain: 'Explain this neume', signBefore: 'Previous neume', signAfter: 'Next neume', playHere: 'Play from here', seek: 'Place in the melody', repeat: 'Repeat: ',
     back: 'Back', on: 'Forward', onePhrase: ' one phrase', listenAndAnswer: 'Listen and answer: ', answer: 'Answer',
     choose: 'Choose', modeOrPractice: 'Mode or practice', photo: 'Read a score from a photo',
     fromHere: 'Repeat from here', toHere: 'Repeat up to here',
@@ -47,7 +47,8 @@ export const en: Words = {
   styles: { sticheraric: 'sticheraric', heirmologic: 'heirmologic', papadic: 'papadic' },
 
   player: {
-    tapOrHold: 'Tap or hold a neume', numbersAreMoria: 'The numbers are moria', redIsMoved: 'Red: moved by attraction', noneMoved: 'Without attractions',
+    tapOrHold: 'Tap or hold a neume', numbersAreMoria: 'The numbers are moria', redIsMoved: 'Hollow red: moved by attraction', noneMoved: 'Without attractions',
+    chartOf: (low, high) => `Chart of the melody, from ${low} to ${high}. The place in the melody moves with the line of time.`,
     timeOf: (now, all) => `${now} of ${all}`,
     moved: (moria) => `, attraction ${signed(moria)} moria`,
     stretch: 'Section', phrase: 'Phrase', apichima: 'Apichima', play: 'Play', pause: 'Pause', yours: 'You: ', noSound: 'The sound could not be made.',
@@ -130,7 +131,7 @@ export const en: Words = {
   },
 
   reading: {
-    line: 'A printed line, and under it what was read', putBack: 'Put the line back', leaveOut: 'Leave the line out',
+    line: (number, neumes) => `Line ${number}, ${neumes} neumes: the print, and under it what was read. Opens the correction`, putBack: 'Put the line back', leaveOut: 'Leave the line out',
     toCheck: (doubts, misfits) => `To check: ${[
       doubts && `${doubts} uncertain ${doubts === 1 ? 'neume' : 'neumes'}`,
       misfits && `${misfits} ${misfits === 1 ? 'martyria that does not fit' : 'martyriai that do not fit'}`,
