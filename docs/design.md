@@ -21,6 +21,7 @@ Movement only answers a touch: a panel rises or follows the finger, a switch sli
 - Every rule is in a layer: `reset, base, theme, components, utilities`.* A later layer wins, so nothing needs `!important`* or a longer selector. A choice that must win inside a layer gets new values for the colours it uses, as the chosen button does (`--panel`, `--edge`).
 - Each colour is named once, in `theme`, as `light-dark(day, night)` in `oklch()`.* The phone or the settings choose the side through `color-scheme`. More contrast is a second set, for both sides. The test measures the contrast of all four, and that the phone's own bars (`android/app/src/main/res`) have the colour of the page.*
 - A size that has a meaning has a name too (`--touch`, `--text`, `--small`, `--sheet`). Sizes of text are in `px`, because Android enlarges those by the size chosen in the phone.
+- What is read in a panel has one size, `--text`: names, help and section headings differ by weight and colour, not by size. `--small` is only for the second line in a list, the name and content of a field, and what stands around the neumes.
 - Parts of a component are nested in it, two or three levels deep. Sides are named by the direction of the text (`inline-start`), except in drawings.
 - A panel and the reading screen are containers: what is in them asks for their width. The player asks for the screen's.
 - A state that the page already shows is read with `:has()`, not kept again in a class. Classes stay for what only the program knows: `playing`, `yours`, `long`, `pressed`, `large-text`.

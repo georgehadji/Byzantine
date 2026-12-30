@@ -25,7 +25,7 @@ export const en: Words = {
     listenRefused: 'The microphone was not allowed. You can allow it in the phone’s settings, under the app’s permissions.',
     settings: 'Settings', look: 'Appearance', theme: 'Colours', themePhone: 'As the phone', themeLight: 'Light', themeDark: 'Dark',
     size: 'Size of the neumes', sizeHelp: 'Two fingers on the neumes change it too',
-    theory: 'Music theory', theoryHelp: 'Intervals and attractions follow the Patriarchal Music Committee of 1881-83',
+    theory: 'Music theory', theoryHelp: 'Intervals and attractions follow the Patriarchal Music Committee of 1881-\u206083',
     attractions: 'Attractions (elxeis)', attractionsHelp: 'Notes that lean a little towards the note beside them',
     attractionSigns: 'Signs of the attractions', attractionSignsHelp: 'A sharp or flat on every note that is attracted. The app adds them; the book does not print them. The small strokes across them count: none 2 moria, one 4, two 6, three 8.',
     qualities: 'Signs of quality', qualitiesHelp: 'Vareia, psifiston, omalon and the like: where the voice grows heavier or waves',
@@ -123,7 +123,7 @@ export const en: Words = {
     move: (steps) => (!steps ? 'same note' : `${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'} ${steps > 0 ? 'up' : 'down'}`),
     beats: (n, text) => (n < 1 ? `${text} of a beat` : n === 1 ? `${text} beat` : `${text} beats`), decimal: '.',
     attraction: (note, moria, where) =>
-      `Attraction on ${note}, ${signed(moria)} moria: the note beside it draws it${where ? ` (Music Committee 1881-83, ${where})` : ''}`,
+      `Attraction on ${note}, ${signed(moria)} moria: the note beside it draws it${where ? ` (Music Committee 1881-\u206083, ${where})` : ''}`,
     accidental: (note, moria) => `${moria > 0 ? 'Sharp' : 'Flat'} on ${note}, ${signed(moria)} moria`,
     chroa: (name) => `${name}: changes the intervals around the note`,
     phthora: (scale) => `Fthora: from here the melody follows the ${scale} scale`,
