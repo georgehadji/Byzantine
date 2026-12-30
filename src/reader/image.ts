@@ -12,6 +12,16 @@ export function shrink(image: Gray, longest: number): Gray {
   return scale <= 1 ? image : resize(image, Math.round(image.width / scale), Math.round(image.height / scale));
 }
 
+/** Turns the picture by quarters, against the clock. */
+export function turnQuarters({ width, height, data }: Gray, quarters: 1 | 2): Gray {
+  const out = new Uint8Array(data.length);
+  if (quarters === 2) return { width, height, data: out.map((_, i) => data[data.length - 1 - i]) };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) out[(width - 1 - x) * height + y] = data[y * width + x];
+  }
+  return { width: height, height: width, data: out };
+}
+
 /** Area average when smaller, blended neighbours when larger. */
 export function resize(image: Gray, width: number, height: number): Gray {
   // One axis after the other gives the same result as both at once.

@@ -66,6 +66,14 @@ const MARKS: Record<string, Mark> = {
   yfesi4: { glyph: f('['), side: 'above', red: true },
   yfesi6: { glyph: f("'"), side: 'above', red: true },
   yfesi8: { glyph: s2('='), side: 'above', red: true },
+  'drone-ni': { glyph: s2('c'), side: 'above', red: true },
+  'drone-pa': { glyph: s2('v'), side: 'above', red: true },
+  'drone-vou': { glyph: s2('b'), side: 'above', red: true },
+  'drone-ga': { glyph: s2('n'), side: 'above', red: true },
+  'drone-di': { glyph: s2('m'), side: 'above', red: true },
+  'drone-ke': { glyph: s2(','), side: 'above', red: true },
+  'drone-zo': { glyph: s2('.'), side: 'above', red: true },
+  'drone-melody': { glyph: s2('/'), side: 'above', red: true },
 };
 
 /** In the soft and hard scales the signs alternate from note to note. */
@@ -160,7 +168,7 @@ export function drawNeume({ name, signs, phthora, count, attractions = [] }: Pic
     ? [...marks, { sign: 'phthora', glyph: phthoraGlyph(phthora), side: crowded ? 'below' as const : 'above' as const, red: true as const }]
     : marks;
   // Lengthening and quality lie close to the neume, the signs of the scale outside them.
-  const outside = (sign: string) => Number(/^(diesis|yfesi|phthora)/.test(sign));
+  const outside = (sign: string) => Number(/^(diesis|yfesi|phthora|drone)/.test(sign));
   for (const { sign, glyph: mark, side, red } of all.sort((a, b) => outside(a.sign) - outside(b.sign))) {
     // A ὑψηλή at the right end leaves room at the left, as the printers use it; over it the sign would reach the words above.
     if (side === 'above' && outside(sign) && /^oligon.*ypsili-right$/.test(name)) {

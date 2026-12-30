@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { inflateSync } from 'node:zlib';
 import { perform } from '../src/engine.ts';
 import { GROUPS, parseNeumes, parseScore } from '../src/neumes.ts';
+import { turnQuarters } from '../src/reader/image.ts';
 import type { Gray } from '../src/reader/image.ts';
 import { readPage } from '../src/reader/index.ts';
 import type { ReadLine } from '../src/reader/index.ts';
@@ -25,12 +26,15 @@ test('signs that stand together become one neume', () => {
   assert.deepEqual(names('petasti 1 0, ison 1 -0.3, klasma 1 0.3'), ['petasti-ison+klasma']);
   assert.deepEqual(names('elafron 1 0, apostrophos 1.05 0'), ['elafron-apostrophos']);
   assert.deepEqual(names('apostrophos 0.7 0, elafron 1.2 0'), ['synecheia-elafron']);
+  assert.deepEqual(names('apostrophos 0.2 -0.24, oligon 1 0, elafron 0.8 -0.25, kentimata 1.35 -0.25'), ['synecheia-elafron-kentimata']);
 });
 
 test('signs that stand apart stay apart', () => {
   assert.deepEqual(names('ison 1 0, apostrophos 2 0, dot 2 0.3, m-di 2.8 0.2, dots 2.8 0.35, oligon 4 0'),
     ['ison', 'apostrophos+apli', 'di', 'oligon']);
   assert.deepEqual(names('vareia 0.5 0, ison 1.2 0'), ['ison+vareia']);
+  assert.deepEqual(names('vareia 0.5 0, apostrophos 0.85 -0.1, dots 0.9 0.15'), ['apostrophos+vareia+dipli']);
+  assert.deepEqual(names('oligon 1 0, kentimata 1 -0.25, apostrophos 1.45 -0.15'), ['oligon-kentimata', 'apostrophos']);
   assert.deepEqual(names('vareia 0.5 0, dot 0.7 0.05, ison 1.6 0'), ['rest1', 'ison']);
 });
 
@@ -48,6 +52,12 @@ test('a melody that misses the printed μαρτυρία is marked, and goes on f
   assert.deepEqual(read.reached[1], ['di', 'ke', 'ke', 'ga']);
 });
 
+test('a second μαρτυρία with no neume before it begins a verse on its own note', () => {
+  const read = writeScore([lineOf('ison oligon [vou]'), lineOf('[di] ison [di]')], 'pa');
+  assert.equal(read.body, 'ison oligon [vou]\n[=di] ison [di]');
+  assert.deepEqual(read.fits[1], [true, true, true]);
+});
+
 test('a hymn may start on another note than its base', () => {
   const read = writeScore([lineOf('ison oligon [ke]')], 'pa');
   assert.equal(read.start, 'di');
@@ -58,8 +68,17 @@ test('a φθορά takes the name of the note it stands on', () => {
   assert.equal(writeScore([lineOf('ison oligon oligon oligon+ph-soft-di [di]')], 'pa').body, 'ison oligon oligon oligon+@soft:di [di]');
 });
 
+test('the printed letter of the ἴσον is held from its neume on', () => {
+  assert.deepEqual(names('ison 1 0, drone-pa 1 -0.6, gorgon 1 0.2'), ['ison+drone-pa+gorgon']);
+  assert.equal(writeScore([lineOf('ison+drone-pa oligon ison+drone-melody')], 'pa').body, '[ison:pa] ison oligon [ison:melody] ison');
+  // Over a melody near the lower Κε the letter means that one.
+  assert.equal(writeScore([lineOf('ison+drone-ke ison')], 'pa').body, '[ison:ke,] ison ison');
+  // On the neume that brings a φθορά the letter is written with the name from before it, as the score asks.
+  assert.equal(writeScore([lineOf('ison+ph-hard-pa+drone-pa ison')], 'di').body, '[ison:di] ison+@hard:pa ison');
+});
+
 test('whatever was misread, the score can be played', () => {
-  const marks = ['klasma', 'gorgon', 'digorgon', 'trigorgon', 'argon', 'dipli', 'diesis2', 'zygos'];
+  const marks = ['klasma', 'gorgon', 'digorgon', 'trigorgon', 'argon', 'dipli', 'diesis2', 'zygos', 'drone-ni', 'drone-melody', 'ph-hard-pa'];
   const bodies = [...Object.keys(GROUPS), 'rest1', 'stavros', 'petasti-yporroi', '[di]'];
   let seed = 7;
   const pick = <T>(list: T[]) => list[(seed = (seed * 48271) % 2147483647) % list.length];
@@ -111,4 +130,13 @@ test('a printed page is read as the hymn that was transcribed from it by eye', (
   }
   const wrong = Math.min(...row);
   assert.ok(wrong <= 0.04 * want.length, `${wrong} of ${want.length} neumes differ`);
+});
+
+test('a photo that lies on its side or upside down is read as well', () => {
+  const page = png(new URL('./pages/mode1-apolytikion.png', import.meta.url));
+  const start = (picture: Gray) => {
+    for (const { line, all } of readPage(picture)) if (line) return [all, ...line.items.map(({ name }) => name)];
+  };
+  const upright = start(page), side = turnQuarters(page, 1);
+  for (const turned of [side, turnQuarters(page, 2), turnQuarters(side, 2)]) assert.deepEqual(start(turned), upright);
 });

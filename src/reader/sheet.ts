@@ -8,7 +8,7 @@ import { DEFAULT_THEORY, THEORIES } from '../theories/index.ts';
 import type { TheoryName } from '../theories/index.ts';
 import type { Theory } from '../theory.ts';
 import type { ReadItem } from './layout.ts';
-import { PHTHORA_SIGNS, PHTHORES, writeScore } from './score.ts';
+import { DRONE_SIGNS, PHTHORA_SIGNS, PHTHORES, writeScore } from './score.ts';
 
 export interface SheetLine {
   /** The printed line as a picture, to compare with. */
@@ -37,10 +37,11 @@ export function restore(kept: { version?: number }): Sheet | undefined {
 /** The signs a neume can be given. */
 export const SIGNS = [
   'klasma', 'apli', 'dipli', 'tripli', 'gorgon', 'gorgon-dot-left', 'gorgon-dot-right', 'digorgon', 'trigorgon', 'argon',
-  'vareia', 'psifiston', 'antikenoma', 'omalon', 'eteron', 'diesis2', 'diesis4', 'yfesi2', 'yfesi4', 'yfesi-geniki', ...PHTHORA_SIGNS,
+  'vareia', 'psifiston', 'antikenoma', 'omalon', 'eteron', 'diesis2', 'diesis4', 'diesis6', 'yfesi2', 'yfesi4', 'yfesi6', 'yfesi-geniki',
+  ...PHTHORA_SIGNS, ...DRONE_SIGNS,
 ];
 /** Of these a neume can have only one. */
-const ONE_OF = [['klasma', 'apli', 'dipli', 'tripli'], SIGNS.filter((s) => /gorgon|argon/.test(s)), SIGNS.filter((s) => /^(diesis|yfesi)/.test(s)), PHTHORA_SIGNS];
+const ONE_OF = [['klasma', 'apli', 'dipli', 'tripli'], SIGNS.filter((s) => /gorgon|argon/.test(s)), SIGNS.filter((s) => /^(diesis|yfesi)/.test(s)), PHTHORA_SIGNS, DRONE_SIGNS];
 
 /** One item, by its line and its place there. */
 export interface Spot { line: number; index: number }
