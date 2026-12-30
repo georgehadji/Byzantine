@@ -24,7 +24,10 @@ const ALLOWED: Record<string, string[]> = {
   'src/exercises.ts': ['src/neumes.ts', 'src/notes.ts', 'src/theories/index.ts'],
   'src/page.ts': ['src/engine.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/turns.ts': ['src/engine.ts', 'src/neumes.ts'],
-  'src/synth.ts': ['src/engine.ts'],
+  'src/synth.ts': ['src/engine.ts', 'src/sound.ts', 'src/singer.ts', 'src/room.ts'],
+  'src/sound.ts': [],
+  'src/singer.ts': ['src/sound.ts'],
+  'src/room.ts': ['src/sound.ts'],
 };
 
 const importsOf = (code: string) => [...code.matchAll(/\b(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((m) => m[1]);
@@ -47,10 +50,12 @@ test('the parts of the engine import only what they are allowed to, and nothing 
 
 test('sound made in stretches is the same as sound made at once', () => {
   const played = perform(parseScore(readFileSync(join(root, 'scores/mode1.txt'), 'utf8')));
-  const chunks = [...renderChunks(played, { instrument: 'violin' })];
-  assert.ok(chunks.length > 5);
-  assert.ok(chunks.every((c) => c.length <= 2.1 * 44100));
-  assert.deepEqual(joinSound(chunks), render(played, { instrument: 'violin' }));
+  for (const instrument of ['violin', 'man'] as const) {
+    const chunks = [...renderChunks(played, { instrument })];
+    assert.ok(chunks.length > 5);
+    assert.ok(chunks.every((c) => c.length <= 2.1 * 44100));
+    assert.deepEqual(joinSound(chunks), render(played, { instrument }));
+  }
 });
 
 test('the built player holds every score and has no TypeScript imports left', () => {
