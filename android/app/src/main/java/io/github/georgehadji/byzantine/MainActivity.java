@@ -97,8 +97,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        updater = new Updater(this, state -> {
-            if (!isDestroyed()) web.evaluateJavascript("dispatchEvent(new CustomEvent('update', {detail: " + state + "}))", null);
+        updater = new Updater(this, news -> {
+            if (!isDestroyed()) web.evaluateJavascript("dispatchEvent(new CustomEvent('update', {detail: " + news + "}))", null);
         });
         frame = new FrameLayout(this);
         frame.addView(web);
