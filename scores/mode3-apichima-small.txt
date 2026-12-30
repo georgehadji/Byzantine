@@ -1,0 +1,13 @@
+# From the Θεωρητικόν of Ἀγαθοκλῆς. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, νανά
+title-en: Short apichima, nana
+mode: 3
+style: sticheraric
+tempo: 92
+start: ga
+apichima: small
+before: 3
+source: Ἀγαθοκλῆς, Θεωρητικὸν τῆς ἐκκλησιαστικῆς μουσικῆς, Ἀθῆναι 1855, σ. 124-125
+---
+ison+dipli [ga]
+> Νά

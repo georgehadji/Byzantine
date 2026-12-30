@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseScore } from '../src/neumes.ts';
 import type { Label } from '../src/label.ts';
+import type { Apichima } from '../src/neumes.ts';
 import type { Style } from '../src/notes.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -17,10 +18,10 @@ if (existsSync(out) && readdirSync(out).length && !existsSync(join(out, 'scores'
 }
 
 /** What the player needs to list a score without opening it. */
-export interface ScoreEntry { file: string; title: Label; mode: number; style: Style; practice?: true }
+export interface ScoreEntry { file: string; title: Label; mode: number; style: Style; practice?: true; apichima?: Apichima }
 const index = readdirSync(join(root, 'scores')).filter((file) => file.endsWith('.txt')).map((file): ScoreEntry => {
-  const { title, titleEn, mode, style, practice } = parseScore(readFileSync(join(root, 'scores', file), 'utf8'));
-  return { file, title: { el: title, en: titleEn ?? title }, mode, style, practice };
+  const { title, titleEn, mode, style, practice, apichima } = parseScore(readFileSync(join(root, 'scores', file), 'utf8'));
+  return { file, title: { el: title, en: titleEn ?? title }, mode, style, practice, apichima };
 });
 for (const part of ['src', 'web', 'scores']) rmSync(join(out, part), { recursive: true, force: true });
 cpSync(join(root, 'scores'), join(out, 'scores'), { recursive: true });

@@ -1,10 +1,11 @@
 // Everything that can be opened, and the panel where the user finds it.
 import { perform } from '../src/engine.ts';
 import type { Performance } from '../src/engine.ts';
+import { apichimaFor } from '../src/apichima.ts';
 import { exercises } from '../src/exercises.ts';
 import type { Drill } from '../src/exercises.ts';
-import { parseScore } from '../src/neumes.ts';
-import type { Score } from '../src/neumes.ts';
+import { SIZES, parseScore } from '../src/neumes.ts';
+import type { Score, Size } from '../src/neumes.ts';
 import type { ScoreEntry } from './build.ts';
 import { $, el, noteText } from './draw.ts';
 import { closePanel, openPanel } from './panel.ts';
@@ -31,7 +32,7 @@ const entries: Entry[] = [
   ...exercises().map(({ id, ...exercise }): Entry => ({ ...exercise, file: id, mode: PRACTICE, style: exercise.score.style })),
   ...(await allSheets()).filter((sheet) => sheet.lines.length).map(entryOf),
 ];
-export const first = () => entries[0];
+export const first = () => entries.find(({ apichima }) => !apichima)!;
 export const find = (file: string) => entries.find((entry) => entry.file === file);
 export const sheetCount = () => entries.filter(({ sheet }) => sheet).length;
 export const drillsOf = ({ of }: Entry) => entries.filter((entry) => entry.drill && entry.of === of);
@@ -52,6 +53,13 @@ export function dropSheet(sheet: Sheet) {
 export async function scoreOf(entry: Entry): Promise<Score> {
   if (entry.sheet) return readSheet(entry.sheet).score;
   return entry.score ??= parseScore(await (await load(entry.file)).text());
+}
+
+/** The ἀπήχημα that comes before this melody, if one does. */
+export async function apichimaBefore(entry: Entry, size: Size): Promise<{ score: Score; asWritten: boolean } | undefined> {
+  if (entry.apichima || entry.practice || entry.mode === PRACTICE) return undefined;
+  const found = apichimaFor(entry, size, entries);
+  return found && { score: await scoreOf(found.chosen), asWritten: found.asWritten };
 }
 
 export const modeName = (mode: number) => (mode === PRACTICE ? words.practiceMode : words.modeNames[mode - 1]);
@@ -88,15 +96,19 @@ function rowOf(entry: Entry, title = inLanguage(entry.title), small = '') {
   return line;
 }
 
+const group = (title: string, rows: HTMLElement[]) => [el('h3', '', title), ...rows];
+
 function listShelf() {
   const list = $('list');
   const here = entries.filter((entry) => shelfOf(entry) === shelf);
   if (shelf !== PRACTICE) {
-    list.replaceChildren(...here.map((entry) => rowOf(entry, undefined, entry.sheet ? words.library.fromPhoto : words.styles[entry.style])));
+    list.replaceChildren(
+      ...here.filter(({ apichima }) => !apichima).map((entry) => rowOf(entry, undefined, entry.sheet ? words.library.fromPhoto : words.styles[entry.style])),
+      ...group(words.library.apichimata, SIZES.flatMap((size) => here.filter(({ apichima }) => apichima?.size === size)).map((entry) => rowOf(entry))),
+    );
     return;
   }
   const plain = here.filter(({ of, file }) => of === file);
-  const group = (title: string, rows: HTMLElement[]) => [el('h3', '', title), ...rows];
   const withSteps = (entry: Entry) => rowOf(entry, undefined, intervals(perform(entry.score!)));
   list.replaceChildren(
     row(words.page.drone, words.library.drone, host.isokratima),

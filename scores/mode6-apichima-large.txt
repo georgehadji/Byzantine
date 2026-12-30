@@ -1,0 +1,17 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, νεχεανές
+title-en: Long apichima, necheanes
+mode: 6
+style: sticheraric
+tempo: 112
+start: pa
+apichima: large
+before: 6 sticheraric, 6 papadic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 139
+---
+ison oligon-kentima ison-kentimata+gorgon apostrophos yporroi+gorgon kentimata-oligon+klasma+omalon
+> Νε- _ χε- _ _ _
+apostrophos petasti+vareia apostrophos oligon-kentima+omalon ison apostrophos+klasma
+> _ _ _ _ _ _
+apostrophos+vareia apostrophos oligon+klasma+omalon apostrophos+dipli [pa]
+> α- _ νες _

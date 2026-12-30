@@ -28,7 +28,7 @@ test('the page holds no text of its own, and every text it asks for exists', () 
   const asked = [...html.matchAll(/data-t(?:-label)?="([^"]*)"/g)].map(([, key]) => key);
   assert.ok(asked.length > 60);
   for (const key of asked) assert.ok(Object.hasOwn(el.page, key), key);
-  assert.deepEqual(Object.keys(el.page).filter((key) => key !== 'app' && !asked.includes(key)), ['themePhone', 'themeLight', 'themeDark']);
+  assert.deepEqual(Object.keys(el.page).filter((key) => key !== 'app' && !asked.includes(key)), ['noApichima', 'smallApichima', 'largeApichima', 'themePhone', 'themeLight', 'themeDark']);
   assert.deepEqual(html.split('\n').filter((line) => GREEK.test(line)).map((line) => line.trim()), ['<legend>Γλώσσα · Language</legend>']);
 });
 
@@ -36,8 +36,8 @@ test('what the engine and the scores tell the user is in both languages', () => 
   const labels = [...Object.values(DRILLS), ...Object.values(INSTRUMENTS).filter((i) => 'label' in i),
     ...Object.values(THEORIES).flatMap(({ scales, chroai }) => [...Object.values(scales), ...Object.values(chroai)])].map(({ label }) => label);
   for (const file of readdirSync(new URL('../scores/', import.meta.url))) {
-    const { title, titleEn, practice, doubts = [] } = parseScore(read(`../scores/${file}`));
-    if (practice) labels.push({ el: title, en: titleEn ?? title });
+    const { title, titleEn, practice, apichima, doubts = [] } = parseScore(read(`../scores/${file}`));
+    if (practice || apichima) labels.push({ el: title, en: titleEn ?? title });
     for (const doubt of doubts) {
       assert.notEqual(doubt.en, doubt.el, file);
       assert.match(doubt.en, /[a-z]{3}/, file);

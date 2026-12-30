@@ -1,0 +1,13 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, αανές
+title-en: Short apichima, aanes
+mode: 7
+style: sticheraric
+tempo: 92
+start: ga
+apichima: small
+before: 7 sticheraric, 7 heirmologic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 140
+---
+ison+antikenoma+apli apostrophos+gorgon oligon+dipli [ga]
+> Ἀ- α- νές

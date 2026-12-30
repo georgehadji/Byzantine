@@ -12,6 +12,8 @@ const key = (pitch: number) => `${words.notes.ni} = ${words.keys[(pitch + words.
 const percent = (value: number) => `${value}%`;
 
 interface Host {
+  /** Another ἀπήχημα comes first. */
+  apichima: () => void;
   /** The sound changes. */
   sound: () => void;
   /** Only the page changes; the music goes on. */
@@ -69,6 +71,13 @@ export function setUpSettings(host: Host) {
       chosen.instrument = name;
       save();
       host.sound();
+    });
+  }
+  for (const [size, text] of [['', words.page.noApichima], ['small', words.page.smallApichima], ['large', words.page.largeApichima]] as const) {
+    radio('apichimata', 'apichima', text, size === chosen.apichima, () => {
+      chosen.apichima = size;
+      save();
+      host.apichima();
     });
   }
   for (const [name, { name: own }] of Object.entries(LANGUAGES)) {

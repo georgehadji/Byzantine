@@ -125,6 +125,18 @@ export type Written =
   }
   | { kind: 'martyria'; note: string };
 
+/** Which hymns an ἀπήχημα comes before. Without a style, all those of the ἦχος. */
+export interface Before {
+  mode: number;
+  style?: Style;
+  /** Sung at its own pitch. The others are moved so that they end on the base of the hymn. */
+  asWritten?: true;
+}
+export const SIZES = ['small', 'large'] as const;
+export type Size = (typeof SIZES)[number];
+/** The formula that gives the ἦχος before a hymn. */
+export interface Apichima { size: Size; before: Before[] }
+
 export interface Score {
   title: string;
   /** The title for readers of English, where it is not the first words of a hymn. */
@@ -135,6 +147,8 @@ export interface Score {
   start?: string;
   /** A phrase written for practice, not a traditional melody. */
   practice?: true;
+  /** Only an ἀπήχημα has this. */
+  apichima?: Apichima;
   /** Where it was read, for the user. */
   source?: string;
   /** Readings that a ψάλτης should judge, for the user. */
@@ -266,6 +280,15 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
   return { items, written };
 }
 
+/** Such as `1, 2 heirmologic as written`. */
+function parseBefore(text: string): Before[] {
+  return text.split(',').map((part) => {
+    const [, mode, style, asWritten] = /^\s*([1-8])(?: (?!as )(\w+))?( as written)?\s*$/.exec(part) ?? [];
+    if (!mode || (style && !STYLES.includes(style as Style))) throw new Error(`Bad "before: ${text}"`);
+    return { mode: Number(mode), ...(style ? { style: style as Style } : {}), ...(asWritten ? { asWritten: true } : {}) };
+  });
+}
+
 /** `key: value` lines, a line with `---`, then the neumes. `>` starts a line of words, `#` a comment. */
 export function parseScore(text: string): Score {
   const [head, body, ...extra] = text.split(/^---\s*$/m);
@@ -288,8 +311,11 @@ export function parseScore(text: string): Score {
   if (!(Number.isInteger(mode) && mode >= 1 && mode <= 8)) throw new Error('mode must be 1 to 8');
   if (!STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
   if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
+  const size = fields.get('apichima') as Size | undefined;
+  if (size && !SIZES.includes(size)) throw new Error(`apichima must be ${SIZES.join(' or ')}`);
   return {
     title: fields.get('title') ?? '', titleEn: fields.get('title-en'), mode, style, tempo, start: fields.get('start'), source: fields.get('source'),
-    ...(fields.get('practice') === 'yes' ? { practice: true } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
+    ...(fields.get('practice') === 'yes' ? { practice: true } : {}),
+    ...(size ? { apichima: { size, before: parseBefore(fields.get('before') ?? '') } } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
   };
 }

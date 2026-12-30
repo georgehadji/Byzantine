@@ -1,0 +1,13 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, νεανές
+title-en: Short apichima, neanes
+mode: 2
+style: sticheraric
+tempo: 92
+start: di
+apichima: small
+before: 2 sticheraric, 2 papadic, 6 heirmologic as written
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 138
+---
+elafron oligon oligon+dipli [di]
+> Νε- α- νές

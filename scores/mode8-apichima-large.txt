@@ -1,0 +1,19 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, νεάγιε
+title-en: Long apichima, neagie
+mode: 8
+style: sticheraric
+tempo: 112
+start: ni
+apichima: large
+before: 8
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 140
+doubt: Στο δεύτερο νεύμα η σελίδα δεν δείχνει καθαρά αν οι τελείες είναι δύο ή τρεις. Διαβάστηκε διπλή.
+doubt-en: On the second neume the page does not show clearly whether there are two dots or three. It was read as a dipli.
+---
+ison oligon+dipli ison kentimata-oligon+antikenoma+apli apostrophos+gorgon
+> Νε- ά- _ _ _
+ison+dipli apostrophos oligon-kentima+psifiston apostrophos
+> γι- νε- ά- _
+apostrophos+antikenoma apostrophos+gorgon ison+dipli [ni]
+> γι- _ ε

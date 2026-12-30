@@ -1,0 +1,20 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+# The one-syllable form of Ἰάκωβος Πρωτοψάλτης.
+title: Μικρό απήχημα, λέγετος
+title-en: Short apichima, legetos
+mode: 4
+style: heirmologic
+tempo: 92
+start: vou
+apichima: small
+before: 4 heirmologic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 141
+doubt: Κάτω από τον τελευταίο απόστροφο υπάρχει μια παχιά κηλίδα, ίσως απλή. Παραλείφθηκε.
+doubt-en: Under the last apostrophos there is a thick spot, perhaps an apli. It was left out.
+doubt: Ο Αγαθοκλής βάζει το δεύτερο γοργόν ένα νεύμα νωρίτερα, στο ολίγον μετά τη βαρεία.
+doubt-en: Agathokles puts the second gorgon one neume earlier, on the oligon after the vareia.
+---
+oligon-kentima+klasma oligon+gorgon+antikenoma apostrophos apostrophos apostrophos
+> Νε _ _ _ _
+oligon+vareia apostrophos+gorgon oligon ison+gorgon+omalon apostrophos+klasma [vou]
+> _ _ _ _ _

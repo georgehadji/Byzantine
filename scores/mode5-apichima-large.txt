@@ -1,0 +1,19 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, ανέανες
+title-en: Long apichima, aneanes
+mode: 5
+style: sticheraric
+tempo: 112
+start: pa
+apichima: large
+before: 5 sticheraric, 5 papadic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 139
+---
+ison kentimata oligon-kentima+psifiston apostrophos apostrophos
+> Ἀ- _ νέ- _ _
+kentimata oligon-kentimata+psifiston apostrophos apostrophos
+> _ _ _ _
+petasti apostrophos ison-kentimata+gorgon apostrophos apostrophos+gorgon
+> α- _ _ _ _
+ison+klasma oligon+gorgon+antikenoma apostrophos apostrophos ison+dipli [pa]
+> να- _ _ _ νες

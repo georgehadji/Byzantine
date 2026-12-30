@@ -1,0 +1,13 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, νες, από τον Ζω
+title-en: Short apichima, nes, from Zo
+mode: 7
+style: papadic
+tempo: 92
+start: ni
+apichima: small
+before: 7 papadic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 140
+---
+ison+klasma oligon+gorgon ison+antikenoma+apli apostrophos+gorgon ison+vareia apostrophos+gorgon+dipli [zo,]
+> Νες _ _ _ _ _

@@ -1,0 +1,25 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, άγια
+title-en: Long apichima, agia
+mode: 4
+style: papadic
+tempo: 112
+start: di
+apichima: large
+before: 4 papadic, 4 sticheraric as written
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 138
+---
+ison+vareia+antikenoma+apli apostrophos+gorgon oligon-kentimata
+> Ἀ- _ _
+elafron+vareia+antikenoma+apli apostrophos+gorgon oligon-kentimata
+> χα- _ _
+elafron+dipli oligon+psifiston yporroi+gorgon kentimata-oligon oligon
+> χα- _ _ _ _
+apostrophos kentimata petasti-ison apostrophos apostrophos+gorgon oligon+klasma+omalon apostrophos+klasma
+> γι- _ _ _ _ _ _
+ison+klasma apostrophos oligon+antikenoma
+> νι- _ _
+apostrophos+klasma apostrophos+klasma
+> α- γι-
+ison+dipli kentimata-oligon kentimata-oligon oligon elafron oligon+klasma [di]
+> α _ _ _ _ _

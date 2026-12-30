@@ -1,0 +1,13 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, νεχεανές
+title-en: Short apichima, necheanes
+mode: 6
+style: sticheraric
+tempo: 92
+start: pa
+apichima: small
+before: 6 sticheraric, 6 papadic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 140
+---
+ison+klasma kentimata oligon-kentimata+gorgon apostrophos synecheia-elafron+dipli [pa]
+> Νε- _ χε- α- νές

@@ -4,6 +4,7 @@ A music engine that turns Byzantine neumes into exact pitch and rhythm in the ei
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
+- [docs/apichimata.md](docs/apichimata.md): the small and large ἀπηχήματα, their source and which one comes before which hymn
 - [docs/reader.md](docs/reader.md): how photos of printed scores are read, how well, and what the reader learned from
 - [docs/voice.md](docs/voice.md): how the man's voice is made
 - [Where things go](#where-things-go): the parts, and how to add to them
@@ -28,6 +29,7 @@ src/engine.ts    score + school = exact pitch and time
 src/exercises.ts practice of every scale, by step and by leaps, and of every χρόα, made from the school's data
 src/page.ts      what stands on the page: neumes, words, μαρτυρίες, signs of έλξεις; not how they look
 src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
+src/apichima.ts  the ἀπήχημα: which one a hymn takes, on what pitch, and how it leads into the melody
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 src/singer.ts    one human voice, computed; see docs/voice.md
 src/room.ts      the echo of a church
@@ -54,6 +56,7 @@ tools/           commands for the computer, such as the WAV samples and the trai
 | To add | Do this | Nothing else changes |
 |---|---|---|
 | A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain, with a `doubt-en:` after each `doubt:` | The app lists it under its ἦχος |
+| An ἀπήχημα | The same, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
 | A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
@@ -84,6 +87,8 @@ style: heirmologic      # or sticheraric, papadic
 tempo: 126              # beats per minute
 start: pa               # optional, default is the base of the mode
 title-en: Example       # optional, for a title that is not the first words of a hymn
+apichima: small         # only for an ἀπήχημα; small or large
+before: 1, 2 heirmologic as written    # the ἦχοι and styles it comes before; see docs/apichimata.md
 ---
 ison+klasma oligon oligon+gorgon oligon [di]
 > Κύ- ρι- ε _

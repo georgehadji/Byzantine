@@ -150,7 +150,7 @@ dialog h2 { flex: 1; }
 dialog.whole { max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 max(16px, calc(50% - 300px)) 28px; border-radius: 0; }
 dialog.whole > header { margin: 0 -16px; }
 dialog.whole > h3, #updates > h3 { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--red); }
-dialog.whole legend { margin-bottom: 6px; font-weight: 500; }
+dialog.whole legend, #apichimata legend { margin-bottom: 6px; font-weight: 500; }
 #updates { display: flex; flex-direction: column; gap: 12px; }
 #update-status:empty { display: none; }
 .quiet:disabled { opacity: .55; }

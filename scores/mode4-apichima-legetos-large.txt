@@ -1,0 +1,19 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, λέγετος
+title-en: Long apichima, legetos
+mode: 4
+style: heirmologic
+tempo: 112
+start: vou
+apichima: large
+before: 4 heirmologic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 141
+doubt: Πάνω από ένα ολίγον της δεύτερης γραμμής, στον Κε, υπάρχει φθορά του Πα. Δεν ακούγεται.
+doubt-en: Over an oligon of the second line, on Ke, stands a phthora of Pa. It is not heard.
+---
+ison oligon-kentima petasti-ison+klasma yporroi kentimata-oligon+klasma+omalon apostrophos+klasma [ga]
+> Λε- _ _ _ _ _
+oligon-kentimata oligon-kentimata+gorgon apostrophos yporroi+gorgon oligon+psifiston apostrophos+gorgon
+> λε- _ _ _ _ _
+apostrophos+vareia yporroi+gorgon kentimata+gorgon oligon+klasma+omalon apostrophos+dipli [vou]
+> γε- _ _ τος _

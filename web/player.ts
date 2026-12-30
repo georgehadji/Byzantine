@@ -1,4 +1,5 @@
 // The player screen: shows what is opened, plays it, and keeps the place in it.
+import { onBaseOf, precede } from '../src/apichima.ts';
 import { perform } from '../src/engine.ts';
 import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
@@ -10,7 +11,7 @@ import { chosen, save } from './choices.ts';
 import { $, drawingOf, el, noteText, placeDrawing } from './draw.ts';
 import { isHeld, openDrone, releaseDrone, setUpDrone } from './drone.ts';
 import { explain } from './explain.ts';
-import { PRACTICE, choose as chooseMelody, drillsOf, dropSheet, find, first, intervals, keepSheet, modeName, plainOf, scoreOf, setUpLibrary, sheetCount } from './library.ts';
+import { PRACTICE, apichimaBefore, choose as chooseMelody, drillsOf, dropSheet, find, first, intervals, keepSheet, modeName, plainOf, scoreOf, setUpLibrary, sheetCount } from './library.ts';
 import type { Entry } from './library.ts';
 import * as neumes from './neume-view.ts';
 import { closePanel, openPanel } from './panel.ts';
@@ -28,6 +29,8 @@ const JUST_BEGUN = 1.5;
 let opened: Entry;
 let score: Score;
 let played: Performance;
+/** What gives the ἦχος first, if the user wants it. */
+let apichima: Awaited<ReturnType<typeof apichimaBefore>>;
 /** In beats. */
 let parts: [number, number][] = [];
 /** The note that is lit; -1 for none. */
@@ -108,15 +111,29 @@ function halt() {
   showTime(beatOf(from));
 }
 
-function play(beat: number, countIn = false) {
+/** The melody before it, on the pitch of this one. */
+function sungFirst() {
+  if (!apichima) return undefined;
+  const alone = perform(apichima.score, chosen);
+  return apichima.asWritten ? alone : onBaseOf(played, alone);
+}
+
+/** `opening` is for a melody that has not begun: the ἀπήχημα and the count come first. */
+function play(beat: number, opening = false) {
   const list = turns(score, played, beat, {
-    repeat: chosen.repeat, answer: chosen.answer, ramp: chosen.ramp, countIn,
+    repeat: chosen.repeat, answer: chosen.answer, ramp: chosen.ramp, countIn: opening && chosen.countIn,
     stretch: stretch && [beatOf(stretch[0]), endOf(stretch[1])],
   });
   const { ison, instrument } = chosen;
-  playback.start({ performance: arrange(played, list, chosen.beat), ison, instrument, niHz: DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12) }, {
+  const first = opening && from < 0 ? sungFirst() : undefined, melody = arrange(played, list, chosen.beat);
+  const { arrangement, lead } = first ? precede(first, melody) : { arrangement: melody, lead: 0 };
+  playback.start({ performance: arrangement, ison, instrument, niHz: DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12) }, {
     at(now) {
-      const place = placeAt(list, now);
+      if (now < lead) {
+        if (!seeking && $('note').textContent !== say.apichima) $('note').textContent = say.apichima;
+        return;
+      }
+      const place = placeAt(list, now - lead);
       if (!place || seeking) return; // afterwards the echo is still sounding
       $('page').classList.toggle('yours', place.yours);
       show(noteAt(place.beat), place.yours ? say.yours : '');
@@ -174,7 +191,7 @@ function refresh() {
   shown = -1;
   draw();
   $('page').scrollTop = scrollTop;
-  if (state === 'playing') play(beatOf(reached));
+  if (state === 'playing') play(beatOf(reached), reached < 0); // it was still at the ἀπήχημα
   else halt();
   shade();
 }
@@ -194,15 +211,25 @@ function listDrills() {
   $('extra').hidden = list.hidden && !opened.sheet;
 }
 
+const chosenApichima = async (entry: Entry) => (chosen.apichima ? apichimaBefore(entry, chosen.apichima) : undefined);
+
+async function changeApichima() {
+  const entry = opened, { apichima: size } = chosen, found = await chosenApichima(entry);
+  if (entry !== opened || size !== chosen.apichima) return; // another choice was made meanwhile
+  apichima = found;
+  if (shown < 0 && playback.state() !== 'none') refresh(); // the one before is sounding
+}
+
 let wanted: Entry;
 async function open(entry: Entry) {
   wanted = entry;
-  const found = await scoreOf(entry);
+  const [found, before] = await Promise.all([scoreOf(entry), chosenApichima(entry)]);
   if (wanted !== entry) return; // another score was chosen meanwhile
   perform(found, chosen); // a score that cannot be played must not replace the one that is open
   playback.end();
   opened = entry;
   score = found;
+  apichima = before;
   from = shown = -1;
   stretch = undefined;
   Object.assign(chosen, { file: entry.file, mode: entry.mode });
@@ -261,7 +288,7 @@ neumes.setUpPage({
   },
 }, sizeLimits());
 setUpSettings({
-  sound: refresh, page: draw, size: neumes.resize,
+  sound: refresh, apichima: () => void changeApichima(), page: draw, size: neumes.resize,
   language() {
     sessionStorage.setItem('open', 'settings'); // every text is written once, when the page loads
     location.reload();
@@ -277,7 +304,7 @@ setUpLibrary({
   isokratima() { halt(); openDrone(); },
 }, radio);
 setUpReader({
-  listen(sheet, atOnce) { void open(keepSheet(sheet)).then(() => { if (atOnce) play(0, chosen.countIn); }); },
+  listen(sheet, atOnce) { void open(keepSheet(sheet)).then(() => { if (atOnce) play(0, true); }); },
   removed: dropSheet,
   closed() { void open(find(chosen.file) ?? first()); },
 });
@@ -313,7 +340,7 @@ const playButton = $<HTMLButtonElement>('play');
 playButton.addEventListener('click', () => {
   if (playback.state() === 'playing') pause();
   else if (playback.state() === 'paused') { playback.resume(); showState(); }
-  else play(beatOf(from), chosen.countIn);
+  else play(beatOf(from), true);
 });
 playButton.disabled = false;
 $('to-start').addEventListener('click', () => {

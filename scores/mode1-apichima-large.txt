@@ -1,0 +1,27 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+# Before a hymn on Πα the player sings it a fifth lower, so that it ends on the base.
+title: Μεγάλο απήχημα, ανανές
+title-en: Long apichima, ananes
+mode: 1
+style: sticheraric
+tempo: 112
+start: ke
+apichima: large
+before: 1, 5 heirmologic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 137
+doubt: Κάτω από τα ίσα μετά τη βαρεία κρέμεται ένας μικρός απόστροφος. Διαβάστηκε ως δικός του φθόγγος, μία φωνή κάτω.
+doubt-en: A small apostrophos hangs under the isons after the vareia. It was read as a note of its own, one step down.
+doubt: Στη δεύτερη γραμμή ένα μικρό σημάδι κάτω από τον πρώτο απόστροφο παραλείφθηκε. Δεν βρέθηκε τι σημαίνει.
+doubt-en: In the second line a small mark under the first apostrophos was left out. Its meaning was not found.
+---
+[ison:ke]
+ison+vareia+antikenoma+apli apostrophos+gorgon oligon-kentimata elafron+vareia+dipli+eteron apostrophos
+> Ἀ- _ _ να- _
+ison+vareia apostrophos oligon-kentima+omalon ison apostrophos+klasma
+> νε- _ _ _ _
+apostrophos oligon+antikenoma apostrophos+klasma apostrophos+klasma [pa]
+> α- _ νες _
+petasti-oligon+klasma yporroi+gorgon kentimata oligon+dipli oligon ison+gorgon+omalon apostrophos
+> _ _ _ _ _ _ _
+kentimata-oligon+klasma apostrophos apostrophos kentimata-oligon+gorgon ison+vareia ison+gorgon+omalon ison+klasma [ke]
+> _ _ _ _ _ _ _

@@ -1,0 +1,13 @@
+# From the Θεωρητικόν of Ἀγαθοκλῆς. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, άγια
+title-en: Short apichima, agia
+mode: 4
+style: papadic
+tempo: 92
+start: di
+apichima: small
+before: 4 papadic, 4 sticheraric as written
+source: Ἀγαθοκλῆς, Θεωρητικὸν τῆς ἐκκλησιαστικῆς μουσικῆς, Ἀθῆναι 1855, σ. 124-125
+---
+ison+klasma ison+gorgon ison+klasma [di]
+> Ἅ- γι- α
