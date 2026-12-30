@@ -98,9 +98,26 @@ adb shell am force-stop "$app"
 adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Ήχος Βαρύς'
 
+# A melody is found by typing, in Latin letters too, and the keyboard leaves the results in sight.
+tap 'Ήχος Βαρύς[^"]*'
+tap 'Αναζήτηση με τίτλο[^"]*'
+sleep 2
+adb shell input text cherouvikon%svarys
+wait_for 'Ένα μέλος'
+sleep 1
+adb exec-out screencap -p > emulator/search.png
+tap 'Αγαπημένο: Χερουβικόν[^"]*'
+tap 'Χερουβικόν[^"]*'
+wait_for 'Ήχος Βαρύς Χερουβικόν'
+tap 'Ήχος Βαρύς[^"]*'
+tap 'Αγαπημένα και πρόσφατα'
+sleep 1
+adb exec-out screencap -p > emulator/favourites.png
+adb shell input keyevent BACK
+
 # The scales are there to practise, with their intervals.
 tap 'Ήχος Βαρύς[^"]*'
-tap 'Εξάσκηση: κλίμακες και χρόες'
+tap 'Κλίμακες και χρόες'
 tap 'Διατονική[^"]*'
 wait_for 'Διατονική Νη 12 Πα 10 Βου 8'
 

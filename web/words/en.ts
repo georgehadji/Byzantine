@@ -10,7 +10,7 @@ export const en: Words = {
     drill: 'Exercise', correct: 'Check and correct', neumes: 'Neumes',
     toStart: 'From the start', explain: 'Explain this neume', signBefore: 'Previous neume', signAfter: 'Next neume', playHere: 'Play from here', seek: 'Place in the melody', repeat: 'Repeat: ',
     back: 'Back', on: 'Forward', onePhrase: ' one phrase', listenAndAnswer: 'Listen and answer: ', answer: 'Answer',
-    choose: 'Choose a melody', modeOrPractice: 'Mode or practice', photo: 'Read a score from a photo',
+    choose: 'Choose a melody', search: 'Search by title, composer or mode', clearSearch: 'Clear the search', modeOrPractice: 'Mode, practice or your own', photo: 'Read a score from a photo',
     fromHere: 'Repeat from here', toHere: 'Repeat up to here',
     drone: 'Ison to sing over', droneHelp: 'Tap a note to hold it, and again to stop. Its pitch is set in “Voice and practice”.',
     voiceOrInstrument: 'Voice or instrument', speed: 'Speed', pitch: 'Pitch',
@@ -43,8 +43,10 @@ export const en: Words = {
   lowNote: (note) => `low ${note}`,
   keys: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'],
   modes: ['1st', '2nd', '3rd', '4th', 'Pl. 1st', 'Pl. 2nd', 'Grave', 'Pl. 4th'],
+  /** Only for the search. */
+  modesInFull: ['Protos', 'Defteros', 'Tritos', 'Tetartos', 'Plagios tou protou', 'Plagios tou defterou', 'Varys', 'Plagios tou tetartou'],
   modeNames: ['First Mode', 'Second Mode', 'Third Mode', 'Fourth Mode', 'Plagal First', 'Plagal Second', 'Grave Mode', 'Plagal Fourth'],
-  practiceMode: 'Practice', practiceShelf: 'Practice: scales and chroai',
+  practiceMode: 'Practice', practiceShelf: 'Scales and chroai', ownShelf: 'Favourites and recent',
   styles: { sticheraric: 'sticheraric', heirmologic: 'heirmologic', papadic: 'papadic' },
 
   player: {
@@ -59,6 +61,8 @@ export const en: Words = {
   },
 
   library: {
+    found: (count) => (count === 1 ? 'One melody' : `${count} melodies`), nothing: 'Nothing found. Try fewer letters, or only the composer or the mode.',
+    favourites: 'Favourites', noFavourites: 'Tap the star beside a melody to keep it here.', recent: 'Opened last', favourite: (title) => `Favourite: ${title}`,
     correct: (title) => `Correct: ${title}`, about: (title) => `About: ${title}`,
     fromPhoto: 'from a photo', drone: 'One held note, for you to sing over',
     scales: 'Scales', chroai: 'Chroai', phrases: 'One phrase in each mode', apichimata: 'Apichimata',

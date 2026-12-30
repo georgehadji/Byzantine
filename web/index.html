@@ -48,6 +48,9 @@
 
 <dialog id="choose" aria-labelledby="choose-title">
   <div class="head"><h2 id="choose-title" data-t="choose"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
+  <div id="wanted"><label class="field"><i data-t="search"></i><input type="search" id="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80"></label>
+  <button id="clear" class="close" type="button" data-t-label="clearSearch" hidden>✕</button></div>
+  <p id="found" role="status"></p>
   <fieldset id="modes">
     <legend class="hidden" data-t="modeOrPractice"></legend>
   </fieldset>
@@ -125,7 +128,7 @@
     <label class="switch"><input type="checkbox" role="switch" id="autoUpdate"><span><b data-t="autoUpdate"></b><small data-t="autoUpdateHelp"></small></span></label>
   </section>
   <h3 data-t="about"></h3>
-  <p><i data-t="madeBy"></i> <a href="https://polytonik.co/work/antoine/" target="_blank" rel="noopener" lang="en">POLYTONIK</a></p>
+  <p><i data-t="madeBy"></i> <a href="https://polytonik.co/" target="_blank" rel="noopener" lang="en">POLYTONIK</a></p>
   <p data-t="privacy"></p>
   <p data-t="voicesMade"></p>
   <p data-t="fonts"></p>
