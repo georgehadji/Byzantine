@@ -41,14 +41,15 @@ function starOf({ file }: Entry, title: string) {
   const star = el('button', 'more star');
   star.type = 'button';
   star.ariaLabel = words.library.favourite(title);
-  const show = () => { star.ariaPressed = String(chosen.favourites.includes(file)); };
+  star.dataset.file = file;
+  star.ariaPressed = String(chosen.favourites.includes(file));
   svg(svg(star, 'svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }), 'path', { d: STAR });
   star.addEventListener('click', () => {
     const { favourites } = chosen;
     choose({ favourites: favourites.includes(file) ? favourites.filter((one) => one !== file) : [...favourites, file] });
-    show();
+    // A favourite may stand among the last ones opened too.
+    for (const same of $('list').querySelectorAll<HTMLElement>('.star')) if (same.dataset.file === file) same.ariaPressed = String(!favourites.includes(file));
   });
-  show();
   return star;
 }
 
