@@ -1,5 +1,5 @@
 // One singer, made the way a voice is: pulses of the vocal folds and a little breath, shaped by the throat and mouth.
-// No recording is used. docs/voices.md says where the numbers come from.
+// No recording is played. docs/voices.md says where the numbers come from.
 import { BLOCK, SAMPLE_RATE, chance, waveCents } from './sound.ts';
 import type { Segment, Sounder } from './sound.ts';
 

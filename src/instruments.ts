@@ -25,8 +25,8 @@ const THROAT = [
   { hz: 2480, width: 130 }, { hz: 2820, width: 150 }, { hz: 3250, width: 200 }, { hz: 4300, width: 250 },
   { hz: 5400, width: 320 }, { hz: 6600, width: 450 }, { hz: 7900, width: 600 },
 ];
-/** «α» of a man who chants, from averages over many chanters. */
-const MAN: Singer = {
+/** «α» of a man who chants, from averages over many chanters. Called Athos, but nobody in particular. */
+const ATHOS: Singer = {
   formants: [{ hz: 560, width: 75 }, { hz: 1020, width: 90 }, ...THROAT],
   at: 131, opening: 0.25, leaning: 220, softness: 1.1, breath: 0.03, vibratoCents: 18, vibratoHz: 5.2, agility: 48,
 };
@@ -45,7 +45,7 @@ const WOMAN: Singer = {
 };
 /** Another man: `size` is the length of the throat against the first. */
 const manOf = (size: number, softness: number, vibratoHz: number): Singer => ({
-  ...MAN, formants: MAN.formants.map(({ hz, width }) => ({ hz: hz / size, width })), softness, vibratoHz, vibratoCents: 13,
+  ...ATHOS, formants: ATHOS.formants.map(({ hz, width }) => ({ hz: hz / size, width })), softness, vibratoHz, vibratoCents: 13,
 });
 
 /** A young lead chanter: a shorter throat with a stronger ring, brighter folds, quicker steps. Nobody in particular. */
@@ -53,6 +53,15 @@ const PETROS: Singer = {
   ...manOf(0.9, 0.8, 5.8),
   formants: manOf(0.9, 0.8, 5.8).formants.map((f, i) => (i > 1 && i < 5 ? { ...f, width: 0.75 * f.width } : f)),
   breath: 0.018, vibratoCents: 15, agility: 60,
+};
+
+/** A real chanter, who gave a recording of their voice for this. Only these numbers come from it. */
+const MAN: Singer = {
+  formants: [
+    { hz: 580, width: 130 }, { hz: 1225, width: 130 }, { hz: 2680, width: 250 }, { hz: 3055, width: 100 }, { hz: 4200, width: 450 },
+    { hz: 5400, width: 365 }, { hz: 6600, width: 360 }, { hz: 7500, width: 250 },
+  ],
+  at: 245, opening: 0.2, leaning: 210, softness: 0.85, breath: 0.05, vibratoCents: 34, vibratoHz: 5.6, agility: 60,
 };
 
 /** The choir: each man a little off the note, by cents. */
@@ -82,8 +91,8 @@ const KANONAKI: Plucked = {
 
 export const INSTRUMENTS = {
   choir: { label: { el: 'Χορός', en: 'Choir' }, play: (melody) => singTogether(melody, MEN, 0.3, APART) },
-  /** Called Athos at George's wish. The key stays `man`, because phones have it saved as the chosen voice. */
-  man: { label: { el: 'Άθως', en: 'Athos' }, play: (melody) => sing(melody, MAN, 0.3) },
+  man: { label: { el: 'Άνδρας', en: 'Man' }, play: (melody) => sing(melody, MAN, 0.3) },
+  athos: { label: { el: 'Άθως', en: 'Athos' }, play: (melody) => sing(melody, ATHOS, 0.3) },
   petros: { label: { el: 'Πέτρος', en: 'Petros' }, play: (melody) => sing(melody, PETROS, 0.3) },
   /** Sounds an octave above the men, as when women sing the same melody. */
   woman: { label: { el: 'Γυναίκα', en: 'Woman' }, octave: 2, play: (melody) => sing(melody, WOMAN, 0.3) },

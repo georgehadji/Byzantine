@@ -31,7 +31,7 @@ test('the voices of the app reach every note they sing, and a mistuned one is to
   const played = perform(parseScore(
     'mode: 6\nstyle: sticheraric\ntempo: 80\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma apostrophos elafron+klasma'));
   const seconds = 60 / played.tempo, size = windowFor(SAMPLE_RATE);
-  for (const instrument of ['man', 'woman'] as const) {
+  for (const instrument of ['man', 'athos', 'woman'] as const) {
     for (const wrong of [0, 3, -9]) {
       const sound = render(played, { instrument, ison: false, niHz: hertz(wrong, DEFAULT_NI_HZ) });
       const heard: Heard[] = [];

@@ -32,7 +32,7 @@ test('the sound has the pitches the engine computed', () => {
   // Hard chromatic Πα Βου Γα Δι, two beats each at 60: intervals a piano cannot play.
   const played = perform(parseScore(
     'mode: 6\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma'));
-  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 3], ['petros', 1, 3], ['woman', 2, 4], ['kanonaki', 2, 2]] as const) {
+  for (const [instrument, octave, tolerance] of [['tone', 1, 1], ['violin', 2, 2], ['choir', 1, 4], ['man', 1, 4], ['athos', 1, 3], ['petros', 1, 3], ['woman', 2, 4], ['kanonaki', 2, 2]] as const) {
     const sound = render(played, { instrument, ison: false });
     for (const n of played.melody) {
       const from = Math.round((n.startBeat + 0.3) * SAMPLE_RATE);
@@ -53,7 +53,7 @@ test('the ἴσον behind the man has the pitch the engine computed', () => {
 test('every voice sings high and low notes about equally strongly, and nothing is too loud', () => {
   const played = perform(parseScore(
     'mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma oligon+klasma'));
-  for (const [instrument, spread] of [['man', 3], ['petros', 3], ['woman', 3], ['choir', 4], ['kanonaki', 6]] as const) {
+  for (const [instrument, spread] of [['man', 3], ['athos', 3], ['petros', 3], ['woman', 3], ['choir', 4], ['kanonaki', 6]] as const) {
     const sound = render(played, { instrument });
     const levels = played.melody.map(({ startBeat }) => {
       const x = sound.subarray((startBeat + 0.5) * SAMPLE_RATE, (startBeat + 1.5) * SAMPLE_RATE);
