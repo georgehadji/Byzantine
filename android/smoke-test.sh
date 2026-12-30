@@ -59,7 +59,7 @@ adb shell input keyevent BACK
 wait_for 'Αναπαραγωγή'
 wait_for 'Τοῦ λίθου σφραγισθέντος ὑπὸ τῶν Ἰουδαίων' # the words under the neumes
 adb exec-out screencap -p > emulator/start.png
-note='text="\(Νη\|Πα\|Βου\|Γα\|Δι\|Κε\|Ζω\)[",]' # shown only once the first sound has arrived
+note='text="\(Νη\|Πα\|Βου\|Γα\|Δι\|Κε\|Ζω\)\(΄\)\?[",]' # shown only once the first sound has arrived
 if grep -q "$note" emulator/screen.xml; then echo 'A note is shown before playing' >&2; exit 1; fi
 tap 'Αναπαραγωγή'
 wait_for "$note"
@@ -124,7 +124,7 @@ tap 'Παύση'
 
 # Reading a printed page asks for a photo, and leaving that without one changes nothing.
 tap 'Διατονική[^"]*'
-tap 'Α΄' # a short list, so what stands under it is in sight
+tap 'Α΄' # a long list; the button under it stays in sight
 tap 'Διάβασε παρτιτούρα από φωτογραφία'
 opened=
 for _ in $(seq 20); do

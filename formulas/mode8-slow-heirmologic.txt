@@ -1,0 +1,12 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 8
+kind: slow-heirmologic
+style: heirmologic
+tempo: 120
+---
+# times pieces | from | neumes | syllables
+6 4 | ke | apostrophos-kentimata+gorgon apostrophos synecheia-elafron+klasma oligon kentimata oligon kentimata oligon+psifiston apostrophos yporroi+gorgon oligon+antikenoma+gorgon apostrophos ison+dipli [di] | τα _ τα τα _ τα _ τα _ _ _ _ τα
+2 2 | zo | oligon-kentimata ison+psifiston apostrophos apostrophos+vareia+yfesi2 apostrophos ison-kentimata+gorgon elafron+klasma ison oligon+psifiston apostrophos apostrophos+klasma ison+vareia apostrophos+gorgon-dot-right ison+vareia apostrophos+gorgon-dot-right ison+klasma [pa] | τα τα _ τα _ τα _ τα τα τα τα τα _ _ _ τα
+2 1 | ga | apostrophos ison ison kentimata-oligon+gorgon apostrophos yporroi+gorgon ison+dipli yporroi+gorgon stavros apostrophos kentimata-oligon+argon+omalon [ni] | τα τα τα _ τα _ τα _ _ _
+2 2 | ke | apostrophos+klasma oligon-kentimata+gorgon apostrophos oligon-kentimata+psifiston apostrophos apostrophos ison-kentimata+gorgon elafron+klasma [di] | τα τα _ τα _ _ τα _
+2 2 | zo | ison-kentimata+gorgon-dot-right ison apostrophos+vareia+yfesi2 apostrophos ison-kentimata+gorgon+yfesi2 elafron+klasma [di] | τα _ τα _ τα _

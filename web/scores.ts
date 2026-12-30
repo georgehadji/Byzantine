@@ -1,8 +1,10 @@
-// Every melody that can be opened: those of the app, the exercises, and the sheets read from photos.
+// Every melody that can be opened: those of the app, its formulas, the exercises, and the sheets read from photos.
 // The rest of the app asks here and does not know where a melody comes from.
 import { apichimaFor } from '../src/apichima.ts';
 import { exercises } from '../src/exercises.ts';
 import type { Drill } from '../src/exercises.ts';
+import { parseFormulas } from '../src/formulas.ts';
+import type { Formula } from '../src/formulas.ts';
 import type { Label } from '../src/label.ts';
 import { parseScore } from '../src/neumes.ts';
 import type { Apichima, Score, Size } from '../src/neumes.ts';
@@ -17,8 +19,8 @@ export const PRACTICE = 9;
 /** What web/build.ts writes about each file of scores/, so that it can be listed without being opened. */
 export interface ScoreEntry { file: string; title: Label; mode: number; style: Style; practice?: true; apichima?: Apichima }
 
-/** Exercises come from the engine, melodies from files or from photos. */
-export interface Entry extends ScoreEntry { score?: Score; of?: string; kind?: 'scale' | 'chroa'; drill?: Drill; sheet?: Sheet }
+/** Exercises come from the engine, melodies from files or from photos. A formula has no title; it is known by its notes. */
+export interface Entry extends Omit<ScoreEntry, 'title'> { title?: Label; formula?: Formula; score?: Score; of?: string; kind?: 'scale' | 'chroa'; drill?: Drill; sheet?: Sheet }
 
 const load = async (path: string) => {
   const answer = await fetch(new URL(`../scores/${path}`, import.meta.url));
@@ -28,13 +30,19 @@ const load = async (path: string) => {
 /** A score that was read from a photo stands with the others of its ἦχος. */
 const entryOf = (sheet: Sheet): Entry => ({ file: `sheet:${sheet.id}`, title: { el: sheet.title, en: sheet.title }, mode: sheet.mode, style: sheet.style, sheet });
 
+const formulasOf = (table: string) => parseFormulas(table).map((formula, i): Entry => {
+  const { score, kind } = formula, { mode, style } = score;
+  return { file: `formula:${mode}:${kind}:${i + 1}`, mode, style, score, formula };
+});
+
 const known: Entry[] = [
   ...await (await load('index.json')).json() as ScoreEntry[],
   ...exercises().map(({ id, ...exercise }): Entry => ({ ...exercise, file: id, mode: PRACTICE, style: exercise.score.style })),
+  ...(await (await load('formulas.json')).json() as string[]).flatMap(formulasOf),
   ...(await allSheets()).filter(({ lines }) => lines.length).map(entryOf),
 ];
 export const entries = (): readonly Entry[] => known;
-export const first = () => known.find(({ apichima }) => !apichima)!;
+export const first = () => known.find(({ apichima, formula }) => !apichima && !formula)!;
 export const find = (file: string) => known.find((entry) => entry.file === file);
 export const sheetCount = () => known.filter(({ sheet }) => sheet).length;
 export const drillsOf = ({ of }: Entry) => known.filter((entry) => entry.drill && entry.of === of);
@@ -63,7 +71,7 @@ export async function scoreOf(entry: Entry): Promise<Score> {
 
 /** The ἀπήχημα that comes before this melody, if one does. */
 export async function apichimaBefore(entry: Entry, size: Size): Promise<{ score: Score; asWritten: boolean } | undefined> {
-  if (entry.apichima || entry.practice || entry.mode === PRACTICE) return undefined;
+  if (entry.apichima || entry.practice || entry.formula || entry.mode === PRACTICE) return undefined;
   const found = apichimaFor(entry, size, known);
   return found && { score: await scoreOf(found.chosen), asWritten: found.asWritten };
 }

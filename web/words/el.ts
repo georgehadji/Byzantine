@@ -1,4 +1,5 @@
 // Everything the app says in Greek. The other languages have the same shape.
+import type { Kind } from '../../src/formulas.ts';
 import type { NoteName, Style } from '../../src/notes.ts';
 
 const beats = (n: number, text: string) => (n < 1 ? `${text} του χρόνου` : n === 1 ? `${text} χρόνος` : `${text} χρόνοι`);
@@ -67,6 +68,19 @@ export const el = {
     hymn: (mode: string, style: string, tempo: number) => `${mode}, ${style}, ${tempo} χρόνοι το λεπτό.`,
     source: 'Από πού διαβάστηκε', page: 'σ.', doubts: 'Αμφίβολα σημεία', noDoubts: 'Κανένα σημείο της τυπωμένης σελίδας δεν έμεινε αμφίβολο.',
     unheard: 'Δεν το έχει ακούσει ακόμη ψάλτης.',
+  },
+
+  formulas: {
+    title: 'Συχνές θέσεις',
+    kinds: {
+      syntomon: 'Σύντομο', heirmologic: 'Ειρμολογικό', 'slow-heirmologic': 'Αργό ειρμολογικό', sticheraric: 'Στιχηραρικό', papadic: 'Παπαδικό',
+    } as Record<Kind, string>,
+    fromTo: (from: string, to: string) => `Από ${from} σε ${to}`,
+    what: (mode: string, kind: string) => `Θέση. ${mode}. Μέλος: ${kind.toLowerCase()}.`,
+    counted: (times: number, pieces: number) => `Βρέθηκε ${times} φορές, ${pieces === 1 ? 'μέσα σε ένα μέλος' : `σε ${pieces} μέλη`} από όσα μετρήθηκαν.`,
+    syllables: 'Η συλλαβή με τόνο δείχνει πού πέφτει ο τόνος των λόγων.',
+    fromLists: 'Byzantine Music Formulae, Ιερά Μονή Αγίου Αντωνίου, Αριζόνα, 2010. Μετρήθηκε στις παρτιτούρες της Μονής και στα βιβλία Μέγας Εσπερινός και Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020.',
+    fromBooks: 'Βρέθηκε από την εφαρμογή στα μέλη των βιβλίων Μέγας Εσπερινός και Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020. Δεν είναι από έτοιμο κατάλογο θέσεων.',
   },
 
   updates: {

@@ -1,0 +1,23 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 5
+kind: heirmologic
+style: heirmologic
+tempo: 168
+---
+# times pieces | from | neumes | syllables
+43 32 | ni' | apostrophos apostrophos apostrophos kentimata oligon oligon+antikenoma apostrophos+klasma apostrophos+klasma [ke] | τα τα τά _ τα τα τά τα
+36 32 | ni' | apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [ni'] | τα τά τα τα τα τά
+35 32 | ke | ison ison+psifiston apostrophos apostrophos oligon oligon-kentimata ison+vareia apostrophos ison+dipli [ke] | τα τά _ τα τα τά τα _ τα
+29 26 | ni' | apostrophos petasti elafron oligon ison oligon+psifiston apostrophos apostrophos+klasma [ke] | τα τά τα τα τα τά τα τα
+15 9 | ke | ison+psifiston apostrophos apostrophos oligon oligon+klasma [ke] | τά τα τα τα τά
+14 8 | ni' | ison apostrophos apostrophos oligon ison oligon+psifiston apostrophos apostrophos+klasma [ke] | τα τά τα τα τα τά τα τα
+14 7 | ni' | apostrophos oligon+psifiston apostrophos apostrophos oligon-kentimata+psifiston apostrophos apostrophos ison+klasma [ke] | τα τά τα τα τά τα τα τά
+11 5 | ni' | oligon+psifiston apostrophos apostrophos apostrophos oligon-kentimata+psifiston apostrophos apostrophos ison+klasma [ke] | τά τα τα τα τά τα τα τά
+9 6 | ni' | petasti-ison synecheia-elafron oligon ison oligon+psifiston apostrophos apostrophos+klasma [ke] | τά τα τα τα τά τα τα
+8 7 | ke | oligon petasti+klasma elafron-apostrophos oligon oligon oligon+antikenoma apostrophos+klasma apostrophos+klasma [ke] | τα τά τα τα τα τα τά τα
+8 4 | ni' | elafron oligon-kentima ison apostrophos apostrophos ison+klasma [ke] | τα τά τα τα τα τά
+7 5 | ke | ison+psifiston apostrophos apostrophos oligon oligon kentimata petasti apostrophos apostrophos+gorgon ison+dipli [ke] | τά _ τα τα τά _ _ _ _ τα
+6 5 | ke | oligon oligon+psifiston apostrophos apostrophos oligon ison kentimata ison+klasma [ni'] | τα τά _ τα τα τά _ τα
+6 5 | ni' | apostrophos oligon+klasma elafron-apostrophos oligon oligon oligon ison+vareia apostrophos+gorgon+apli apostrophos+klasma [ke] | τα τά τα τα τα τα τά _ τα
+6 6 | ni' | ison+psifiston apostrophos apostrophos ison kentimata ison ison oligon+psifiston apostrophos apostrophos+klasma [ke] | τά τα τα τά _ τα τα τά τα τα
+5 5 | ni' | apostrophos oligon-kentimata+gorgon apostrophos synecheia-elafron oligon oligon+klasma [ni'] | τα τά _ τα τα τά
