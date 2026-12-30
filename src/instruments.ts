@@ -48,13 +48,6 @@ const manOf = (size: number, softness: number, vibratoHz: number): Singer => ({
   ...ATHOS, formants: ATHOS.formants.map(({ hz, width }) => ({ hz: hz / size, width })), softness, vibratoHz, vibratoCents: 13,
 });
 
-/** A young lead chanter: a shorter throat with a stronger ring, brighter folds, quicker steps. Nobody in particular. */
-const PETROS: Singer = {
-  ...manOf(0.9, 0.8, 5.8),
-  formants: manOf(0.9, 0.8, 5.8).formants.map((f, i) => (i > 1 && i < 5 ? { ...f, width: 0.75 * f.width } : f)),
-  breath: 0.018, vibratoCents: 15, agility: 60,
-};
-
 /** A real chanter, who gave a recording of their voice for this. Only these numbers come from it. */
 const MAN: Singer = {
   formants: [
@@ -93,7 +86,6 @@ export const INSTRUMENTS = {
   choir: { label: { el: 'Χορός', en: 'Choir' }, play: (melody) => singTogether(melody, MEN, 0.3, APART) },
   man: { label: { el: 'Άνδρας', en: 'Man' }, play: (melody) => sing(melody, MAN, 0.3) },
   athos: { label: { el: 'Άθως', en: 'Athos' }, play: (melody) => sing(melody, ATHOS, 0.3) },
-  petros: { label: { el: 'Πέτρος', en: 'Petros' }, play: (melody) => sing(melody, PETROS, 0.3) },
   /** Sounds an octave above the men, as when women sing the same melody. */
   woman: { label: { el: 'Γυναίκα', en: 'Woman' }, octave: 2, play: (melody) => sing(melody, WOMAN, 0.3) },
   /** Sounds an octave above the men. */

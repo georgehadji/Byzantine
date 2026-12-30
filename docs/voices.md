@@ -26,10 +26,6 @@ All sound is computed, not recorded. Only the man follows a real voice, that of 
 
 Lower notes than those are our guess, because the recording has no held «α» there.
 
-## Petros
-
-`PETROS`, by the same method: a younger, brighter lead chanter, and also nobody in particular. His throat is a tenth shorter than that of Athos, his ring is stronger, his folds close more sharply, he has less breath, and he moves from note to note about a quarter quicker. All of this is our choice, made so that the two are easy to tell apart.
-
 ## The woman
 
 `WOMAN`, by the same method, an octave above the men. Her two lowest resonances start from the averages for altos on the vowel of "hard" (830 and 1160 Hz) in Smith and Wolfe's group, [SATB.pdf](https://www.phys.unsw.edu.au/jw/reprints/SATB.pdf). From about 340 Hz up the lowest one leans towards the second harmonic, as in their study of [Bulgarian women's singing](https://www.phys.unsw.edu.au/jw/reprints/bulgariansinging.pdf). The ring is weaker than that of Athos, and the voice softer.
