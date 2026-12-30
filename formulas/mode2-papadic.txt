@@ -1,0 +1,12 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 2
+kind: papadic
+style: papadic
+tempo: 92
+---
+# times pieces | from | neumes | syllables
+3 1 | ni' | oligon+psifiston apostrophos apostrophos+apli apostrophos+vareia apostrophos oligon+klasma+omalon apostrophos+klasma [di] | τα _ _ _ _ τα τα
+2 1 | ke | apostrophos oligon oligon-kentimata+gorgon apostrophos apostrophos+gorgon oligon-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+vareia apostrophos+apli oligon+antikenoma apostrophos petasti-oligon apostrophos+eteron petasti-ison apostrophos apostrophos+gorgon oligon+klasma+omalon apostrophos+klasma [di] | τα τα τα _ _ τα _ τα τα _ _ _ _ _ _ _ _ _ τα
+2 2 | ni' | ison apostrophos-kentimata+digorgon-dot-left apostrophos oligon+psifiston+klasma yporroi+gorgon apostrophos+gorgon oligon kentimata-oligon+gorgon elafron+gorgon oligon+klasma [zo] | τα _ _ _ _ _ _ _ _ _
+2 1 | pa' | elafron oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos-kentimata+psifiston apostrophos apostrophos apostrophos+klasma [di] | τα τα τα _ _ τα _ _ τα
+2 1 | ni' | oligon-kentimata oligon-kentimata+psifiston apostrophos apostrophos ison+vareia apostrophos+apli [pa'] | τα _ _ _ τα τα

@@ -1,9 +1,10 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 2
+kind: heirmologic
 style: heirmologic
 tempo: 168
 ---
-# times scores | from | neumes | syllables
+# times pieces | from | neumes | syllables
 12 5 | di | ison+psifiston apostrophos apostrophos kentimata oligon+psifiston apostrophos apostrophos+klasma apostrophos+klasma [pa] | τα τα τά _ τα τα τά τα
 7 5 | pa | oligon-kentima-above+psifiston apostrophos apostrophos apostrophos oligon oligon oligon+klasma [di] | τά _ τα τα τα τα τά
 7 4 | pa | oligon oligon oligon-kentimata apostrophos+klasma [di] | τα τα τά τα
@@ -12,3 +13,11 @@ tempo: 168
 6 3 | di | ison+psifiston apostrophos apostrophos apostrophos oligon-kentima+psifiston apostrophos apostrophos+klasma [pa] | τά τα τα τα τά τα τα
 5 3 | di | ison+psifiston apostrophos apostrophos kentimata petasti-ison elafron oligon-kentimata+gorgon apostrophos apostrophos+klasma [pa] | τα τα τά _ τα τα τά _ τα
 5 3 | di | ison synecheia-elafron oligon-kentima ison ison apostrophos apostrophos+klasma apostrophos+klasma [pa] | τα τα τά τα τα τα τά τα
+5 3 | di | oligon oligon+psifiston apostrophos apostrophos apostrophos oligon+klasma [di] | τα τά τα τα τα τά
+4 2 | di | ison+psifiston apostrophos apostrophos kentimata ison elafron oligon+klasma+omalon apostrophos+klasma [pa] | τα τα τά _ τα τα τά τα
+4 3 | di | apostrophos oligon+psifiston apostrophos apostrophos apostrophos oligon-ypsili-right ison apostrophos+klasma [di] | τα τά _ τα τα τά τα τα
+4 2 | pa | oligon oligon oligon oligon oligon+psifiston apostrophos apostrophos+klasma [di] | τα τα τα τα τά τα τα
+4 3 | di | ison+vareia apostrophos oligon oligon oligon+psifiston apostrophos apostrophos+klasma [di] | τά _ τα τα τά τα τα
+3 2 | pa | ison ison+psifiston apostrophos apostrophos petasti-kentima-above apostrophos+klasma [pa] | τα τά _ τα τά τα
+3 2 | di | apostrophos apostrophos kentimata+gorgon oligon+psifiston apostrophos apostrophos apostrophos+klasma [pa] | τα τα _ τα τά τα τα
+2 2 | pa | oligon-kentima-above+psifiston apostrophos apostrophos ison oligon+psifiston apostrophos apostrophos+klasma [pa] | τά τα τα τα τά τα τα

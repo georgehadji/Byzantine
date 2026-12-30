@@ -31,8 +31,8 @@ const load = async (path: string) => {
 const entryOf = (sheet: Sheet): Entry => ({ file: `sheet:${sheet.id}`, title: { el: sheet.title, en: sheet.title }, mode: sheet.mode, style: sheet.style, sheet });
 
 const formulasOf = (table: string) => parseFormulas(table).map((formula, i): Entry => {
-  const { score } = formula, { mode, style } = score;
-  return { file: `formula:${mode}:${style}:${i + 1}`, mode, style, score, formula };
+  const { score, kind } = formula, { mode, style } = score;
+  return { file: `formula:${mode}:${kind}:${i + 1}`, mode, style, score, formula };
 });
 
 const known: Entry[] = [

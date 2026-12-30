@@ -1,0 +1,17 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 3
+kind: papadic
+style: papadic
+tempo: 92
+---
+# times pieces | from | neumes | syllables
+7 2 | di | oligon+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [ga] | τα _ _ _ τα
+3 2 | zo | oligon-kentima+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [zo] | τα _ _ _ τα
+2 2 | ga | oligon-kentima oligon ison-kentimata+gorgon-dot-right ison synecheia-elafron kentimata-oligon+gorgon elafron+gorgon oligon rest1 elafron+gorgon oligon rest1 elafron+gorgon oligon+klasma+omalon apostrophos+klasma+apli [ga] | τα τα τα _ τα _ _ τα _ _ _ _ _
+2 1 | ni' | apostrophos apostrophos+gorgon oligon+klasma+omalon apostrophos+klasma petasti-ison apostrophos oligon+gorgon+antikenoma apostrophos apostrophos oligon-kentimata oligon-kentimata elafron ison+omalon apostrophos+klasma [di] | τα _ _ _ _ _ _ _ _ τα τα τα _ _
+2 2 | zo | apostrophos-kentimata+psifiston apostrophos apostrophos apostrophos-kentimata+gorgon apostrophos yporroi+gorgon ison oligon-ypsili-left+vareia apostrophos+gorgon oligon-kentimata+gorgon+eteron elafron+klasma [ke] | τα _ _ τα _ _ τα τα _ _ τα
+2 1 | zo | apostrophos+vareia apostrophos ison-kentimata+gorgon apostrophos apostrophos+gorgon oligon-kentima+psifiston apostrophos apostrophos apostrophos-kentimata+diesis2+digorgon-dot-left apostrophos+diesis2 oligon+dipli [ga] | τα _ _ _ _ _ _ _ _ _ _
+2 2 | ke | apostrophos-kentimata+gorgon elafron+klasma stavros oligon oligon-kentima+psifiston apostrophos stavros apostrophos ison+vareia apostrophos+apli+gorgon [ga] | τα _ τα _ τα τα τα _
+2 1 | ke | oligon-kentima+psifiston apostrophos apostrophos+klasma apostrophos kentimata-oligon+gorgon synecheia-elafron+klasma apostrophos+vareia apostrophos+diesis2 oligon+klasma [ga] | τα _ _ τα _ τα _ _ _
+2 2 | di | apostrophos+klasma kentimata-oligon+gorgon elafron+gorgon oligon+eteron ison-kentimata+gorgon elafron+klasma [ga] | τα _ _ _ _ _
+2 2 | zo | oligon+vareia apostrophos+gorgon oligon-kentimata+gorgon apostrophos+vareia yporroi+digorgon oligon+klasma [zo] | τα _ _ τα _ _

@@ -22,7 +22,7 @@ const index = readdirSync(join(root, 'scores')).filter((file) => file.endsWith('
 for (const part of ['src', 'web', 'scores']) rmSync(join(out, part), { recursive: true, force: true });
 cpSync(join(root, 'scores'), join(out, 'scores'), { recursive: true });
 writeFileSync(join(out, 'scores', 'index.json'), JSON.stringify(index));
-// One file for all the tables of formulas, so that the app opens one and not sixteen.
+// One file for all the tables of formulas, so that the app opens one and not dozens.
 const tables = readdirSync(join(root, 'formulas')).sort().map((file) => readFileSync(join(root, 'formulas', file), 'utf8'));
 writeFileSync(join(out, 'scores', 'formulas.json'), JSON.stringify(tables));
 

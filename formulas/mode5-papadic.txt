@@ -1,0 +1,15 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 5
+kind: papadic
+style: papadic
+tempo: 92
+---
+# times pieces | from | neumes | syllables
+3 2 | vou | petasti-oligon apostrophos+gorgon ison+vareia apostrophos+apli+gorgon apostrophos apostrophos oligon+klasma [pa] | τα τα τα _ _ _ τα
+2 1 | vou | elafron oligon-kentima-above stavros ison+vareia yporroi+digorgon oligon-kentimata+gorgon apostrophos rest1 oligon+gorgon ison-kentimata+gorgon apostrophos apostrophos+gorgon oligon+psifiston yporroi+gorgon apostrophos+gorgon oligon ison+vareia ison+omalon+gorgon ison+klasma [pa] | τα _ τα _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2 1 | ke | apostrophos apostrophos-kentimata+gorgon apostrophos synecheia-elafron kentimata oligon oligon oligon+gorgon+antikenoma apostrophos apostrophos-kentimata+gorgon apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa] | τα τα _ τα _ τα _ _ _ _ τα _ _ _ τα
+2 2 | zo | oligon+vareia yporroi+digorgon oligon-kentimata+gorgon apostrophos+klasma oligon+gorgon ison-kentimata+gorgon apostrophos apostrophos+gorgon petasti yporroi+gorgon-dot-left apostrophos+gorgon oligon ison+vareia ison+omalon+gorgon ison+klasma [ke] | τα _ _ _ _ _ _ _ _ _ _ _ _ _ τα
+2 2 | ke | petasti-apostrophos apostrophos apostrophos+gorgon oligon kentimata-oligon+psifiston apostrophos apostrophos+klasma apostrophos oligon-kentimata+gorgon apostrophos+vareia apostrophos+apli+gorgon [vou] | τα _ _ _ _ _ _ _ _ τα _
+2 1 | ga | elafron+klasma apostrophos+klasma oligon+gorgon ison yporroi+gorgon oligon-kentimata+gorgon apostrophos oligon+klasma [pa] | τα τα _ _ _ _ _ _
+2 2 | pa | oligon kentimata-oligon oligon+psifiston yporroi+apli+gorgon apostrophos oligon-kentima+psifiston synecheia-elafron+klasma [vou] | τα _ _ _ τα τα τα
+2 2 | ke | ison kentimata-oligon+digorgon apostrophos apostrophos+gorgon ison ison+vareia ison+omalon+gorgon ison+klasma [ke] | τα _ _ _ τα _ _ _

@@ -66,12 +66,14 @@ export const en: Words = {
   },
 
   formulas: {
-    title: (from, to) => `From ${from} to ${to}`,
-    group: (style) => `Frequent formulas: ${style}`,
-    what: (mode, style) => `A formula (thesis) for ${style} melodies. ${mode}.`,
-    counted: (times, scores) => `Found ${times} times, in ${scores} of the monastery’s scores from Vespers, Orthros and the Menaion.`,
+    title: 'Frequent formulas',
+    kinds: { syntomon: 'Quick (syntomon)', heirmologic: 'Heirmologic', 'slow-heirmologic': 'Slow heirmologic', sticheraric: 'Sticheraric', papadic: 'Papadic' },
+    fromTo: (from, to) => `From ${from} to ${to}`,
+    what: (mode, kind) => `A formula (thesis). ${mode}. Kind of melody: ${kind.toLowerCase()}.`,
+    counted: (times, pieces) => `Found ${times} times, in ${pieces === 1 ? 'one' : pieces} of the melodies that were counted.`,
     syllables: 'The syllable with an accent shows where the stress of the words falls.',
-    source: 'Byzantine Music Formulae, St. Anthony’s Greek Orthodox Monastery, Arizona, 2010.',
+    fromLists: 'Byzantine Music Formulae, St. Anthony’s Greek Orthodox Monastery, Arizona, 2010. Counted in the monastery’s scores and in the books of Vespers and the Liturgy by D. Papadopoulos, Kilkis 2020.',
+    fromBooks: 'Found by the app in the melodies of the books of Vespers and the Liturgy by D. Papadopoulos, Kilkis 2020. It is not from a list of formulas.',
   },
 
   updates: {

@@ -1,14 +1,23 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 1
+kind: heirmologic
 style: heirmologic
 tempo: 168
 ---
-# times scores | from | neumes | syllables
+# times pieces | from | neumes | syllables
+31 21 | ga | ison apostrophos oligon ison kentimata ison+klasma [di] | τα τα τα τά _ τα
 30 29 | ke | ison+vareia apostrophos oligon ison oligon+psifiston apostrophos apostrophos+klasma [di] | τά _ τα τα τά τα τα
-29 19 | ga | ison apostrophos oligon ison kentimata ison+klasma [di] | τα τα τα τά _ τα
 23 22 | di | oligon+psifiston apostrophos apostrophos apostrophos oligon-kentima ison apostrophos apostrophos apostrophos+klasma [pa] | τά _ τα τα τά τα τα τα τά
-21 21 | di | ison+psifiston apostrophos apostrophos oligon oligon+klasma [di] | τά τα τα τα τά
+22 16 | di | apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [di] | τα τά τα τα τα τά
+17 11 | di | apostrophos synecheia-elafron oligon oligon oligon+klasma [di] | τα τα τα τα τά
 16 12 | di | petasti-ison apostrophos ison apostrophos oligon-kentimata ison+klasma [di] | τά τα τα τα τά τα
-16 10 | di | apostrophos synecheia-elafron oligon oligon oligon+klasma [di] | τα τα τα τα τά
 15 12 | di | apostrophos ison apostrophos oligon-kentima+psifiston apostrophos apostrophos apostrophos ison+klasma [pa] | τα τα τα τά _ τα τα τά
 15 15 | ga | apostrophos apostrophos oligon-kentimata elafron+klasma [pa] | τα τα τά τα
+13 7 | di | oligon kentimata-oligon+gorgon apostrophos apostrophos apostrophos+klasma [di] | τά _ τα τα τά
+13 12 | di | apostrophos apostrophos apostrophos oligon oligon oligon+klasma [di] | τα τα τα τα τα τά
+10 9 | di | petasti elafron ison kentimata ison+klasma [di] | τά τα τά _ τα
+7 6 | ga | ison synecheia-elafron oligon-kentimata elafron+klasma [pa] | τα τα τά τα
+6 5 | di | petasti-ison apostrophos ison apostrophos oligon-kentima+psifiston apostrophos apostrophos+antikenoma+apli apostrophos+gorgon ison+dipli [pa] | τά τα τα τα τά _ τα _ τα
+6 4 | di | apostrophos petasti elafron oligon oligon+klasma [di] | τα τά τα τα τά
+5 3 | di | petasti-ison apostrophos ison+psifiston apostrophos apostrophos+klasma [pa] | τά τα τά τα τα
+5 5 | di | ison+psifiston apostrophos apostrophos oligon oligon-kentimata apostrophos+klasma [di] | τά τα τα τα τά τα

@@ -1,7 +1,8 @@
 // The panel where the user finds what can be opened.
 import { perform } from '../src/engine.ts';
+import { KINDS } from '../src/formulas.ts';
+import type { Kind } from '../src/formulas.ts';
 import { SIZES } from '../src/neumes.ts';
-import { STYLES } from '../src/notes.ts';
 import { page } from '../src/page.ts';
 import type { Sheet } from '../src/reader/sheet.ts';
 import { $, el, inLine, radio } from './draw.ts';
@@ -13,6 +14,9 @@ import { inLanguage, noteText, words } from './words.ts';
 
 /** The hymns of an ἦχος stand under it; the phrases written for practice stand with the scales. */
 const shelfOf = ({ mode, practice }: Entry) => (practice ? PRACTICE : mode);
+
+/** The kinds for which the monastery has lists. The others were found in the books. */
+const FROM_LISTS: Kind[] = ['heirmologic', 'sticheraric'];
 
 interface Host { open: (entry: Entry) => void; correct: (sheet: Sheet) => void; isokratima: () => void }
 let host: Host;
@@ -48,6 +52,18 @@ function rowOfFormula(entry: Entry) {
   return line;
 }
 
+/** The formulas of one kind, a list that opens. Its rows are drawn only then. */
+function foldOf(kind: Kind, found: Entry[]) {
+  const fold = el('details', 'fold', el('summary', '', el('b', '', words.formulas.kinds[kind]), el('small', '', String(found.length))));
+  const fill = () => { if (fold.children.length === 1) fold.append(...found.map(rowOfFormula)); };
+  fold.addEventListener('toggle', fill);
+  if (found.some(({ file }) => file === opened)) {
+    fold.open = true;
+    fill();
+  }
+  return fold;
+}
+
 const group = (title: string, rows: HTMLElement[]) => [el('h3', '', title), ...rows];
 
 function listShelf() {
@@ -57,10 +73,10 @@ function listShelf() {
     list.replaceChildren(
       ...here.filter(({ apichima, formula }) => !apichima && !formula).map((entry) => rowOf(entry, undefined, entry.sheet ? words.library.fromPhoto : words.styles[entry.style])),
       ...group(words.library.apichimata, SIZES.flatMap((size) => here.filter(({ apichima }) => apichima?.size === size)).map((entry) => rowOf(entry))),
-      ...STYLES.flatMap((style) => {
-        const rows = here.filter((entry) => entry.formula && entry.style === style).map(rowOfFormula);
-        return rows.length ? group(words.formulas.group(words.styles[style]), rows) : [];
-      }),
+      ...group(words.formulas.title, KINDS.flatMap((kind) => {
+        const found = here.filter(({ formula }) => formula?.kind === kind);
+        return found.length ? [foldOf(kind, found)] : [];
+      })),
     );
     return;
   }
@@ -79,10 +95,10 @@ async function tellAbout(entry: Entry) {
   const { source, doubts, tempo, style } = await scoreOf(entry);
   $('about-title').textContent = titleOf(entry);
   $('about-text').replaceChildren(...entry.formula ? [
-    el('p', '', words.formulas.what(modeName(entry.mode), words.styles[style])),
-    el('p', '', words.formulas.counted(entry.formula.times, entry.formula.scores)),
-    el('p', '', words.formulas.syllables),
-    el('h3', '', words.library.source), el('p', '', words.formulas.source),
+    el('p', '', words.formulas.what(modeName(entry.mode), words.formulas.kinds[entry.formula.kind])),
+    el('p', '', words.formulas.counted(entry.formula.times, entry.formula.pieces)),
+    ...FROM_LISTS.includes(entry.formula.kind) ? [el('p', '', words.formulas.syllables)] : [],
+    el('h3', '', words.library.source), el('p', '', FROM_LISTS.includes(entry.formula.kind) ? words.formulas.fromLists : words.formulas.fromBooks),
     el('p', 'soft', words.library.unheard),
   ] : [
     el('p', '', words.library.hymn(modeName(entry.mode), words.styles[style], tempo)),
