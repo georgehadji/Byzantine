@@ -73,6 +73,8 @@ After a leap up the melody next moves down by a step (51 of 84) or repeats the n
 
 ## Doubtful readings, for a ψάλτης
 
+The app shows them in Greek behind the «i» of each hymn, from the `doubt:` lines in `scores/`. Change both together.
+
 1. **Γ΄, «ἐγένετο».** The print has an ἴσον on -νε-, which leaves the melody one step below the Κε of the next two μαρτυρίες. Read as an ὀλίγον, Γα Δι Κε Κε. The missing step could also belong elsewhere in the phrase.
 2. **Γ΄, «παρέσχε».** A smudged sign over -ρέ- is read as a γοργόν.
 3. **πλ. Β΄, «δόξα σοι».** The two joined ἀπόστροφοι are read as two notes of one beat each. A μαρτυρία on p. 11 of the book confirms the two steps down; the timing is that of the Neanes editor. The hymn then ends on Βου, the base its heading names. The Δι printed after it is taken as the start of the next hymn.

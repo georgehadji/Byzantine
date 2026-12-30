@@ -54,3 +54,27 @@ test('the singer answers each phrase over the ίσον alone', () => {
   assert.equal(ison.reduce((sum, n) => sum + n.beats, 0), beats);
   assert.equal(placeAt(list, beats + 1), undefined);
 });
+
+test('any stretch can be repeated, slowly at first', () => {
+  const stretch: [number, number] = [played.melody[5].startBeat, played.melody[9].startBeat];
+  const list = turns(score, played, stretch[0], { repeat: true, stretch, ramp: true, answer: true });
+  assert.ok(list.every((t) => t.from === stretch[0] && t.to === stretch[1]));
+  assert.deepEqual(list.slice(0, 12).map((t) => Math.round(t.pace * 100)), [60, 60, 70, 70, 80, 80, 90, 90, 100, 100, 100, 100]);
+  const { melody } = arrange(played, list);
+  assert.ok(Math.abs(melody[1].startBeat - played.melody[5].beats / 0.6) < 1e-9);
+  assert.equal(melody[4].startBeat, 2 * ((stretch[1] - stretch[0] + list[0].breath) / 0.6)); // after the answer
+  // The written note is found at any pace.
+  for (const [i, n] of melody.slice(0, 40).entries()) {
+    assert.ok(Math.abs(placeAt(list, n.startBeat + 1e-9)!.beat - played.melody[5 + (i % 4)].startBeat) < 1e-6);
+  }
+});
+
+test('the count gives one bar before the melody, and the beat is tapped only if wanted', () => {
+  const from = played.melody[3].startBeat, list = turns(score, played, from, { countIn: true });
+  const quiet = arrange(played, list), tapped = arrange(played, list, true);
+  assert.deepEqual(quiet.taps, [0, 1, 2, 3]);
+  assert.equal(quiet.melody[0].startBeat, 4);
+  assert.deepEqual([0.5, 1, 3.9].map((b) => placeAt(list, b)!.count), [1, 2, 4]);
+  assert.deepEqual(placeAt(list, 4), { beat: from, yours: false });
+  assert.equal(tapped.taps.length, 4 + played.beats - Math.ceil(from));
+});

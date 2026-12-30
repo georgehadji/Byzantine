@@ -2,7 +2,9 @@
 // A school that adds a scale or a χρόα gets its exercises without any change here.
 import { parseScore } from './neumes.ts';
 import type { Score } from './neumes.ts';
+import type { Performance } from './engine.ts';
 import { noteName, parseNote } from './notes.ts';
+import { interval } from './theory.ts';
 import { THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
 
@@ -104,4 +106,16 @@ export function exercises(school: TheoryName = 'committee'): Exercise[] {
       return { id, kind: 'chroa', of: id, title: label, score: write(label, on, `@${name}`, path) };
     }),
   ];
+}
+
+/** The notes an ἴσον can be held on, from the low Δι to the upper Νη, in μόρια above the middle Νη. */
+export function isonNotes(school: TheoryName = 'committee'): { name: string; moria: number }[] {
+  const { scales, baseScale } = THEORIES[school];
+  return range(parseNote('di,'), parseNote("ni'")).map((step) => ({ name: noteName(step), moria: interval(scales[baseScale], 0, step) }));
+}
+
+const HOUR = 3600;
+/** An ἴσον alone, to sing over. It ends by itself if the phone is forgotten. */
+export function isokratima({ name, moria }: { name: string; moria: number }): Performance {
+  return { title: '', tempo: 60, beats: HOUR, melody: [], ison: [{ name, moria, startBeat: 0, beats: HOUR }], stations: [] };
 }

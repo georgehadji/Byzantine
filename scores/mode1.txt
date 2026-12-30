@@ -3,6 +3,7 @@ title: Άσκηση
 mode: 1
 style: heirmologic
 tempo: 126
+practice: yes
 ---
 ison+klasma  oligon oligon  oligon+klasma [di]
 apostrophos apostrophos+gorgon oligon oligon  oligon oligon+klasma apostrophos apostrophos+klasma [di]

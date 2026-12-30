@@ -85,6 +85,18 @@ test('a sign of quality changes the strength or waves the voice, and the note ke
   assert.ok(strength(last, upper) > 3 * strength(middle(2), upper), 'the wave reaches the note above');
 });
 
+test('a tapped beat is heard at its time and nowhere else', () => {
+  const played = perform(parseScore('mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison+dipli'));
+  const plain = render(played, { instrument: 'violin' }), tapped = render({ ...played, taps: [0, 2] }, { instrument: 'violin' });
+  const loudest = (seconds: number) => {
+    let most = 0;
+    for (let i = seconds * SAMPLE_RATE; i < (seconds + 0.1) * SAMPLE_RATE; i++) most = Math.max(most, Math.abs(tapped[i] - plain[i]));
+    return most;
+  };
+  assert.ok(loudest(0) > 0.05 && loudest(2) > 0.05);
+  assert.equal(loudest(1), 0);
+});
+
 test('WAV output is well formed', () => {
   const wav = toWav(Float32Array.of(0, 0.5, -1));
   assert.equal(wav.length, 50);

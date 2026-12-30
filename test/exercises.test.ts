@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { perform } from '../src/engine.ts';
-import { exercises } from '../src/exercises.ts';
+import { exercises, isokratima, isonNotes } from '../src/exercises.ts';
 import { THEORIES } from '../src/theories/index.ts';
 
 const all = exercises();
@@ -54,4 +54,12 @@ test('the ίσον of an exercise holds the note it starts from', () => {
     const { melody, ison } = perform(score);
     assert.deepEqual(ison.map((n) => n.moria), [melody[0].moria], id);
   }
+});
+
+test('an ἴσον alone holds one exact note', () => {
+  const notes = isonNotes();
+  assert.deepEqual([notes[0], notes.at(-1)], [{ name: 'di,', moria: -30 }, { name: "ni'", moria: 72 }]);
+  const { melody, ison } = isokratima(notes[4]);
+  assert.equal(melody.length, 0);
+  assert.deepEqual(ison.map(({ name, moria }) => [name, moria]), [['pa', 12]]);
 });

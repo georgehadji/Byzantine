@@ -21,7 +21,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/theories/index.ts': ['src/theory.ts', 'src/theories/'],
   'src/theories/': ['src/theory.ts', 'src/notes.ts'],
   'src/engine.ts': ['src/notes.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
-  'src/exercises.ts': ['src/neumes.ts', 'src/notes.ts', 'src/theories/index.ts'],
+  'src/exercises.ts': ['src/engine.ts', 'src/neumes.ts', 'src/notes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/page.ts': ['src/engine.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/turns.ts': ['src/engine.ts', 'src/neumes.ts'],
   // The reader: a picture goes in, neumes come out. Only its last step knows music.

@@ -28,11 +28,18 @@ src/exercises.ts practice of every scale, by step and by leaps, and of every χ�
 src/page.ts      what stands on the page: neumes, words, μαρτυρίες; not how they look
 src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
 src/synth.ts     pitch and time = sound, in stretches of two seconds
-src/reader/      a picture of a printed page = neumes; see docs/reader.md
 src/singer.ts    one human voice, computed; see docs/voice.md
 src/room.ts      the echo of a church
 src/sound.ts     what the makers of sound share
-web/             the player screen, for any phone
+src/reader/      a picture of a printed page = neumes; see docs/reader.md
+web/             the app's screens, for any phone
+web/player.ts    the player screen: what is open, where the melody is, and the controls
+web/neume-view.ts, web/chart-view.ts   the two ways to see a melody
+web/library.ts   everything that can be opened, and the panel to choose from
+web/settings.ts, web/choices.ts        what the user can set, and where it is kept
+web/playback.ts  plays, pauses and ends one sound; knows nothing of the page
+web/explain.ts   what a neume means, in plain words
+web/phone.ts     what the app asks of the phone: keep the screen on, pause for a call
 web/read.ts      the screen that reads a photo and lets the user correct it
 web/ez.ts        draws the page with the EZ neume fonts in web/fonts/
 android/         a shell that shows the player
@@ -43,12 +50,12 @@ tools/           commands for the computer, such as the WAV samples and the trai
 
 | To add | Do this | Nothing else changes |
 |---|---|---|
-| A melody | Put a file in `scores/` | The app lists it under its ἦχος |
+| A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain | The app lists it under its ἦχος |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
 | A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
-| Another neume font | Write a file like `web/ez.ts` for it and import it in `web/player.ts` | |
+| Another neume font | Write a file like `web/ez.ts` for it and import it in `web/draw.ts` | |
 | A sign the photo reader should know | See the end of [docs/reader.md](docs/reader.md) | Its name goes in `SIGNS` in `web/read.ts` and in `web/names.ts` |
 | An iPhone app | Run `node web/build.ts <folder>` and show that folder in a web view | |
 

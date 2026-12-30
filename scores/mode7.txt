@@ -3,6 +3,7 @@ title: Άσκηση από τον διατονικό Ζω
 mode: 7
 style: papadic
 tempo: 92
+practice: yes
 ---
 ison+klasma  oligon oligon+klasma [pa]
 oligon oligon oligon apostrophos+klasma [ga]

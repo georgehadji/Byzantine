@@ -4,6 +4,7 @@ title: Κατευθυνθήτω ἡ προσευχή μου
 mode: 1
 style: sticheraric
 tempo: 100
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 2
 ---
 apostrophos oligon oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos apostrophos oligon+klasma+eteron ison-kentimata+gorgon ison
 > Κα- τευ- θυν- θή- _ _ τω ἡ προ- _ _

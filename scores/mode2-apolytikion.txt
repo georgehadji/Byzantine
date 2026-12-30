@@ -6,6 +6,7 @@ title: Ὅτε κατῆλθες πρὸς τὸν θάνατον
 mode: 2
 style: sticheraric
 tempo: 168
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 65-66
 ---
 petasti apostrophos ison elafron kentimata-oligon ison
 > Ὅ- τε κα- τῆλ- _ θες

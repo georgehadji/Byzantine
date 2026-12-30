@@ -8,14 +8,30 @@ export interface Turn {
   to: number;
   /** Only the ίσον sounds; the singer sings the melody. */
   yours?: boolean;
+  /** Only taps, to give the time before the melody starts. */
+  count?: boolean;
   /** Beats for breath afterwards. */
   breath: number;
+  /** Its share of the speed. */
+  pace: number;
 }
-export interface Practice { repeat?: boolean; answer?: boolean }
+export interface Practice {
+  repeat?: boolean;
+  answer?: boolean;
+  /** What to repeat, in beats. Without it, the phrase. */
+  stretch?: [number, number];
+  /** Repeat slowly at first, a little faster each time. */
+  ramp?: boolean;
+  /** Tap one bar before the start. */
+  countIn?: boolean;
+}
 
 /** Often enough to learn a phrase, and still an end if the phone is forgotten. */
 const REPEATS = 100;
 const BREATH_SECONDS = 0.8;
+const COUNT = 4;
+/** The first round of a ramp, and how much faster each next one is. */
+const RAMP_FROM = 0.6, RAMP_STEP = 0.1;
 
 /** Phrases to practise, as pairs of beats: they end at a μαρτυρία or at a comma or full stop in the words. */
 export function phrases(score: Score, { melody, beats }: Performance): [number, number][] {
@@ -35,41 +51,57 @@ export function phrases(score: Score, { melody, beats }: Performance): [number, 
 }
 
 /** What to play from a beat on. */
-export function turns(score: Score, played: Performance, from: number, { repeat, answer }: Practice): Turn[] {
-  if (!repeat && !answer) return [{ from, to: played.beats, breath: 0 }];
+export function turns(score: Score, played: Performance, from: number, { repeat, answer, stretch, ramp, countIn }: Practice): Turn[] {
+  const count: Turn[] = countIn ? [{ from, to: from, breath: COUNT, pace: 1, count: true }] : [];
+  if (!repeat && !answer) return [...count, { from, to: played.beats, breath: 0, pace: 1 }];
   const breath = Math.max(1, Math.round((BREATH_SECONDS * played.tempo) / 60));
   const rest = phrases(score, played).filter(([, to]) => to > from);
-  const round = (repeat ? rest.slice(0, 1) : rest).flatMap(([start, to]): Turn[] => {
-    const turn = { from: start, to, breath };
+  const round = (pace: number) => (repeat ? [stretch ?? rest[0]] : rest).flatMap(([start, to]): Turn[] => {
+    const turn = { from: start, to, breath, pace };
     return answer ? [turn, { ...turn, yours: true }] : [turn];
   });
-  return repeat ? Array(REPEATS).fill(round).flat() : round;
+  const rounds = repeat ? Array.from({ length: REPEATS }, (_, i) => round(ramp ? Math.min(1, RAMP_FROM + RAMP_STEP * i) : 1)).flat() : round(1);
+  // The count gives the time of the first round.
+  return [...count.map((turn) => ({ ...turn, from: rounds[0].from, to: rounds[0].from, pace: rounds[0].pace })), ...rounds];
 }
 
-/** The turns one after another, as a performance of its own. */
-export function arrange(played: Performance, list: Turn[]): Performance {
-  const melody: Performance['melody'] = [], ison: HeldNote[] = [];
+const lasts = ({ from, to, breath, pace }: Turn) => (to - from + breath) / pace;
+
+/** A performance with the beats that are tapped, if any. */
+export interface Arrangement extends Performance { taps: number[] }
+
+/** The turns one after another, as a performance of its own. `beat` taps every beat. */
+export function arrange(played: Performance, list: Turn[], beat = false): Arrangement {
+  const melody: Performance['melody'] = [], ison: HeldNote[] = [], taps: number[] = [];
   let at = 0;
-  for (const { from, to, yours, breath } of list) {
-    const shift = at - from;
+  for (const turn of list) {
+    const { from, to, yours, breath, pace, count } = turn;
+    const place = (b: number) => at + (b - from) / pace;
     if (!yours) {
-      for (const n of played.melody) if (n.startBeat >= from && n.startBeat < to) melody.push({ ...n, startBeat: n.startBeat + shift });
+      for (const n of played.melody) if (n.startBeat >= from && n.startBeat < to) melody.push({ ...n, startBeat: place(n.startBeat), beats: n.beats / pace });
     }
     for (const n of played.ison) {
       const start = Math.max(n.startBeat, from), end = Math.min(n.startBeat + n.beats, to);
-      if (start < end) ison.push({ ...n, startBeat: start + shift, beats: end - start + (end === to ? breath : 0) });
+      if (start < end) ison.push({ ...n, startBeat: place(start), beats: (end - start + (end === to ? breath : 0)) / pace });
     }
-    at += to - from + breath;
+    if (count) for (let b = 0; b < breath; b++) taps.push(place(from + b));
+    else if (beat) for (let b = Math.ceil(from); b < to; b++) taps.push(place(b));
+    at += lasts(turn);
   }
-  return { ...played, beats: at, melody, ison };
+  return { ...played, beats: at, melody, ison, taps };
 }
 
-/** Where the written melody stands at a beat of the arrangement. */
-export function placeAt(list: Turn[], beat: number): { beat: number; yours: boolean } | undefined {
+/** Where the written melody stands at a beat of the arrangement. `count` is the tap that is sounding before the start. */
+export function placeAt(list: Turn[], beat: number): { beat: number; yours: boolean; count?: number } | undefined {
   let at = 0;
-  for (const { from, to, yours = false, breath } of list) {
-    if (beat < at + to - from + breath) return { beat: Math.min(from + Math.max(0, beat - at), to - 1e-6), yours };
-    at += to - from + breath;
+  for (const turn of list) {
+    const { from, to, yours = false, count, pace } = turn;
+    if (beat < at + lasts(turn)) {
+      const inside = Math.max(0, beat - at) * pace;
+      if (count) return { beat: from, yours, count: Math.floor(inside) + 1 };
+      return { beat: Math.min(from + inside, to - 1e-6), yours };
+    }
+    at += lasts(turn);
   }
   return undefined;
 }

@@ -1,14 +1,21 @@
 package io.github.georgehadji.byzantine;
 
 import android.app.Activity;
+import android.content.BroadcastReceiver;
 import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -35,12 +42,34 @@ public class MainActivity extends Activity {
     /** Where the camera app puts a new photo: in the user's gallery. */
     private Uri taken;
 
+    private AudioManager audio;
+    private AudioFocusRequest focus;
+    private boolean sounding;
+    /** Without headphones the sound would suddenly come out loud. */
+    private final BroadcastReceiver unplugged = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            interrupt();
+        }
+    };
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        audio = getSystemService(AudioManager.class);
+        focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                .setOnAudioFocusChangeListener(change -> {
+                    // For a short notice Android itself lowers the sound.
+                    if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) interrupt();
+                })
+                .build();
         web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.page)); // no white flash in the dark theme
+        web.addJavascriptInterface(new Phone(), "phone"); // only the app's own page is ever loaded; see asset()
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true); // keeps the player's choices
         web.setWebViewClient(new WebViewClient() {
@@ -77,6 +106,34 @@ public class MainActivity extends Activity {
         }
         setContentView(frame);
         web.loadUrl(ORIGIN + "/web/index.html");
+    }
+
+    /** What web/phone.ts asks for. */
+    private final class Phone {
+        @JavascriptInterface
+        public void sounding(boolean on) {
+            runOnUiThread(() -> setSounding(on));
+        }
+    }
+
+    /** While something sounds, the screen stays on and other players give way. */
+    private void setSounding(boolean on) {
+        if (on == sounding) return;
+        sounding = on;
+        if (on) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            registerReceiver(unplugged, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
+            if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) interrupt(); // during a call
+        } else {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            unregisterReceiver(unplugged);
+            audio.abandonAudioFocusRequest(focus);
+        }
+    }
+
+    /** Pauses the melody at its place. */
+    private void interrupt() {
+        web.evaluateJavascript("dispatchEvent(new Event('interrupted'))", null);
     }
 
     /** Offers the pictures on the phone and the camera. Both belong to other apps, so no permission is needed. */
@@ -133,6 +190,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        setSounding(false);
         web.destroy();
         super.onDestroy();
     }

@@ -5,6 +5,7 @@ title: Τὸν συνάναρχον Λόγον
 mode: 5
 style: heirmologic
 tempo: 168
+source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 224
 ---
 ison oligon oligon ison apostrophos petasti+klasma apostrophos
 > Τὸν συ- νά- ναρ- χον Λό- γον

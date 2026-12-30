@@ -1,0 +1,11 @@
+<!-- The page reaches under the clock and the battery, so their signs must stand out from it. -->
+<resources>
+    <bool name="dark_signs">true</bool>
+    <style name="Player" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">@bool/dark_signs</item>
+        <item name="android:windowLightNavigationBar">@bool/dark_signs</item>
+    </style>
+</resources>

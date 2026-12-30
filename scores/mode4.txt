@@ -3,6 +3,7 @@ title: Άσκηση λεγέτου
 mode: 4
 style: heirmologic
 tempo: 126
+practice: yes
 ---
 ison+klasma  oligon oligon+klasma [di]
 apostrophos apostrophos+gorgon apostrophos oligon+klasma [vou]
