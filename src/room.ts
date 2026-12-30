@@ -5,16 +5,8 @@ import type { Sounder } from './sound.ts';
 const DELAYS = [1433, 1601, 1867, 2053, 2251, 2399, 2687, 2903];
 const DIFFUSERS = [142, 379, 107, 277];
 
-export interface Church {
-  /** Strength of the echo. */
-  mix: number;
-  /** How long the low notes take to die away. */
-  seconds: number;
-  /** How well the walls keep the high notes: 1 as long as the low ones. */
-  hardness: number;
-}
-
-export function church({ mix, seconds, hardness }: Church): Sounder {
+/** `seconds` is how long the low notes take to die away. */
+export function church(mix: number, seconds: number): Sounder {
   const wait = new Float32Array(Math.round(0.022 * SAMPLE_RATE));
   const diffusers = DIFFUSERS.map((n) => new Float32Array(n));
   const lines = DELAYS.map((n) => new Float32Array(n));
@@ -35,7 +27,7 @@ export function church({ mix, seconds, hardness }: Church): Sounder {
       }
       let sum = 0;
       for (let j = 0; j < lines.length; j++) {
-        dull[j] += hardness * (lines[j][n % DELAYS[j]] * keep[j] - dull[j]);
+        dull[j] += 0.62 * (lines[j][n % DELAYS[j]] * keep[j] - dull[j]);
         heard[j] = dull[j];
         sum += dull[j];
       }

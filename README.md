@@ -4,7 +4,7 @@ Made by [POLYTONIK](https://polytonik.co/).
 
 The name is what chanters sing where a melody has no words. Only what people see bears it: the repository, the package `io.github.georgehadji.byzantine`, the file `byzantine.apk`, the signing key and the app's database keep their names, or installed copies could not be updated and would lose their scores.
 
-A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a choir, a man, an old monk or a woman, or played by a violin or a κανονάκι. It also reads printed Byzantine notation from a photo. It is the core of an app that reads and plays it.
+A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a choir, a man or a woman, or played by a violin or a κανονάκι. It also reads printed Byzantine notation from a photo. It is the core of an app that reads and plays it.
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings

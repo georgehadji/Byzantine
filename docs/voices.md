@@ -16,14 +16,6 @@ All sound is computed, not recorded. No voice imitates a particular singer, and 
 | Unrest | Small uneven movements of pitch, strength and mouth. Vibrato only on long notes, 18 cents | Our choice |
 | Church | An echo that loses its high notes first | Our choice |
 
-## Athos
-
-`ATHOS`, by the same method: an old monk with a deep voice. He is nobody in particular, and nothing about him was taken or measured from a recording of a singer. The numbers are our choice: a throat 13% longer than the man's, softer folds, more breath, cycles that differ more from each other, slower steps between notes and a slower, wider vibrato (24 cents). An old voice in general is less even; his is kept far steadier than a failing one, because the notes must stay exact.
-
-He sings in a church of his own, `STONE`, whose echo lasts 3.2 seconds. In a test by [Kouroupetroglou and others](https://speech.di.uoa.gr/sppages/spppdf/Kouroupetroglou%20et%20al%20-%20Optimal%20Acoustic%20Reverberation%20Evaluation%20of%20Byzantine%20Chants%20in%20Churches.pdf) (2014) listeners liked Byzantine chant best with 4 seconds of echo, then with 2.5, and least with 6. We stay between the first two, so that quick notes do not run together.
-
-He sings at the pitch that is set, like the man. A lower Νη in the settings makes him deeper still.
-
 ## The woman
 
 `WOMAN`, by the same method, an octave above the men. Her two lowest resonances start from the averages for altos on the vowel of "hard" (830 and 1160 Hz) in Smith and Wolfe's group, [SATB.pdf](https://www.phys.unsw.edu.au/jw/reprints/SATB.pdf). From about 340 Hz up the lowest one leans towards the second harmonic, as in their study of [Bulgarian women's singing](https://www.phys.unsw.edu.au/jw/reprints/bulgariansinging.pdf). The ring is weaker than the man's, and the voice softer.
@@ -38,7 +30,7 @@ A loop for each string, in which the pluck runs round and dies away (the Karplus
 
 ## The ἴσον and the church
 
-Three men on «ου» hold the ἴσον behind every voice and instrument, and all but Athos sound in the same church. The sound of the violin itself is a simpler method and has not changed.
+Three men on «ου» hold the ἴσον behind every voice and instrument, and all sound in the same church. The sound of the violin itself is a simpler method and has not changed.
 
 ## What stays exact
 
