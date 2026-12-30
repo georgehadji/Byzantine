@@ -3,7 +3,7 @@ import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
 import { page } from '../src/page.ts';
 import type { Cell } from '../src/page.ts';
-import { $, drawingOf, el, greek, placeDrawing, svg } from './draw.ts';
+import { $, drawingOf, el, noteText, placeDrawing, svg } from './draw.ts';
 
 /** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above. */
 const PAGE_TOP = 1.82, PAGE_BOTTOM = 0.34;
@@ -37,7 +37,7 @@ export interface PageOptions {
 export function wordsOf({ written }: Score, { melody }: Performance, [from, to]: [number, number]): string {
   const inside = written.flatMap((sign) => (sign.kind === 'neume' && sign.count && melody[sign.first].startBeat >= from && melody[sign.first].startBeat < to ? [sign] : []));
   const words = inside.map(({ syllable }) => (syllable ? `${syllable} ` : '')).join('').replaceAll('- ', '').trim();
-  return words || inside.flatMap(({ first, count }) => melody.slice(first, first + count).map(({ name }) => greek(name))).join(' ');
+  return words || inside.flatMap(({ first, count }) => melody.slice(first, first + count).map(({ name }) => noteText(name))).join(' ');
 }
 
 export function draw(score: Score, played: Performance, { names, phrases }: PageOptions) {
@@ -62,7 +62,7 @@ export function draw(score: Score, played: Performance, { names, phrases }: Page
       continue;
     }
     const notes = played.melody.slice(sign.first, sign.first + sign.count);
-    syllable.textContent = names ? notes.map(({ name }) => greek(name)).join(' ') : sign.syllable ?? '';
+    syllable.textContent = names ? notes.map(({ name }) => noteText(name)).join(' ') : sign.syllable ?? '';
     if (!names && sign.syllable === '') syllable.classList.add('held');
     for (let i = 0; i < sign.count; i++) cells[sign.first + i] = cell;
     sheet.append(cell);

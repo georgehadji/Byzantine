@@ -4,13 +4,14 @@ import { $ } from './draw.ts';
 const opened: HTMLDialogElement[] = [];
 const place = (depth: number) => `panel:${depth}`;
 
-export function openPanel(id: string) {
+/** `again` opens a panel that was open before the page was loaded anew; its place in the history is still there. */
+export function openPanel(id: string, again = false) {
   const panel = $<HTMLDialogElement>(id);
   if (panel.open) return;
   panel.showModal();
   panel.scrollTop = 0;
   opened.push(panel);
-  history.pushState(place(opened.length), '');
+  if (!again || history.state !== place(opened.length)) history.pushState(place(opened.length), '');
 }
 export const closePanel = (id: string) => $<HTMLDialogElement>(id).close();
 

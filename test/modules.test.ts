@@ -15,13 +15,14 @@ const filesIn = (dir: string) =>
 
 /** What each part of the engine may import. A new school may import only the theory it fills in. */
 const ALLOWED: Record<string, string[]> = {
+  'src/label.ts': [],
   'src/notes.ts': [],
-  'src/neumes.ts': ['src/notes.ts'],
-  'src/theory.ts': ['src/notes.ts'],
+  'src/neumes.ts': ['src/label.ts', 'src/notes.ts'],
+  'src/theory.ts': ['src/label.ts', 'src/notes.ts'],
   'src/theories/index.ts': ['src/theory.ts', 'src/theories/'],
   'src/theories/': ['src/theory.ts', 'src/notes.ts'],
   'src/engine.ts': ['src/notes.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
-  'src/exercises.ts': ['src/engine.ts', 'src/neumes.ts', 'src/notes.ts', 'src/theory.ts', 'src/theories/index.ts'],
+  'src/exercises.ts': ['src/label.ts', 'src/engine.ts', 'src/neumes.ts', 'src/notes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/page.ts': ['src/engine.ts', 'src/neumes.ts', 'src/theory.ts', 'src/theories/index.ts'],
   'src/turns.ts': ['src/engine.ts', 'src/neumes.ts'],
   // The reader: a picture goes in, neumes come out. Only its last step knows music.
@@ -33,7 +34,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/reader/layout.ts': ['src/reader/signs.ts'],
   'src/reader/score.ts': ['src/reader/layout.ts', 'src/neumes.ts', 'src/notes.ts'],
   'src/reader/index.ts': ['src/reader/'],
-  'src/synth.ts': ['src/engine.ts', 'src/sound.ts', 'src/singer.ts', 'src/room.ts'],
+  'src/synth.ts': ['src/label.ts', 'src/engine.ts', 'src/sound.ts', 'src/singer.ts', 'src/room.ts'],
   'src/sound.ts': [],
   'src/singer.ts': ['src/sound.ts'],
   'src/room.ts': ['src/sound.ts'],

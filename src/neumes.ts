@@ -1,5 +1,6 @@
 // Reads a score written as neume names and works out its steps and rhythm.
 // Interval values: Committee §14-19 and its table of compound signs (p. 37). Rhythm: §20-27.
+import type { Label } from './label.ts';
 import { STYLES, parseNote } from './notes.ts';
 import type { Style } from './notes.ts';
 
@@ -126,6 +127,8 @@ export type Written =
 
 export interface Score {
   title: string;
+  /** The title for readers of English, where it is not the first words of a hymn. */
+  titleEn?: string;
   mode: number;
   style: Style;
   tempo: number;
@@ -135,7 +138,7 @@ export interface Score {
   /** Where it was read, for the user. */
   source?: string;
   /** Readings that a ψάλτης should judge, for the user. */
-  doubts?: string[];
+  doubts?: Label[];
   items: ScoreItem[];
   written: Written[];
 }
@@ -267,12 +270,16 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
 export function parseScore(text: string): Score {
   const [head, body, ...extra] = text.split(/^---\s*$/m);
   if (body === undefined || extra.length) throw new Error('A score needs one "---" line between header and neumes');
-  const fields = new Map<string, string>(), doubts: string[] = [];
+  const fields = new Map<string, string>(), doubts: Label[] = [];
   for (const line of head.replace(/#.*$/gm, '').split('\n').filter((l) => l.trim())) {
     const at = line.indexOf(':');
     if (at < 0) throw new Error(`Bad header line "${line.trim()}"`);
     const key = line.slice(0, at).trim(), value = line.slice(at + 1).trim();
-    if (key === 'doubt') doubts.push(value);
+    if (key === 'doubt') doubts.push({ el: value, en: value });
+    else if (key === 'doubt-en') { // the one before it, in English
+      if (!doubts.length) throw new Error('"doubt-en" needs a "doubt" before it');
+      doubts.at(-1)!.en = value;
+    }
     else fields.set(key, value);
   }
   const mode = Number(fields.get('mode'));
@@ -282,7 +289,7 @@ export function parseScore(text: string): Score {
   if (!STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
   if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
   return {
-    title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), source: fields.get('source'),
+    title: fields.get('title') ?? '', titleEn: fields.get('title-en'), mode, style, tempo, start: fields.get('start'), source: fields.get('source'),
     ...(fields.get('practice') === 'yes' ? { practice: true } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
   };
 }

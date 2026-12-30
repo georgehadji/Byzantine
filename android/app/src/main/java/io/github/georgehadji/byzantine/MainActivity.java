@@ -13,7 +13,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -37,6 +39,9 @@ public class MainActivity extends Activity {
     private static final int PHOTO = 1;
 
     private WebView web;
+    /** Shows its colour behind the phone's own bars. */
+    private FrameLayout frame;
+    private Updater updater;
     /** Waits for the photo that the page asked for. */
     private ValueCallback<Uri[]> waiting;
     /** Where the camera app puts a new photo: in the user's gallery. */
@@ -80,7 +85,7 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return true; // the player is one page
+                return !request.getUrl().toString().startsWith(ORIGIN + "/web/"); // the player is one page, which may load itself anew
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -92,7 +97,10 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        FrameLayout frame = new FrameLayout(this);
+        updater = new Updater(this, state -> {
+            if (!isDestroyed()) web.evaluateJavascript("dispatchEvent(new CustomEvent('update', {detail: " + state + "}))", null);
+        });
+        frame = new FrameLayout(this);
         frame.addView(web);
         if (Build.VERSION.SDK_INT >= 30) {
             // Android 15 and later draw apps behind the system bars.
@@ -113,6 +121,43 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void sounding(boolean on) {
             runOnUiThread(() -> setSounding(on));
+        }
+
+        @JavascriptInterface
+        public void darken(boolean on) {
+            runOnUiThread(() -> setDark(on));
+        }
+
+        @JavascriptInterface
+        public String version() {
+            return BuildConfig.VERSION_NAME;
+        }
+
+        @JavascriptInterface
+        public void lookForUpdate() {
+            updater.look();
+        }
+
+        @JavascriptInterface
+        public void getUpdate() {
+            updater.get();
+        }
+    }
+
+    /** Gives the phone's bars the colours chosen in the app, which may differ from the phone's own. */
+    @SuppressWarnings("deprecation")
+    private void setDark(boolean on) {
+        int page = getColor(on ? R.color.page_dark : R.color.page_light);
+        frame.setBackgroundColor(page);
+        web.setBackgroundColor(page);
+        getWindow().setStatusBarColor(page); // for Android 14 and older
+        getWindow().setNavigationBarColor(page);
+        if (Build.VERSION.SDK_INT >= 30) {
+            int dark = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            getWindow().getInsetsController().setSystemBarsAppearance(on ? 0 : dark, dark);
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    on ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         }
     }
 
@@ -191,6 +236,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         setSounding(false);
+        updater.close();
         web.destroy();
         super.onDestroy();
     }

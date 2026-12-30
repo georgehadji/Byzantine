@@ -1,5 +1,6 @@
 // What a school of theory has to provide. The schools themselves are in src/theories/.
 import { NOTE_NAMES, OCTAVE, mod7 } from './notes.ts';
+import type { Label } from './label.ts';
 import type { NoteName, Style } from './notes.ts';
 
 /** The kind of φθορές and μαρτυρίες a scale is written with. */
@@ -8,7 +9,7 @@ export type Family = 'diatonic' | 'soft' | 'hard' | 'enharmonic';
 /** Seven intervals in μόρια starting at `from`; the pattern repeats at the octave. */
 export interface Scale {
   /** Shown to the user. */
-  label: string;
+  label: Label;
   from: NoteName;
   steps: number[];
   /** The signs it is written with. */
@@ -16,7 +17,7 @@ export interface Scale {
 }
 
 export interface Chroa {
-  label: string;
+  label: Label;
   /** The note it usually stands on; the practice exercises put it there. */
   on: NoteName;
   /** Offsets in μόρια from the note that carries the sign, keyed by steps from it. */

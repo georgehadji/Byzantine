@@ -1,5 +1,10 @@
 plugins { id 'com.android.application' version '9.5.3' }
 
+// Every build that is given to anyone needs a higher number; GitHub counts its runs.
+def number = (findProperty('number') ?: '1') as int
+// The key that every version must be signed with; without it Android will not put one over another.
+def key = System.getenv('SIGNING_KEY_FILE')
+
 android {
     namespace = 'io.github.georgehadji.byzantine'
     compileSdk = 36
@@ -7,8 +12,26 @@ android {
         applicationId = 'io.github.georgehadji.byzantine'
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = '0.1'
+        versionCode = number
+        versionName = "0.$number"
+        // Where Updater finds version.json and byzantine.apk.
+        buildConfigField 'String', 'UPDATES',
+                "\"${findProperty('updates') ?: 'https://github.com/georgehadji/Byzantine/releases/latest/download/'}\""
+    }
+    buildFeatures { buildConfig = true }
+    if (key) {
+        signingConfigs {
+            release {
+                storeFile = file(key)
+                storeType = 'PKCS12'
+                storePassword = 'byzantine' // not a secret: the whole file is one
+                keyAlias = 'byzantine'
+                keyPassword = 'byzantine'
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig = key ? signingConfigs.release : signingConfigs.debug }
     }
 }
 

@@ -1,6 +1,7 @@
 // Turns a performance into sound. The man is a modelled voice; the others are a small additive synthesizer.
 import { hertz } from './engine.ts';
 import type { Performance } from './engine.ts';
+import type { Label } from './label.ts';
 import { church } from './room.ts';
 import { sing } from './singer.ts';
 import type { Singer } from './singer.ts';
@@ -12,7 +13,7 @@ export { SAMPLE_RATE };
 interface Resonance { hz: number; width: number; gain: number }
 interface Instrument {
   /** Shown to the user. An instrument without a label is for tests only. */
-  label?: string;
+  label?: Label;
   /** Multiplies the written pitch. */
   octave?: number;
   /** Constant detuning of each player, in cents. The first leads; the rest are softer, so they never cancel it. */
@@ -27,7 +28,7 @@ interface Instrument {
   glide: number;
 }
 /** A single voice that must sound like a person. Its ίσον is held by singers of the same kind. */
-interface Soloist { label: string; octave?: number; singer: Singer; ison: Singer }
+interface Soloist { label: Label; octave?: number; singer: Singer; ison: Singer }
 
 /** Vowel "αα" for a choir of men; "ου" keeps the ίσον behind the melody. */
 const AA: Resonance[] = [
@@ -64,12 +65,12 @@ const MAN_ISON: Singer = {
 };
 
 export const INSTRUMENTS = {
-  choir: { label: 'Χορός', players: [0, -5, 5, -2, 2], vibratoCents: 14, tilt: 0.9, floor: 0.04, resonances: AA, glide: 0.028 },
-  man: { label: 'Άνδρας', singer: MAN, ison: MAN_ISON },
+  choir: { label: { el: 'Χορός', en: 'Choir' }, players: [0, -5, 5, -2, 2], vibratoCents: 14, tilt: 0.9, floor: 0.04, resonances: AA, glide: 0.028 },
+  man: { label: { el: 'Άνδρας', en: 'Man' }, singer: MAN, ison: MAN_ISON },
   /** Sounds an octave above the men, as when women sing the same melody. */
-  woman: { label: 'Γυναίκα', octave: 2, players: [0], vibratoCents: 20, driftCents: 3, tilt: 1, floor: 0.03, resonances: AA_WOMAN, glide: 0.03 },
+  woman: { label: { el: 'Γυναίκα', en: 'Woman' }, octave: 2, players: [0], vibratoCents: 20, driftCents: 3, tilt: 1, floor: 0.03, resonances: AA_WOMAN, glide: 0.03 },
   /** Sounds an octave above the men. */
-  violin: { label: 'Βιολί', octave: 2, players: [0], vibratoCents: 11, tilt: 0.8, floor: 0.12, resonances: STRING, glide: 0.018 },
+  violin: { label: { el: 'Βιολί', en: 'Violin' }, octave: 2, players: [0], vibratoCents: 11, tilt: 0.8, floor: 0.12, resonances: STRING, glide: 0.018 },
   /** Steady and exact, for measuring. */
   tone: { players: [0], vibratoCents: 0, tilt: 2, floor: 1, resonances: [], glide: 0.004 },
 } satisfies Record<string, Instrument | Soloist>;

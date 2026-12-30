@@ -39,7 +39,7 @@ test('every hymn says where it comes from, and nothing else does', () => {
     const { source, practice, doubts = [] } = read(file);
     assert.equal(!!source, !practice, file);
     if (source) assert.match(source, /, σ\. \d+(-\d+)?$/, file);
-    assert.ok(doubts.every((doubt) => doubt.length > 20), file);
+    assert.ok(doubts.every((doubt) => doubt.el.length > 20), file);
   }
 });
 

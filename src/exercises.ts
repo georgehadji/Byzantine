@@ -3,6 +3,7 @@
 import { parseScore } from './neumes.ts';
 import type { Score } from './neumes.ts';
 import type { Performance } from './engine.ts';
+import type { Label } from './label.ts';
 import { noteName, parseNote } from './notes.ts';
 import { interval } from './theory.ts';
 import { THEORIES } from './theories/index.ts';
@@ -13,7 +14,7 @@ export interface Exercise {
   kind: 'scale' | 'chroa';
   /** The scale or χρόα it belongs to; the id of its plain exercise. */
   of: string;
-  title: string;
+  title: Label;
   /** How a scale is walked. A χρόα has only one way. */
   drill?: Drill;
   score: Score;
@@ -21,7 +22,7 @@ export interface Exercise {
 
 /** One way to walk an octave, for any scale. */
 export interface Drill {
-  label: string;
+  label: Label;
   /** Its leaps are among those the hymns in scores/ use most; see docs/hymns.md. */
   common: boolean;
   /** Degrees above the base, 0 to 7, in stretches. Each stretch ends on a longer note. */
@@ -54,14 +55,14 @@ function fan(): number[][] {
 
 /** The first one is the scale itself. */
 export const DRILLS: Record<string, Drill> = {
-  steps: { label: 'Με τη σειρά', common: true, path: [range(0, TOP), range(TOP - 1, 0)] },
-  thirds: { label: 'Τρίτες', common: true, path: leaps(2) },
-  fourths: { label: 'Τετάρτες', common: true, path: leaps(3) },
-  fifths: { label: 'Πέμπτες', common: true, path: leaps(4) },
-  back: { label: 'Πήδημα και επιστροφή', common: true, path: andBack([2, 3, 4]) },
-  sixths: { label: 'Έκτες', common: false, path: leaps(5) },
-  sevenths: { label: 'Έβδομες', common: false, path: leaps(6) },
-  fan: { label: 'Από δεύτερη ως οκτάβα', common: false, path: fan() },
+  steps: { label: { el: 'Με τη σειρά', en: 'Step by step' }, common: true, path: [range(0, TOP), range(TOP - 1, 0)] },
+  thirds: { label: { el: 'Τρίτες', en: 'Thirds' }, common: true, path: leaps(2) },
+  fourths: { label: { el: 'Τετάρτες', en: 'Fourths' }, common: true, path: leaps(3) },
+  fifths: { label: { el: 'Πέμπτες', en: 'Fifths' }, common: true, path: leaps(4) },
+  back: { label: { el: 'Πήδημα και επιστροφή', en: 'Leap and return' }, common: true, path: andBack([2, 3, 4]) },
+  sixths: { label: { el: 'Έκτες', en: 'Sixths' }, common: false, path: leaps(5) },
+  sevenths: { label: { el: 'Έβδομες', en: 'Sevenths' }, common: false, path: leaps(6) },
+  fan: { label: { el: 'Από δεύτερη ως οκτάβα', en: 'From second to octave' }, common: false, path: fan() },
 };
 
 /** The neume for a move of so many steps. */
@@ -71,7 +72,7 @@ const DOWN = ['ison', 'apostrophos', 'elafron', 'elafron-apostrophos', 'chamili'
   'chamili-elafron', 'chamili-elafron-apostrophos'];
 
 /** The path as a score. It starts and ends on the note that carries the sign. */
-function write(title: string, note: string, sign: string, path: number[][]): Score {
+function write({ el: title }: Label, note: string, sign: string, path: number[][]): Score {
   let at = 0;
   const stretches = path.map((stretch) => stretch.map((degree) => {
     const move = degree - at;

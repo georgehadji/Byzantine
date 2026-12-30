@@ -1,0 +1,137 @@
+// Everything the app says in Greek. The other languages have the same shape.
+import type { NoteName, Style } from '../../src/notes.ts';
+
+const beats = (n: number, text: string) => (n < 1 ? `${text} του χρόνου` : n === 1 ? `${text} χρόνος` : `${text} χρόνοι`);
+const signed = (moria: number) => `${moria > 0 ? '+' : '−'}${Math.abs(moria)}`;
+
+export const el = {
+  /** The texts of index.html, by their `data-t`. */
+  page: {
+    app: 'Βυζαντινή Μουσική', close: 'Κλείσιμο',
+    chart: 'Γράφημα', openSound: 'Φωνή και εξάσκηση', openSettings: 'Ρυθμίσεις',
+    drill: 'Άσκηση', correct: 'Έλεγχος και διόρθωση', neumes: 'Νεύματα',
+    toStart: 'Από την αρχή', seek: 'Θέση στο μέλος', repeat: 'Επανάληψη: ',
+    back: 'Πίσω', on: 'Μπροστά', onePhrase: ' μία φράση', listenAndAnswer: 'Άκουσε και απάντησε: ', answer: 'Απάντηση',
+    choose: 'Επιλογή', modeOrPractice: 'Ήχος ή εξάσκηση', photo: 'Διάβασε παρτιτούρα από φωτογραφία',
+    fromHere: 'Επανάληψη από εδώ', toHere: 'Επανάληψη ως εδώ',
+    drone: 'Ισοκράτημα', droneHelp: 'Πατήστε έναν φθόγγο για να κρατηθεί, και ξανά για να σταματήσει. Το ύψος αλλάζει στο «Φωνή και εξάσκηση».',
+    voiceOrInstrument: 'Φωνή ή όργανο', speed: 'Ταχύτητα', pitch: 'Ύψος',
+    ison: 'Ίσον', isonHelp: 'Ο φθόγγος που κρατιέται κάτω από τη μελωδία',
+    practice: 'Εξάσκηση', names: 'Παραλλαγή', namesHelp: 'Νη, Πα, Βου κάτω από τα νεύματα, στη θέση των λόγων',
+    countIn: 'Μέτρημα πριν την αρχή', countInHelp: 'Τέσσερις χτύποι πριν ξεκινήσει η μελωδία',
+    beat: 'Χτύπος σε κάθε χρόνο', beatHelp: 'Ένας ελαφρύς χτύπος μαζί με τη μελωδία',
+    ramp: 'Από αργά στο κανονικό', rampHelp: 'Η φράση επαναλαμβάνεται πρώτα στο 60% της ταχύτητας και κάθε φορά λίγο πιο γρήγορα',
+    settings: 'Ρυθμίσεις', look: 'Εμφάνιση', theme: 'Χρώματα', themePhone: 'Του κινητού', themeLight: 'Φωτεινά', themeDark: 'Σκούρα',
+    size: 'Μέγεθος νευμάτων', sizeHelp: 'Αλλάζει και με δύο δάχτυλα πάνω στα νεύματα',
+    theory: 'Μουσική θεωρία', theoryHelp: 'Διαστήματα και έλξεις κατά την Πατριαρχική Μουσική Επιτροπή, 1881-83',
+    attractions: 'Έλξεις', attractionsHelp: 'Φθόγγοι που ανεβαίνουν ή κατεβαίνουν λίγο προς τον γειτονικό τους',
+    qualities: 'Ποιότητες', qualitiesHelp: 'Βαρεία, ψηφιστόν, ομαλόν και τα όμοια: πού βαραίνει ή κυματίζει η φωνή',
+    version: 'Έκδοση', autoUpdate: 'Αυτόματος έλεγχος', autoUpdateHelp: 'Μία φορά την ημέρα ρωτά το GitHub αν υπάρχει νεότερη έκδοση. Δεν στέλνει τίποτε δικό σας.',
+    about: 'Για την εφαρμογή', privacy: 'Οι φωτογραφίες και οι παρτιτούρες σας μένουν στο κινητό.',
+    fonts: 'Τα νεύματα σχεδιάζονται με τις γραμματοσειρές EZ της Ιεράς Μονής Αγίου Αντωνίου Αριζόνας.',
+    leaveReading: '‹ Πίσω', fromPhoto: 'Από φωτογραφία', fromPhotoHelp: 'Για τυπωμένες παρτιτούρες. Διαβάζονται τα νεύματα, όχι τα λόγια.',
+    title: 'Τίτλος', mode: 'Ήχος', style: 'Είδος μέλους', nextDoubt: 'Δείξε το επόμενο για έλεγχο', addPage: 'Πρόσθεσε σελίδα',
+    remove: 'Διαγραφή', listen: 'Άκουσέ το', fix: 'Διόρθωση', before: 'Προηγούμενο', next: 'Επόμενο', printed: 'Το τυπωμένο νεύμα',
+    addAfter: 'Νέο μετά', erase: 'Σβήσε το', done: 'Έτοιμο',
+  },
+
+  notes: { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' } as Record<NoteName, string>,
+  lowNote: (note: string) => `κάτω ${note}`,
+  /** The keys of a piano from Do. */
+  keys: ['Ντο', 'Ντο♯', 'Ρε', 'Μι♭', 'Μι', 'Φα', 'Φα♯', 'Σολ', 'Λα♭', 'Λα', 'Σι♭', 'Σι'],
+  modes: ['Α΄', 'Β΄', 'Γ΄', 'Δ΄', 'πλ. Α΄', 'πλ. Β΄', 'Βαρύς', 'πλ. Δ΄'],
+  modeNames: ['Ήχος Α΄', 'Ήχος Β΄', 'Ήχος Γ΄', 'Ήχος Δ΄', 'Ήχος πλ. Α΄', 'Ήχος πλ. Β΄', 'Ήχος Βαρύς', 'Ήχος πλ. Δ΄'],
+  practiceMode: 'Εξάσκηση', practiceShelf: 'Εξάσκηση: κλίμακες και χρόες',
+  styles: { sticheraric: 'στιχηραρικό', heirmologic: 'ειρμολογικό', papadic: 'παπαδικό' } as Record<Style, string>,
+
+  player: {
+    tapOrHold: 'Πατήστε ή κρατήστε ένα νεύμα', numbersAreMoria: 'Οι αριθμοί είναι μόρια', redIsMoved: 'Κόκκινο: με έλξη', noneMoved: 'Χωρίς έλξεις',
+    timeOf: (now: string, all: string) => `${now} από ${all}`,
+    moved: (moria: number) => `, έλξη ${signed(moria)} μόρια`,
+    stretch: 'Τμήμα', phrase: 'Φράση', play: 'Αναπαραγωγή', pause: 'Παύση', yours: 'Εσείς: ', noSound: 'Ο ήχος δεν μπόρεσε να δημιουργηθεί.',
+    common: 'Τα συχνότερα', rare: 'Σπανιότερα',
+  },
+
+  library: {
+    correct: (title: string) => `Διόρθωση: ${title}`, about: (title: string) => `Πληροφορίες: ${title}`,
+    fromPhoto: 'από φωτογραφία', drone: 'Ένας φθόγγος που κρατιέται, για να ψάλλετε επάνω του',
+    scales: 'Κλίμακες', chroai: 'Χρόες', phrases: 'Μία φράση σε κάθε ήχο',
+    hymn: (mode: string, style: string, tempo: number) => `${mode}, ${style}, ${tempo} χρόνοι το λεπτό.`,
+    source: 'Από πού διαβάστηκε', page: 'σ.', doubts: 'Αμφίβολα σημεία', noDoubts: 'Κανένα σημείο της τυπωμένης σελίδας δεν έμεινε αμφίβολο.',
+    unheard: 'Δεν το έχει ακούσει ακόμη ψάλτης.',
+  },
+
+  updates: {
+    version: (name: string) => `Έκδοση ${name}`, check: 'Έλεγχος για νέα έκδοση', checking: 'Ψάχνω για νέα έκδοση…',
+    newest: 'Έχετε την τελευταία έκδοση.', failed: 'Δεν βρέθηκε σύνδεση. Δοκιμάστε ξανά αργότερα.',
+    found: (name: string, size: string) => `Υπάρχει η έκδοση ${name} (${size} MB). Οι παρτιτούρες και οι ρυθμίσεις σας μένουν.`,
+    get: 'Λήψη και εγκατάσταση', loading: (percent: number) => `Κατεβαίνει… ${percent}%`,
+    ready: 'Κατέβηκε. Το Android ρωτά αν θα εγκατασταθεί.', install: 'Εγκατάσταση', waiting: 'Υπάρχει νέα έκδοση',
+  },
+
+  neumes: {
+    whole: {
+      'kentimata-oligon': 'Κεντήματα και ολίγον', 'apostrophos-syndesmos': 'Σύνδεσμος αποστρόφων', 'synecheia-elafron': 'Συνεχές ελαφρόν',
+      'synecheia-elafron-kentimata': 'Συνεχές ελαφρόν και κεντήματα', 'elafron-apostrophos': 'Ελαφρόν και απόστροφος', stavros: 'Σταυρός',
+    } as Record<string, string>,
+    parts: {
+      ison: 'ίσον', oligon: 'ολίγον', petasti: 'πεταστή', kentimata: 'κεντήματα', apostrophos: 'απόστροφος', elafron: 'ελαφρόν',
+      chamili: 'χαμηλή', yporroi: 'υπορροή', kentima: 'κέντημα', ypsili: 'υψηλή', above: 'επάνω', right: 'δεξιά', left: 'αριστερά',
+    } as Record<string, string>,
+    signs: {
+      klasma: 'κλάσμα', apli: 'απλή', dipli: 'διπλή', tripli: 'τριπλή', gorgon: 'γοργόν', 'gorgon-dot-left': 'γοργόν παρεστιγμένο αριστερά',
+      'gorgon-dot-right': 'γοργόν παρεστιγμένο δεξιά', digorgon: 'δίγοργον', 'digorgon-dot-left': 'δίγοργον παρεστιγμένο αριστερά',
+      'digorgon-dot-above': 'δίγοργον παρεστιγμένο επάνω', 'digorgon-dot-right': 'δίγοργον παρεστιγμένο δεξιά', trigorgon: 'τρίγοργον', argon: 'αργόν',
+      vareia: 'βαρεία', psifiston: 'ψηφιστόν', antikenoma: 'αντικένωμα', omalon: 'ομαλόν', eteron: 'έτερον', diesis2: 'δίεση', diesis4: 'δίεση 4 μορίων',
+      yfesi2: 'ύφεση', yfesi4: 'ύφεση 4 μορίων', 'yfesi-geniki': 'γενική ύφεση', 'ph-ni2': 'φθορά του άνω Νη',
+      'ph-soft-di': 'φθορά μαλακού χρωματικού (Δι)', 'ph-soft-pa': 'φθορά μαλακού χρωματικού (Κε)', 'ph-hard-di': 'φθορά σκληρού χρωματικού (Δι)',
+      'ph-hard-pa': 'φθορά σκληρού χρωματικού (Πα)', 'ph-enharmonic': 'εναρμόνια φθορά', zygos: 'ζυγός', kliton: 'κλιτόν', spathi: 'σπάθη',
+    } as Record<string, string>,
+    martyria: (note: string) => `Μαρτυρία του ${note}`,
+    phthora: (note: string) => `φθορά του ${note}`,
+    rest: (count: number) => `Παύση ${count} ${count === 1 ? 'χρόνου' : 'χρόνων'}`,
+    with: ' με ',
+  },
+
+  explain: {
+    arrived: (note: string) => `Βεβαιώνει ότι η μελωδία έφτασε στον ${note}`,
+    scale: (name: string) => `Κλίμακα: ${name}`,
+    silent: 'Η φωνή σωπαίνει',
+    move: (steps: number) => (!steps ? 'ίδια φωνή' : `${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'φωνή' : 'φωνές'} ${steps > 0 ? 'πάνω' : 'κάτω'}`),
+    beats, decimal: ',',
+    attraction: (note: string, moria: number, where?: string) =>
+      `Έλξη στον ${note}, ${signed(moria)} μόρια: τον τραβά ο γειτονικός φθόγγος${where ? ` (Μουσική Επιτροπή 1881-83, ${where})` : ''}`,
+    accidental: (note: string, moria: number) => `${moria > 0 ? 'Δίεση' : 'Ύφεση'} στον ${note}, ${signed(moria)} μόρια`,
+    chroa: (name: string) => `${name}: αλλάζει τα διαστήματα γύρω από τον φθόγγο`,
+    phthora: (scale: string) => `Φθορά: από εδώ η μελωδία ακολουθεί την κλίμακα «${scale}»`,
+    /** What each sign of quality does in this app; see `qualities` in src/theories/. */
+    qualities: {
+      vareia: 'Βαρεία: ο φθόγγος τραγουδιέται με βάρος',
+      psifiston: 'Ψηφιστόν: πιο δυνατά, και σβήνει στους επόμενους',
+      antikenoma: 'Αντικένωμα: πιο δυνατά, και δένει με τον επόμενο που κατεβαίνει',
+      omalon: 'Ομαλόν: η φωνή κυματίζει ως κοντά στον επάνω φθόγγο',
+      eteron: 'Έτερον: η φωνή κυματίζει μαλακά και δένει με τον επόμενο',
+      'yfesi-geniki': 'Γενική ύφεση: δεν ακούγεται ακόμη',
+    } as Record<string, string>,
+  },
+
+  reading: {
+    line: 'Τυπωμένη γραμμή και από κάτω όσα διαβάστηκαν', putBack: 'Βάλε ξανά τη γραμμή', leaveOut: 'Βγάλε τη γραμμή',
+    toCheck: (doubts: number, misfits: number) => `Για έλεγχο: ${[
+      doubts && `${doubts} ${doubts === 1 ? 'αβέβαιο νεύμα' : 'αβέβαια νεύματα'}`,
+      misfits && `${misfits} ${misfits === 1 ? 'μαρτυρία που δεν βγαίνει' : 'μαρτυρίες που δεν βγαίνουν'}`,
+    ].filter(Boolean).join(', ')}. Πατήστε ένα νεύμα για να το διορθώσετε.`,
+    allWell: 'Όλα τα νεύματα διαβάστηκαν και η μελωδία συμφωνεί με τις μαρτυρίες. Πατήστε ένα νεύμα αν θέλετε να το αλλάξετε.',
+    noRoom: 'Η παρτιτούρα δεν χώρεσε στη μνήμη του κινητού και θα χαθεί όταν κλείσει η εφαρμογή.',
+    reaches: (note: string) => `Η μελωδία φτάνει στον ${note}`,
+    misfit: (note: string) => `Τα νεύματα όμως οδηγούν στον ${note}: κάτι πριν από αυτήν διαβάστηκε λάθος`,
+    cut: 'Δεν ταιριάζει με τα διπλανά του και ακούγεται απλούστερο', loose: 'Κοντά του υπάρχει και σημάδι που δεν μπήκε κάπου',
+    opening: 'Ανοίγω τη φωτογραφία…', notPicture: 'Αυτό το αρχείο δεν ανοίγει ως εικόνα. Δοκιμάστε μια φωτογραφία JPEG ή PNG.',
+    looking: 'Ψάχνω τις γραμμές…', atLine: (line: number, all: number) => `Διαβάζω τη γραμμή ${line} από ${all}…`,
+    nothing: 'Δεν βρέθηκαν νεύματα. Η παρτιτούρα πρέπει να είναι τυπωμένη, ολόκληρη μέσα στη φωτογραφία, ίσια και με καλό φως.',
+    broke: 'Η ανάγνωση σταμάτησε από ένα σφάλμα. Δοκιμάστε ξανά.', newTitle: (number: number) => `Παρτιτούρα ${number}`,
+    unplayable: 'Η μελωδία δεν μπορεί να παιχτεί όπως διαβάστηκε. Διορθώστε πρώτα τα σημειωμένα νεύματα.',
+    remove: 'Διαγραφή', removeSure: 'Πατήστε ξανά για διαγραφή',
+  },
+};
+export type Words = typeof el;

@@ -3,6 +3,10 @@ import { INSTRUMENTS } from '../src/synth.ts';
 import type { InstrumentName } from '../src/synth.ts';
 
 export const chosen = {
+  /** Empty as long as the phone decides. */
+  language: '', theme: '' as '' | 'light' | 'dark',
+  /** Look for a newer version of the app by itself. */
+  autoUpdate: true,
   file: '', mode: 0,
   chart: false,
   instrument: 'choir' as InstrumentName, ison: true, attractions: true, qualities: true,

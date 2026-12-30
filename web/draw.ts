@@ -1,13 +1,12 @@
 // Small drawing helpers shared by the screens.
 import type { MartyriaCell, NeumeCell } from '../src/page.ts';
-import type { Style } from '../src/notes.ts';
+import type { NoteName } from '../src/notes.ts';
 import { drawMartyria, drawNeume } from './ez.ts';
 import type { Drawing } from './ez.ts';
+import { words } from './words.ts';
 
-export const MODE_NAMES = ['Α΄', 'Β΄', 'Γ΄', 'Δ΄', 'πλ. Α΄', 'πλ. Β΄', 'Βαρύς', 'πλ. Δ΄'];
-export const STYLE_NAMES: Record<Style, string> = { sticheraric: 'στιχηραρικό', heirmologic: 'ειρμολογικό', papadic: 'παπαδικό' };
-export const NOTES: Record<string, string> = { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' };
-export const greek = (name: string) => name.replace(/[a-z]+/, (n) => NOTES[n]).replaceAll("'", '΄').replace(',', '');
+/** A note as the user reads it, such as "Νη΄" for ni'. */
+export const noteText = (name: string) => name.replace(/[a-z]+/, (n) => words.notes[n as NoteName]).replaceAll("'", '΄').replace(',', '');
 
 export const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
 

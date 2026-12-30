@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Installs the app in an emulator and checks playing, pausing, leaving and reopening it.
+# Installs the app in an emulator and checks playing, pausing, leaving, reopening and updating it.
+# test-apk/ holds two versions made for http://localhost:8123/; see .github/workflows/android.yml.
 set -euo pipefail
 image='system-images;android-36;google_apis;x86_64'
 app=io.github.georgehadji.byzantine
@@ -11,7 +12,13 @@ yes | sdkmanager --install emulator "$image" > /dev/null
 set -o pipefail
 avdmanager create avd --force --name smoke --package "$image" --device pixel_6 < /dev/null
 emulator -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator/emulator.log 2>&1 &
-trap 'timeout 20 adb logcat -d > emulator/logcat.txt; timeout 20 adb emu kill' EXIT
+
+# Offers the second version, as GitHub does for the real app.
+mkdir -p releases && cp test-apk/2.apk releases/byzantine.apk
+echo "{\"code\": 2, \"name\": \"0.2\", \"bytes\": $(stat -c %s releases/byzantine.apk)}" > releases/version.json
+python3 -m http.server 8123 --bind 127.0.0.1 --directory releases > emulator/releases.log 2>&1 &
+releases=$!
+trap 'timeout 20 adb logcat -d > emulator/logcat.txt; timeout 20 adb emu kill; kill $releases' EXIT
 timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 
 screen() { adb exec-out uiautomator dump /dev/tty 2>/dev/null || true; }
@@ -37,8 +44,18 @@ tap() {
 # The emulator's software graphics twice crashed on the host while a panel rose; without animations it draws less.
 for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$scale" 0; done
 
-adb install android/app/build/outputs/apk/debug/app-debug.apk
+adb reverse tcp:8123 tcp:8123
+adb install test-apk/1.apk
 adb shell am start -W -n "$app/.MainActivity"
+
+# On an English phone the app speaks English until the user chooses Greek.
+wait_for 'First Mode'
+adb exec-out screencap -p > emulator/english.png
+tap 'Settings[^"]*'
+tap 'Ελληνικά'
+wait_for 'Ρυθμίσεις'
+adb exec-out screencap -p > emulator/settings.png
+adb shell input keyevent BACK
 wait_for 'Αναπαραγωγή'
 wait_for 'Τοῦ λίθου σφραγισθέντος ὑπὸ τῶν Ἰουδαίων' # the words under the neumes
 adb exec-out screencap -p > emulator/start.png
@@ -103,6 +120,22 @@ wait_for 'Διάβασε παρτιτούρα από φωτογραφία'
 adb shell input keyevent BACK # closes the panel, not the app
 wait_for 'Αναπαραγωγή'
 
+# A newer version replaces this one and keeps what the user chose.
+adb shell appops set "$app" REQUEST_INSTALL_PACKAGES allow # Android asks the user for this the first time
+adb shell am start -W -n "$app/.MainActivity"
+tap 'Ρυθμίσεις[^"]*'
+wait_for 'Εμφάνιση'
+for _ in 1 2; do adb shell input swipe 500 1900 500 400 300; done
+wait_for 'Υπάρχει η έκδοση 0,2\|Υπάρχει η έκδοση 0.2'
+adb exec-out screencap -p > emulator/update.png
+tap 'Λήψη και εγκατάσταση'
+wait_for 'text="Update"'
+adb exec-out screencap -p > emulator/install.png
+tap 'Update'
+tap 'Open'
+wait_for 'Διατονική Νη 12 Πα 10 Βου 8'
+adb shell dumpsys package "$app" | grep -q 'versionCode=2 ' || { echo 'The update was not installed' >&2; exit 1; }
+
 # Pictures to look at: sideways, with large system text, in the dark theme, and the icon as Android draws it.
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
@@ -120,5 +153,5 @@ sleep 5
 adb exec-out screencap -p > emulator/dark.png
 adb shell cmd uimode night no
 adb shell am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
-wait_for 'Βυζαντινή Μουσική'
+wait_for 'Byzantine Music'
 adb exec-out screencap -p > emulator/icon.png

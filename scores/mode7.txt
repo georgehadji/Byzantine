@@ -1,5 +1,6 @@
 # A practice phrase written for this project, not a traditional melody.
 title: Άσκηση από τον διατονικό Ζω
+title-en: Exercise from the diatonic Zo
 mode: 7
 style: papadic
 tempo: 92

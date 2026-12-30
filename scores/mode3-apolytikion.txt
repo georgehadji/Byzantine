@@ -8,8 +8,11 @@ tempo: 168
 start: pa
 source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 115
 doubt: «ἐγένετο»: στο βιβλίο το -νε- έχει ίσον, που αφήνει τη μελωδία μία φωνή κάτω από τον Κε των μαρτυριών. Διαβάστηκε ολίγον.
+doubt-en: “ἐγένετο”: the book has an ison on -νε-, which leaves the melody one step below the Ke of the martyriai. It was read as an oligon.
 doubt: «παρέσχε»: ένα μουτζουρωμένο σημάδι στο -ρέ- διαβάστηκε γοργόν.
+doubt-en: “παρέσχε”: a smudged sign on -ρέ- was read as a gorgon.
 doubt: Η γενική ύφεση στον Κε δεν ακούγεται: ζητά χαμηλό Ζω, που η εναρμόνια κλίμακα έχει ήδη.
+doubt-en: The general flat on Ke is not heard: it asks for a low Zo, which the enharmonic scale already has.
 ---
 oligon-kentima-above ison ison+psifiston apostrophos
 > Εὐ- φραι- νέ- σθω
