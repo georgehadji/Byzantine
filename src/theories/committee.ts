@@ -1,7 +1,8 @@
 // The 1881-83 Patriarchal Committee. It writes τμήματα (36 to the octave), so every
 // number here is twice the printed one. "§" refers to its Στοιχειώδης Διδασκαλία
 // (Constantinople 1888); see docs/theory.md. Rules it calls "sometimes" are left out.
-import { always, beside, dwellsOn, falling, isPeak, rising, rule } from '../theory.ts';
+import { always, beside, dwellsOn, endsOn, falling, isPeak, rising, rule } from '../theory.ts';
+import { parseNote } from '../notes.ts';
 import type { Attraction, Mode, Theory } from '../theory.ts';
 
 const scales: Theory['scales'] = {
@@ -103,8 +104,8 @@ const modes: Theory['modes'] = {
   5: {
     sticheraric: plagalFirst,
     papadic: plagalFirst,
-    // §91: from Κε the melody moves up and down as if from Πα.
-    heirmologic: { base: 'ke', baseNamed: 'pa', scale: 'diatonic', attractions: [] },
+    // §91: from Κε the melody moves up and down as if from Πα. The Ζω of the book is then Βου, and its Πα the low Δι.
+    heirmologic: { base: 'ke', baseNamed: 'pa', scale: 'diatonic', attractions: [rule('vou', -6, endsOn(parseNote('di,')), '§91')] },
   },
   6: {
     sticheraric: plagalSecond,
@@ -122,4 +123,17 @@ const modes: Theory['modes'] = {
   8: { sticheraric: plagalFourthMode, heirmologic: plagalFourthMode, papadic: plagalFourthMode },
 };
 
-export const committee: Theory = { scales, baseScale: 'diatonic', chroai, qualities, modes };
+/** §118-119: a φθορά is the way from one ἦχος to another, and each ἦχος has its own. */
+const ledTo: Theory['ledTo'] = ({ scale, note }, style) => {
+  // §67 note 1: in the εἱρμολογικόν Β΄ and πλ. Β΄ use each other's scale.
+  if (scale === 'soft') return modes[style === 'heirmologic' ? 6 : 2][style];
+  if (scale === 'hard') return modes[style === 'heirmologic' ? 2 : 6][style];
+  if (scale === 'enharmonic') return third; // §110: that of Βαρύς works as in Γ΄
+  if (scale !== 'diatonic') return undefined;
+  const diatonic: Record<string, Mode> = {
+    pa: modes[1][style], vou: modes[4].heirmologic, ga: third, di: modes[4].papadic, ke: modes[1][style], zo: modes[7].papadic, ni: modes[8][style],
+  };
+  return diatonic[note.replace(/[,']/g, '')];
+};
+
+export const committee: Theory = { scales, baseScale: 'diatonic', chroai, qualities, modes, ledTo };

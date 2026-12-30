@@ -84,8 +84,8 @@ function write({ el: title }: Label, note: string, sign: string, path: number[][
     return `${i < path.length - 1 ? '+klasma' : '+dipli'}${length > 1 ? ` [${end}]` : ''}\n`; // a μαρτυρία ends each phrase
   });
   const neumes = `[ison:${note}] ${stretches.map((s, i) => s + ends[i]).join('').replace('ison', `ison+${sign}`)}`;
-  // The mode only lends its pitch: no έλξη applies while the sign is in force.
-  return parseScore(`title: ${title}\nmode: 8\nstyle: papadic\ntempo: ${TEMPO}\nstart: ${note}\n---\n${neumes}`);
+  // The mode only lends its pitch.
+  return { ...parseScore(`title: ${title}\nmode: 8\nstyle: papadic\ntempo: ${TEMPO}\nstart: ${note}\n---\n${neumes}`), plain: true };
 }
 
 export function exercises(school: TheoryName = DEFAULT_THEORY): Exercise[] {

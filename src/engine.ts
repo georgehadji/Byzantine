@@ -41,7 +41,7 @@ export interface Performance {
   stations: Station[];
 }
 export interface Options {
-  /** Apply the mode's έλξεις. On by default; signs written in the score always apply. */
+  /** Apply the έλξεις of the ἦχος and of the φθορές. On by default; signs written in the score always apply. */
   attractions?: boolean;
   /** Multiplies the written tempo. The pitches stay as they are. */
   speed?: number;
@@ -59,6 +59,8 @@ interface Tuning {
   anchorMoria: number;
   /** Notes moved by a χρόα, by written step. */
   moved: Map<number, number>;
+  /** The έλξεις that act in it, by the names it gives. */
+  attractions: Attraction[];
 }
 
 const pitchIn = (t: Tuning, step: number) =>
@@ -75,7 +77,7 @@ function lookUp<T>(table: Record<string, T>, name: string, what: string): T {
   return table[name];
 }
 
-function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
+function retune(theory: Theory, { mode, style }: Pick<Score, 'mode' | 'style'>, current: Tuning, home: Tuning, phthora: Phthora, step: number): Tuning {
   if (phthora.kind === 'home') return home;
   const anchorMoria = pitchIn(current, step);
   if (phthora.kind === 'chroa') {
@@ -83,8 +85,9 @@ function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora,
     for (const [offset, moria] of Object.entries(lookUp(theory.chroai, phthora.chroa, 'chroa').moved)) {
       moved.set(step + Number(offset), anchorMoria + moria);
     }
-    return { ...current, moved };
+    return { ...current, moved, attractions: [] }; // the χρόα itself says where the notes around it stand
   }
+  const own = theory.modes[mode][style];
   // §120: the note keeps its pitch, takes the φθορά's name, and the intervals around it change.
   return {
     scale: lookUp(theory.scales, phthora.scale, 'scale'),
@@ -92,6 +95,8 @@ function retune(theory: Theory, current: Tuning, home: Tuning, phthora: Phthora,
     anchorStep: step,
     anchorMoria,
     moved: new Map(),
+    // §118: a φθορά of the ἦχος's own scale only moves its base, as in §111; any other leads to another ἦχος, with its έλξεις.
+    attractions: (phthora.scale === own.scale ? own : theory.ledTo(phthora, style))?.attractions ?? [],
   };
 }
 
@@ -126,6 +131,7 @@ function homeOf(theory: Theory, mode: Mode): Tuning {
     anchorStep: base,
     anchorMoria: interval(theory.scales[theory.baseScale], 0, base),
     moved: new Map(),
+    attractions: mode.attractions,
   };
 }
 
@@ -154,7 +160,7 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
     } else {
       if (item.kind === 'note') {
         step += item.move;
-        if (item.phthora) tuning = retune(theory, tuning, home, item.phthora, step);
+        if (item.phthora) tuning = retune(theory, score, tuning, home, item.phthora, step);
         notes.push({ written: item, step, tuning, start: ticks });
       }
       ticks += item.ticks;
@@ -164,28 +170,30 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
 }
 
 /** Second pass: the έλξη of each note, if one acts. It depends on where the melody goes next and on its phrase. */
-function attract({ attractions }: Mode, home: Tuning, notes: Placed[]): (Attraction | undefined)[] {
-  const phrases = new Map<number, { max: number; time: Map<number, number> }>();
+function attract(notes: Placed[]): (Attraction | undefined)[] {
+  const phrases = new Map<number, { max: number; end: number; time: Map<number, number> }>();
   for (const { written, step } of notes) {
-    const phrase = phrases.get(written.phrase) ?? { max: -Infinity, time: new Map() };
+    const phrase = phrases.get(written.phrase) ?? { max: -Infinity, end: step, time: new Map() };
     phrase.max = Math.max(phrase.max, step);
+    phrase.end = step;
     phrase.time.set(step, (phrase.time.get(step) ?? 0) + written.ticks);
     phrases.set(written.phrase, phrase);
   }
   /** The nearest note before or after that is not a repeat. */
-  const neighbour = (i: number, way: 1 | -1) => {
+  const neighbour = (i: number, way: 1 | -1): number | undefined => {
     let at = i + way;
     while (notes[at]?.step === notes[i].step) at += way;
-    return notes[at] && notes[at].step + home.shift;
+    return notes[at]?.step;
   };
-  return notes.map(({ written, step, tuning }, i) => {
-    // The book gives έλξεις per mode, so none are guessed while a φθορά or χρόα is in force.
-    if (tuning !== home || written.accidental !== undefined) return undefined;
-    const { max, time } = phrases.get(written.phrase)!;
+  return notes.map(({ written, step, tuning: { shift, attractions } }, i) => {
+    if (written.accidental !== undefined) return undefined; // what is written stands
+    const { max, end, time } = phrases.get(written.phrase)!;
     const [dwell] = [...time].reduce((a, b) => (b[1] > a[1] ? b : a));
+    const previous = neighbour(i, -1), next = neighbour(i, 1);
+    // All by the names that hold for this note.
     const context: MelodicContext = {
-      step: step + home.shift, previous: neighbour(i, -1), next: neighbour(i, 1),
-      phraseMax: max + home.shift, phraseDwell: dwell + home.shift,
+      step: step + shift, previous: previous === undefined ? undefined : previous + shift, next: next === undefined ? undefined : next + shift,
+      phraseMax: max + shift, phraseDwell: dwell + shift, phraseEnd: end + shift,
     };
     const own = noteName(context.step).replace(/[,']/g, '');
     return attractions.find((rule) => rule.note === own && rule.when(context));
@@ -214,7 +222,7 @@ export function perform(score: Score, { attractions = true, qualities = true, sp
   const theory: Theory = THEORIES[school], mode = theory.modes[score.mode][score.style];
   const home = homeOf(theory, mode);
   const { notes, stations, isonChanges, ticks } = walk(theory, score, home);
-  const moved = attractions ? attract(mode, home, notes) : [];
+  const moved = attractions && !score.plain ? attract(notes) : [];
   const melody = notes.map((note, i) => pitched(note, home, moved[i]));
   if (qualities) colour(theory, melody, (i) => pitchIn(notes[i].tuning, notes[i].step + 1), (i) => notes[i].step);
   return { title: score.title, theory: school, tempo: score.tempo * speed, beats: ticks / BEAT, melody, ison: held(isonChanges, ticks), stations };

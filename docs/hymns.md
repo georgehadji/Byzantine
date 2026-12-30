@@ -46,7 +46,7 @@ The hymns of vespers (`-kekragarion`, `-katefthynthito`, `-sticheron`):
 
 - **Tempo.** The headings of several ἦχοι ask for a quick χρόνος. The ἀπολυτίκια are set at 168, the slow end of the Committee's ταχεῖα, and the slower hymns of vespers at 100, the slow end of its μετρία.
 - **Ἴσον.** None is printed. It holds the base of the ἦχος. In the vesper hymns of Δ΄ and πλ. Α΄, which end on another note, it moves there with the last note.
-- **Ἕλξεις.** They follow the Committee, as in [theory.md](theory.md). Where the book prints a φθορά at the start (Δ΄, πλ. Δ΄), no automatic ἕλξις is applied.
+- **Ἕλξεις.** They follow the Committee, as in [theory.md](theory.md). Where the book prints a φθορά, those of the ἦχος it leads to apply: in the ἀπολυτίκιον of Δ΄ the ones of the soft chromatic scale, in that of πλ. Δ΄ its own, counted from Γα. «Κατευθυνθήτω» (Α΄) and «Τὸν συνάναρχον Λόγον» (πλ. Α΄) have none, because the Committee gives none that acts in them.
 
 ## Which leaps they use
 
