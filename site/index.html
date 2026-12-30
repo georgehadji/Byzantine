@@ -28,7 +28,7 @@
 <link rel="preload" href="fonts/didot-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/neohellenic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polytonik.co/terirem/", "url": "https://polytonik.co/terirem/", "name": "Terirem: Byzantine chant app for Android", "description": "A free Android app for Byzantine chant: 46 melodies in the eight modes, five voices and instruments, and a reader for printed neumes from a photo.", "inLanguage": "en", "mainEntity": {"@id": "https://polytonik.co/terirem/#app"}, "publisher": {"@id": "https://polytonik.co/#organization"}}, {"@type": "MobileApplication", "@id": "https://polytonik.co/terirem/#app", "name": "Terirem", "alternateName": "Τεριρέμ", "url": "https://polytonik.co/terirem/", "description": "A free Android app for Byzantine chant: 46 melodies in the eight modes, five voices and instruments, and a reader for printed neumes from a photo.", "inLanguage": ["el", "en"], "applicationCategory": "EducationalApplication", "operatingSystem": "Android 10 or newer", "fileSize": "2.6 MB", "downloadUrl": "https://github.com/georgehadji/Byzantine/releases/latest/download/byzantine.apk", "image": "https://polytonik.co/terirem/og-en.png", "screenshot": ["https://polytonik.co/terirem/images/answer-en.webp", "https://polytonik.co/terirem/images/chart-en.webp", "https://polytonik.co/terirem/images/reading-en.webp"], "featureList": ["Phrase: Repeats one phrase as long as you like. If you ask, it starts slowly and works up to full speed.", "Parallagi: Ni, Pa, Vou under the neumes, in place of the words.", "Chart: The melody drawn on its notes, with the attractions measured in moria.", "Ison: The drone, held under the melody, or alone for you to sing over.", "Speed and pitch: Each changes without the other."], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "publisher": {"@id": "https://polytonik.co/#organization"}}, {"@type": "Organization", "@id": "https://polytonik.co/#organization", "name": "POLYTONIK", "url": "https://polytonik.co/", "email": "hello@polytonik.co"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polytonik.co/terirem/", "url": "https://polytonik.co/terirem/", "name": "Terirem: Byzantine chant app for Android", "description": "A free Android app for Byzantine chant: 46 melodies in the eight modes, five voices and instruments, and a reader for printed neumes from a photo.", "inLanguage": "en", "mainEntity": {"@id": "https://polytonik.co/terirem/#app"}, "publisher": {"@id": "https://polytonik.co/#organization"}}, {"@type": "MobileApplication", "@id": "https://polytonik.co/terirem/#app", "name": "Terirem", "alternateName": "Τεριρέμ", "url": "https://polytonik.co/terirem/", "description": "A free Android app for Byzantine chant: 46 melodies in the eight modes, five voices and instruments, and a reader for printed neumes from a photo.", "inLanguage": ["el", "en"], "applicationCategory": "EducationalApplication", "operatingSystem": "Android 10 or newer", "fileSize": "2.6 MB", "downloadUrl": "https://github.com/georgehadji/Byzantine/releases/latest/download/byzantine.apk", "image": "https://polytonik.co/terirem/og-en.png", "screenshot": ["https://polytonik.co/terirem/images/answer-en.webp", "https://polytonik.co/terirem/images/chart-en.webp"], "featureList": ["Phrase: Repeats one phrase as long as you like. If you ask, it starts slowly and works up to full speed.", "Parallagi: Ni, Pa, Vou under the neumes, in place of the words.", "Chart: The melody drawn on its notes, with the attractions measured in moria.", "Ison: The drone, held under the melody, or alone for you to sing over.", "Speed and pitch: Each changes without the other."], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "publisher": {"@id": "https://polytonik.co/#organization"}}, {"@type": "Organization", "@id": "https://polytonik.co/#organization", "name": "POLYTONIK", "url": "https://polytonik.co/", "email": "hello@polytonik.co"}]}</script>
 <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -36,24 +36,27 @@
 <main id="content">
 <div class="spread">
   <header class="cover">
-    <nav aria-label="Language"><a href="el/" lang="el" hreflang="el">Ελληνικά</a></nav>
+    <div class="top">
+      <nav aria-label="Language"><a href="el/" lang="el" hreflang="el">Ελληνικά</a></nav>
+      <details class="menu"><summary>Sections</summary><nav aria-label="Sections"><a href="#reading">Reading</a><a href="#practice">Practice</a><a href="#contents">Contents</a><a href="#install">Installing</a></nav></details>
+    </div>
     <h1><span>Terirem</span> <b>A book that sings</b></h1>
     <p class="says">An app for Byzantine chant on Android phones. It contains forty-six traditional melodies in the eight modes, five voices and instruments, and a reader that takes printed neumes from a photo.</p>
     <a class="button" href="https://github.com/georgehadji/Byzantine/releases/latest/download/byzantine.apk">Download for Android</a>
-    <p class="needs">About 2.6 MB, for Android 10 or newer</p>
+    <div class="needs" role="status"><p>Only for phones with Android 10 or newer. About 2.6 MB.</p><p hidden>Next, open the file byzantine.apk and allow the install. <a href="#install">See the steps</a></p></div>
+    <div class="scan"><svg viewBox="0 0 37 37" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#17110c" d="M4 4h7v1h-7zM12 4h4v1h-4zM17 4h3v1h-3zM21 4h2v1h-2zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM19 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM17 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h1v1h-1zM19 7h4v1h-4zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM19 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM20 9h2v1h-2zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM15 11h3v1h-3zM23 11h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM10 12h2v1h-2zM15 12h3v1h-3zM19 12h2v1h-2zM24 12h1v1h-1zM27 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM6 13h2v1h-2zM12 13h1v1h-1zM15 13h1v1h-1zM20 13h2v1h-2zM23 13h1v1h-1zM25 13h3v1h-3zM31 13h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h2v1h-2zM13 14h1v1h-1zM17 14h2v1h-2zM20 14h4v1h-4zM26 14h1v1h-1zM28 14h3v1h-3zM32 14h1v1h-1zM4 15h2v1h-2zM8 15h1v1h-1zM13 15h3v1h-3zM18 15h3v1h-3zM22 15h3v1h-3zM28 15h2v1h-2zM5 16h2v1h-2zM8 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM16 16h3v1h-3zM24 16h1v1h-1zM26 16h1v1h-1zM32 16h1v1h-1zM7 17h3v1h-3zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h3v1h-3zM22 17h3v1h-3zM26 17h2v1h-2zM31 17h2v1h-2zM4 18h2v1h-2zM7 18h5v1h-5zM15 18h2v1h-2zM19 18h1v1h-1zM22 18h2v1h-2zM27 18h2v1h-2zM32 18h1v1h-1zM4 19h2v1h-2zM7 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM23 19h1v1h-1zM25 19h4v1h-4zM4 20h1v1h-1zM6 20h3v1h-3zM10 20h5v1h-5zM17 20h1v1h-1zM19 20h2v1h-2zM23 20h2v1h-2zM26 20h2v1h-2zM32 20h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM20 21h1v1h-1zM23 21h2v1h-2zM26 21h2v1h-2zM30 21h3v1h-3zM4 22h2v1h-2zM9 22h2v1h-2zM12 22h1v1h-1zM14 22h5v1h-5zM20 22h2v1h-2zM23 22h2v1h-2zM29 22h1v1h-1zM32 22h1v1h-1zM11 23h6v1h-6zM18 23h3v1h-3zM22 23h3v1h-3zM26 23h3v1h-3zM4 24h5v1h-5zM10 24h1v1h-1zM13 24h1v1h-1zM17 24h2v1h-2zM24 24h6v1h-6zM31 24h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM17 25h2v1h-2zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h3v1h-3zM32 25h1v1h-1zM4 26h7v1h-7zM12 26h3v1h-3zM19 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h3v1h-3zM17 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM19 28h2v1h-2zM22 28h8v1h-8zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM20 29h2v1h-2zM23 29h3v1h-3zM28 29h4v1h-4zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h3v1h-3zM20 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM31 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM19 31h2v1h-2zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM16 32h1v1h-1zM18 32h1v1h-1zM20 32h3v1h-3zM24 32h1v1h-1zM26 32h3v1h-3zM32 32h1v1h-1z"/></svg><p>On a computer? Open this page on your phone with this code.</p></div>
     <p class="imprint">From the workshop of<br>POLYTONIK, 2026</p>
   </header>
-  <section class="page" aria-labelledby="hear">
+  <section class="page" aria-labelledby="hear" data-hymn="Τοῦ λίθου σφραγισθέντος">
     <nav aria-label="Sections"><a href="#reading">Reading</a><a href="#practice">Practice</a><a href="#contents">Contents</a><a href="#install">Installing</a></nav>
     <div class="bar">
       <button class="play" type="button" aria-label="Play the page" data-play="Play the page" data-pause="Pause"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17L21 12z"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
-      <div><h2 id="hear">Hear this page</h2><p>A hymn in the first mode, from the Anastasimatarion of 1905. Press a neume to start from there.</p></div>
-    </div>
-    <div class="scroller" role="region" aria-label="The page of neumes">
-      <div class="hymn"><img src="images/page-13.webp" width="1840" height="1500" alt="Page 13 of the Anastasimatarion of 1905: seven lines of printed neumes with the Greek words of the hymn “Τοῦ λίθου σφραγισθέντος”." fetchpriority="high"><i class="lit" hidden></i></div>
-    </div>
-    <div class="controls">
-      <input id="seek" type="range" min="0" max="43.5" step="0.5" value="0" aria-label="Place in the hymn" aria-valuetext="0:00">
+      <h2 id="hear">Hear this page</h2>
+      <input id="seek" type="range" min="0" max="45.4" step="any" value="0" aria-label="Place in the hymn" aria-valuetext="0:00">
+      <span class="time" aria-hidden="true"><b>0:00</b> / 0:45</span>
+      <p class="about">A hymn in the first mode, from the Anastasimatarion of 1905. Press a neume to start from there.</p>
+      <div class="more" role="status"><p hidden>There are forty-five more in the app. <a href="https://github.com/georgehadji/Byzantine/releases/latest/download/byzantine.apk">Download for Android</a></p></div>
+      <p class="failed" role="alert" hidden>The sound did not open. Try again.</p>
       <fieldset><legend>Who sings or plays</legend>
         <div class="voices">
           <label><input type="radio" name="voice" value="choir" checked><span>Choir</span></label>
@@ -63,8 +66,12 @@
           <label><input type="radio" name="voice" value="kanonaki"><span>Kanonaki</span></label>
         </div>
       </fieldset>
+    </div>
+    <div class="scroller" role="region" aria-label="The page of neumes">
+      <div class="hymn"><img src="images/page-13.webp" width="1840" height="1500" alt="Page 13 of the Anastasimatarion of 1905: seven lines of printed neumes with the Greek words of the hymn “Τοῦ λίθου σφραγισθέντος”." fetchpriority="high"><i class="near" hidden></i><i class="lit" hidden></i></div>
+    </div>
+    <div class="controls">
       <details><summary>The words of the hymn, in Greek</summary><p lang="el">Τοῦ λίθου σφραγισθέντος ὑπὸ τῶν Ἰουδαίων, καὶ στρατιωτῶν φυλασσόντων τὸ ἄχραντόν σου Σῶμα, ἀνέστης τριήμερος Σωτήρ, δωρούμενος τῷ κόσμῳ τὴν ζωήν. Διὰ τοῦτο αἱ Δυνάμεις τῶν Οὐρανῶν ἐβόων σοι, Ζωοδότα· Δόξα τῇ Ἀναστάσει σου Χριστέ, δόξα τῇ βασιλείᾳ σου, δόξα τῇ οἰκονομίᾳ σου, μόνε φιλάνθρωπε.</p><p>The voices here sing “a”, not the words.</p></details>
-      <p class="failed" role="alert" hidden>The sound did not open. Try again.</p>
       <noscript><p>The page needs JavaScript to sing. The hymn as a file:</p><audio controls preload="none" src="audio/choir.mp3"></audio></noscript>
     </div>
   </section>
@@ -74,11 +81,11 @@
   <div class="prose">
     <h2 id="h-reading">It reads the printed page</h2>
       <p>Photograph a printed score. Under each line the app writes the neumes it read, so you can compare them, and marks in yellow the ones it is unsure of. You correct what needs it, then hear the melody.</p>
-      <p>Here it has read page 13, the one you can hear above. It marked eight neumes to check, and one martyria, a printed note sign, that does not fit.</p>
-    <dl class="numbers"><div><dt>94.8%</dt><dd>right, of 1,412 neumes in fifteen hymns scanned from the book of 1905</dd></div><div><dt>98.8%</dt><dd>right, of 4,330 neumes on thirty-two computer-set pages, distorted to look like photos</dd></div></dl>
-    <p>It has not been measured on real phone photos yet.</p>
+      <p>Here it has read page 13, the one you can hear above. It marked nine neumes to check, and one martyria, a printed note sign, that does not fit.</p>
+    <dl class="numbers"><div><dt>95.0%</dt><dd>correct, out of 579 neumes in five phone photos of two recent books</dd></div><div><dt>94.8%</dt><dd>correct, out of 1,412 neumes in fifteen hymns scanned from the book of 1905</dd></div><div><dt>98.6%</dt><dd>correct, out of 4,339 neumes on thirty-two computer-set pages, distorted to look like photos</dd></div></dl>
+    <p>It had learned from other photos of the same two books. It may read a book in another typeface less well.</p>
   </div>
-  <div class="shown"><picture><source srcset="images/readtop-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/readtop-en.webp" width="720" height="1558" alt="App screen: reading from a photo, with 8 uncertain neumes to check." loading="lazy"></picture><picture><source srcset="images/reading-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/reading-en.webp" width="720" height="1558" alt="App screen: each printed line, and under it the neumes that were read, with the uncertain ones in yellow." loading="lazy"></picture></div>
+  <figure class="shown"><picture><source srcset="images/read-line-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/read-line.webp" width="1280" height="599" alt="A few neumes from one line of page 13, enlarged: above as they were printed, with their words, and below as the app read them. One stands on yellow, with a red sign that the print does not have." loading="lazy"></picture><figcaption>Above, the print. Below, what the app read. It saw a red sign that is not there, and marked it in yellow.</figcaption></figure>
 </section>
 
 <section class="practice" id="practice" aria-labelledby="h-practice">
@@ -92,96 +99,76 @@
 </section>
 
 <section class="contents" id="contents" aria-labelledby="h-contents">
-  <div class="source">
-    <div class="prose">
-      <h2 id="h-contents">Contents</h2>
+  <div class="prose">
+    <h2 id="h-contents">Contents</h2>
       <p>Forty-six melodies. Sixteen come from the Anastasimatarion printed by the Patriarchal Press in Constantinople in 1905.</p>
       <p>With them come apichimata, practice on the scales, and frequent formulas for each mode. And whatever you read in from a photo.</p>
-    </div>
-    <figure><img src="images/title-1905.webp" width="762" height="1290" alt="Title page: Anastasimatarion, new, slow and short, Constantinople, Patriarchal Press, 1905." loading="lazy"><figcaption>The title page of the book of 1905</figcaption></figure>
   </div>
+  <figure><img src="images/title-1905.webp" width="762" height="1290" alt="Title page: Anastasimatarion, new, slow and short, Constantinople, Patriarchal Press, 1905." loading="lazy"><figcaption>The title page of the book of 1905</figcaption></figure>
   <ul class="modes">
-    <li><h3>First Mode</h3>
-      <ul>
-        <li lang="el">Κατευθυνθήτω ἡ προσευχή μου</li>
-        <li lang="el">Τοῦ λίθου σφραγισθέντος</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Communion hymn of Easter, by Petros Lampadarios</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-      </ul></li>
-    <li><h3>Second Mode</h3>
-      <ul>
-        <li lang="el">Κύριε, ἐκέκραξα</li>
-        <li lang="el">Ὅτε κατῆλθες πρὸς τὸν θάνατον</li>
-        <li>Dynamis, old melody</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-        <li>It is truly meet, by Chourmouzios</li>
-        <li>It is truly meet, old melody</li>
-      </ul></li>
-    <li><h3>Third Mode</h3>
-      <ul>
-        <li lang="el">Εὐφραινέσθω τὰ οὐράνια</li>
-        <li lang="el">Τῷ σῷ Σταυρῷ, Χριστὲ Σωτήρ</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-      </ul></li>
-    <li><h3>Fourth Mode</h3>
-      <ul>
-        <li lang="el">Κύριε, ἐκέκραξα</li>
-        <li lang="el">Τὸ φαιδρὸν τῆς Ἀναστάσεως κήρυγμα</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-      </ul></li>
-    <li><h3>Plagal First</h3>
-      <ul>
-        <li lang="el">Κύριε, ἐκέκραξα</li>
-        <li lang="el">Τὸν συνάναρχον Λόγον</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-      </ul></li>
-    <li><h3>Plagal Second</h3>
-      <ul>
-        <li lang="el">Κύριε, ἐκέκραξα</li>
-        <li lang="el">Ἀγγελικαὶ δυνάμεις</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-      </ul></li>
-    <li><h3>Grave Mode</h3>
-      <ul>
-        <li lang="el">Κατέλυσας τῷ Σταυρῷ σου</li>
-        <li lang="el">Κύριε, ἐκέκραξα</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-      </ul></li>
-    <li><h3>Plagal Fourth</h3>
-      <ul>
-        <li lang="el">Ἐξ ὕψους κατῆλθες ὁ εὔσπλαγχνος</li>
-        <li lang="el">Ἑσπερινὸν ὕμνον</li>
-        <li>Blessed is the man, by Petros Lampadarios</li>
-        <li>Beatitudes, by Petros of Ephesus</li>
-        <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
-        <li>Cherubic hymn, by Theodoros Phokaeus</li>
-        <li>Anoixantaria, by Theodoros Phokaeus</li>
-      </ul></li>
+      <li><h3>In every mode</h3>
+        <ul>
+          <li>Beatitudes, by Petros of Ephesus</li>
+          <li>Psalm verses of Vespers, by Ioannes Protopsaltes</li>
+          <li>Cherubic hymn, by Theodoros Phokaeus</li>
+        </ul></li>
+      <li><h3>First Mode</h3>
+        <ul>
+          <li lang="el">Κατευθυνθήτω ἡ προσευχή μου</li>
+          <li lang="el">Τοῦ λίθου σφραγισθέντος</li>
+          <li>Communion hymn of Easter, by Petros Lampadarios</li>
+        </ul></li>
+      <li><h3>Second Mode</h3>
+        <ul>
+          <li lang="el">Κύριε, ἐκέκραξα</li>
+          <li lang="el">Ὅτε κατῆλθες πρὸς τὸν θάνατον</li>
+          <li>Dynamis, old melody</li>
+          <li>It is truly meet, by Chourmouzios</li>
+          <li>It is truly meet, old melody</li>
+        </ul></li>
+      <li><h3>Third Mode</h3>
+        <ul>
+          <li lang="el">Εὐφραινέσθω τὰ οὐράνια</li>
+          <li lang="el">Τῷ σῷ Σταυρῷ, Χριστὲ Σωτήρ</li>
+        </ul></li>
+      <li><h3>Fourth Mode</h3>
+        <ul>
+          <li lang="el">Κύριε, ἐκέκραξα</li>
+          <li lang="el">Τὸ φαιδρὸν τῆς Ἀναστάσεως κήρυγμα</li>
+        </ul></li>
+      <li><h3>Plagal First</h3>
+        <ul>
+          <li lang="el">Κύριε, ἐκέκραξα</li>
+          <li lang="el">Τὸν συνάναρχον Λόγον</li>
+        </ul></li>
+      <li><h3>Plagal Second</h3>
+        <ul>
+          <li lang="el">Κύριε, ἐκέκραξα</li>
+          <li lang="el">Ἀγγελικαὶ δυνάμεις</li>
+        </ul></li>
+      <li><h3>Grave Mode</h3>
+        <ul>
+          <li lang="el">Κατέλυσας τῷ Σταυρῷ σου</li>
+          <li lang="el">Κύριε, ἐκέκραξα</li>
+        </ul></li>
+      <li><h3>Plagal Fourth</h3>
+        <ul>
+          <li lang="el">Ἐξ ὕψους κατῆλθες ὁ εὔσπλαγχνος</li>
+          <li lang="el">Ἑσπερινὸν ὕμνον</li>
+          <li>Blessed is the man, by Petros Lampadarios</li>
+          <li>Anoixantaria, by Theodoros Phokaeus</li>
+        </ul></li>
   </ul>
 </section>
 
 <section class="limits" id="limits" aria-labelledby="h-limits">
   <h2 id="h-limits">What it cannot do yet</h2>
   <ul>
-    <li><h3>It does not sing the words</h3><p>The voices are computed, not recorded, and sing only “a”.</p></li>
+    <li><h3>It does not sing the words</h3><p>The voices are synthetic, not recorded, and sing only “a”.</p></li>
     <li><h3>It does not read handwriting</h3><p>It reads printed neumes, not words. It makes mistakes, which is why it shows you the print beside them.</p></li>
     <li><h3>No chanter has heard it</h3><p>The melodies of 1905 were checked against the note signs in the book, but not yet by a chanter.</p></li>
-    <li><h3>It has not judged real voices</h3><p>The limits it uses to say whether you reached a note were set with computed voices.</p></li>
-    <li><h3>It is not on Google Play</h3><p>You download it from here. There is no iPhone version.</p></li>
+    <li><h3>It has not judged real voices</h3><p>The limits it uses to say whether you reached a note were set with synthetic voices.</p></li>
+    <li><h3>There is no iPhone version</h3><p>It runs only on Android phones.</p></li>
     <li><p>Do you chant? Tell us what sounds wrong: <a href="mailto:hello@polytonik.co">hello@polytonik.co</a></p></li>
   </ul>
 </section>
@@ -191,7 +178,7 @@
   <div>
     <div><h3>What is Terirem?</h3><p>Terirem is an Android app for anyone who studies Byzantine chant. It sings forty-six traditional melodies in the eight modes, shows which neume is sounding, and reads a printed score from a photo. It is made by POLYTONIK.</p></div>
     <div><h3>Is it free?</h3><p>Yes. You download it without paying and without an account. It has no advertisements and nothing to buy.</p></div>
-    <div><h3>Does it work without the internet?</h3><p>Yes. The melodies, the voices and the reader are inside the app. It needs the internet only for its own updates.</p></div>
+    <div><h3>Does it work without the internet?</h3><p>Yes. The melodies, the voices and the reader are inside the app.</p></div>
     <div><h3>Which theory do the intervals follow?</h3><p>That of the Patriarchal Music Committee of 1881-83. The octave has 72 moria, and the tones of the diatonic genus are 12, 10 and 8 moria. The attractions come from the same theory.</p></div>
   </div>
 </section>
@@ -205,7 +192,7 @@
       <li>Press “Install”. From then on the app tells you when there is a newer version.</li>
     </ol>
     <a class="button" href="https://github.com/georgehadji/Byzantine/releases/latest/download/byzantine.apk">Download for Android</a>
-    <p class="needs">About 2.6 MB, for Android 10 or newer</p>
+    <p class="needs">Only for phones with Android 10 or newer. About 2.6 MB.</p>
   </div>
   <div class="private">
     <h3>What you sing stays on the phone</h3>
