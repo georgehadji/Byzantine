@@ -10,6 +10,8 @@ export const KINDS = ['syntomon', 'heirmologic', 'slow-heirmologic', 'sticherari
 export type Kind = (typeof KINDS)[number];
 
 export interface Formula {
+  /** Its number in the table, which it keeps when the table grows: the user's favourites are known by it. */
+  number: number;
   kind: Kind;
   /** The note it leaves from and the one it comes to rest on. */
   from: string;
@@ -20,17 +22,17 @@ export interface Formula {
   score: Score;
 }
 
-/** A header as in a score with the kind as well, then rows of `times pieces | from | neumes | syllables`. */
+/** A header as in a score with the kind as well, then rows of `number | times pieces | from | neumes | syllables`. */
 export function parseFormulas(text: string): Formula[] {
   const [header, body = ''] = text.split(/^---\s*$/m);
   const name = /^kind: (.*)$/m.exec(header)?.[1], kind = KINDS.find((known) => known === name);
   if (!kind) throw new Error(`Unknown kind of formulas "${name}"`);
   const head = header.replace(/^kind: .*\n/m, '');
   return body.replace(/#.*$/gm, '').split('\n').filter((line) => line.trim()).map((line) => {
-    const [counts, from, neumes, syllables, ...extra] = line.split('|').map((part) => part.trim());
-    const [times, pieces] = counts.split(' ').map(Number);
+    const [number, counts, from, neumes, syllables, ...extra] = line.split('|').map((part) => part.trim());
+    const [times, pieces] = (counts ?? '').split(' ').map(Number);
     const to = /\[(\S+)\]$/.exec(neumes ?? '')?.[1];
-    if (!(pieces >= 1 && times >= pieces) || !syllables || !to || extra.length) throw new Error(`Bad formula "${line.trim()}"`);
-    return { kind, from, to, times, pieces, score: parseScore(`${head}\nstart: ${from}\n---\n${neumes}\n> ${syllables}`) };
+    if (!(Number(number) >= 1 && pieces >= 1 && times >= pieces) || !syllables || !to || extra.length) throw new Error(`Bad formula "${line.trim()}"`);
+    return { number: Number(number), kind, from, to, times, pieces, score: parseScore(`${head}\nstart: ${from}\n---\n${neumes}\n> ${syllables}`) };
   });
 }

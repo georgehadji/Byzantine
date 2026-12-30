@@ -1,5 +1,6 @@
 """The melodies of two Greek books, sorted by ἦχος and kind, and the phrases that come back in them. See docs/formulas.md."""
 from collections import defaultdict
+from heapq import heapify, heappop, heappush
 from statistics import median
 
 from bz import COMPOUND, DIATONIC, headings, lines, pages_of
@@ -175,22 +176,30 @@ def frequent(pieces, most, shortest):
                     whole = (*tune[:-1], (tune[-1][0], 2, tune[-1][2]))  # how long the last note is held depends on what follows
                     seen[whole].append((len(runs), places[a], stop, name, run[a][3], [(item, goes_on) for item, _, goes_on, *_ in run[a:b + 1]]))
             runs.append(set())
+
+    def free(tune):
+        """The places of a phrase that no chosen one covers."""
+        out, last = [], (-1, 0)
+        for place in seen.get(tune, []):
+            if runs[place[0]].isdisjoint(range(place[1], place[2])) and (place[0] != last[0] or place[1] >= last[1]):
+                out.append(place)
+                last = place[0], place[2]
+        return out
+
     out = []
-    while len(out) < most:
-        best = (0,)
-        for tune, places in seen.items():
-            free, last = [], (-1, 0)
-            for place in places:
-                if runs[place[0]].isdisjoint(range(place[1], place[2])) and (place[0] != last[0] or place[1] >= last[1]):
-                    free.append(place)
-                    last = place[0], place[2]
-            ends_alike = any(tune[-len(other):] == other or other[-len(tune):] == tune for other, *_ in out)
-            if len(free) >= (2 if len(tune) >= LONG else REPEATS) and len(free) * (len(tune) - 2) > best[0] and not ends_alike:
-                best = len(free) * (len(tune) - 2), tune, free
-        if len(best) == 1:
-            break
-        _, tune, free = best
-        for run, start, stop, *_ in free:
+    # What a phrase covers only shrinks as others are chosen, so the one that is still first after a new count is the best.
+    heap = [(-len(places) * (len(tune) - 2), i, tune) for i, (tune, places) in enumerate(seen.items()) if len(places) > 1]
+    heapify(heap)
+    while heap and len(out) < most:
+        worth, i, tune = heappop(heap)
+        places = free(tune)
+        if len(places) < (2 if len(tune) >= LONG else REPEATS) or any(tune[-len(other):] == other or other[-len(tune):] == tune for other, *_ in out):
+            continue
+        now = -len(places) * (len(tune) - 2)
+        if now > worth:
+            heappush(heap, (now, i, tune))
+            continue
+        for run, start, stop, *_ in places:
             runs[run] |= set(range(start, stop))
-        out.append((tune, [place[3] for place in free], [place[4:] for place in free]))
+        out.append((tune, [place[3] for place in places], [place[4:] for place in places]))
     return out

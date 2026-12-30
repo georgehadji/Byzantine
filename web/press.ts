@@ -1,6 +1,6 @@
 // Shows a press as the finger comes down. The browser's own `:active` waits about a tenth of a second on a page that
 // scrolls, to see whether the finger will move. What the press does still waits for the finger to leave.
-const PRESSABLE = 'button, select, summary, label, .cell, .bar';
+const PRESSABLE = 'button, select, label, .cell, .bar';
 /** So far beside it the finger still means it. */
 const AROUND = 10;
 

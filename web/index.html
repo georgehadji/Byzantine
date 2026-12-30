@@ -51,11 +51,24 @@
   <div id="wanted"><label class="field"><i data-t="search"></i><input type="search" id="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80"></label>
   <button id="clear" class="close" type="button" data-t-label="clearSearch" hidden>✕</button></div>
   <p id="found" role="status"></p>
-  <fieldset id="modes">
+  <fieldset id="modes" class="modes">
     <legend class="hidden" data-t="modeOrPractice"></legend>
   </fieldset>
-  <div id="list"></div>
+  <button type="button" id="open-formulas" class="quiet" aria-haspopup="dialog"><b data-t="formulas"></b><small id="formulas-count"></small></button>
+  <div id="list" class="list"></div>
   <label class="file"><input type="file" id="photo" accept="image/*"><span data-t="photo"></span></label>
+</dialog>
+
+<dialog id="formulas" class="whole" aria-labelledby="formulas-title">
+  <div class="head"><h2 id="formulas-title" data-t="formulas"></h2><button type="button" class="close" data-t-label="close">✕</button></div>
+  <fieldset id="formula-modes" class="modes">
+    <legend class="hidden" data-t="mode"></legend>
+  </fieldset>
+  <fieldset id="formula-kinds">
+    <legend class="hidden" data-t="style"></legend>
+  </fieldset>
+  <p id="formulas-found" class="soft" role="status"></p>
+  <div id="formula-list" class="list"></div>
 </dialog>
 
 <dialog id="about" aria-labelledby="about-title">

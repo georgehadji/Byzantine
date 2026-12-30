@@ -2,13 +2,15 @@
 import { onChoice, chosen } from './choices.ts';
 import { $, el } from './draw.ts';
 import { isHeld, openDrone, releaseDrone, setUpDrone } from './drone.ts';
-import { openLibrary, setUpLibrary } from './library.ts';
+import { openFormulas, setUpFormulas } from './formula-page.ts';
+import { openLibrary, refreshOwn, setUpLibrary } from './library.ts';
 import { openPanel } from './panel.ts';
 import { onInterruption } from './phone.ts';
 import { onPhoto } from './photo.ts';
 import { halt, open, openedEntry, pause, play, setUpPlayer } from './player.ts';
 import { setUpPress } from './press.ts';
 import { openSheet, readNew, setUpReading } from './read.ts';
+import { setUpRows } from './rows.ts';
 import { PRACTICE, drillsOf, find, first, ofSheet, sheetCount } from './scores.ts';
 import { setUpSettings } from './settings.ts';
 import { setUpUpdates } from './updates.ts';
@@ -27,12 +29,17 @@ setUpSettings();
 setUpPlayer();
 setUpUpdates();
 setUpDrone();
-setUpLibrary({
+setUpFormulas();
+setUpRows({
   // Another scale is practised in the same way.
   open: (entry) => void open(drillsOf(entry).find(({ drill }) => drill === openedEntry().drill) ?? entry),
   correct(sheet) { halt(); openSheet(sheet); },
-  isokratima() { halt(); openDrone(); },
 });
+setUpLibrary({
+  isokratima() { halt(); openDrone(); },
+  formulas: openFormulas,
+});
+$('formulas').addEventListener('close', refreshOwn);
 setUpReading({
   listen(sheet, atOnce) { void open(ofSheet(sheet)!).then(() => { if (atOnce) play(undefined, true); }); },
   closed() { void open(find(chosen.file) ?? first()); },

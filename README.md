@@ -8,7 +8,7 @@ A music engine that turns Byzantine neumes into exact pitch and rhythm in the ei
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
-- [docs/formulas.md](docs/formulas.md): the frequent θέσεις of each ἦχος, their source and how they were chosen
+- [docs/formulas.md](docs/formulas.md): the θέσεις of each ἦχος, their source and how they were chosen
 - [docs/apichimata.md](docs/apichimata.md): the small and large ἀπηχήματα, their source and which one comes before which hymn
 - [docs/reader.md](docs/reader.md): how photos of printed scores are read, how well, and what the reader learned from
 - [docs/voices.md](docs/voices.md): how the voices and the κανονάκι are made
@@ -26,7 +26,7 @@ npm run samples   # writes one choir and one violin WAV per ἦχος to samples
 
 ```
 scores/          the melodies, as text
-formulas/        the frequent θέσεις of each ἦχος, one table per ἦχος and kind of melody; see docs/formulas.md
+formulas/        the θέσεις of each ἦχος, one table per ἦχος and kind of melody; see docs/formulas.md
 src/label.ts     the languages of the app
 src/notes.ts     note names and units
 src/neumes.ts    reads a score; knows nothing about intervals
@@ -57,6 +57,8 @@ web/player.ts    the player screen: what is open, where the melody is, and the c
 web/neume-view.ts, web/chart-view.ts   the two ways to see a melody
 web/scores.ts, web/sheets.ts           every melody that can be opened, and where photographed ones are kept
 web/library.ts   the panel to choose a melody from: by ἦχος, by search, or from the user's own
+web/formula-page.ts                     the page of the θέσεις: by ἦχος and kind of melody
+web/rows.ts, web/about.ts               a row that opens a melody, and what the app knows about it
 web/settings.ts, web/choices.ts        what the user can set, and where it is kept
 web/words.ts, web/words/               everything the app says, one file per language
 web/updates.ts   looks for a newer version of the app
@@ -78,7 +80,7 @@ site/            the website, https://polytonik.co/terirem/; the live copy is pu
 | To add | Do this | Nothing else changes |
 |---|---|---|
 | A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain, with a `doubt-en:` after each `doubt:` | The app lists it under its ἦχος |
-| A θέση | Add a row to its table in `formulas/`: `times pieces \| from \| neumes \| syllables` | It is listed under its ἦχος, with its neumes |
+| A θέση | Add a row to its table in `formulas/`: `number \| times pieces \| from \| neumes \| syllables`, with a number no other row has | The page of the θέσεις lists it by the note it ends on |
 | An ἀπήχημα | The same as for a melody, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |

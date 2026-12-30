@@ -59,8 +59,10 @@ const LAYERS = [
   ['words/en', 'ez', 'microphone', 'playback', 'photo', 'scores', 'slide'],
   ['words', 'draw'],
   ['names', 'panel'],
+  ['about'],
+  ['rows'],
   // What the user sees. No screen knows another one.
-  ['explain', 'chart-view', 'neume-view', 'library', 'settings', 'drone', 'updates', 'read'],
+  ['explain', 'chart-view', 'neume-view', 'library', 'formula-page', 'settings', 'drone', 'updates', 'read'],
   ['sign-panel'],
   ['player'],
   ['main'],

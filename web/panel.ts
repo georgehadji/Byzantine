@@ -15,7 +15,14 @@ export function openPanel(id: string, again = false) {
   opened.push(panel);
   if (!again || history.state !== place(opened.length)) history.pushState(place(opened.length), '');
 }
-export const closePanel = (id: string) => slides.get($<HTMLDialogElement>(id))!.leave();
+/** Closes the panel, and those that were opened over it. */
+export function closePanel(id: string) {
+  const under = opened.indexOf($<HTMLDialogElement>(id));
+  if (under < 0) return;
+  const isLast = history.state === place(opened.length), closing = opened.splice(under);
+  for (const panel of closing.toReversed()) slides.get(panel)!.leave();
+  if (isLast) history.go(-closing.length); // in one step: a second one would start before the first has arrived
+}
 
 /** Closes the panel because another screen takes its place, and its place in the history. */
 export function giveWay() {
