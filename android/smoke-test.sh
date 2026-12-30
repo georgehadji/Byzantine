@@ -41,6 +41,20 @@ tap() {
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
+# Moves a long panel until this stands clear of its heading and of the screen's lower edge. The drags are slow, because a
+# quick one glides on for another distance each time.
+bring() {
+  local x1 y1 x2 y2 middle
+  for _ in $(seq 20); do
+    wait_for "text=\"$1\""
+    read -r x1 y1 x2 y2 < <(grep -oP "<node[^>]*text=\"$1\"[^>]*bounds=\"\K[^\"]+" emulator/screen.xml | head -1 | tr '][,' '   ')
+    middle=$(((y1 + y2) / 2))
+    if [ "$middle" -gt 1900 ]; then adb shell input swipe 500 1800 500 1000 1000
+    elif [ "$middle" -lt 500 ]; then adb shell input swipe 500 1000 500 1500 1000
+    else return 0; fi
+  done
+}
+
 # The emulator's software graphics twice crashed on the host while a panel rose; without animations it draws less.
 for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$scale" 0; done
 
@@ -126,8 +140,7 @@ granted() { adb shell dumpsys package "$app" | grep -q 'RECORD_AUDIO: granted=tr
 if granted; then echo 'The microphone was open before it was asked for' >&2; exit 1; fi
 tap 'Φωνή και εξάσκηση[^"]*'
 wait_for 'Παραλλαγή'
-for _ in 1 2; do adb shell input swipe 500 1900 500 700 300; done
-sleep 1
+bring 'Άκου τη φωνή μου[^"]*'
 adb exec-out screencap -p > emulator/listen.png
 tap 'Άκου τη φωνή μου[^"]*'
 tap 'While using the app'
@@ -160,8 +173,8 @@ adb shell appops set "$app" REQUEST_INSTALL_PACKAGES allow # Android asks the us
 adb shell am start -W -n "$app/.MainActivity"
 tap 'Ρυθμίσεις[^"]*'
 wait_for 'Εμφάνιση'
-for _ in 1 2; do adb shell input swipe 500 1900 500 400 300; done
 wait_for 'Υπάρχει η έκδοση 0,2\|Υπάρχει η έκδοση 0.2'
+bring 'Λήψη και εγκατάσταση'
 adb exec-out screencap -p > emulator/update.png
 tap 'Λήψη και εγκατάσταση'
 wait_for 'text="Update"'
@@ -195,8 +208,7 @@ adb shell cmd uimode night no
 sleep 3
 tap 'Settings[^"]*'
 wait_for 'Appearance'
-for _ in 1 2 3 4; do adb shell input swipe 500 1900 500 400 300; done
-sleep 1
+bring 'POLYTONIK'
 adb exec-out screencap -p > emulator/about.png
 tap 'POLYTONIK'
 outside=
