@@ -1,9 +1,12 @@
 // The page of neumes with the words under them.
 import type { Performance } from '../src/engine.ts';
+import { stretched } from '../src/motion.ts';
 import type { Score } from '../src/neumes.ts';
 import { page } from '../src/page.ts';
 import { $, el, inLine, write } from './draw.ts';
-import { onGestures } from './gestures.ts';
+import { onGestures, onOwnWay } from './gestures.ts';
+import type { Point } from './gestures.ts';
+import { glide, isCalm } from './glide.ts';
 import { noteText } from './words.ts';
 
 interface Host {
@@ -21,6 +24,7 @@ let offered: HTMLElement[] = [];
 /** Where the followed line stands on the page. */
 let line = -1;
 const sheet = $('page');
+const user = onOwnWay(sheet, () => { line = -1; });
 
 /** The letter that opens a hymn, as in the books: large, red, and before the first neume. */
 const INITIAL = /^(\P{L}*\p{L}\p{M}*)(.*)$/u;
@@ -114,14 +118,17 @@ export function mark(note: number, how: 'reached' | 'near' | 'missed' | undefine
 }
 export const clearMarks = () => cells.forEach((_, note) => mark(note, undefined));
 
-/** Keeps the line that is sung in the upper part of the page. */
+/** Keeps the line that is sung in the upper part of the page, unless the user has turned to another part of it. */
 export function follow(note: number) {
   const cell = cells[note];
-  if (!cell || line === cell.offsetTop) return;
+  if (!cell || line === cell.offsetTop || user.looks()) return;
   line = cell.offsetTop;
   const top = Math.max(0, line - sheet.offsetTop - sheet.clientHeight / 4);
-  sheet.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  sheet.scrollTo({ top, behavior: isCalm() ? 'instant' : 'smooth' });
 }
+
+/** The user asked for a place in the melody, so the page goes there again. */
+export const lookAgain = () => user.over();
 
 /** The size is a share of the usual one. The neume in the middle of the page stays there. */
 export function resize(size: number) {
@@ -148,11 +155,27 @@ function walkWithKeys() {
   });
 }
 
+/** Resizes the page and keeps under the fingers the neume they came down on. */
+function resizeAround({ x, y }: Point) {
+  const cell = document.elementFromPoint(x, y)?.closest<HTMLElement>('.cell');
+  const { top = 0, height = 1 } = cell?.getBoundingClientRect() ?? {}, within = (y - top) / height;
+  return (size: number, at: Point) => {
+    resize(size);
+    if (!cell) return;
+    const now = cell.getBoundingClientRect();
+    sheet.scrollTop += now.top + within * now.height - at.y;
+  };
+}
+
 export function setUpPage(host: Host, [smallest, largest]: [number, number]) {
   walkWithKeys();
   tapped = host.tapped;
   const cellAt = (target: Element) => target.closest<HTMLElement>('.cell');
   const sizeNow = () => Number(sheet.style.getPropertyValue('--size') || 1);
+  /** A spring counts in pixels, so a size is counted in thousandths. */
+  const FINE = 1000;
+  let springTo = resize;
+  const back = glide((at) => springTo(at / FINE));
   onGestures(sheet, {
     tap(target) {
       const note = cells.indexOf(cellAt(target)!);
@@ -164,9 +187,24 @@ export function setUpPage(host: Host, [smallest, largest]: [number, number]) {
       host.held(sign);
       return true;
     },
-    pinch() {
-      const before = sizeNow();
-      return { by: (share) => resize(Math.min(largest, Math.max(smallest, before * share))), end: () => host.resized(sizeNow()) };
+    pinch(start) {
+      back.hold(sizeNow() * FINE); // it may still be on its way back from the last one
+      const before = sizeNow(), around = resizeAround(start);
+      let fingers = start;
+      springTo = (size) => around(size, fingers);
+      return {
+        by(share, at) {
+          fingers = at;
+          const wanted = before * share, room = 1; // past the limits it follows less and less
+          around(wanted > largest ? largest + stretched(wanted - largest, room) : wanted < smallest ? smallest - stretched(smallest - wanted, room / 2) : wanted, at);
+        },
+        end() {
+          const size = sizeNow(), end = Math.min(largest, Math.max(smallest, size));
+          if (size === end || isCalm()) { host.resized(end); return; }
+          back.hold(size * FINE);
+          back.to(end * FINE, { then: () => host.resized(end) });
+        },
+      };
     },
   });
 }

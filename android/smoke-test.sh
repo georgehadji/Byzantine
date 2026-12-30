@@ -42,13 +42,16 @@ tap() {
 }
 
 # Moves a long panel until this stands clear of its heading and of the screen's lower edge. The drags are slow, because a
-# quick one glides on for another distance each time.
+# quick one glides on for another distance each time. A place counts only when Android tells the same one twice.
 bring() {
-  local x1 y1 x2 y2 middle
-  for _ in $(seq 20); do
+  local x1 y1 x2 y2 middle before=
+  for _ in $(seq 30); do
     wait_for "text=\"$1\""
     read -r x1 y1 x2 y2 < <(grep -oP "<node[^>]*text=\"$1\"[^>]*bounds=\"\K[^\"]+" emulator/screen.xml | head -1 | tr '][,' '   ')
     middle=$(((y1 + y2) / 2))
+    echo "  it stands at $middle"
+    if [ "$middle" != "$before" ]; then before=$middle; sleep 1; continue; fi
+    before=
     if [ "$middle" -gt 1900 ]; then adb shell input swipe 500 1800 500 1000 1000
     elif [ "$middle" -lt 500 ]; then adb shell input swipe 500 1000 500 1500 1000
     else return 0; fi
@@ -175,6 +178,7 @@ tap 'Ρυθμίσεις[^"]*'
 wait_for 'Εμφάνιση'
 wait_for 'Υπάρχει η έκδοση 0,2\|Υπάρχει η έκδοση 0.2'
 bring 'Λήψη και εγκατάσταση'
+cp emulator/screen.xml emulator/update.xml
 adb exec-out screencap -p > emulator/update.png
 tap 'Λήψη και εγκατάσταση'
 wait_for 'text="Update"'

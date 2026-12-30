@@ -30,6 +30,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/apichima.ts': ['src/engine.ts', 'src/neumes.ts', 'src/notes.ts', 'src/turns.ts'],
   'src/pitch.ts': [],
   'src/search.ts': [],
+  'src/motion.ts': [],
   'src/listen.ts': ['src/engine.ts', 'src/notes.ts'],
   // The reader: a picture goes in, neumes come out. Only its last step knows music.
   'src/reader/image.ts': [],
@@ -54,8 +55,8 @@ const ALLOWED: Record<string, string[]> = {
 /** The screens, from the bottom up. A file may import what stands in a row below its own, and the engine. */
 const LAYERS = [
   // The browser and the phone, each behind a few functions.
-  ['choices', 'phone', 'audio', 'worker', 'reader-worker', 'ez-metrics', 'sheets', 'gestures', 'words/el'],
-  ['words/en', 'ez', 'microphone', 'playback', 'photo', 'scores'],
+  ['choices', 'phone', 'audio', 'worker', 'reader-worker', 'ez-metrics', 'sheets', 'gestures', 'press', 'glide', 'words/el'],
+  ['words/en', 'ez', 'microphone', 'playback', 'photo', 'scores', 'slide'],
   ['words', 'draw'],
   ['names', 'panel'],
   // What the user sees. No screen knows another one.

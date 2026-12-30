@@ -7,6 +7,7 @@ import { openPanel } from './panel.ts';
 import { onInterruption } from './phone.ts';
 import { onPhoto } from './photo.ts';
 import { halt, open, openedEntry, pause, play, setUpPlayer } from './player.ts';
+import { setUpPress } from './press.ts';
 import { openSheet, readNew, setUpReading } from './read.ts';
 import { PRACTICE, drillsOf, find, first, ofSheet, sheetCount } from './scores.ts';
 import { setUpSettings } from './settings.ts';
@@ -21,6 +22,7 @@ document.documentElement.style.setProperty('--text-scale', String(textScale));
 document.documentElement.classList.toggle('large-text', textScale > 1.2);
 probe.remove();
 
+setUpPress();
 setUpSettings();
 setUpPlayer();
 setUpUpdates();
