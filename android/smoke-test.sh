@@ -143,13 +143,10 @@ tap 'Από [^"]*φορές[^"]*'
 wait_for 'Ήχος Βαρύς Από [^"]*'
 tap 'Ήχος Βαρύς Από [^"]*'
 wait_for 'Καταλήγουν σε[^"]*'
-adb shell input keyevent BACK
+adb shell input keyevent BACK # closes the page; the panel is still under it
 wait_for 'Διάβασε παρτιτούρα από φωτογραφία'
-adb shell input keyevent BACK
-wait_for 'Αναπαραγωγή'
 
 # The scales are there to practise, with their intervals.
-tap 'Ήχος Βαρύς[^"]*'
 tap 'Κλίμακες και χρόες'
 tap 'Διατονική[^"]*'
 wait_for 'Διατονική Νη 12 Πα 10 Βου 8'
