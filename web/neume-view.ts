@@ -3,12 +3,9 @@ import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
 import { page } from '../src/page.ts';
 import type { Cell } from '../src/page.ts';
-import { $, drawingOf, el, placeDrawing, svg } from './draw.ts';
+import { $, el, inLine } from './draw.ts';
 import { onGestures } from './gestures.ts';
 import { noteText } from './words.ts';
-
-/** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above. */
-const PAGE_TOP = 1.82, PAGE_BOTTOM = 0.34;
 
 interface Host {
   /** A tap on the neume that carries this note. */
@@ -48,11 +45,8 @@ export function draw(score: Score, played: Performance, { names, attractions, ph
   sheet.replaceChildren();
   for (const sign of page(score, played)) {
     const cell = el('span', 'cell'), syllable = el('span', 'syllable');
-    const drawing = drawingOf(attractions || sign.kind === 'martyria' ? sign : { ...sign, attractions: undefined });
-    const picture = svg(cell, 'svg', { class: 'signs', width: `${drawing.width}em`, height: `${PAGE_TOP - PAGE_BOTTOM}em` });
-    placeDrawing(picture, drawing, 0, PAGE_TOP, 1, 'em');
-    for (const part of [picture, syllable]) part.ariaHidden = 'true';
-    cell.append(syllable);
+    syllable.ariaHidden = 'true';
+    cell.append(inLine(attractions || sign.kind === 'martyria' ? sign : { ...sign, attractions: undefined }), syllable);
     signs.set(cell, sign);
     if (sign.kind === 'martyria') { // never alone at the start of a line
       const before = sheet.lastElementChild;

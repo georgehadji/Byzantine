@@ -4,6 +4,7 @@ A music engine that turns Byzantine neumes into exact pitch and rhythm in the ei
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
+- [docs/formulas.md](docs/formulas.md): the frequent θέσεις of each ἦχος, their source and how they were chosen
 - [docs/apichimata.md](docs/apichimata.md): the small and large ἀπηχήματα, their source and which one comes before which hymn
 - [docs/reader.md](docs/reader.md): how photos of printed scores are read, how well, and what the reader learned from
 - [docs/voices.md](docs/voices.md): how the voices and the κανονάκι are made
@@ -21,9 +22,11 @@ npm run samples   # writes one choir and one violin WAV per ἦχος to samples
 
 ```
 scores/          the melodies, as text
+formulas/        the frequent θέσεις of each ἦχος, one table per ἦχος and style; see docs/formulas.md
 src/label.ts     the languages of the app
 src/notes.ts     note names and units
 src/neumes.ts    reads a score; knows nothing about intervals
+src/formulas.ts  the θέσεις: reads the tables in formulas/
 src/theory.ts    what a school of theory must provide
 src/theories/    one file per school, only data and rules
 src/engine.ts    score + school = exact pitch and time
@@ -56,7 +59,7 @@ web/phone.ts     what the app asks of the phone: keep the screen on, pause for a
 web/read.ts, web/photo.ts              the screen that reads a photo and lets the user correct it
 web/ez.ts        draws the page with the EZ neume fonts in web/fonts/
 android/         a shell that shows the player
-tools/           commands for the computer, such as the WAV samples and the training of the reader
+tools/           commands for the computer, such as the WAV samples, the choice of the θέσεις and the training of the reader
 ```
 
 `src/` uses nothing from Node, Android or the browser. `test/modules.test.ts` fails if a part, there or in `web/`, imports something it should not.
@@ -64,7 +67,8 @@ tools/           commands for the computer, such as the WAV samples and the trai
 | To add | Do this | Nothing else changes |
 |---|---|---|
 | A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain, with a `doubt-en:` after each `doubt:` | The app lists it under its ἦχος |
-| An ἀπήχημα | The same, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
+| A θέση | Add a row to its table in `formulas/`: `times scores \| from \| neumes \| syllables` | It is listed under its ἦχος, with its neumes |
+| An ἀπήχημα | The same as for a melody, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
 | A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |

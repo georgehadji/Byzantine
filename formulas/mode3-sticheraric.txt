@@ -1,0 +1,14 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 3
+style: sticheraric
+tempo: 100
+---
+# times scores | from | neumes | syllables
+6 2 | ga | oligon-kentima oligon oligon+klasma+psifiston apostrophos+klasma apostrophos+klasma [ke] | τα τα τά τα τα
+6 3 | ke | apostrophos kentimata ison-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+klasma [ke] | τα _ τά _ _ τα
+4 3 | di | ison-kentimata+psifiston apostrophos apostrophos apostrophos+diesis2+klasma oligon+klasma [ga] | τα _ _ τα τα
+4 2 | di | apostrophos yporroi+gorgon oligon-kentimata+gorgon apostrophos oligon+klasma [ga] | τα _ τα _ τα
+4 3 | pa | oligon-kentimata+gorgon apostrophos oligon+klasma oligon+klasma oligon+gorgon+antikenoma apostrophos kentimata ison+klasma [ke] | τα _ τα τά _ _ _ τα
+3 3 | pa | oligon-kentimata+gorgon apostrophos oligon kentimata ison kentimata ison+klasma [ke] | τα _ τα _ τά _ _
+3 2 | ga | oligon+vareia apostrophos+gorgon oligon oligon+klasma ison+klasma [ke] | τά _ _ τα τα
+2 2 | ke | ison+antikenoma+apli apostrophos+gorgon ison+vareia apostrophos+gorgon oligon oligon+klasma [ke] | τα _ τα _ _ τά

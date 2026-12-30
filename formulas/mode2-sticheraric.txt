@@ -1,0 +1,14 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 2
+style: sticheraric
+tempo: 100
+---
+# times scores | from | neumes | syllables
+7 5 | di | apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma ison kentimata-oligon+gorgon ison+klasma [di] | τα τά _ _ τα τά _ τα
+7 5 | zo | apostrophos+antikenoma+apli apostrophos+gorgon petasti-oligon apostrophos apostrophos+gorgon ison+klasma [di] | τα _ τά _ _ τα
+7 4 | di | apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos oligon+klasma [di] | τα τά τα _ τα τα _ τά
+6 3 | di | ison+psifiston apostrophos apostrophos ison oligon+vareia apostrophos+gorgon oligon oligon+klasma ison+klasma [di] | τά _ τα τα τά _ _ τα τα
+4 3 | di | oligon-kentima+psifiston apostrophos apostrophos-kentimata+psifiston apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos oligon+klasma [di] | τά _ τα _ _ τα τα _ τά
+4 3 | ga | ison oligon+psifiston apostrophos apostrophos-kentimata apostrophos-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma [ni] | τα τά _ τα τα _ τα _ _ τά
+3 2 | di | ison+vareia apostrophos+diesis2+gorgon ison oligon+gorgon ison kentimata ison-kentimata+gorgon apostrophos apostrophos+gorgon ison+klasma ison+dipli [di] | τά _ _ _ _ _ _ _ _ τα τα
+3 3 | di | ison oligon petasti-oligon apostrophos ison ison+klasma [zo] | τα τα τά τα τα τά

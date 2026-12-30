@@ -1,0 +1,14 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 2
+style: heirmologic
+tempo: 168
+---
+# times scores | from | neumes | syllables
+12 5 | di | ison+psifiston apostrophos apostrophos kentimata oligon+psifiston apostrophos apostrophos+klasma apostrophos+klasma [pa] | τα τα τά _ τα τα τά τα
+7 5 | pa | oligon-kentima-above+psifiston apostrophos apostrophos apostrophos oligon oligon oligon+klasma [di] | τά _ τα τα τα τα τά
+7 4 | pa | oligon oligon oligon-kentimata apostrophos+klasma [di] | τα τα τά τα
+7 3 | di | elafron oligon-kentima ison apostrophos apostrophos apostrophos+klasma [pa] | τα τά τα τα τα τά
+6 4 | di | ison+psifiston apostrophos apostrophos oligon oligon+klasma [di] | τά _ τα τα τά
+6 3 | di | ison+psifiston apostrophos apostrophos apostrophos oligon-kentima+psifiston apostrophos apostrophos+klasma [pa] | τά τα τα τα τά τα τα
+5 3 | di | ison+psifiston apostrophos apostrophos kentimata petasti-ison elafron oligon-kentimata+gorgon apostrophos apostrophos+klasma [pa] | τα τα τά _ τα τα τά _ τα
+5 3 | di | ison synecheia-elafron oligon-kentima ison ison apostrophos apostrophos+klasma apostrophos+klasma [pa] | τα τα τά τα τα τα τά τα

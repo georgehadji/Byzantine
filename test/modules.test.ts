@@ -18,6 +18,7 @@ const ALLOWED: Record<string, string[]> = {
   'src/label.ts': [],
   'src/notes.ts': [],
   'src/neumes.ts': ['src/label.ts', 'src/notes.ts'],
+  'src/formulas.ts': ['src/neumes.ts'],
   'src/theory.ts': ['src/label.ts', 'src/notes.ts'],
   'src/theories/index.ts': ['src/theory.ts', 'src/theories/'],
   'src/theories/': ['src/theory.ts', 'src/notes.ts'],

@@ -69,6 +69,15 @@ export const el = {
     unheard: 'Δεν το έχει ακούσει ακόμη ψάλτης.',
   },
 
+  formulas: {
+    title: (from: string, to: string) => `Από ${from} σε ${to}`,
+    group: (style: string) => `Συχνές θέσεις: ${style}`,
+    what: (mode: string, style: string) => `Θέση για ${style} μέλος. ${mode}.`,
+    counted: (times: number, scores: number) => `Βρέθηκε ${times} φορές, σε ${scores} παρτιτούρες της Μονής από Εσπερινό, Όρθρο και Μηναίο.`,
+    syllables: 'Η συλλαβή με τόνο δείχνει πού πέφτει ο τόνος των λόγων.',
+    source: 'Byzantine Music Formulae, Ιερά Μονή Αγίου Αντωνίου, Αριζόνα, 2010.',
+  },
+
   updates: {
     version: (name: string) => `Έκδοση ${name}`, check: 'Έλεγχος για νέα έκδοση', checking: 'Ψάχνω για νέα έκδοση…',
     newest: 'Έχετε την τελευταία έκδοση.', failed: 'Δεν βρέθηκε σύνδεση. Δοκιμάστε ξανά αργότερα.',

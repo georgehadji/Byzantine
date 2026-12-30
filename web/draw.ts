@@ -39,3 +39,15 @@ export function placeDrawing(parent: Element, { pieces }: Drawing, left: number,
     svg(parent, 'text', { ...(unit ? {} : { style: `font-size:${size}px` }), class: red ? 'red' : '', 'font-family': `EZ ${font}`, x: `${left + x * size}${unit}`, y: `${baseline - y * size}${unit}` }, text);
   }
 }
+
+/** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above. */
+const LINE_TOP = 1.82, LINE_BOTTOM = 0.34;
+
+/** A sign as it stands in a line of neumes, in the size of the text around it. */
+export function inLine(sign: Drawn) {
+  const drawing = drawingOf(sign);
+  const picture = svg(el('span'), 'svg', { class: 'signs', width: `${drawing.width}em`, height: `${LINE_TOP - LINE_BOTTOM}em` });
+  placeDrawing(picture, drawing, 0, LINE_TOP, 1, 'em');
+  picture.ariaHidden = 'true';
+  return picture;
+}

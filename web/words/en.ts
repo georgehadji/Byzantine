@@ -65,6 +65,15 @@ export const en: Words = {
     unheard: 'No chanter has listened to it yet.',
   },
 
+  formulas: {
+    title: (from, to) => `From ${from} to ${to}`,
+    group: (style) => `Frequent formulas: ${style}`,
+    what: (mode, style) => `A formula (thesis) for ${style} melodies. ${mode}.`,
+    counted: (times, scores) => `Found ${times} times, in ${scores} of the monastery’s scores from Vespers, Orthros and the Menaion.`,
+    syllables: 'The syllable with an accent shows where the stress of the words falls.',
+    source: 'Byzantine Music Formulae, St. Anthony’s Greek Orthodox Monastery, Arizona, 2010.',
+  },
+
   updates: {
     version: (name) => `Version ${name}`, check: 'Check for a new version', checking: 'Looking for a new version…',
     newest: 'You have the newest version.', failed: 'No connection. Try again later.',

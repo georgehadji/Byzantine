@@ -15,6 +15,7 @@ The rules are checked, not only written down. `test/modules.test.ts` lists what 
 | Part | Files | How it is written | Why |
 |---|---|---|---|
 | Notation | `src/neumes.ts` | Functional: text in, one score out, which nobody changes | Every other source of music, such as a photo, only has to end in the same score |
+| Θέσεις | `formulas/`, `src/formulas.ts` | Tables, each row read into an ordinary score | A formula plays, repeats and is explained like any melody, without code of its own |
 | Theory | `src/theory.ts`, `src/theories/` | Declarative: tables and rules, one file per school. **Strategy**, chosen by name from a registry | A ψάλτης can check a table against the book. A performance says which school it follows, so the page and the explanations ask the same one |
 | Engine | `src/engine.ts` | An **interpreter** in passes: follow the neumes, find the έλξεις, give pitches, work in the signs of quality | Each pass depends only on the one before and can be read against its paragraph of the book |
 | Practice | `src/exercises.ts`, `src/turns.ts`, `src/apichima.ts` | Functional: a performance in, another performance out | They combine freely, because each result is again a performance |
