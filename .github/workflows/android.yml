@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore: ['site/**'] # the website is not part of the app, so it makes no new version
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true

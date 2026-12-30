@@ -67,6 +67,7 @@ web/read.ts, web/photo.ts              the screen that reads a photo and lets th
 web/ez.ts        draws the page with the EZ neume fonts in web/fonts/
 android/         a shell that shows the player
 tools/           commands for the computer, such as the WAV samples, the choice of the θέσεις and the training of the reader
+site/            the website, https://polytonik.co/terirem/; the live copy is public/terirem/ in the Polytonik repository
 ```
 
 `src/` uses nothing from Node, Android or the browser. `test/modules.test.ts` fails if a part, there or in `web/`, imports something it should not.
