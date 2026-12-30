@@ -75,7 +75,8 @@ const KANONAKI: Plucked = {
 
 export const INSTRUMENTS = {
   choir: { label: { el: 'Χορός', en: 'Choir' }, play: (melody) => singTogether(melody, MEN, 0.3, APART) },
-  man: { label: { el: 'Άνδρας', en: 'Man' }, play: (melody) => sing(melody, MAN, 0.3) },
+  /** Called Athos at George's wish. The key stays `man`, because phones have it saved as the chosen voice. */
+  man: { label: { el: 'Άθως', en: 'Athos' }, play: (melody) => sing(melody, MAN, 0.3) },
   /** Sounds an octave above the men, as when women sing the same melody. */
   woman: { label: { el: 'Γυναίκα', en: 'Woman' }, octave: 2, play: (melody) => sing(melody, WOMAN, 0.3) },
   /** Sounds an octave above the men. */
