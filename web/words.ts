@@ -1,5 +1,6 @@
 // The language of the app: the one the user chose, or else the phone's if the app speaks it.
 import type { Label, Language } from '../src/label.ts';
+import type { NoteName } from '../src/notes.ts';
 import { chosen } from './choices.ts';
 import { el } from './words/el.ts';
 import type { Words } from './words/el.ts';
@@ -11,8 +12,8 @@ export const LANGUAGES: Record<Language, { name: string; words: Words }> = { el:
 export const language: Language = Object.hasOwn(LANGUAGES, chosen.language) ? chosen.language as Language : /^el\b/.test(navigator.language) ? 'el' : 'en';
 export const { words } = LANGUAGES[language];
 export const inLanguage = (label: Label) => label[language];
-/** A name that is the same in every language, such as the first words of a hymn. */
-export const same = (text: string): Label => ({ el: text, en: text });
+/** A note as the user reads it, such as "Νη΄" for ni'. */
+export const noteText = (name: string) => name.replace(/[a-z]+/, (n) => words.notes[n as NoteName]).replaceAll("'", '΄').replace(',', '');
 
 /** Fills in the texts of index.html. They come before anything else is drawn. */
 document.documentElement.lang = language;

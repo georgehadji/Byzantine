@@ -5,9 +5,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseScore } from '../src/neumes.ts';
-import type { Label } from '../src/label.ts';
-import type { Apichima } from '../src/neumes.ts';
-import type { Style } from '../src/notes.ts';
+import type { ScoreEntry } from './scores.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = process.argv[2];
@@ -17,8 +15,6 @@ if (existsSync(out) && readdirSync(out).length && !existsSync(join(out, 'scores'
   throw new Error(`${out} already holds other files; name a new or empty folder`);
 }
 
-/** What the player needs to list a score without opening it. */
-export interface ScoreEntry { file: string; title: Label; mode: number; style: Style; practice?: true; apichima?: Apichima }
 const index = readdirSync(join(root, 'scores')).filter((file) => file.endsWith('.txt')).map((file): ScoreEntry => {
   const { title, titleEn, mode, style, practice, apichima } = parseScore(readFileSync(join(root, 'scores', file), 'utf8'));
   return { file, title: { el: title, en: titleEn ?? title }, mode, style, practice, apichima };

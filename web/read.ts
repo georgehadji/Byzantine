@@ -1,92 +1,61 @@
 // The reading screen: a photo of a printed page, what was read from it line by line, and the means to correct it.
+// Whatever the user does is an `Edit`; the screen is drawn from the desk that comes out of it.
 import { perform } from '../src/engine.ts';
 import { GROUPS } from '../src/neumes.ts';
 import { NOTE_NAMES } from '../src/notes.ts';
 import type { Style } from '../src/notes.ts';
-import type { PhthoraSign } from '../src/page.ts';
-import type { Gray } from '../src/reader/image.ts';
-import type { ReadLine } from '../src/reader/index.ts';
 import type { ReadItem } from '../src/reader/layout.ts';
-import { PHTHORA_SIGNS, PHTHORES } from '../src/reader/score.ts';
-import { THEORIES } from '../src/theories/index.ts';
-import { $, drawingOf, noteText, placeDrawing, svg } from './draw.ts';
+import { SIGNS, cellOf, edit, nextSpot, review, spotsOf, toCheck } from '../src/reader/sheet.ts';
+import type { Desk, Edit, Review, Sheet, SheetLine, Verdict } from '../src/reader/sheet.ts';
+import { $, drawingOf, el, placeDrawing, svg } from './draw.ts';
 import type { Drawn } from './draw.ts';
 import { canDraw, drawNeume } from './ez.ts';
 import { nameOf } from './names.ts';
 import { giveWay } from './panel.ts';
-import type { PageReply } from './reader-worker.ts';
-import { dropSheet, keepSheet, readSheet } from './sheets.ts';
-import type { Sheet, SheetLine } from './sheets.ts';
-import { words } from './words.ts';
+import { onPhoto, readPhoto } from './photo.ts';
+import { keepSheet, removeSheet } from './scores.ts';
+import { noteText, words } from './words.ts';
 
-/** Below this the user is asked to look. */
-const SURE = 0.6;
-/** The reader looks at no more than this. */
-const LONGEST = 2600;
-/** Points of a line's picture for one ὀλίγον, and in the drawings here. */
-const PRINT = 64, UNIT = 100;
+/** Points of an ὀλίγον in the drawings here. */
+const UNIT = 100;
 /** Heights in a drawn line: the print, then what was read. */
 const PRINT_HEIGHT = 200, READ_HEIGHT = 180;
 /** The size of the drawn neumes, and where they stand: the fonts keep room under them. */
 const EM = (0.9 * UNIT) / drawNeume({ name: 'oligon', signs: [] }).width, BASELINE = PRINT_HEIGHT + 1.8 * EM;
-
 const NEUMES = [...Object.keys(GROUPS), 'stavros', 'rest1', 'rest2', 'rest3'].filter(canDraw);
-const SIGNS = [
-  'klasma', 'apli', 'dipli', 'tripli', 'gorgon', 'gorgon-dot-left', 'gorgon-dot-right', 'digorgon', 'trigorgon', 'argon',
-  'vareia', 'psifiston', 'antikenoma', 'omalon', 'eteron', 'diesis2', 'diesis4', 'yfesi2', 'yfesi4', 'yfesi-geniki', ...PHTHORA_SIGNS,
-];
-/** Of these a neume can have only one. */
-const ONE_OF = [['klasma', 'apli', 'dipli', 'tripli'], SIGNS.filter((s) => /gorgon|argon/.test(s)), SIGNS.filter((s) => /^(diesis|yfesi)/.test(s)), PHTHORA_SIGNS];
 
 interface Host {
-  /** Shows and plays a finished sheet. */
+  /** Shows a finished sheet, and plays it if the user asked to hear it. */
   listen: (sheet: Sheet, atOnce: boolean) => void;
-  removed: (sheet: Sheet) => void;
-  /** Called when the screen closes without either. */
+  /** Called when the screen closes and there is nothing to show. */
   closed: () => void;
 }
 let host: Host;
-let sheet: Sheet;
-let result: ReturnType<typeof readSheet> | undefined;
-/** The neume being looked at. */
-let at: { line: SheetLine; index: number } | undefined;
-let worker: Worker | undefined;
+let desk: Desk;
+/** Undefined if the sheet cannot be written as a score. */
+let result: Review | undefined;
+/** Ends the reading of a photo, while one is read. */
+let stopReading: (() => void) | undefined;
 /** Whether the user left the screen to hear the melody. */
 let atOnce = false;
-/** The part of each line's drawing that changes. */
-const drawn = new Map<SheetLine, { root: HTMLElement; read: SVGElement }>();
+/** Each line on the screen, and the part of it that changes. */
+let drawn: { root: HTMLElement; read: SVGElement; leave: HTMLElement }[] = [];
 
 const texts = words.reading;
 const say = (text: string) => { $('read-status').textContent = text; };
-
-function drawable(item: ReadItem): Drawn {
-  if (item.kind === 'martyria') {
-    const { scales, modes } = THEORIES.committee;
-    return { kind: 'martyria', note: item.name, family: scales[modes[sheet.mode][sheet.style].scale].signs };
-  }
-  const sign = item.signs.find((s) => PHTHORA_SIGNS.includes(s));
-  let phthora: PhthoraSign | undefined;
-  if (sign) phthora = Object.hasOwn(PHTHORES, sign) ? { family: PHTHORES[sign].scale as 'soft', note: sign === 'ph-ni2' ? "ni'" : PHTHORES[sign].notes[0] } : { chroa: sign };
-  return { kind: 'neume', name: item.name, signs: item.signs.filter((s) => s !== sign), phthora };
-}
-
+const drawable = (item: Pick<ReadItem, 'kind' | 'name' | 'signs'>): Drawn => cellOf(item, desk.sheet);
 const known = (item: ReadItem) => item.kind === 'martyria' || canDraw(item.name);
+const verdictOf = (line: number, index: number): Verdict => result?.verdicts[line][index] ?? { cut: false, doubt: false };
 
-/** What the user should know about an item. */
-function verdict(line: SheetLine, index: number) {
-  const row = result?.sung.indexOf(line) ?? -1, item = line.items[index];
-  const [fits, reached, cut] = row < 0 || !result ? [] : [result.fits[row][index], result.reached[row][index], result.cut[row][index]];
-  return { item, fits, reached, cut: !!cut, doubt: row >= 0 && (item.sure < SURE || !!cut || !!item.loose) };
-}
-
-function drawLine(line: SheetLine) {
-  const { root, read } = drawn.get(line)!;
+function drawLine(line: SheetLine, row: number) {
+  const { root, read, leave } = drawn[row], { at } = desk;
   root.classList.toggle('off', !!line.off);
+  leave.textContent = line.off ? texts.putBack : texts.leaveOut;
   read.replaceChildren();
   line.items.forEach((item, index) => {
-    const { doubt, fits } = verdict(line, index);
+    const { doubt, fits } = verdictOf(row, index);
     const x = (item.from - line.left) * UNIT, width = Math.max(24, (item.to - item.from) * UNIT);
-    const chosen = at?.line === line && at.index === index;
+    const chosen = at?.line === row && at.index === index;
     if (doubt || chosen) svg(read, 'rect', { class: chosen ? 'chosen' : 'doubt', x: x - 5, y: 4, width: width + 10, height: PRINT_HEIGHT + READ_HEIGHT - 8, rx: 10 });
     if (fits === false) svg(read, 'rect', { class: 'misfit', x: x - 14, y: PRINT_HEIGHT + READ_HEIGHT - 9, width: width + 28, height: 7 });
     if (!known(item)) return;
@@ -95,93 +64,75 @@ function drawLine(line: SheetLine) {
   });
 }
 
-function addLine(line: SheetLine) {
-  const root = document.createElement('div');
-  root.className = 'read-line';
-  const picture = svg(root, 'svg', { viewBox: `0 0 ${line.wide * UNIT} ${PRINT_HEIGHT + READ_HEIGHT}`, role: 'img', 'aria-label': texts.line });
-  svg(picture, 'image', { href: line.print, x: 0, y: 0, width: line.wide * UNIT, height: PRINT_HEIGHT, preserveAspectRatio: 'none' });
+/** Puts a line on the screen. Its print stays; `drawLine` draws what was read. */
+function addLine({ print, left, wide }: SheetLine, row: number) {
+  const root = el('div', 'read-line');
+  const picture = svg(root, 'svg', { viewBox: `0 0 ${wide * UNIT} ${PRINT_HEIGHT + READ_HEIGHT}`, role: 'img', 'aria-label': texts.line });
+  svg(picture, 'image', { href: print, x: 0, y: 0, width: wide * UNIT, height: PRINT_HEIGHT, preserveAspectRatio: 'none' });
   const read = svg(picture, 'g', { class: 'signs' });
   picture.addEventListener('click', (event) => {
-    const box = picture.getBoundingClientRect();
-    const x = ((event.clientX - box.left) / box.width) * line.wide + line.left;
+    const box = picture.getBoundingClientRect(), { items } = desk.sheet.lines[row];
+    const x = ((event.clientX - box.left) / box.width) * wide + left;
     const off = ({ from, to }: ReadItem) => Math.abs(x - (from + to) / 2);
-    let index = 0;
-    line.items.forEach((item, i) => { if (off(item) < off(line.items[index])) index = i; });
-    if (line.items.length) select({ line, index });
+    const index = items.reduce((nearest, item, i) => (off(item) < off(items[nearest]) ? i : nearest), 0);
+    if (items.length) look({ line: row, index });
   });
-  const leave = document.createElement('button');
+  const leave = el('button', 'quiet');
   leave.type = 'button';
-  leave.className = 'quiet';
-  const name = () => { leave.textContent = line.off ? texts.putBack : texts.leaveOut; };
-  name();
-  leave.addEventListener('click', () => {
-    if (line.off) delete line.off;
-    else line.off = true;
-    name();
-    changed();
-  });
+  leave.addEventListener('click', () => change({ do: 'turn line', line: row }));
   root.append(leave);
   $('lines').append(root);
-  drawn.set(line, { root, read });
-  fitWidths();
+  drawn.push({ root, read, leave });
 }
 
 /** Lines keep their sizes to each other, so a short one is not blown up. */
 function fitWidths() {
-  const widest = Math.max(...sheet.lines.map((line) => line.wide));
-  for (const [line, { root }] of drawn) root.firstElementChild!.setAttribute('width', `${(line.wide / widest) * 100}%`);
+  const { lines } = desk.sheet, widest = Math.max(...lines.map((line) => line.wide));
+  drawn.forEach(({ root }, row) => root.firstElementChild!.setAttribute('width', `${(lines[row].wide / widest) * 100}%`));
 }
 
-const everyItem = () => sheet.lines.flatMap((line) => line.items.map((_, index) => ({ line, index })));
-const toCheck = () => everyItem().filter(({ line, index }) => {
-  const { doubt, fits, item } = verdict(line, index);
-  return doubt || (fits === false && item.kind === 'martyria');
-});
+function drawLines() {
+  desk.sheet.lines.slice(drawn.length).forEach((line) => addLine(line, drawn.length));
+  desk.sheet.lines.forEach(drawLine);
+}
 
 function summarize() {
-  if (worker) return; // still reading
-  if (!sheet.lines.length) return;
-  const items = everyItem().map(({ line, index }) => verdict(line, index));
-  const doubts = items.filter(({ doubt }) => doubt).length;
-  const misfits = items.filter(({ fits, item }) => fits === false && item.kind === 'martyria').length;
-  const some = doubts + misfits > 0;
-  say(some ? texts.toCheck(doubts, misfits) : texts.allWell);
+  if (stopReading || !desk.sheet.lines.length) return;
+  const { doubts, misfits } = toCheck(desk.sheet, result ?? { verdicts: [] });
+  const some = doubts.length + misfits.length > 0;
+  say(some ? texts.toCheck(doubts.length, misfits.length) : texts.allWell);
   $<HTMLButtonElement>('next-doubt').hidden = !some;
 }
 
-/** After every change: works the melody out again, draws, and keeps the sheet. */
-function changed() {
-  try { result = readSheet(sheet); } catch { result = undefined; }
-  for (const line of sheet.lines) drawLine(line);
-  $<HTMLButtonElement>('listen').disabled = !!worker || !result?.score.items.some((item) => item.kind === 'note');
+/** Works the melody out again, draws everything, and keeps the sheet. */
+function refresh() {
+  const { sheet } = desk;
+  try { result = review(sheet); } catch { result = undefined; }
+  drawLines();
+  fitWidths();
+  $<HTMLButtonElement>('listen').disabled = !!stopReading || !result?.score.items.some((item) => item.kind === 'note');
   summarize();
   drawPanel();
   keep();
 }
-
 function keep() {
-  if (sheet.lines.length) keepSheet(sheet).catch(() => say(texts.noRoom));
+  if (desk.sheet.lines.length) keepSheet(desk.sheet).catch(() => say(texts.noRoom));
 }
-
-function select(place: typeof at) {
-  at = place;
-  for (const line of sheet.lines) drawLine(line);
+function change(how: Edit) {
+  desk = edit(desk, how);
+  refresh();
+}
+/** Only what is looked at changes, not the melody. */
+function look(at: Desk['at']) {
+  desk = edit(desk, { do: 'look', at });
+  drawLines();
   drawPanel();
-  if (at) drawn.get(at.line)!.root.scrollIntoView({ block: 'start', behavior: 'smooth' });
-}
-
-/** Changes the chosen item. What the user says is sure. */
-function correct(change: Partial<ReadItem>) {
-  if (!at) return;
-  const { loose: _, ...item } = at.line.items[at.index];
-  at.line.items[at.index] = { ...item, ...change, sure: 1 };
-  changed();
+  if (at) drawn[at.line].root.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function choice(parent: Element, sign: Drawn, label: string, on: boolean, choose: () => void) {
-  const button = document.createElement('button');
+  const button = el('button', 'choice');
   button.type = 'button';
-  button.className = 'choice';
   button.ariaLabel = label;
   button.title = label;
   button.ariaPressed = String(on);
@@ -193,9 +144,10 @@ function choice(parent: Element, sign: Drawn, label: string, on: boolean, choose
 }
 
 function drawPanel() {
+  const { sheet, at } = desk;
   $('fix').hidden = !at;
   if (!at) return;
-  const { line, index } = at, { item, reached, fits, cut } = verdict(line, index);
+  const line = sheet.lines[at.line], item = line.items[at.index], { reached, fits, cut } = verdictOf(at.line, at.index);
   const notes = [nameOf(item)];
   if (item.kind === 'neume' && reached) notes.push(texts.reaches(noteText(reached)));
   if (item.kind === 'martyria' && fits === false && reached) notes.push(texts.misfit(noteText(reached)));
@@ -212,104 +164,51 @@ function drawPanel() {
 
   for (const id of ['choices', 'sign-choices']) $(id).replaceChildren();
   $('sign-choices').hidden = item.kind === 'martyria' || item.name === 'stavros';
-  const plain = (name: string): ReadItem => ({ ...item, kind: 'neume', name, signs: [] });
   for (const name of NEUMES) {
-    const on = item.kind === 'neume' && item.name === name;
-    choice($('choices'), drawable(plain(name)), nameOf(plain(name)), on, () => correct({ kind: 'neume', name }));
+    const plain = { kind: 'neume' as const, name, signs: [] };
+    choice($('choices'), drawable(plain), nameOf(plain), item.kind === 'neume' && item.name === name, () => change({ do: 'correct', as: { kind: 'neume', name } }));
   }
   for (const name of NOTE_NAMES) {
-    const station: ReadItem = { ...item, kind: 'martyria', name, signs: [] };
-    choice($('choices'), drawable(station), nameOf(station), item.kind === 'martyria' && item.name === name, () => correct({ kind: 'martyria', name, signs: [] }));
+    const station = { kind: 'martyria' as const, name, signs: [] };
+    choice($('choices'), drawable(station), nameOf(station), item.kind === 'martyria' && item.name === name, () => change({ do: 'correct', as: station }));
   }
   if ($('sign-choices').hidden) return;
-  const base = known(item) ? item.name : 'oligon';
+  const base = known(item) && !/^rest/.test(item.name) ? item.name : 'oligon';
   for (const sign of SIGNS) {
-    const on = item.signs.includes(sign), rivals = ONE_OF.find((group) => group.includes(sign)) ?? [];
-    const example = { ...plain(/^rest/.test(base) ? 'oligon' : base), signs: [sign] };
-    choice($('sign-choices'), drawable(example), nameOf({ ...example, name: '' }), on, () =>
-      correct({ signs: on ? item.signs.filter((s) => s !== sign) : [...item.signs.filter((s) => !rivals.includes(s)), sign] }));
+    const signs = [sign];
+    choice($('sign-choices'), drawable({ kind: 'neume', name: base, signs }), nameOf({ kind: 'neume', name: '', signs }), item.signs.includes(sign), () => change({ do: 'turn sign', sign }));
   }
 }
 
-function step(way: 1 | -1, among = everyItem()) {
-  if (!among.length) return;
-  const all = everyItem(), here = at ? all.findIndex(({ line, index }) => line === at!.line && index === at!.index) : -1;
-  const place = (p: { line: SheetLine; index: number }) => all.findIndex(({ line, index }) => line === p.line && index === p.index);
-  const next = way > 0 ? among.find((p) => place(p) > here) : among.findLast((p) => place(p) < here);
-  select(next ?? among[way > 0 ? 0 : among.length - 1]);
-}
-
-/** The photo as grey points, upright and no larger than needed. */
-async function grey(file: Blob): Promise<Gray> {
-  const picture = await createImageBitmap(file);
-  const scale = Math.min(1, LONGEST / Math.max(picture.width, picture.height));
-  const width = Math.round(picture.width * scale), height = Math.round(picture.height * scale);
-  const canvas = new OffscreenCanvas(width, height), pen = canvas.getContext('2d', { willReadFrequently: true })!;
-  pen.fillStyle = '#fff';
-  pen.fillRect(0, 0, width, height);
-  pen.imageSmoothingQuality = 'high';
-  pen.drawImage(picture, 0, 0, width, height);
-  picture.close();
-  const { data } = pen.getImageData(0, 0, width, height), points = new Uint8Array(width * height);
-  for (let i = 0; i < points.length; i++) points[i] = (data[4 * i] * 77 + data[4 * i + 1] * 150 + data[4 * i + 2] * 29) >> 8;
-  return { width, height, data: points };
-}
-
-/** Keeps the part of the line that has neumes, as a small picture. */
-function keepLine({ image, items }: ReadLine): SheetLine {
-  const left = Math.max(0, Math.min(...items.map((item) => item.from)) - 0.35);
-  const right = Math.min(image.width / PRINT, Math.max(...items.map((item) => item.to)) + 0.35);
-  const x0 = Math.floor(left * PRINT), width = Math.ceil(right * PRINT) - x0;
-  const canvas = document.createElement('canvas');
-  Object.assign(canvas, { width, height: image.height });
-  const pen = canvas.getContext('2d')!, points = pen.createImageData(width, image.height);
-  for (let y = 0; y < image.height; y++) {
-    for (let x = 0; x < width; x++) points.data.set([0, 0, 0, 255 - (image.data[y * image.width + x0 + x] ?? 255)], (y * width + x) * 4);
-  }
-  pen.putImageData(points, 0, 0); // ink on nothing, so it can be shown in light and dark
-  return { print: canvas.toDataURL('image/webp', 0.7), left: x0 / PRINT, wide: width / PRINT, items };
-}
-
-async function readPhoto(file: Blob) {
-  worker?.terminate();
-  say(texts.opening);
-  let points: Gray;
-  try { points = await grey(file); } catch {
-    say(texts.notPicture);
-    return;
-  }
-  const before = sheet.lines.length, mine = new Worker(new URL('./reader-worker.ts', import.meta.url), { type: 'module' });
-  const end = () => {
-    mine.terminate();
-    if (worker === mine) worker = undefined;
+function read(file: Blob) {
+  stopReading?.();
+  const before = desk.sheet.lines.length;
+  const over = () => {
+    stopReading = undefined;
     $('reading').ariaBusy = 'false';
   };
-  worker = mine;
   $('reading').ariaBusy = 'true';
-  say(texts.looking);
-  mine.onmessage = ({ data: { line, done, all } }: MessageEvent<PageReply>) => {
-    if (line) {
-      const kept = keepLine(line);
-      sheet.lines.push(kept);
-      addLine(kept);
-    }
-    if (done === all) {
-      end();
-      if (sheet.lines.length === before) {
-        say(texts.nothing);
-        return;
-      }
-    } else say(texts.atLine(done + 1, all));
-    if (line || done === all) changed();
-  };
-  mine.onerror = () => { end(); say(texts.broke); changed(); };
-  mine.postMessage(points, [points.data.buffer as ArrayBuffer]);
+  say(texts.opening);
+  stopReading = readPhoto(file, {
+    read(done, all, line) {
+      if (done === all) over();
+      if (line) change({ do: 'add line', line });
+      else if (done === all) refresh();
+      if (done < all) say(texts.atLine(done + 1, all));
+      else if (desk.sheet.lines.length === before) say(texts.nothing);
+    },
+    failed(why) {
+      over();
+      refresh();
+      say(why === 'broke' ? texts.broke : texts.notPicture);
+    },
+  });
 }
 
-function show(opened: Sheet) {
-  sheet = opened;
-  at = undefined;
-  drawn.clear();
+/** Opens a sheet, new or read before. */
+export function openSheet(sheet: Sheet) {
+  desk = { sheet };
+  drawn = [];
   $('lines').replaceChildren();
   $<HTMLInputElement>('read-title').value = sheet.title;
   $<HTMLSelectElement>('read-mode').value = String(sheet.mode);
@@ -320,52 +219,38 @@ function show(opened: Sheet) {
   giveWay();
   if (String(history.state).startsWith('panel')) history.replaceState('reading', '');
   else if (history.state !== 'reading') history.pushState('reading', '');
-  sheet.lines.forEach(addLine);
-  changed();
+  refresh();
 }
-
-function hide() {
-  worker?.terminate();
-  worker = undefined;
-  at = undefined;
-  $('reading').hidden = true;
-  $('player').hidden = false;
-}
-
-/** Opens a sheet that was read before. */
-export const correctSheet = (opened: Sheet) => show(opened);
 
 /** Starts a new sheet from a photo. The ἦχος is a first guess that the user can change. */
 export function readNew(file: File, mode: number, others: number) {
-  show({ id: crypto.randomUUID(), title: texts.newTitle(others + 1), mode, style: 'sticheraric', lines: [] });
-  void readPhoto(file);
+  openSheet({ id: crypto.randomUUID(), title: texts.newTitle(others + 1), mode, style: 'sticheraric', lines: [] });
+  read(file);
 }
 
-/** The first file chosen; the same one can be chosen again afterwards. */
-export function onPhoto(input: HTMLInputElement, use: (file: File) => void) {
-  input.addEventListener('change', () => {
-    const file = input.files?.[0];
-    input.value = '';
-    if (file) use(file);
-  });
+function close() {
+  stopReading?.();
+  stopReading = undefined;
+  $('reading').hidden = true;
+  $('player').hidden = false;
+  if (desk.sheet.lines.length) host.listen(desk.sheet, atOnce);
+  else host.closed();
+  atOnce = false;
 }
 
-export function setUp(given: Host) {
+export function setUpReading(given: Host) {
   host = given;
   $('read-mode').append(...words.modeNames.map((name, i) => new Option(name, String(i + 1))));
   $('read-style').append(...Object.entries(words.styles).map(([style, name]) => new Option(name, style)));
-  $('read-title').addEventListener('input', () => { sheet.title = $<HTMLInputElement>('read-title').value.trim() || sheet.title; keep(); });
-  $('read-mode').addEventListener('change', () => { sheet.mode = Number($<HTMLSelectElement>('read-mode').value); changed(); });
-  $('read-style').addEventListener('change', () => { sheet.style = $<HTMLSelectElement>('read-style').value as Style; changed(); });
-  onPhoto($<HTMLInputElement>('more-photo'), (file) => void readPhoto(file));
-  $('back').addEventListener('click', () => history.back());
-  addEventListener('popstate', () => {
-    if ($('reading').hidden) return;
-    hide();
-    if (sheet.lines.length) host.listen(sheet, atOnce);
-    else host.closed();
-    atOnce = false;
+  $('read-title').addEventListener('input', () => {
+    desk = edit(desk, { do: 'describe', as: { title: $<HTMLInputElement>('read-title').value.trim() || desk.sheet.title } });
+    keep();
   });
+  $('read-mode').addEventListener('change', () => change({ do: 'describe', as: { mode: Number($<HTMLSelectElement>('read-mode').value) } }));
+  $('read-style').addEventListener('change', () => change({ do: 'describe', as: { style: $<HTMLSelectElement>('read-style').value as Style } }));
+  onPhoto($<HTMLInputElement>('more-photo'), read);
+  $('back').addEventListener('click', () => history.back());
+  addEventListener('popstate', () => { if (!$('reading').hidden) close(); });
   $('listen').addEventListener('click', () => {
     try { perform(result!.score); } catch {
       say(texts.unplayable);
@@ -382,27 +267,18 @@ export function setUp(given: Host) {
       setTimeout(() => { button.dataset.asked = ''; button.textContent = texts.remove; }, 4000);
       return;
     }
-    void dropSheet(sheet.id).catch(() => undefined);
-    sheet.lines = [];
-    host.removed(sheet);
+    void removeSheet(desk.sheet).catch(() => undefined);
+    desk = { sheet: { ...desk.sheet, lines: [] } };
     history.back();
   });
-  $('next-doubt').addEventListener('click', () => step(1, toCheck()));
+  const step = (way: 1 | -1, among = spotsOf(desk.sheet)) => { if (among.length) look(nextSpot(among, desk.at, way)); };
+  $('next-doubt').addEventListener('click', () => {
+    const { doubts, misfits } = toCheck(desk.sheet, result ?? { verdicts: [] });
+    step(1, [...doubts, ...misfits]);
+  });
   $('fix-back').addEventListener('click', () => step(-1));
   $('fix-on').addEventListener('click', () => step(1));
-  $('fix-close').addEventListener('click', () => select(undefined));
-  $('fix-remove').addEventListener('click', () => {
-    if (!at) return;
-    at.line.items.splice(at.index, 1);
-    at = at.line.items.length ? { line: at.line, index: Math.min(at.index, at.line.items.length - 1) } : undefined;
-    changed();
-  });
-  $('fix-add').addEventListener('click', () => {
-    if (!at) return;
-    const { line, index } = at, from = line.items[index].to, to = line.items[index + 1]?.from ?? from + 0.6;
-    const middle = Math.min((from + to) / 2, line.left + line.wide - 0.25), half = Math.max(0.2, Math.min(0.5, (to - from) / 2));
-    line.items.splice(index + 1, 0, { kind: 'neume', name: 'ison', signs: [], from: middle - half, to: middle + half, sure: 1 });
-    at = { line, index: index + 1 };
-    changed();
-  });
+  $('fix-close').addEventListener('click', () => look(undefined));
+  $('fix-remove').addEventListener('click', () => change({ do: 'erase' }));
+  $('fix-add').addEventListener('click', () => change({ do: 'insert' }));
 }

@@ -1,64 +1,54 @@
 // The player screen: shows what is opened, plays it, and keeps the place in it.
+// It holds one state: the opened melody and the place in it. A tap makes the next place with `move`, a choice in the
+// settings makes a new performance, and the screen and the sound follow from the two.
 import { onBaseOf, precede } from '../src/apichima.ts';
 import { perform } from '../src/engine.ts';
-import type { Performance } from '../src/engine.ts';
+import { listenTo } from '../src/listen.ts';
+import type { Judged, Result } from '../src/listen.ts';
 import type { Score } from '../src/neumes.ts';
-import type { Cell } from '../src/page.ts';
-import { judge, moriaOf, offBy } from '../src/listen.ts';
-import type { Heard } from '../src/listen.ts';
+import { START, beatOf, beatsOf, courseOf, move, noteAt, repeated } from '../src/place.ts';
+import type { Course, Move, Place } from '../src/place.ts';
 import { DEFAULT_NI_HZ } from '../src/synth.ts';
-import { arrange, phrases, placeAt, turns } from '../src/turns.ts';
+import { arrange, placeAt, turns } from '../src/turns.ts';
 import * as chart from './chart-view.ts';
-import { chosen, save } from './choices.ts';
-import { $, drawingOf, el, noteText, placeDrawing } from './draw.ts';
-import { isHeld, openDrone, releaseDrone, setUpDrone } from './drone.ts';
-import { explain } from './explain.ts';
-import { PRACTICE, apichimaBefore, choose as chooseMelody, drillsOf, dropSheet, find, first, intervals, keepSheet, modeName, plainOf, scoreOf, setUpLibrary, sheetCount } from './library.ts';
-import type { Entry } from './library.ts';
+import { LIMITS, choose, chosen, onChoice } from './choices.ts';
+import { $ } from './draw.ts';
 import { closeMicrophone, openMicrophone, sungNow } from './microphone.ts';
+import { intervals, modeName } from './names.ts';
 import * as neumes from './neume-view.ts';
-import { closePanel, openPanel } from './panel.ts';
-import { onInterruption } from './phone.ts';
 import * as playback from './playback.ts';
-import { correctSheet, onPhoto, readNew, setUp as setUpReader } from './read.ts';
-import { radio, setUpSettings, showSize, showSwitch, sizeLimits } from './settings.ts';
-import { setUpUpdates } from './updates.ts';
-import { inLanguage, words } from './words.ts';
+import { PRACTICE, apichimaBefore, drillsOf, find, plainOf, scoreOf } from './scores.ts';
+import type { Entry } from './scores.ts';
+import { openSign } from './sign-panel.ts';
+import { inLanguage, noteText, words } from './words.ts';
 
 const say = words.player;
-/** Within this time of its start, «Πίσω» goes to the phrase before. */
-const JUST_BEGUN = 1.5;
 /** How long the result of an answer stays in sight. */
 const RESULT_MS = 3500;
 
-let opened: Entry;
-let score: Score;
-let played: Performance;
-/** What gives the ἦχος first, if the user wants it. */
-let apichima: Awaited<ReturnType<typeof apichimaBefore>>;
-/** In beats. */
-let parts: [number, number][] = [];
-/** The note that is lit; -1 for none. */
-let shown = -1;
-/** The note to start from; -1 for the beginning. */
-let from = -1;
-/** The notes to repeat instead of a phrase, first and last. */
-let stretch: [number, number] | undefined;
+/** What is opened. */
+interface Opened {
+  entry: Entry;
+  score: Score;
+  /** What gives the ἦχος first, if the user wants it. */
+  apichima: Awaited<ReturnType<typeof apichimaBefore>>;
+}
+let opened: Opened;
+/** The score as it sounds with what is chosen now. */
+let course: Course;
+let place = START;
 /** The user is dragging the line of time. */
 let seeking = false;
 
 const seek = $<HTMLInputElement>('seek');
-const beatOf = (note: number) => played.melody[note]?.startBeat ?? 0;
-const endOf = (note: number) => played.melody[note + 1]?.startBeat ?? played.beats;
-const noteAt = (beat: number) => played.melody.findLastIndex((n) => n.startBeat <= beat + 1e-9);
-const partAt = (beat: number) => parts.findLastIndex(([start]) => start <= beat + 1e-9);
+const isPractice = () => opened.entry.mode === PRACTICE;
 
 function clock(beat: number) {
-  const seconds = Math.round((beat * 60) / played.tempo);
+  const seconds = Math.round((beat * 60) / course.played.tempo);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-const legend = () => (!chosen.chart ? say.tapOrHold : opened.mode === PRACTICE ? say.numbersAreMoria
+const legend = () => (!chosen.chart ? say.tapOrHold : isPractice() ? say.numbersAreMoria
   : chosen.attractions ? say.redIsMoved : say.noneMoved);
 
 /** Moves the clock and the line of time. */
@@ -70,31 +60,31 @@ function showTime(beat: number) {
   seek.ariaValueText = say.timeOf(time, $('length').textContent!);
 }
 
-function show(note: number, before = '') {
-  for (const view of [neumes, chart]) view.light(note, shown);
-  shown = note;
-  const n = played.melody[note];
+/** Lights the note of the place, and says its name. */
+function show(next: Place, before = '') {
+  for (const view of [neumes, chart]) view.light(next.lit, place.lit);
+  place = next;
+  const n = course.played.melody[place.lit];
   const text = !n ? legend() : before + noteText(n.name) + (n.attraction ? say.moved(n.attraction) : '');
   if ($('note').textContent !== text) $('note').textContent = text;
 }
 
 /** Shades what will be repeated. */
 function shade() {
-  const beat = beatOf(shown < 0 ? from : shown);
-  const [start, end] = !chosen.repeat ? [0, 0] : stretch ? [beatOf(stretch[0]), endOf(stretch[1])] : parts[partAt(beat)] ?? [0, 0];
-  neumes.shade((note) => beatOf(note) >= start && beatOf(note) < end);
-  $('repeat-what').textContent = stretch ? say.stretch : say.phrase;
+  const [start, end] = chosen.repeat ? repeated(course, place) : [0, 0];
+  neumes.shade((note) => beatOf(course, note) >= start && beatOf(course, note) < end);
+  $('repeat-what').textContent = place.stretch ? say.stretch : say.phrase;
 }
 
 function draw() {
+  if (!opened) return; // the app is still starting
+  const { played, phrases } = course;
   $('page').hidden = chosen.chart;
   $('chart').hidden = !chosen.chart;
-  if (chosen.chart) chart.draw(played, { ison: chosen.ison, intervals: opened.mode === PRACTICE, tapped: goTo });
+  if (chosen.chart) chart.draw(played, { ison: chosen.ison, intervals: isPractice(), tapped });
   // Practice is παραλλαγή: the notes are sung by name.
-  else neumes.draw(score, played, { names: chosen.names || opened.mode === PRACTICE, attractions: chosen.attractionSigns, phrases: parts });
-  const lit = shown;
-  shown = -1;
-  show(lit);
+  else neumes.draw(opened.score, played, { names: chosen.names || isPractice(), attractions: chosen.attractionSigns, phrases });
+  show(place);
   shade();
 }
 
@@ -105,102 +95,77 @@ function showState() {
   $('note').ariaLive = playing ? 'off' : 'polite'; // a screen reader must not speak every note over the music
 }
 
-/** Follows the singer through the answers of one playing. */
-function listener(niHz: number) {
-  let heard: Heard[] = [], next = -1, last = -1, right = 0, all = 0;
-  const settle = (upTo: number) => {
-    for (; next >= 0 && next <= last && endOf(next) <= upTo; next++) {
-      const { verdict, off } = judge(next, played.melody[next], heard);
-      all++;
-      if (verdict === 'silent') continue;
-      if (verdict === 'reached') right++;
-      neumes.mark(next, verdict, off > 0 ? '↓' : '↑');
-    }
-  };
-  return {
-    /** The singer's turn, at a beat of the melody. Returns what to say about the voice. */
-    hear(beat: number, context: AudioContext): string {
-      const note = noteAt(beat);
-      if (next < 0) {
-        neumes.clearMarks();
-        next = note;
-        heard = [];
-        right = all = 0;
-      }
-      last = note;
-      const hz = sungNow(context);
-      if (hz) heard.push({ beat, moria: moriaOf(hz, niHz) });
-      settle(beat);
-      const { startBeat, beats } = played.melody[note];
-      if (!hz || beat < startBeat + beats / 4) return ''; // the voice is still on its way
-      const off = Math.round(offBy(moriaOf(hz, niHz), played.melody[note].moria));
-      return say.sung(off);
-    },
-    /** The singer's turn is over. Returns the result once. */
-    result(): string {
-      if (next < 0) return '';
-      settle(Infinity);
-      next = -1;
-      return say.reached(right, all);
-    },
-  };
+/** Marks how the singer reached each note, on the page. */
+function mark(judged: Judged[]) {
+  for (const { note, verdict, off } of judged) if (verdict !== 'silent') neumes.mark(note, verdict, off > 0 ? '↓' : '↑');
 }
 
 /** Ends the sound. The next one starts from the chosen note. */
-function halt() {
+export function halt() {
   playback.end();
   closeMicrophone();
   $('page').classList.remove('yours');
   chart.follow();
   showState();
-  if (!played) return;
-  show(from);
-  showTime(beatOf(from));
+  if (!opened) return;
+  show(move(place, { to: 'rest' }, course));
+  showTime(beatOf(course, place.from));
 }
 
 /** The melody before it, on the pitch of this one. */
 function sungFirst() {
-  if (!apichima) return undefined;
-  const alone = perform(apichima.score, chosen);
-  return apichima.asWritten ? alone : onBaseOf(played, alone);
+  if (!opened.apichima) return undefined;
+  const { score, asWritten } = opened.apichima, alone = perform(score, chosen);
+  return asWritten ? alone : onBaseOf(course.played, alone);
 }
 
 /** `opening` is for a melody that has not begun: the ἀπήχημα and the count come first. */
-function play(beat: number, opening = false) {
-  const list = turns(score, played, beat, {
-    repeat: chosen.repeat, answer: chosen.answer, ramp: chosen.ramp, countIn: opening && chosen.countIn,
-    stretch: stretch && [beatOf(stretch[0]), endOf(stretch[1])],
+export function play(beat = beatOf(course, place.from), opening = false) {
+  const { played } = course, { ison, instrument, repeat, answer, ramp } = chosen;
+  const list = turns(opened.score, played, beat, {
+    repeat, answer, ramp, countIn: opening && chosen.countIn, stretch: place.stretch && beatsOf(course, place.stretch),
   });
-  const { ison, instrument } = chosen, niHz = DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12);
-  const voice = chosen.listen && chosen.answer ? listener(niHz) : undefined;
-  let result = '', until = 0;
-  if (voice) void openMicrophone(); // open only while a melody plays
-  const first = opening && from < 0 ? sungFirst() : undefined, melody = arrange(played, list, chosen.beat);
+  const niHz = DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12);
+  const first = opening && place.from < 0 ? sungFirst() : undefined, melody = arrange(played, list, chosen.beat);
   const { arrangement, lead } = first ? precede(first, melody) : { arrangement: melody, lead: 0 };
+
+  const singer = chosen.listen && answer ? listenTo(played, niHz) : undefined;
+  if (singer) void openMicrophone(); // open only while a melody plays
+  let result = '', until = 0;
+  const tell = (ended?: Result) => {
+    if (!ended) return;
+    mark(ended.judged);
+    result = say.reached(ended.right, ended.all);
+    until = performance.now() + RESULT_MS;
+  };
   playback.start({ performance: arrangement, ison, instrument, niHz }, {
-    at(now, context) {
+    at(now) {
       if (now < lead) {
         if (!seeking && $('note').textContent !== say.apichima) $('note').textContent = say.apichima;
         return;
       }
-      const place = placeAt(list, now - lead);
-      if (!place || seeking) return; // afterwards the echo is still sounding
-      $('page').classList.toggle('yours', place.yours);
-      const said = place.yours && voice?.hear(place.beat, context);
-      const total = !place.yours && voice?.result();
-      if (total) { result = total; until = performance.now() + RESULT_MS; }
-      show(noteAt(place.beat), place.yours ? say.yours : '');
-      if (said) $('note').textContent += said;
+      const here = placeAt(list, now - lead);
+      if (!here || seeking) return; // afterwards the echo is still sounding
+      const note = noteAt(course, here.beat);
+      $('page').classList.toggle('yours', here.yours);
+      show(move(place, { to: 'heard', note }, course), here.yours ? say.yours : '');
+      if (!here.yours) tell(singer?.end());
+      else if (singer) {
+        const { begins, judged, off } = singer.hear(note, here.beat, sungNow());
+        if (begins) neumes.clearMarks();
+        mark(judged);
+        if (off !== undefined) $('note').textContent += say.sung(off);
+      }
       if (performance.now() < until) $('note').textContent = result;
-      if (place.count) $('note').textContent = String(place.count);
-      showTime(place.beat);
-      if (chosen.chart) chart.follow(place.beat);
-      else neumes.follow(shown);
+      if (here.count) $('note').textContent = String(here.count);
+      showTime(here.beat);
+      if (chosen.chart) chart.follow(here.beat);
+      else neumes.follow(place.lit);
     },
     over(failed) {
       halt();
-      result = voice?.result() || (performance.now() < until ? result : '');
-      if (result) $('note').textContent = result;
+      tell(singer?.end());
+      if (performance.now() < until) $('note').textContent = result;
       if (failed) $('note').textContent = say.noSound;
     },
   });
@@ -208,91 +173,80 @@ function play(beat: number, opening = false) {
   shade();
 }
 
-function pause() {
+export function pause() {
   playback.pause();
   closeMicrophone();
   showState();
 }
 
-/** The melody starts at this note, or goes on from there if it is playing. */
-function goTo(note: number) {
-  const playing = playback.state() === 'playing';
-  if (stretch && (note < stretch[0] || note > stretch[1])) stretch = undefined;
-  from = note;
+/** Goes to another place. The melody goes on from there if it is playing. */
+function go(to: Move) {
+  const playing = playback.state() === 'playing', next = move(place, to, course);
+  if (next === place) return;
+  show(next);
   halt();
-  if (playing) play(beatOf(note));
+  if (playing) play();
   else {
-    neumes.follow(note);
+    neumes.follow(Math.max(0, place.from));
     shade();
   }
 }
-
-function skip(way: 1 | -1) {
-  const beat = Math.max(0, beatOf(shown)), here = partAt(beat);
-  const into = ((beat - parts[here][0]) * 60) / played.tempo;
-  const back = into > (playback.state() === 'playing' ? JUST_BEGUN : 0) ? here : here - 1;
-  const next = parts[way > 0 ? here + 1 : Math.max(0, back)];
-  if (next) goTo(noteAt(next[0]));
-}
+const tapped = (note: number) => go({ to: 'note', note });
 
 /** Takes up a changed choice. A melody that is playing goes on from the note it had reached; a paused one stays there. */
 function refresh() {
-  const state = playback.state(), reached = shown;
-  if (state === 'paused') from = reached;
+  if (!opened) return;
+  const state = playback.state(), { lit } = place;
+  if (state === 'paused') place = move(place, { to: 'rest here' }, course);
   playback.end();
-  played = perform(score, chosen);
+  const played = perform(opened.score, chosen);
+  course = courseOf(opened.score, played);
   seek.max = String(played.beats);
   $('length').textContent = clock(played.beats);
-  if (!chosen.repeat) stretch = undefined;
-  parts = phrases(score, played);
+  if (!chosen.repeat) place = move(place, { to: 'whole' }, course);
   const { scrollTop } = $('page');
-  shown = -1;
   draw();
   $('page').scrollTop = scrollTop;
-  if (state === 'playing') play(beatOf(reached), reached < 0); // it was still at the ἀπήχημα
+  if (state === 'playing') play(beatOf(course, lit), lit < 0); // it was still at the ἀπήχημα
   else halt();
   shade();
 }
 
 /** The ways to walk the opened scale, those the hymns need most first. */
 function listDrills() {
-  const list = $<HTMLSelectElement>('drills'), ways = opened.of ? drillsOf(opened) : [];
+  const list = $<HTMLSelectElement>('drills'), { entry } = opened, ways = entry.of ? drillsOf(entry) : [];
   list.replaceChildren(...[true, false].map((common) => {
     const group = document.createElement('optgroup');
     group.label = common ? say.common : say.rare;
     group.append(...ways.filter(({ drill }) => drill!.common === common)
-      .map(({ drill, file }) => new Option(inLanguage(drill!.label), file, false, file === opened.file)));
+      .map(({ drill, file }) => new Option(inLanguage(drill!.label), file, false, file === entry.file)));
     return group;
   }));
   list.hidden = !ways.length;
-  $('correct').hidden = !opened.sheet;
-  $('extra').hidden = list.hidden && !opened.sheet;
+  $('correct').hidden = !entry.sheet;
+  $('extra').hidden = list.hidden && !entry.sheet;
 }
 
 const chosenApichima = async (entry: Entry) => (chosen.apichima ? apichimaBefore(entry, chosen.apichima) : undefined);
 
 async function changeApichima() {
-  const entry = opened, { apichima: size } = chosen, found = await chosenApichima(entry);
-  if (entry !== opened || size !== chosen.apichima) return; // another choice was made meanwhile
-  apichima = found;
-  if (shown < 0 && playback.state() !== 'none') refresh(); // the one before is sounding
+  const { entry } = opened, { apichima: size } = chosen, apichima = await chosenApichima(entry);
+  if (entry !== opened.entry || size !== chosen.apichima) return; // another choice was made meanwhile
+  opened = { ...opened, apichima };
+  if (place.lit < 0 && playback.state() !== 'none') refresh(); // the one before is sounding
 }
 
 let wanted: Entry;
-async function open(entry: Entry) {
+export async function open(entry: Entry) {
   wanted = entry;
-  const [found, before] = await Promise.all([scoreOf(entry), chosenApichima(entry)]);
+  const [score, apichima] = await Promise.all([scoreOf(entry), chosenApichima(entry)]);
   if (wanted !== entry) return; // another score was chosen meanwhile
-  perform(found, chosen); // a score that cannot be played must not replace the one that is open
+  perform(score, chosen); // a score that cannot be played must not replace the one that is open
   playback.end();
-  opened = entry;
-  score = found;
-  apichima = before;
-  from = shown = -1;
-  stretch = undefined;
-  Object.assign(chosen, { file: entry.file, mode: entry.mode });
-  save();
-  const practice = entry.mode === PRACTICE;
+  opened = { entry, score, apichima };
+  place = START;
+  choose({ file: entry.file, mode: entry.mode });
+  const practice = isPractice();
   $('title').textContent = practice ? inLanguage(entry.title) : modeName(entry.mode);
   $('style').textContent = practice ? intervals(perform(await scoreOf(plainOf(entry)))) : inLanguage(entry.title);
   $('scroller').scrollLeft = 0;
@@ -300,136 +254,58 @@ async function open(entry: Entry) {
   refresh();
   $('page').scrollTop = 0;
 }
+/** What is opened now. */
+export const openedEntry = () => opened.entry;
 
-/** What the sign means, and what can be done from it. */
-function openSign(sign: Cell) {
-  const { title, lines } = explain(sign, played);
-  $('sign-title').textContent = title;
-  $('sign-text').replaceChildren(...lines.map((line) => el('p', '', line)));
-  const drawing = drawingOf(sign), picture = $<SVGElement>('sign-picture');
-  picture.setAttribute('width', `${drawing.width}em`);
-  picture.setAttribute('height', '1.95em');
-  picture.replaceChildren();
-  placeDrawing(picture, drawing, 0, 1.95, 1, 'em');
-  const notes = sign.kind === 'neume' && sign.count ? [sign.first, sign.first + sign.count - 1] : undefined;
-  $('sign-stretch').hidden = !notes;
-  const repeat = (first: number, last: number) => {
-    stretch = [first, last];
-    chosen.repeat = true;
-    showSwitch('repeat');
-    save();
-    closePanel('sign');
-    goTo(first);
-  };
-  const lastOf = (note: number) => played.melody.findLastIndex((n) => n.startBeat < parts[partAt(beatOf(note))][1]);
-  $('from-here').onclick = () => { if (notes) repeat(notes[0], stretch && stretch[1] >= notes[0] ? stretch[1] : lastOf(notes[0])); };
-  $('to-here').onclick = () => { if (notes) repeat(stretch && stretch[0] <= notes[0] ? stretch[0] : noteAt(parts[partAt(beatOf(notes[0]))][0]), notes[1]); };
-  openPanel('sign');
-}
+export function setUpPlayer() {
+  neumes.setUpPage({
+    tapped,
+    held: (sign) => openSign(sign, course.played, (to) => {
+      show(move(place, to, course));
+      choose({ repeat: true });
+      go({ to: 'note', note: place.from });
+    }),
+    resized(size) {
+      choose({ size });
+      neumes.resize(chosen.size); // it goes by steps, and the fingers do not
+    },
+  }, [LIMITS.size.from, LIMITS.size.to]);
+  neumes.resize(chosen.size);
+  onChoice(['size'], () => neumes.resize(chosen.size));
+  onChoice(['instrument', 'speed', 'pitch', 'ison', 'attractions', 'qualities', 'beat', 'countIn', 'ramp', 'repeat', 'answer', 'listen'], refresh);
+  onChoice(['listen'], () => { if (!chosen.listen) neumes.clearMarks(); });
+  onChoice(['names', 'attractionSigns', 'chart'], draw); // the music goes on
+  onChoice(['apichima'], () => void changeApichima());
+  addEventListener('resize', draw);
 
-// Android enlarges every text by the size chosen in the phone's settings.
-const probe = el('span', 'hidden', 'Α');
-probe.style.cssText = 'height: auto; font: 20px/20px serif';
-document.body.append(probe);
-const textScale = probe.offsetHeight / 20;
-document.documentElement.style.setProperty('--text-scale', String(textScale));
-document.documentElement.classList.toggle('large-text', textScale > 1.2);
-probe.remove();
-
-neumes.setUpPage({
-  tapped: goTo,
-  held: openSign,
-  resized(size) {
-    showSize(size);
-    neumes.resize(chosen.size);
-    save();
-  },
-}, sizeLimits());
-setUpSettings({
-  sound: refresh, apichima: () => void changeApichima(), page: draw, size: neumes.resize,
-  language() {
-    sessionStorage.setItem('open', 'settings'); // every text is written once, when the page loads
-    location.reload();
-  },
-  async listen(on) {
-    if (on) return openMicrophone(); // asks the user; it is let go again until the melody plays
-    neumes.clearMarks();
-    return true;
-  },
-});
-setUpUpdates();
-neumes.resize(chosen.size);
-setUpDrone();
-setUpLibrary({
-  // Another scale is practised in the same way.
-  open: (entry) => void open(drillsOf(entry).find(({ drill }) => drill === opened.drill) ?? entry),
-  correct(sheet) { halt(); correctSheet(sheet); },
-  isokratima() { halt(); openDrone(); },
-}, radio);
-setUpReader({
-  listen(sheet, atOnce) { void open(keepSheet(sheet)).then(() => { if (atOnce) play(0, true); }); },
-  removed: dropSheet,
-  closed() { void open(find(chosen.file) ?? first()); },
-});
-
-$('open-choose').addEventListener('click', () => chooseMelody(opened));
-$('open-sound').addEventListener('click', () => openPanel('sound'));
-$('open-settings').addEventListener('click', () => openPanel('settings'));
-$<HTMLInputElement>('chart-view').checked = chosen.chart;
-$('chart-view').addEventListener('change', () => {
-  chosen.chart = $<HTMLInputElement>('chart-view').checked;
-  save();
-  draw(); // the music goes on
-});
-$('drills').addEventListener('change', () => {
-  const entry = find($<HTMLSelectElement>('drills').value);
-  if (entry) void open(entry);
-});
-$('correct').addEventListener('click', () => {
-  if (!opened.sheet) return;
-  halt();
-  correctSheet(opened.sheet);
-});
-onPhoto($<HTMLInputElement>('photo'), (file) => {
-  halt();
-  readNew(file, opened.mode === PRACTICE ? 1 : opened.mode, sheetCount());
-});
-
-const start = find(chosen.file) ?? first();
-// A damaged sheet must not keep the app from opening.
-await open(start).catch(() => open(first()));
-
-const playButton = $<HTMLButtonElement>('play');
-playButton.addEventListener('click', () => {
-  if (playback.state() === 'playing') pause();
-  else if (playback.state() === 'paused') {
-    if (chosen.listen && chosen.answer) void openMicrophone();
-    playback.resume();
-    showState();
+  $('drills').addEventListener('change', () => {
+    const entry = find($<HTMLSelectElement>('drills').value);
+    if (entry) void open(entry);
+  });
+  $('play').addEventListener('click', () => {
+    if (playback.state() === 'playing') pause();
+    else if (playback.state() === 'paused') {
+      if (chosen.listen && chosen.answer) void openMicrophone();
+      playback.resume();
+      showState();
+    } else play(undefined, true);
+  });
+  $('to-start').addEventListener('click', () => {
+    go({ to: 'beginning' });
+    $('page').scrollTop = 0;
+  });
+  for (const [id, way] of [['back-phrase', -1], ['on-phrase', 1]] as const) {
+    $(id).addEventListener('click', () => go({ to: 'phrase', way, playing: playback.state() === 'playing' }));
   }
-  else play(beatOf(from), true);
-});
-playButton.disabled = false;
-$('to-start').addEventListener('click', () => {
-  goTo(0);
-  from = -1;
-  if (playback.state() === 'none') show(-1);
-  $('page').scrollTop = 0;
-});
-$('back-phrase').addEventListener('click', () => skip(-1));
-$('on-phrase').addEventListener('click', () => skip(1));
-seek.addEventListener('input', () => {
-  seeking = true;
-  const beat = Number(seek.value);
-  show(noteAt(beat));
-  neumes.follow(shown);
-  showTime(beat);
-});
-seek.addEventListener('change', () => {
-  seeking = false;
-  goTo(noteAt(Number(seek.value)));
-});
-onInterruption(() => { if (isHeld()) releaseDrone(); else pause(); });
-addEventListener('resize', draw);
-if (sessionStorage.getItem('open') === 'settings') openPanel('settings', true);
-sessionStorage.removeItem('open');
+  seek.addEventListener('input', () => {
+    seeking = true;
+    const beat = Number(seek.value);
+    show(move(place, { to: 'heard', note: noteAt(course, beat) }, course));
+    neumes.follow(place.lit);
+    showTime(beat);
+  });
+  seek.addEventListener('change', () => {
+    seeking = false;
+    go({ to: 'note', note: noteAt(course, Number(seek.value)) });
+  });
+}

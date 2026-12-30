@@ -53,6 +53,8 @@ export interface Theory {
   qualities: Record<string, Quality>;
   /** Modes 1-4 are the authentic ones, 5-8 are πλ. Α΄, πλ. Β΄, Βαρύς and πλ. Δ΄. */
   modes: Record<number, Record<Style, Mode>>;
+  /** The ἦχος that a φθορά leads to, by its scale and note, in a melody of this style. */
+  ledTo: (phthora: { scale: string; note: string }, style: Style) => Mode | undefined;
 }
 
 export interface Mode {
@@ -75,6 +77,8 @@ export interface MelodicContext {
   phraseMax: number;
   /** The note the phrase spends most time on. */
   phraseDwell: number;
+  /** The note the phrase ends on. */
+  phraseEnd: number;
 }
 
 export interface Attraction {
@@ -99,6 +103,7 @@ export const rising = (c: MelodicContext) => c.next !== undefined && c.next > c.
 export const falling = (c: MelodicContext) => c.next !== undefined && c.next < c.step;
 export const isPeak = (c: MelodicContext) => c.phraseMax <= c.step;
 export const dwellsOn = (note: NoteName) => (c: MelodicContext) => NOTE_NAMES[mod7(c.phraseDwell)] === note;
+export const endsOn = (step: number) => (c: MelodicContext) => c.phraseEnd === step;
 export const beside = (note: NoteName) => (c: MelodicContext) =>
   [c.previous, c.next].some((s) => s !== undefined && NOTE_NAMES[mod7(s)] === note && Math.abs(s - c.step) === 1);
 

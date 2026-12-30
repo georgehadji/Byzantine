@@ -1,6 +1,7 @@
 // The melody as a chart of its true pitches over time.
 import type { Performance } from '../src/engine.ts';
-import { $, noteText, svg } from './draw.ts';
+import { $, svg } from './draw.ts';
+import { noteText } from './words.ts';
 
 const BEAT_WIDTH = 34;
 /** Two lines closer than this leave no room for a number between them. */

@@ -80,8 +80,8 @@
   <fieldset id="instruments" class="joined">
     <legend class="hidden" data-t="voiceOrInstrument"></legend>
   </fieldset>
-  <label class="slider"><b><i data-t="speed"></i> <output id="speed-text"></output></b><input type="range" id="speed" min="40" max="160" step="10"></label>
-  <label class="slider"><b><i data-t="pitch"></i> <output id="pitch-text"></output></b><input type="range" id="pitch" min="-7" max="7" step="1"></label>
+  <label class="slider"><b><i data-t="speed"></i> <output id="speed-text"></output></b><input type="range" id="speed"></label>
+  <label class="slider"><b><i data-t="pitch"></i> <output id="pitch-text"></output></b><input type="range" id="pitch"></label>
   <label class="switch"><input type="checkbox" role="switch" id="ison"><span><b data-t="ison"></b><small data-t="isonHelp"></small></span></label>
   <fieldset id="apichimata" class="joined">
     <legend data-t="apichima"></legend>
@@ -105,7 +105,7 @@
   <fieldset id="themes" class="joined">
     <legend data-t="theme"></legend>
   </fieldset>
-  <label class="slider wide"><b><i data-t="size"></i> <output id="size-text"></output></b><input type="range" id="size" min="70" max="200" step="10"><small data-t="sizeHelp"></small></label>
+  <label class="slider wide"><b><i data-t="size"></i> <output id="size-text"></output></b><input type="range" id="size"><small data-t="sizeHelp"></small></label>
   <h3 data-t="theory"></h3>
   <p class="soft" data-t="theoryHelp"></p>
   <label class="switch"><input type="checkbox" role="switch" id="attractions"><span><b data-t="attractions"></b><small data-t="attractionsHelp"></small></span></label>
@@ -160,6 +160,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="player.js"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>

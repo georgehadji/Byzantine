@@ -1,5 +1,6 @@
 // Hears the singer. The sound is measured on the phone and kept nowhere.
 import { pitchOf, windowFor } from '../src/pitch.ts';
+import { audio } from './audio.ts';
 
 let stream: MediaStream | undefined;
 let ear: AnalyserNode | undefined;
@@ -24,9 +25,10 @@ export function closeMicrophone() {
 }
 
 /** The pitch that is sung now, in Hz. */
-export function sungNow(context: AudioContext): number | undefined {
+export function sungNow(): number | undefined {
   if (!stream) return undefined;
-  if (!ear || ear.context !== context) {
+  const context = audio();
+  if (!ear) {
     ear = new AnalyserNode(context, { fftSize: 2048 });
     new MediaStreamAudioSourceNode(context, { mediaStream: stream }).connect(ear); // and to nothing else, so it is not heard
     sound = new Float32Array(Math.min(ear.fftSize, windowFor(context.sampleRate)));

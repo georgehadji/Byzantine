@@ -1,12 +1,7 @@
 // Small drawing helpers shared by the screens.
 import type { MartyriaCell, NeumeCell } from '../src/page.ts';
-import type { NoteName } from '../src/notes.ts';
 import { drawMartyria, drawNeume } from './ez.ts';
 import type { Drawing } from './ez.ts';
-import { words } from './words.ts';
-
-/** A note as the user reads it, such as "Νη΄" for ni'. */
-export const noteText = (name: string) => name.replace(/[a-z]+/, (n) => words.notes[n as NoteName]).replaceAll("'", '΄').replace(',', '');
 
 export const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
 
@@ -16,6 +11,15 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = ''
   if (className) e.className = className;
   e.append(...inside);
   return e;
+}
+
+/** One of several choices, put into its group. */
+export function radio(group: string, name: string, text: string, checked: boolean, choose: () => void) {
+  const input = el('input');
+  Object.assign(input, { type: 'radio', name, checked });
+  input.addEventListener('change', choose);
+  $(group).append(el('label', '', input, el('span', '', text)));
+  return input;
 }
 
 export function svg(parent: Element, tag: string, attributes: Record<string, string | number>, text = '') {

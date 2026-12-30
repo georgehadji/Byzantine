@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { hertz, perform } from '../src/engine.ts';
-import { judge, moriaOf, offBy } from '../src/listen.ts';
+import { judge, listenTo, moriaOf, offBy } from '../src/listen.ts';
 import type { Heard } from '../src/listen.ts';
 import { parseScore } from '../src/neumes.ts';
 import { pitchOf, windowFor } from '../src/pitch.ts';
@@ -52,4 +52,31 @@ test('any octave is right, and a note nobody sings is silent', () => {
   assert.equal(offBy(12 - 70, 12), 2);
   const { melody } = perform(parseScore('mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison oligon'));
   assert.equal(judge(1, melody[1], [{ beat: 0.5, moria: 12 }]).verdict, 'silent');
+});
+
+test('each turn of the singer is followed note by note and summed up once', () => {
+  const played = perform(parseScore('mode: 1\nstyle: sticheraric\ntempo: 60\n---\nison oligon oligon'));
+  const singer = listenTo(played, DEFAULT_NI_HZ);
+  assert.equal(singer.end(), undefined); // nobody has sung yet
+  /** Sings the notes that far off; a gap is silence. */
+  const sing = (off: (number | undefined)[]) => {
+    const moments = [];
+    for (let i = 0; i < 60; i++) {
+      const beat = i / 20, note = Math.floor(beat), wrong = off[note];
+      moments.push(singer.hear(note, beat, wrong === undefined ? undefined : hertz(played.melody[note].moria + wrong, DEFAULT_NI_HZ)));
+    }
+    return moments;
+  };
+  const moments = sing([0, 5, undefined]);
+  assert.deepEqual(moments.map(({ begins }) => begins).indexOf(true), 0);
+  assert.equal(moments.filter(({ begins }) => begins).length, 1);
+  assert.equal(moments[2].off, undefined); // still on its way
+  assert.equal(moments[10].off, 0);
+  assert.equal(moments[30].off, 5);
+  assert.deepEqual(moments.flatMap(({ judged }) => judged).map(({ verdict }) => verdict), ['reached', 'missed']);
+  const result = singer.end()!;
+  assert.deepEqual([result.judged[0].verdict, result.right, result.all], ['silent', 1, 3]);
+  assert.equal(singer.end(), undefined);
+  sing([0, 0, 0]);
+  assert.equal(singer.end()!.right, 3);
 });

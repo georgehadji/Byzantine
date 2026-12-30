@@ -147,6 +147,8 @@ export interface Score {
   start?: string;
   /** A phrase written for practice, not a traditional melody. */
   practice?: true;
+  /** To learn a scale by: its notes stay where the scale has them, without έλξεις. */
+  plain?: true;
   /** Only an ἀπήχημα has this. */
   apichima?: Apichima;
   /** Where it was read, for the user. */
