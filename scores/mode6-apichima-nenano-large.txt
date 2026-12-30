@@ -1,0 +1,17 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, νενανώ
+title-en: Long apichima, nenano
+mode: 6
+style: sticheraric
+tempo: 112
+start: pa
+apichima: large
+before: 2 heirmologic as written
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 142
+---
+ison+tripli oligon kentimata-oligon oligon
+> Νε- να- _ _
+[ison:di] petasti apostrophos+dipli+eteron apostrophos+gorgon
+> νω- _ _
+ison kentimata-oligon+gorgon yporroi+gorgon apostrophos oligon+dipli [di]
+> νω _ _ _ _

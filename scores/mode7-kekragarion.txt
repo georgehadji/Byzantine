@@ -6,7 +6,9 @@ style: sticheraric
 tempo: 100
 source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 314
 doubt: «πρόσχες»: πάνω στα κεντήματα έμεινε μόνο μια τελεία. Διαβάστηκε ως άκρη ενός γοργού.
+doubt-en: “πρόσχες”: only a dot is left above the kentimata. It was read as the tip of a gorgon.
 doubt: Το τελευταίο «μου»: μια παχιά άκρη στην απόστροφο, ίσως απλή, παραλείφθηκε.
+doubt-en: The last “μου”: a thick tip on the apostrophos, perhaps an apli, was left out.
 ---
 petasti-oligon+klasma elafron kentimata ison ison apostrophos-kentimata+gorgon apostrophos synecheia-elafron+klasma oligon+klasma
 > Κύ- ρι- _ ε, ἐ- κέ- _ κρα- ξα

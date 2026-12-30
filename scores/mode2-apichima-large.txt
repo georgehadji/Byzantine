@@ -1,0 +1,25 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, νεανές
+title-en: Long apichima, neanes
+mode: 2
+style: sticheraric
+tempo: 112
+start: di
+apichima: large
+before: 2 sticheraric, 2 papadic, 6 heirmologic as written
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 137-138
+doubt: Κάτω από τα ίσα μετά τη βαρεία κρέμεται ένας μικρός απόστροφος. Διαβάστηκε ως δικός του φθόγγος, μία φωνή κάτω.
+doubt-en: A small apostrophos hangs under the isons after the vareia. It was read as a note of its own, one step down.
+---
+ison+dipli kentimata-oligon+klasma+omalon apostrophos+klasma
+> Νε- _ _
+ison+vareia apostrophos ison-kentimata+gorgon apostrophos apostrophos+gorgon
+> α- _ _ _ _
+ison+klasma oligon+gorgon+antikenoma apostrophos apostrophos
+> να- _ _ _
+ison+klasma apostrophos+vareia apostrophos
+> νες _ _
+oligon-kentima+klasma kentimata-oligon oligon+vareia apostrophos+gorgon oligon+klasma oligon+psifiston
+> _ _ _ _ _ _
+yporroi+gorgon+apli apostrophos kentimata-oligon+klasma+omalon apostrophos+dipli [di]
+> _ _ _ _

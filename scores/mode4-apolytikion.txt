@@ -9,7 +9,9 @@ tempo: 168
 start: di
 source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 172
 doubt: «ἔλεος»: μια λεπτή όρθια γραμμή πριν από τον τελευταίο φθόγγο, ίσως βαρεία, παραλείφθηκε.
+doubt-en: “ἔλεος”: a thin upright line before the last note, perhaps a vareia, was left out.
 doubt: Το βιβλίο γράφει τη μελωδία στη μαλακή χρωματική κλίμακα. Η Επιτροπή περιγράφει τις σύντομες μελωδίες του Δ΄ ως διατονικές.
+doubt-en: The book writes the melody in the soft chromatic scale. The Committee describes the short melodies of the Fourth Mode as diatonic.
 ---
 chamili+@soft:ni ison oligon-ypsili-right ison apostrophos oligon
 > Τὸ φαι- δρὸν τῆς Ἀ- να-

@@ -2,9 +2,10 @@
 import { isokratima, isonNotes } from '../src/exercises.ts';
 import { DEFAULT_NI_HZ } from '../src/synth.ts';
 import { chosen } from './choices.ts';
-import { $, el, greek } from './draw.ts';
+import { $, el, noteText } from './draw.ts';
 import { openPanel } from './panel.ts';
 import { end, start } from './playback.ts';
+import { words } from './words.ts';
 
 /** The ἴσον is made to stay behind a melody; alone it is sung out. */
 const LOUDER = 2.2;
@@ -24,7 +25,7 @@ export function openDrone() {
 
 export function setUpDrone() {
   for (const note of isonNotes()) {
-    const button = el('button', 'choice', note.name.endsWith(',') ? `κάτω ${greek(note.name)}` : greek(note.name));
+    const button = el('button', 'choice', note.name.endsWith(',') ? words.lowNote(noteText(note.name)) : noteText(note.name));
     button.type = 'button';
     button.ariaPressed = 'false';
     button.addEventListener('click', () => {

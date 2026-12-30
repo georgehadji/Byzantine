@@ -19,11 +19,32 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts typescript@7.1.2 @types/node@22.20.8
           npx tsc
-      - run: gradle -p android --no-daemon assembleDebug lintDebug
+      - name: Build two test versions, the second to update the first
+        run: |
+          mkdir -p test-apk
+          for number in 1 2; do
+            gradle -p android --no-daemon assembleDebug -Pnumber=$number -Pupdates=http://localhost:8123/
+            cp android/app/build/outputs/apk/debug/app-debug.apk test-apk/$number.apk
+          done
+      - name: Build the app
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            export SIGNING_KEY_FILE="$RUNNER_TEMP/key.p12"
+            base64 --decode <<< "$SIGNING_KEY" > "$SIGNING_KEY_FILE"
+          else
+            echo '::warning::There is no SIGNING_KEY, so this build cannot update an installed app, nor be updated'
+          fi
+          gradle -p android --no-daemon assembleRelease lintRelease -Pnumber=${{ github.run_number }}
+          rm -f "$RUNNER_TEMP/key.p12"
+          mkdir release && cp android/app/build/outputs/apk/release/app-release.apk release/byzantine.apk
+          echo "{\"code\": ${{ github.run_number }}, \"name\": \"0.${{ github.run_number }}\", \"bytes\": $(stat -c %s release/byzantine.apk)}" > release/version.json
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"/apksigner verify --print-certs release/byzantine.apk | grep SHA-256
       - uses: actions/upload-artifact@v7
         with:
           name: byzantine-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: release/
       - name: Play a score in an emulator
         timeout-minutes: 12
         run: |
@@ -35,3 +56,22 @@ jobs:
         with:
           name: emulator
           path: emulator/
+
+  # What is merged reaches the installed apps: each one asks for the latest release.
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: byzantine-apk
+      - name: Release it, if it is signed with the lasting key
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNED: ${{ secrets.SIGNING_KEY != '' }}
+        run: |
+          if [ "$SIGNED" != true ]; then echo '::warning::Not released: there is no SIGNING_KEY'; exit; fi
+          gh release create "v0.${{ github.run_number }}" byzantine.apk version.json --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "0.${{ github.run_number }}" --generate-notes

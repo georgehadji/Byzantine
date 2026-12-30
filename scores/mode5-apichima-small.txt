@@ -1,0 +1,13 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, ανέανες
+title-en: Short apichima, aneanes
+mode: 5
+style: sticheraric
+tempo: 92
+start: pa
+apichima: small
+before: 5 sticheraric, 5 papadic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 139
+---
+ison oligon-kentima+psifiston apostrophos apostrophos+dipli [pa]
+> Ἀ- νέ- α- νες

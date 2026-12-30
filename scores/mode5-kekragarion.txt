@@ -6,7 +6,9 @@ style: sticheraric
 tempo: 100
 source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 209
 doubt: «μου· πρόσχες»: το σπασμένο σημάδι στην υπορροή διαβάστηκε δίγοργον.
+doubt-en: “μου· πρόσχες”: the broken sign on the yporroi was read as a digorgon.
 doubt: «δεήσεώς»: μια μικρή γραμμή κάτω από το ίσον του δε- παραλείφθηκε.
+doubt-en: “δεήσεώς”: a small line under the ison of δε- was left out.
 ---
 petasti-kentima-above+klasma apostrophos apostrophos apostrophos ison oligon-kentima-above kentimata ison-kentimata+gorgon apostrophos apostrophos+gorgon
 > Κύ- ρι- _ ε, ἐ- κέ- _ κρα- _ _

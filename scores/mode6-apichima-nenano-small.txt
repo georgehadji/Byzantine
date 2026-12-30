@@ -1,0 +1,13 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, νενανώ
+title-en: Short apichima, nenano
+mode: 6
+style: sticheraric
+tempo: 92
+start: pa
+apichima: small
+before: 2 heirmologic as written
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 142
+---
+ison kentimata [ison:di] oligon oligon+dipli [di]
+> Νε- _ να- νώ

@@ -6,6 +6,7 @@ style: sticheraric
 tempo: 100
 source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 55
 doubt: «εἰσάκουσόν», κοντά στο τέλος: απόστροφος πάνω σε ολίγον με ψηφιστόν. Διαβάστηκε απόστροφος, που το ολίγον μόνο τον στηρίζει.
+doubt-en: “εἰσάκουσόν”, near the end: an apostrophos over an oligon with psifiston. It was read as an apostrophos that the oligon only supports.
 ---
 elafron kentimata-oligon oligon-kentimata+gorgon elafron+klasma ison+klasma oligon+klasma oligon-kentimata+psifiston apostrophos apostrophos
 > Κύ- _ _ ρι- ε, ἐ- κέ- κρα- _

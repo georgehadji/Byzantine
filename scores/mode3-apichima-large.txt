@@ -1,0 +1,17 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μεγάλο απήχημα, νανά
+title-en: Long apichima, nana
+mode: 3
+style: sticheraric
+tempo: 112
+start: ni
+apichima: large
+before: 3
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 138
+doubt: Στο τρίτο νεύμα η σελίδα δεν δείχνει καθαρά αν οι τελείες είναι δύο ή τρεις. Διαβάστηκε διπλή, όπως στον Αγαθοκλή.
+doubt-en: On the third neume the page does not show clearly whether there are two dots or three. It was read as a dipli, as Agathokles has it.
+---
+ison+@diatonic:ni oligon-kentima-above ison+dipli
+> Να- _ να-
+oligon+gorgon petasti-ison+klasma apostrophos+vareia+@home apostrophos oligon+dipli [ga]
+> _ νά _ _ _

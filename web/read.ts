@@ -9,7 +9,7 @@ import type { ReadLine } from '../src/reader/index.ts';
 import type { ReadItem } from '../src/reader/layout.ts';
 import { PHTHORA_SIGNS, PHTHORES } from '../src/reader/score.ts';
 import { THEORIES } from '../src/theories/index.ts';
-import { $, MODE_NAMES, STYLE_NAMES, drawingOf, greek, placeDrawing, svg } from './draw.ts';
+import { $, drawingOf, noteText, placeDrawing, svg } from './draw.ts';
 import type { Drawn } from './draw.ts';
 import { canDraw, drawNeume } from './ez.ts';
 import { nameOf } from './names.ts';
@@ -17,6 +17,7 @@ import { giveWay } from './panel.ts';
 import type { PageReply } from './reader-worker.ts';
 import { dropSheet, keepSheet, readSheet } from './sheets.ts';
 import type { Sheet, SheetLine } from './sheets.ts';
+import { words } from './words.ts';
 
 /** Below this the user is asked to look. */
 const SURE = 0.6;
@@ -55,6 +56,7 @@ let atOnce = false;
 /** The part of each line's drawing that changes. */
 const drawn = new Map<SheetLine, { root: HTMLElement; read: SVGElement }>();
 
+const texts = words.reading;
 const say = (text: string) => { $('read-status').textContent = text; };
 
 function drawable(item: ReadItem): Drawn {
@@ -96,7 +98,7 @@ function drawLine(line: SheetLine) {
 function addLine(line: SheetLine) {
   const root = document.createElement('div');
   root.className = 'read-line';
-  const picture = svg(root, 'svg', { viewBox: `0 0 ${line.wide * UNIT} ${PRINT_HEIGHT + READ_HEIGHT}`, role: 'img', 'aria-label': 'Τυπωμένη γραμμή και από κάτω όσα διαβάστηκαν' });
+  const picture = svg(root, 'svg', { viewBox: `0 0 ${line.wide * UNIT} ${PRINT_HEIGHT + READ_HEIGHT}`, role: 'img', 'aria-label': texts.line });
   svg(picture, 'image', { href: line.print, x: 0, y: 0, width: line.wide * UNIT, height: PRINT_HEIGHT, preserveAspectRatio: 'none' });
   const read = svg(picture, 'g', { class: 'signs' });
   picture.addEventListener('click', (event) => {
@@ -110,7 +112,7 @@ function addLine(line: SheetLine) {
   const leave = document.createElement('button');
   leave.type = 'button';
   leave.className = 'quiet';
-  const name = () => { leave.textContent = line.off ? 'Βάλε ξανά τη γραμμή' : 'Βγάλε τη γραμμή'; };
+  const name = () => { leave.textContent = line.off ? texts.putBack : texts.leaveOut; };
   name();
   leave.addEventListener('click', () => {
     if (line.off) delete line.off;
@@ -142,10 +144,9 @@ function summarize() {
   const items = everyItem().map(({ line, index }) => verdict(line, index));
   const doubts = items.filter(({ doubt }) => doubt).length;
   const misfits = items.filter(({ fits, item }) => fits === false && item.kind === 'martyria').length;
-  const parts = [doubts && `${doubts} ${doubts === 1 ? 'αβέβαιο νεύμα' : 'αβέβαια νεύματα'}`, misfits && `${misfits} ${misfits === 1 ? 'μαρτυρία που δεν βγαίνει' : 'μαρτυρίες που δεν βγαίνουν'}`].filter(Boolean);
-  say(parts.length ? `Για έλεγχο: ${parts.join(', ')}. Πατήστε ένα νεύμα για να το διορθώσετε.`
-    : 'Όλα τα νεύματα διαβάστηκαν και η μελωδία συμφωνεί με τις μαρτυρίες. Πατήστε ένα νεύμα αν θέλετε να το αλλάξετε.');
-  $<HTMLButtonElement>('next-doubt').hidden = !parts.length;
+  const some = doubts + misfits > 0;
+  say(some ? texts.toCheck(doubts, misfits) : texts.allWell);
+  $<HTMLButtonElement>('next-doubt').hidden = !some;
 }
 
 /** After every change: works the melody out again, draws, and keeps the sheet. */
@@ -159,7 +160,7 @@ function changed() {
 }
 
 function keep() {
-  if (sheet.lines.length) keepSheet(sheet).catch(() => say('Η παρτιτούρα δεν χώρεσε στη μνήμη του κινητού και θα χαθεί όταν κλείσει η εφαρμογή.'));
+  if (sheet.lines.length) keepSheet(sheet).catch(() => say(texts.noRoom));
 }
 
 function select(place: typeof at) {
@@ -196,10 +197,10 @@ function drawPanel() {
   if (!at) return;
   const { line, index } = at, { item, reached, fits, cut } = verdict(line, index);
   const notes = [nameOf(item)];
-  if (item.kind === 'neume' && reached) notes.push(`Η μελωδία φτάνει στον ${greek(reached)}`);
-  if (item.kind === 'martyria' && fits === false && reached) notes.push(`Τα νεύματα όμως οδηγούν στον ${greek(reached)}: κάτι πριν από αυτήν διαβάστηκε λάθος`);
-  if (cut) notes.push('Δεν ταιριάζει με τα διπλανά του και ακούγεται απλούστερο');
-  if (item.loose) notes.push('Κοντά του υπάρχει και σημάδι που δεν μπήκε κάπου');
+  if (item.kind === 'neume' && reached) notes.push(texts.reaches(noteText(reached)));
+  if (item.kind === 'martyria' && fits === false && reached) notes.push(texts.misfit(noteText(reached)));
+  if (cut) notes.push(texts.cut);
+  if (item.loose) notes.push(texts.loose);
   $('fix-name').textContent = notes.join('. ').concat('.');
 
   const middle = (item.from + item.to) / 2 - line.left, half = 1.7;
@@ -271,10 +272,10 @@ function keepLine({ image, items }: ReadLine): SheetLine {
 
 async function readPhoto(file: Blob) {
   worker?.terminate();
-  say('Ανοίγω τη φωτογραφία…');
+  say(texts.opening);
   let points: Gray;
   try { points = await grey(file); } catch {
-    say('Αυτό το αρχείο δεν ανοίγει ως εικόνα. Δοκιμάστε μια φωτογραφία JPEG ή PNG.');
+    say(texts.notPicture);
     return;
   }
   const before = sheet.lines.length, mine = new Worker(new URL('./reader-worker.ts', import.meta.url), { type: 'module' });
@@ -285,7 +286,7 @@ async function readPhoto(file: Blob) {
   };
   worker = mine;
   $('reading').ariaBusy = 'true';
-  say('Ψάχνω τις γραμμές…');
+  say(texts.looking);
   mine.onmessage = ({ data: { line, done, all } }: MessageEvent<PageReply>) => {
     if (line) {
       const kept = keepLine(line);
@@ -295,13 +296,13 @@ async function readPhoto(file: Blob) {
     if (done === all) {
       end();
       if (sheet.lines.length === before) {
-        say('Δεν βρέθηκαν νεύματα. Η παρτιτούρα πρέπει να είναι τυπωμένη, ολόκληρη μέσα στη φωτογραφία, ίσια και με καλό φως.');
+        say(texts.nothing);
         return;
       }
-    } else say(`Διαβάζω τη γραμμή ${done + 1} από ${all}…`);
+    } else say(texts.atLine(done + 1, all));
     if (line || done === all) changed();
   };
-  mine.onerror = () => { end(); say('Η ανάγνωση σταμάτησε από ένα σφάλμα. Δοκιμάστε ξανά.'); changed(); };
+  mine.onerror = () => { end(); say(texts.broke); changed(); };
   mine.postMessage(points, [points.data.buffer as ArrayBuffer]);
 }
 
@@ -336,7 +337,7 @@ export const correctSheet = (opened: Sheet) => show(opened);
 
 /** Starts a new sheet from a photo. The ἦχος is a first guess that the user can change. */
 export function readNew(file: File, mode: number, others: number) {
-  show({ id: crypto.randomUUID(), title: `Παρτιτούρα ${others + 1}`, mode, style: 'sticheraric', lines: [] });
+  show({ id: crypto.randomUUID(), title: texts.newTitle(others + 1), mode, style: 'sticheraric', lines: [] });
   void readPhoto(file);
 }
 
@@ -351,8 +352,8 @@ export function onPhoto(input: HTMLInputElement, use: (file: File) => void) {
 
 export function setUp(given: Host) {
   host = given;
-  $('read-mode').append(...MODE_NAMES.map((name, i) => new Option(i === 6 ? 'Ήχος Βαρύς' : `Ήχος ${name}`, String(i + 1))));
-  $('read-style').append(...Object.entries(STYLE_NAMES).map(([style, name]) => new Option(name, style)));
+  $('read-mode').append(...words.modeNames.map((name, i) => new Option(name, String(i + 1))));
+  $('read-style').append(...Object.entries(words.styles).map(([style, name]) => new Option(name, style)));
   $('read-title').addEventListener('input', () => { sheet.title = $<HTMLInputElement>('read-title').value.trim() || sheet.title; keep(); });
   $('read-mode').addEventListener('change', () => { sheet.mode = Number($<HTMLSelectElement>('read-mode').value); changed(); });
   $('read-style').addEventListener('change', () => { sheet.style = $<HTMLSelectElement>('read-style').value as Style; changed(); });
@@ -367,7 +368,7 @@ export function setUp(given: Host) {
   });
   $('listen').addEventListener('click', () => {
     try { perform(result!.score); } catch {
-      say('Η μελωδία δεν μπορεί να παιχτεί όπως διαβάστηκε. Διορθώστε πρώτα τα σημειωμένα νεύματα.');
+      say(texts.unplayable);
       return;
     }
     atOnce = true;
@@ -377,8 +378,8 @@ export function setUp(given: Host) {
     const button = $('remove');
     if (button.dataset.asked !== 'yes') {
       button.dataset.asked = 'yes';
-      button.textContent = 'Πατήστε ξανά για διαγραφή';
-      setTimeout(() => { button.dataset.asked = ''; button.textContent = 'Διαγραφή'; }, 4000);
+      button.textContent = texts.removeSure;
+      setTimeout(() => { button.dataset.asked = ''; button.textContent = texts.remove; }, 4000);
       return;
     }
     void dropSheet(sheet.id).catch(() => undefined);

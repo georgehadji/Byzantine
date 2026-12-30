@@ -1,5 +1,5 @@
 <!-- The colour of the page, as in web/style.css, and light system signs on it. -->
 <resources>
-    <color name="page">#121417</color>
+    <color name="page">@color/page_dark</color>
     <bool name="dark_signs">false</bool>
 </resources>

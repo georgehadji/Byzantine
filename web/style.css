@@ -8,11 +8,18 @@
   --red: #b3261e; --on-red: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme=light]) {
     --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79;
     --red: #ff8a7a; --on-red: #2b0905;
+    --print: invert(.92); color-scheme: dark;
   }
 }
+:root[data-theme=dark] {
+  --page: #121417; --panel: #1b1f24; --ink: #eceff2; --soft: #a0a9b4; --line: #343a42; --edge: #656e79;
+  --red: #ff8a7a; --on-red: #2b0905;
+  --print: invert(.92); color-scheme: dark;
+}
+:root[data-theme=light] { color-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
 body { background: var(--page); color: var(--ink); font: 16px/1.4 Roboto, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -63,6 +70,9 @@ button.tool, .tool span { min-width: 52px; min-height: 52px; padding: 0 4px; bor
 button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; border-color: var(--edge); background: var(--panel); }
 .tool :checked + span { border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, var(--page)); color: var(--red); }
 .tool :checked + span b { font-weight: 500; }
+
+@media (max-width: 380px) { #player > header { gap: 5px; } #open-choose { font-size: 21px; } }
+@media (max-width: 340px) { #open-choose { font-size: 18px; } }
 
 #place { display: grid; grid: "start seek seek seek" auto "start now note length" auto / auto auto minmax(0, 1fr) auto; align-items: center; column-gap: 8px; color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; }
 #to-start { grid-area: start; min-width: 44px; min-height: 44px; color: var(--ink); }
@@ -118,6 +128,10 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; bord
 .bar.now { stroke: var(--red); stroke-width: 3; }
 #playhead { stroke: var(--red); stroke-width: 1.5; }
 
+/* A new version is waiting. */
+#open-settings:has(#news:not([hidden]))::after { content: ""; position: absolute; right: 7px; top: 7px; width: 11px; height: 11px; border: 2px solid var(--panel); border-radius: 50%; background: var(--red); }
+#open-settings { position: relative; }
+
 /* Panels rise from the bottom, where the thumb is. */
 dialog { width: 100%; max-width: 600px; max-height: min(88%, 760px); margin: auto auto 0; padding: 0 16px 20px; overflow-y: auto; border: 0; border-radius: 18px 18px 0 0; background: var(--page); color: var(--ink); overscroll-behavior: contain; }
 dialog[open] { display: flex; flex-direction: column; gap: 14px; }
@@ -131,6 +145,15 @@ dialog h2 { flex: 1; }
   dialog[open] { animation: rise .18s ease-out; }
   @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 }
+
+/* The settings take the whole screen. */
+dialog.whole { max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 max(16px, calc(50% - 300px)) 28px; border-radius: 0; }
+dialog.whole > header { margin: 0 -16px; }
+dialog.whole > h3, #updates > h3 { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--red); }
+dialog.whole legend, #apichimata legend { margin-bottom: 6px; font-weight: 500; }
+#updates { display: flex; flex-direction: column; gap: 12px; }
+#update-status:empty { display: none; }
+.quiet:disabled { opacity: .55; }
 
 #modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 #modes span { padding: 0 4px; font: 18px/1.1 "Noto Serif", Georgia, serif; white-space: nowrap; }
@@ -202,4 +225,4 @@ svg text { fill: var(--soft); }
 .choice .signs, .choice text { font-size: 24px; }
 .choice .signs { margin: 0 auto; }
 .choice[aria-pressed=true] { border: 2px solid var(--red); background: color-mix(in srgb, var(--red) 12%, var(--panel)); }
-@media (prefers-color-scheme: dark) { .read-line image, #fix-print image { filter: invert(.92); } }
+.read-line image, #fix-print image { filter: var(--print, none); }

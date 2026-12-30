@@ -1,0 +1,14 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+# Printed from Δι to Κε, the old base of Α΄; written here a fifth lower, on Πα, as Ἀγαθοκλῆς has it (1855, p. 124).
+title: Μικρό απήχημα, ανανές
+title-en: Short apichima, ananes
+mode: 1
+style: sticheraric
+tempo: 92
+start: ni
+apichima: small
+before: 1, 5 heirmologic
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 137
+---
+ison+klasma oligon+gorgon ison+dipli [pa]
+> Ἀ- να- νές

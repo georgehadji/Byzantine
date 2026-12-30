@@ -6,7 +6,9 @@ style: sticheraric
 tempo: 100
 source: Ἀναστασιματάριον νέον ἀργὸν καὶ σύντομον, Πατριαρχικὸν Τυπογραφεῖον, Κωνσταντινούπολις 1905, σ. 263
 doubt: «Κύριε», στο τέλος: η τελεία δίπλα στη δίεση διαβάστηκε απλή. Αλλιώς το επόμενο γοργόν δεν έχει χρόνο να πάρει.
+doubt-en: “Κύριε”, at the end: the dot beside the sharp was read as an apli. Otherwise the gorgon after it has no time to take.
 doubt: «τῇ φωνῇ»: το βιβλίο τυπώνει «της φωνη».
+doubt-en: “τῇ φωνῇ”: the book prints “της φωνη”.
 ---
 ison+dipli kentimata oligon-kentimata+psifiston apostrophos apostrophos apostrophos ison petasti-ypsili-right+klasma apostrophos apostrophos
 > Νε _ Κύ- ρι- _ ε, ἐ- κέ- κρα- _

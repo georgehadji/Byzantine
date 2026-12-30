@@ -1,6 +1,6 @@
 // The melody as a chart of its true pitches over time.
 import type { Performance } from '../src/engine.ts';
-import { $, greek, svg } from './draw.ts';
+import { $, noteText, svg } from './draw.ts';
 
 const BEAT_WIDTH = 34;
 /** Two lines closer than this leave no room for a number between them. */
@@ -29,7 +29,7 @@ export function draw(played: Performance, { ison, intervals, tapped }: ChartOpti
 
   const natural = [...new Map(played.melody.map((n) => [n.moria - n.attraction - n.accidental, n.name]))].sort(([a], [b]) => a - b);
   natural.forEach(([moria, name], i) => {
-    svg(degrees, 'text', { x: 8, y: y(moria) }, greek(name));
+    svg(degrees, 'text', { x: 8, y: y(moria) }, noteText(name));
     svg(melody, 'line', { class: 'degree', x1: 0, x2: width, y1: y(moria), y2: y(moria) });
     const below = natural[i - 1]?.[0];
     if (intervals && below !== undefined && y(below) - y(moria) >= ROOM) {

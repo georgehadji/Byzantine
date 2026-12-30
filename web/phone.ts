@@ -1,5 +1,13 @@
 // What the app asks of the phone around it. The Android shell offers `phone`; a plain browser does what it can.
-interface Shell { sounding(on: boolean): void }
+interface Shell {
+  sounding(on: boolean): void;
+  darken?(on: boolean): void;
+  /** The name of the version that runs. */
+  version?(): string;
+  /** Both answer with events named `update`, whose detail is an `UpdateState`. */
+  lookForUpdate?(): void;
+  getUpdate?(): void;
+}
 const shell = (globalThis as { phone?: Shell }).phone;
 let lock: Promise<WakeLockSentinel | undefined> | undefined;
 
@@ -18,3 +26,18 @@ export function onInterruption(pause: () => void) {
   addEventListener('interrupted', pause); // sent by the shell
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 }
+
+/** The phone's own bars above and below the app follow its colours. */
+export const darken = (on: boolean) => shell?.darken?.(on);
+
+export type UpdateState =
+  | { is: 'newest' | 'failed' | 'ready' }
+  | { is: 'found'; name: string; bytes: number }
+  | { is: 'loading'; percent: number };
+/** Only an app that was not installed from a store looks after its own updates. */
+export const updater = shell?.version && {
+  version: shell.version(),
+  look: () => shell.lookForUpdate!(),
+  get: () => shell.getUpdate!(),
+  onChange(tell: (state: UpdateState) => void) { addEventListener('update', (event) => tell((event as CustomEvent<UpdateState>).detail)); },
+};

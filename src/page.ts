@@ -19,6 +19,8 @@ export interface NeumeCell {
   first: number;
   count: number;
   syllable?: string;
+  /** The έλξεις, which no book prints: the δίεση or ὕφεση that would write each, and which of the group's notes it moves. */
+  attractions?: { of: number; sign: string }[];
 }
 export interface MartyriaCell { kind: 'martyria'; note: string; family: Family }
 export type Cell = NeumeCell | MartyriaCell;
@@ -41,7 +43,9 @@ export function page(score: Score, played: Performance, school: TheoryName = 'co
     else if (written?.kind === 'chroa') phthora = { chroa: written.chroa };
     // The way back to the ἦχος is written with the φθορά of the note that carries it.
     else if (written) phthora = { family: home, note: played.melody[sign.first + sign.count - 1].name };
-    cells.push({ ...sign, signs, phthora });
+    const attractions = played.melody.slice(sign.first, sign.first + sign.count).flatMap(({ attraction }, of) =>
+      (attraction ? [{ of, sign: `${attraction > 0 ? 'diesis' : 'yfesi'}${Math.abs(attraction)}` }] : []));
+    cells.push({ ...sign, signs, phthora, ...(attractions.length ? { attractions } : {}) });
   }
   return cells;
 }

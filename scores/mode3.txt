@@ -1,5 +1,6 @@
 # A practice phrase written for this project, not a traditional melody.
 title: Άσκηση
+title-en: Exercise
 mode: 3
 style: sticheraric
 tempo: 116

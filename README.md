@@ -4,6 +4,7 @@ A music engine that turns Byzantine neumes into exact pitch and rhythm in the ei
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
 - [docs/hymns.md](docs/hymns.md): the traditional melodies, their source and the doubtful readings
+- [docs/apichimata.md](docs/apichimata.md): the small and large ἀπηχήματα, their source and which one comes before which hymn
 - [docs/reader.md](docs/reader.md): how photos of printed scores are read, how well, and what the reader learned from
 - [docs/voice.md](docs/voice.md): how the man's voice is made
 - [Where things go](#where-things-go): the parts, and how to add to them
@@ -19,14 +20,16 @@ npm run samples   # writes one choir and one violin WAV per ἦχος to samples
 
 ```
 scores/          the melodies, as text
+src/label.ts     the languages of the app
 src/notes.ts     note names and units
 src/neumes.ts    reads a score; knows nothing about intervals
 src/theory.ts    what a school of theory must provide
 src/theories/    one file per school, only data and rules
 src/engine.ts    score + school = exact pitch and time
 src/exercises.ts practice of every scale, by step and by leaps, and of every χρόα, made from the school's data
-src/page.ts      what stands on the page: neumes, words, μαρτυρίες; not how they look
+src/page.ts      what stands on the page: neumes, words, μαρτυρίες, signs of έλξεις; not how they look
 src/turns.ts     practice: repeats a phrase, or leaves room for the singer to answer it
+src/apichima.ts  the ἀπήχημα: which one a hymn takes, on what pitch, and how it leads into the melody
 src/synth.ts     pitch and time = sound, in stretches of two seconds
 src/singer.ts    one human voice, computed; see docs/voice.md
 src/room.ts      the echo of a church
@@ -37,6 +40,8 @@ web/player.ts    the player screen: what is open, where the melody is, and the c
 web/neume-view.ts, web/chart-view.ts   the two ways to see a melody
 web/library.ts   everything that can be opened, and the panel to choose from
 web/settings.ts, web/choices.ts        what the user can set, and where it is kept
+web/words.ts, web/words/               everything the app says, one file per language
+web/updates.ts   looks for a newer version of the app
 web/playback.ts  plays, pauses and ends one sound; knows nothing of the page
 web/explain.ts   what a neume means, in plain words
 web/phone.ts     what the app asks of the phone: keep the screen on, pause for a call
@@ -50,10 +55,12 @@ tools/           commands for the computer, such as the WAV samples and the trai
 
 | To add | Do this | Nothing else changes |
 |---|---|---|
-| A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain | The app lists it under its ἦχος |
+| A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain, with a `doubt-en:` after each `doubt:` | The app lists it under its ἦχος |
+| An ἀπήχημα | The same, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |
 | A way to practise the scales | Add an entry to `DRILLS` in `src/exercises.ts` | The app offers it for every scale |
 | A voice or instrument | Add an entry to `INSTRUMENTS` in `src/synth.ts` | The app shows a button for it |
+| A language | Add it to `src/label.ts` and write `web/words/<language>.ts`; `npx tsc` lists every label that still lacks it. The `doubt-en:` and `title-en:` lines of the scores are read in `src/neumes.ts` | The settings page offers it |
 | A school of theory | Write `src/theories/<name>.ts` like `committee.ts` and list it in `index.ts` | `perform(score, { theory })` can use it; the app needs a way to choose once there are two |
 | Another neume font | Write a file like `web/ez.ts` for it and import it in `web/draw.ts` | |
 | A sign the photo reader should know | See the end of [docs/reader.md](docs/reader.md) | Its name goes in `SIGNS` in `web/read.ts` and in `web/names.ts` |
@@ -61,9 +68,15 @@ tools/           commands for the computer, such as the WAV samples and the trai
 
 ## Android app
 
-`web/` is the player screen; it runs the engine above unchanged. `android/` is a small shell that shows it, with no permissions and no network use. Photos come through the phone's camera app or gallery. The Android build copies the player in by itself. To see it in a browser, run `npm run web` and serve the `dist` folder.
+`web/` is the player screen; it runs the engine above unchanged. `android/` is a small shell that shows it. The page can load nothing from outside, and photos come through the phone's camera app or gallery; the network serves only the app's own updates. The Android build copies the player in by itself. To see it in a browser, run `npm run web` and serve the `dist` folder.
 
-GitHub builds the app for every pull request and plays a score in an emulator. Download `byzantine-apk` from the run's page. Each build is signed with a new test key, so remove the old app before installing a newer one. To build it yourself you need Node, JDK 17, Gradle 9.6 or newer and the Android SDK: `gradle -p android assembleDebug`.
+GitHub builds the app for every pull request and plays a score in an emulator. Download `byzantine-apk` from the run's page. To build it yourself you need Node, JDK 17, Gradle 9.6 or newer and the Android SDK: `gradle -p android assembleDebug`.
+
+### Updates
+
+Every merge to `main` becomes a [release](https://github.com/georgehadji/Byzantine/releases) with `byzantine.apk` and `version.json`. The installed app asks for the latest one once a day, or from its settings page, downloads it when the user says so, and hands it to Android to install. Scores and settings stay.
+
+Android puts one version over another only if both are signed with the same key. That key is the repository secret `SIGNING_KEY`: a PKCS12 file with the alias and password `byzantine`, in base64. It must never change or be lost, or installed apps can no longer be updated. Without the secret a build is signed with a passing test key and is not released.
 
 ## Score format
 
@@ -73,6 +86,9 @@ mode: 1                 # 1-4, then 5 πλ.Α΄, 6 πλ.Β΄, 7 Βαρύς, 8 π
 style: heirmologic      # or sticheraric, papadic
 tempo: 126              # beats per minute
 start: pa               # optional, default is the base of the mode
+title-en: Example       # optional, for a title that is not the first words of a hymn
+apichima: small         # only for an ἀπήχημα; small or large
+before: 1, 2 heirmologic as written    # the ἦχοι and styles it comes before; see docs/apichimata.md
 ---
 ison+klasma oligon oligon+gorgon oligon [di]
 > Κύ- ρι- ε _

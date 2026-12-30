@@ -1,5 +1,6 @@
 // Reads a score written as neume names and works out its steps and rhythm.
 // Interval values: Committee §14-19 and its table of compound signs (p. 37). Rhythm: §20-27.
+import type { Label } from './label.ts';
 import { STYLES, parseNote } from './notes.ts';
 import type { Style } from './notes.ts';
 
@@ -124,18 +125,34 @@ export type Written =
   }
   | { kind: 'martyria'; note: string };
 
+/** Which hymns an ἀπήχημα comes before. Without a style, all those of the ἦχος. */
+export interface Before {
+  mode: number;
+  style?: Style;
+  /** Sung at its own pitch. The others are moved so that they end on the base of the hymn. */
+  asWritten?: true;
+}
+export const SIZES = ['small', 'large'] as const;
+export type Size = (typeof SIZES)[number];
+/** The formula that gives the ἦχος before a hymn. */
+export interface Apichima { size: Size; before: Before[] }
+
 export interface Score {
   title: string;
+  /** The title for readers of English, where it is not the first words of a hymn. */
+  titleEn?: string;
   mode: number;
   style: Style;
   tempo: number;
   start?: string;
   /** A phrase written for practice, not a traditional melody. */
   practice?: true;
+  /** Only an ἀπήχημα has this. */
+  apichima?: Apichima;
   /** Where it was read, for the user. */
   source?: string;
   /** Readings that a ψάλτης should judge, for the user. */
-  doubts?: string[];
+  doubts?: Label[];
   items: ScoreItem[];
   written: Written[];
 }
@@ -263,16 +280,29 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
   return { items, written };
 }
 
+/** Such as `1, 2 heirmologic as written`. */
+function parseBefore(text: string): Before[] {
+  return text.split(',').map((part) => {
+    const [, mode, style, asWritten] = /^\s*([1-8])(?: (?!as )(\w+))?( as written)?\s*$/.exec(part) ?? [];
+    if (!mode || (style && !STYLES.includes(style as Style))) throw new Error(`Bad "before: ${text}"`);
+    return { mode: Number(mode), ...(style ? { style: style as Style } : {}), ...(asWritten ? { asWritten: true } : {}) };
+  });
+}
+
 /** `key: value` lines, a line with `---`, then the neumes. `>` starts a line of words, `#` a comment. */
 export function parseScore(text: string): Score {
   const [head, body, ...extra] = text.split(/^---\s*$/m);
   if (body === undefined || extra.length) throw new Error('A score needs one "---" line between header and neumes');
-  const fields = new Map<string, string>(), doubts: string[] = [];
+  const fields = new Map<string, string>(), doubts: Label[] = [];
   for (const line of head.replace(/#.*$/gm, '').split('\n').filter((l) => l.trim())) {
     const at = line.indexOf(':');
     if (at < 0) throw new Error(`Bad header line "${line.trim()}"`);
     const key = line.slice(0, at).trim(), value = line.slice(at + 1).trim();
-    if (key === 'doubt') doubts.push(value);
+    if (key === 'doubt') doubts.push({ el: value, en: value });
+    else if (key === 'doubt-en') { // the one before it, in English
+      if (!doubts.length) throw new Error('"doubt-en" needs a "doubt" before it');
+      doubts.at(-1)!.en = value;
+    }
     else fields.set(key, value);
   }
   const mode = Number(fields.get('mode'));
@@ -281,8 +311,11 @@ export function parseScore(text: string): Score {
   if (!(Number.isInteger(mode) && mode >= 1 && mode <= 8)) throw new Error('mode must be 1 to 8');
   if (!STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
   if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
+  const size = fields.get('apichima') as Size | undefined;
+  if (size && !SIZES.includes(size)) throw new Error(`apichima must be ${SIZES.join(' or ')}`);
   return {
-    title: fields.get('title') ?? '', mode, style, tempo, start: fields.get('start'), source: fields.get('source'),
-    ...(fields.get('practice') === 'yes' ? { practice: true } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
+    title: fields.get('title') ?? '', titleEn: fields.get('title-en'), mode, style, tempo, start: fields.get('start'), source: fields.get('source'),
+    ...(fields.get('practice') === 'yes' ? { practice: true } : {}),
+    ...(size ? { apichima: { size, before: parseBefore(fields.get('before') ?? '') } } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
   };
 }

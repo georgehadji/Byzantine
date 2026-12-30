@@ -3,7 +3,7 @@ import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
 import { page } from '../src/page.ts';
 import type { Cell } from '../src/page.ts';
-import { $, drawingOf, el, greek, placeDrawing, svg } from './draw.ts';
+import { $, drawingOf, el, noteText, placeDrawing, svg } from './draw.ts';
 
 /** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above. */
 const PAGE_TOP = 1.82, PAGE_BOTTOM = 0.34;
@@ -29,6 +29,8 @@ const sheet = $('page');
 export interface PageOptions {
   /** Write the names of the notes in place of the words. */
   names: boolean;
+  /** Show the δίεση or ὕφεση of every έλξη. */
+  attractions: boolean;
   /** The phrases, in beats. Each is offered to a screen reader as one button. */
   phrases: [number, number][];
 }
@@ -37,17 +39,17 @@ export interface PageOptions {
 export function wordsOf({ written }: Score, { melody }: Performance, [from, to]: [number, number]): string {
   const inside = written.flatMap((sign) => (sign.kind === 'neume' && sign.count && melody[sign.first].startBeat >= from && melody[sign.first].startBeat < to ? [sign] : []));
   const words = inside.map(({ syllable }) => (syllable ? `${syllable} ` : '')).join('').replaceAll('- ', '').trim();
-  return words || inside.flatMap(({ first, count }) => melody.slice(first, first + count).map(({ name }) => greek(name))).join(' ');
+  return words || inside.flatMap(({ first, count }) => melody.slice(first, first + count).map(({ name }) => noteText(name))).join(' ');
 }
 
-export function draw(score: Score, played: Performance, { names, phrases }: PageOptions) {
+export function draw(score: Score, played: Performance, { names, attractions, phrases }: PageOptions) {
   cells = [];
   signs = new Map();
   line = -1;
   sheet.replaceChildren();
   for (const sign of page(score, played)) {
     const cell = el('span', 'cell'), syllable = el('span', 'syllable');
-    const drawing = drawingOf(sign);
+    const drawing = drawingOf(attractions || sign.kind === 'martyria' ? sign : { ...sign, attractions: undefined });
     const picture = svg(cell, 'svg', { class: 'signs', width: `${drawing.width}em`, height: `${PAGE_TOP - PAGE_BOTTOM}em` });
     placeDrawing(picture, drawing, 0, PAGE_TOP, 1, 'em');
     for (const part of [picture, syllable]) part.ariaHidden = 'true';
@@ -62,7 +64,7 @@ export function draw(score: Score, played: Performance, { names, phrases }: Page
       continue;
     }
     const notes = played.melody.slice(sign.first, sign.first + sign.count);
-    syllable.textContent = names ? notes.map(({ name }) => greek(name)).join(' ') : sign.syllable ?? '';
+    syllable.textContent = names ? notes.map(({ name }) => noteText(name)).join(' ') : sign.syllable ?? '';
     if (!names && sign.syllable === '') syllable.classList.add('held');
     for (let i = 0; i < sign.count; i++) cells[sign.first + i] = cell;
     sheet.append(cell);

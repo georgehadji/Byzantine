@@ -1,0 +1,13 @@
+# From the Θεωρητικὸν μέγα of Χρύσανθος. Out of copyright; see docs/hymns.md.
+title: Μικρό απήχημα, νεάγιε
+title-en: Short apichima, neagie
+mode: 8
+style: sticheraric
+tempo: 92
+start: ni
+apichima: small
+before: 8
+source: Χρύσανθος, Θεωρητικὸν μέγα τῆς μουσικῆς, Τεργέστη 1832, σ. 141
+---
+ison oligon+vareia ison+omalon apostrophos ison+dipli [ni]
+> Νε- ά- _ γι- ε

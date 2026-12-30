@@ -14,7 +14,7 @@ const s1 = (key: string): Glyph => ['special-1', key];
 const s2 = (key: string): Glyph => ['special-2', key];
 
 /** One glyph in its place, in ems from the left end of the baseline. */
-export interface Piece { font: Font; text: string; x: number; y: number; red: boolean }
+export interface Piece { font: Font; text: string; x: number; y: number; red: boolean; /** Not printed: the app adds it. */ added?: true }
 export interface Drawing { pieces: Piece[]; width: number }
 
 const NEUMES: Record<string, Glyph> = {
@@ -125,7 +125,7 @@ const ABOVE: Record<string, number> = { 'ison-kentimata': 0.82, 'elafron-kentima
 /** The hook of the ἴσον and the arch of the ἐλαφρόν rise at one side only, so signs may stand lower than their top. */
 const HOLLOW: Record<string, number> = { ison: 330, 'synecheia-elafron': 0 };
 
-export function drawNeume({ name, signs, phthora }: Pick<NeumeCell, 'name' | 'signs' | 'phthora'>): Drawing {
+export function drawNeume({ name, signs, phthora, count, attractions = [] }: Pick<NeumeCell, 'name' | 'signs' | 'phthora' | 'attractions'> & { count?: number }): Drawing {
   const sheet = new Sheet();
   const rest = /^rest([1-9])$/.exec(name);
   if (rest) { // βαρεῖα with one dot for each beat
@@ -146,6 +146,8 @@ export function drawNeume({ name, signs, phthora }: Pick<NeumeCell, 'name' | 'si
   let top = base.top - (HOLLOW[name] ?? 0);
   if (over) top = sheet.centre(NEUMES.kentimata, middle(base), 'bottom', top + GAP).top;
   let bottom = base.bottom;
+  /** The uppermost sign over the neume. */
+  let highest: Box | undefined;
   const overX = base.left + (base.right - base.left) * (ABOVE[name] ?? 0.5);
 
   const marks = signs.filter((sign) => sign !== 'vareia').map((sign) => {
@@ -163,8 +165,10 @@ export function drawNeume({ name, signs, phthora }: Pick<NeumeCell, 'name' | 'si
     // A ὑψηλή at the right end leaves room at the left, as the printers use it; over it the sign would reach the words above.
     if (side === 'above' && outside(sign) && /^oligon.*ypsili-right$/.test(name)) {
       sheet.centre(mark, base.left + (base.right - base.left) * 0.2, 'bottom', metrics(NEUMES.oligon)[4] + GAP, red);
-    } else if (side === 'above') top = sheet.centre(mark, overX, 'bottom', top + GAP, red).top;
-    else if (sign === 'psifiston') {
+    } else if (side === 'above') {
+      highest = sheet.centre(mark, overX, 'bottom', top + GAP, red);
+      top = highest.top;
+    } else if (sign === 'psifiston') {
       // Its bowl takes in a κέντημα or κεντήματα hanging from the ὀλίγον.
       const hanging = ['oligon-kentima', 'kentimata-oligon'].includes(name);
       bottom = sheet.centre(mark, middle(base) + (hanging ? 220 : 0), 'top', bottom + (hanging ? 170 : -GAP)).bottom;
@@ -173,6 +177,17 @@ export function drawNeume({ name, signs, phthora }: Pick<NeumeCell, 'name' | 'si
       bottom = sheet.centre(mark, base.left + (base.right - base.left) * aside, 'top', bottom - GAP, red).bottom;
     }
   }
+  // The έλξεις stand outside everything that is printed. Those of a group follow each other as its notes do.
+  const printed = sheet.pieces.length;
+  for (const { of, sign } of attractions) {
+    if (!Object.hasOwn(MARKS, sign)) continue; // a school may move a note by an amount that has no sign
+    const { glyph: mark, side } = MARKS[sign];
+    const at = base.left + (base.right - base.left) * ((count ?? 1) > 1 ? 0.22 + 0.56 * of : side === 'above' ? ABOVE[name] ?? 0.5 : 0.5);
+    if (side === 'below') sheet.centre(mark, at, 'top', bottom - GAP);
+    else if (highest) sheet.put(mark, highest.right + GAP - metrics(mark)[1], highest.bottom - metrics(mark)[2]); // beside it: higher it would reach the words above
+    else sheet.centre(mark, at, 'bottom', top + GAP);
+  }
+  for (const piece of sheet.pieces.slice(printed)) piece.added = true;
   return { pieces: sheet.pieces, width: (x + metrics(glyph)[0]) / EM };
 }
 

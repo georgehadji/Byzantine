@@ -1,4 +1,5 @@
 // The player screen: shows what is opened, plays it, and keeps the place in it.
+import { onBaseOf, precede } from '../src/apichima.ts';
 import { perform } from '../src/engine.ts';
 import type { Performance } from '../src/engine.ts';
 import type { Score } from '../src/neumes.ts';
@@ -7,10 +8,10 @@ import { DEFAULT_NI_HZ } from '../src/synth.ts';
 import { arrange, phrases, placeAt, turns } from '../src/turns.ts';
 import * as chart from './chart-view.ts';
 import { chosen, save } from './choices.ts';
-import { $, drawingOf, el, greek, placeDrawing } from './draw.ts';
+import { $, drawingOf, el, noteText, placeDrawing } from './draw.ts';
 import { isHeld, openDrone, releaseDrone, setUpDrone } from './drone.ts';
 import { explain } from './explain.ts';
-import { PRACTICE, choose as chooseMelody, drillsOf, dropSheet, find, first, intervals, keepSheet, modeName, plainOf, scoreOf, setUpLibrary, sheetCount } from './library.ts';
+import { PRACTICE, apichimaBefore, choose as chooseMelody, drillsOf, dropSheet, find, first, intervals, keepSheet, modeName, plainOf, scoreOf, setUpLibrary, sheetCount } from './library.ts';
 import type { Entry } from './library.ts';
 import * as neumes from './neume-view.ts';
 import { closePanel, openPanel } from './panel.ts';
@@ -18,13 +19,18 @@ import { onInterruption } from './phone.ts';
 import * as playback from './playback.ts';
 import { correctSheet, onPhoto, readNew, setUp as setUpReader } from './read.ts';
 import { radio, setUpSettings, showSize, showSwitch, sizeLimits } from './settings.ts';
+import { setUpUpdates } from './updates.ts';
+import { inLanguage, words } from './words.ts';
 
+const say = words.player;
 /** Within this time of its start, «Πίσω» goes to the phrase before. */
 const JUST_BEGUN = 1.5;
 
 let opened: Entry;
 let score: Score;
 let played: Performance;
+/** What gives the ἦχος first, if the user wants it. */
+let apichima: Awaited<ReturnType<typeof apichimaBefore>>;
 /** In beats. */
 let parts: [number, number][] = [];
 /** The note that is lit; -1 for none. */
@@ -47,8 +53,8 @@ function clock(beat: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-const legend = () => (!chosen.chart ? 'Πατήστε ή κρατήστε ένα νεύμα' : opened.mode === PRACTICE ? 'Οι αριθμοί είναι μόρια'
-  : chosen.attractions ? 'Κόκκινο: με έλξη' : 'Χωρίς έλξεις');
+const legend = () => (!chosen.chart ? say.tapOrHold : opened.mode === PRACTICE ? say.numbersAreMoria
+  : chosen.attractions ? say.redIsMoved : say.noneMoved);
 
 /** Moves the clock and the line of time. */
 function showTime(beat: number) {
@@ -56,14 +62,14 @@ function showTime(beat: number) {
   const time = clock(beat);
   if ($('now').textContent === time) return;
   $('now').textContent = time;
-  seek.ariaValueText = `${time} από ${$('length').textContent}`;
+  seek.ariaValueText = say.timeOf(time, $('length').textContent!);
 }
 
 function show(note: number, before = '') {
   for (const view of [neumes, chart]) view.light(note, shown);
   shown = note;
   const n = played.melody[note];
-  const text = !n ? legend() : before + greek(n.name) + (n.attraction ? `, έλξη ${n.attraction > 0 ? '+' : '−'}${Math.abs(n.attraction)} μόρια` : '');
+  const text = !n ? legend() : before + noteText(n.name) + (n.attraction ? say.moved(n.attraction) : '');
   if ($('note').textContent !== text) $('note').textContent = text;
 }
 
@@ -72,7 +78,7 @@ function shade() {
   const beat = beatOf(shown < 0 ? from : shown);
   const [start, end] = !chosen.repeat ? [0, 0] : stretch ? [beatOf(stretch[0]), endOf(stretch[1])] : parts[partAt(beat)] ?? [0, 0];
   neumes.shade((note) => beatOf(note) >= start && beatOf(note) < end);
-  $('repeat-what').textContent = stretch ? 'Τμήμα' : 'Φράση';
+  $('repeat-what').textContent = stretch ? say.stretch : say.phrase;
 }
 
 function draw() {
@@ -80,7 +86,7 @@ function draw() {
   $('chart').hidden = !chosen.chart;
   if (chosen.chart) chart.draw(played, { ison: chosen.ison, intervals: opened.mode === PRACTICE, tapped: goTo });
   // Practice is παραλλαγή: the notes are sung by name.
-  else neumes.draw(score, played, { names: chosen.names || opened.mode === PRACTICE, phrases: parts });
+  else neumes.draw(score, played, { names: chosen.names || opened.mode === PRACTICE, attractions: chosen.attractionSigns, phrases: parts });
   const lit = shown;
   shown = -1;
   show(lit);
@@ -90,7 +96,7 @@ function draw() {
 function showState() {
   const playing = playback.state() === 'playing';
   $('play').classList.toggle('playing', playing);
-  $('play').lastElementChild!.textContent = playing ? 'Παύση' : 'Αναπαραγωγή';
+  $('play').lastElementChild!.textContent = playing ? say.pause : say.play;
   $('note').ariaLive = playing ? 'off' : 'polite'; // a screen reader must not speak every note over the music
 }
 
@@ -105,18 +111,32 @@ function halt() {
   showTime(beatOf(from));
 }
 
-function play(beat: number, countIn = false) {
+/** The melody before it, on the pitch of this one. */
+function sungFirst() {
+  if (!apichima) return undefined;
+  const alone = perform(apichima.score, chosen);
+  return apichima.asWritten ? alone : onBaseOf(played, alone);
+}
+
+/** `opening` is for a melody that has not begun: the ἀπήχημα and the count come first. */
+function play(beat: number, opening = false) {
   const list = turns(score, played, beat, {
-    repeat: chosen.repeat, answer: chosen.answer, ramp: chosen.ramp, countIn,
+    repeat: chosen.repeat, answer: chosen.answer, ramp: chosen.ramp, countIn: opening && chosen.countIn,
     stretch: stretch && [beatOf(stretch[0]), endOf(stretch[1])],
   });
   const { ison, instrument } = chosen;
-  playback.start({ performance: arrange(played, list, chosen.beat), ison, instrument, niHz: DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12) }, {
+  const first = opening && from < 0 ? sungFirst() : undefined, melody = arrange(played, list, chosen.beat);
+  const { arrangement, lead } = first ? precede(first, melody) : { arrangement: melody, lead: 0 };
+  playback.start({ performance: arrangement, ison, instrument, niHz: DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12) }, {
     at(now) {
-      const place = placeAt(list, now);
+      if (now < lead) {
+        if (!seeking && $('note').textContent !== say.apichima) $('note').textContent = say.apichima;
+        return;
+      }
+      const place = placeAt(list, now - lead);
       if (!place || seeking) return; // afterwards the echo is still sounding
       $('page').classList.toggle('yours', place.yours);
-      show(noteAt(place.beat), place.yours ? 'Εσείς: ' : '');
+      show(noteAt(place.beat), place.yours ? say.yours : '');
       if (place.count) $('note').textContent = String(place.count);
       showTime(place.beat);
       if (chosen.chart) chart.follow(place.beat);
@@ -124,7 +144,7 @@ function play(beat: number, countIn = false) {
     },
     over(failed) {
       halt();
-      if (failed) $('note').textContent = 'Ο ήχος δεν μπόρεσε να δημιουργηθεί.';
+      if (failed) $('note').textContent = say.noSound;
     },
   });
   showState();
@@ -171,7 +191,7 @@ function refresh() {
   shown = -1;
   draw();
   $('page').scrollTop = scrollTop;
-  if (state === 'playing') play(beatOf(reached));
+  if (state === 'playing') play(beatOf(reached), reached < 0); // it was still at the ἀπήχημα
   else halt();
   shade();
 }
@@ -181,9 +201,9 @@ function listDrills() {
   const list = $<HTMLSelectElement>('drills'), ways = opened.of ? drillsOf(opened) : [];
   list.replaceChildren(...[true, false].map((common) => {
     const group = document.createElement('optgroup');
-    group.label = common ? 'Τα συχνότερα' : 'Σπανιότερα';
+    group.label = common ? say.common : say.rare;
     group.append(...ways.filter(({ drill }) => drill!.common === common)
-      .map(({ drill, file }) => new Option(drill!.label, file, false, file === opened.file)));
+      .map(({ drill, file }) => new Option(inLanguage(drill!.label), file, false, file === opened.file)));
     return group;
   }));
   list.hidden = !ways.length;
@@ -191,23 +211,32 @@ function listDrills() {
   $('extra').hidden = list.hidden && !opened.sheet;
 }
 
+const chosenApichima = async (entry: Entry) => (chosen.apichima ? apichimaBefore(entry, chosen.apichima) : undefined);
+
+async function changeApichima() {
+  const entry = opened, { apichima: size } = chosen, found = await chosenApichima(entry);
+  if (entry !== opened || size !== chosen.apichima) return; // another choice was made meanwhile
+  apichima = found;
+  if (shown < 0 && playback.state() !== 'none') refresh(); // the one before is sounding
+}
+
 let wanted: Entry;
 async function open(entry: Entry) {
   wanted = entry;
-  const found = await scoreOf(entry);
+  const [found, before] = await Promise.all([scoreOf(entry), chosenApichima(entry)]);
   if (wanted !== entry) return; // another score was chosen meanwhile
   perform(found, chosen); // a score that cannot be played must not replace the one that is open
   playback.end();
   opened = entry;
   score = found;
+  apichima = before;
   from = shown = -1;
   stretch = undefined;
   Object.assign(chosen, { file: entry.file, mode: entry.mode });
   save();
   const practice = entry.mode === PRACTICE;
-  $('title').textContent = practice ? entry.title : modeName(entry.mode);
-  $('style').textContent = practice ? intervals(perform(await scoreOf(plainOf(entry)))) : entry.title;
-  $<HTMLInputElement>('attractions').disabled = practice; // a scale is heard as it is
+  $('title').textContent = practice ? inLanguage(entry.title) : modeName(entry.mode);
+  $('style').textContent = practice ? intervals(perform(await scoreOf(plainOf(entry)))) : inLanguage(entry.title);
   $('scroller').scrollLeft = 0;
   listDrills();
   refresh();
@@ -258,7 +287,14 @@ neumes.setUpPage({
     save();
   },
 }, sizeLimits());
-setUpSettings({ sound: refresh, page: draw, size: neumes.resize });
+setUpSettings({
+  sound: refresh, apichima: () => void changeApichima(), page: draw, size: neumes.resize,
+  language() {
+    sessionStorage.setItem('open', 'settings'); // every text is written once, when the page loads
+    location.reload();
+  },
+});
+setUpUpdates();
 neumes.resize(chosen.size);
 setUpDrone();
 setUpLibrary({
@@ -268,12 +304,13 @@ setUpLibrary({
   isokratima() { halt(); openDrone(); },
 }, radio);
 setUpReader({
-  listen(sheet, atOnce) { void open(keepSheet(sheet)).then(() => { if (atOnce) play(0, chosen.countIn); }); },
+  listen(sheet, atOnce) { void open(keepSheet(sheet)).then(() => { if (atOnce) play(0, true); }); },
   removed: dropSheet,
   closed() { void open(find(chosen.file) ?? first()); },
 });
 
 $('open-choose').addEventListener('click', () => chooseMelody(opened));
+$('open-sound').addEventListener('click', () => openPanel('sound'));
 $('open-settings').addEventListener('click', () => openPanel('settings'));
 $<HTMLInputElement>('chart-view').checked = chosen.chart;
 $('chart-view').addEventListener('change', () => {
@@ -303,7 +340,7 @@ const playButton = $<HTMLButtonElement>('play');
 playButton.addEventListener('click', () => {
   if (playback.state() === 'playing') pause();
   else if (playback.state() === 'paused') { playback.resume(); showState(); }
-  else play(beatOf(from), chosen.countIn);
+  else play(beatOf(from), true);
 });
 playButton.disabled = false;
 $('to-start').addEventListener('click', () => {
@@ -327,3 +364,5 @@ seek.addEventListener('change', () => {
 });
 onInterruption(() => { if (isHeld()) releaseDrone(); else pause(); });
 addEventListener('resize', draw);
+if (sessionStorage.getItem('open') === 'settings') openPanel('settings', true);
+sessionStorage.removeItem('open');
