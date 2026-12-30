@@ -13,6 +13,7 @@ import { canDraw, drawNeume } from './ez.ts';
 import { nameOf } from './names.ts';
 import { giveWay } from './panel.ts';
 import { onPhoto, readPhoto } from './photo.ts';
+import { isCalm } from './glide.ts';
 import { keepSheet, removeSheet } from './scores.ts';
 import { noteText, words } from './words.ts';
 
@@ -135,7 +136,7 @@ function look(at: Desk['at']) {
   desk = edit(desk, { do: 'look', at });
   drawLines();
   drawPanel();
-  if (at) drawn[at.line].root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  if (at) drawn[at.line].root.scrollIntoView({ block: 'start', behavior: isCalm() ? 'instant' : 'smooth' });
 }
 
 function choice(parent: Element, sign: Drawn, label: string, on: boolean, choose: () => void) {

@@ -12,6 +12,6 @@ The app should look like the book on the reading stand, not like an app template
 
 Rules for the words: say what a button does, keep the name of an action through its whole way, tell what to do after an error. The app is told what to do in the singular («Παίξε από εδώ»); the user is spoken to in the plural («Πατήστε ένα νεύμα»).
 
-Movement only answers a touch: a panel rises, a switch slides, a ring turns while the sound is being made.
+Movement only answers a touch: a panel rises or follows the finger, a switch slides, a ring turns while the sound is being made. How is in [interaction.md](interaction.md).
 
 The colours are in `web/style.css`; `test/accessibility.test.ts` measures their contrast. The grey-green and the walnut are also in `android/app/src/main/res/values/strings.xml`, for the phone's own bars.

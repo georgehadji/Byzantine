@@ -49,6 +49,7 @@ src/knocks.ts    the tapped beat
 src/room.ts      the echo of a church
 src/sound.ts     what the makers of sound share
 src/search.ts    finds a melody however its name is written
+src/motion.ts    how a thing moves after a finger lets it go
 src/reader/      a picture of a printed page = neumes; see docs/reader.md
 web/             the app's screens, for any phone
 web/main.ts      builds the parts of the app and connects them
@@ -61,6 +62,8 @@ web/words.ts, web/words/               everything the app says, one file per lan
 web/updates.ts   looks for a newer version of the app
 web/playback.ts  plays, pauses and ends one sound; knows nothing of the page
 web/microphone.ts  hears the singer; the sound is measured and not kept
+web/panel.ts, web/slide.ts              the panels, and how they come, go and follow the finger
+web/gestures.ts, web/press.ts, web/glide.ts   what fingers do, how a press shows, and movement by springs
 web/sign-panel.ts, web/explain.ts      what a neume means, in plain words
 web/phone.ts     what the app asks of the phone: keep the screen on, pause for a call
 web/read.ts, web/photo.ts              the screen that reads a photo and lets the user correct it
@@ -92,7 +95,7 @@ site/            the website, https://polytonik.co/terirem/; the live copy is pu
 
 GitHub builds the app for every pull request and plays a score in an emulator. Download `byzantine-apk` from the run's page. To build it yourself you need Node, JDK 17, Gradle 9.6 or newer and the Android SDK: `gradle -p android assembleDebug`.
 
-What it does for people who use a screen reader, a keyboard, large text or strong contrast is in [docs/accessibility.md](docs/accessibility.md). Why it looks as it does is in [docs/design.md](docs/design.md).
+What it does for people who use a screen reader, a keyboard, large text or strong contrast is in [docs/accessibility.md](docs/accessibility.md). Why it looks as it does is in [docs/design.md](docs/design.md), and how it answers the hand in [docs/interaction.md](docs/interaction.md).
 
 ### Listening to the singer
 

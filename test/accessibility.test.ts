@@ -75,5 +75,7 @@ test('no heading is cut off, and whatever is pressed shows it', () => {
     for (const [, inside] of css.matchAll(rule)) assert.doesNotMatch(inside, /ellipsis|line-clamp|nowrap/);
   }
   assert.match(css, /button:active:enabled/);
+  assert.match(css, /button\.pressed:enabled/);
+  assert.match(css, /\.cell\.pressed/);
   assert.match(css, /dialog \{[^}]*scroll-padding/, 'what has the focus is not under the heading of its panel');
 });

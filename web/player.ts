@@ -15,6 +15,7 @@ import { arrange, placeAt, turns } from '../src/turns.ts';
 import * as chart from './chart-view.ts';
 import { LIMITS, choose, chosen, onChoice } from './choices.ts';
 import { $, write } from './draw.ts';
+import { onKnob } from './gestures.ts';
 import { closeMicrophone, openMicrophone, sungNow } from './microphone.ts';
 import { intervals, modeName, titleOf } from './names.ts';
 import * as neumes from './neume-view.ts';
@@ -190,6 +191,7 @@ export function pause() {
 /** Goes to another place. The melody goes on from there if it is playing. */
 function go(to: Move) {
   const playing = playback.state() === 'playing', next = move(place, to, course);
+  for (const view of [neumes, chart]) view.lookAgain();
   if (next === place) return;
   show(next);
   halt();
@@ -320,8 +322,10 @@ export function setUpPlayer() {
   for (const [id, way] of [['back-phrase', -1], ['on-phrase', 1]] as const) {
     $(id).addEventListener('click', () => go({ to: 'phrase', way, playing: playback.state() === 'playing' }));
   }
+  onKnob(seek);
   seek.addEventListener('input', () => {
     seeking = true;
+    for (const view of [neumes, chart]) view.lookAgain();
     const beat = Number(seek.value);
     show(move(place, { to: 'heard', note: noteAt(course, beat) }, course));
     neumes.follow(place.lit);

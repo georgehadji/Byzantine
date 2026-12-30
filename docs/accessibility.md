@@ -10,7 +10,7 @@ The aim is WCAG 2.2, level AA, and Android's own advice (targets of 48 dp). What
 | does not tell colours apart | a line under the sounding neume and over the repeated part, hollow bars for the attracted notes, an arrow for "too high" and "too low" | `web/style.css` |
 | does not spell as the books do | a search that takes a melody without accents, with one ι for another, or in Latin letters | `src/search.ts` |
 | holds or drags with difficulty | the button "i" in place of a long press, targets of 48, no gesture without a button beside it, no message that runs away | `web/index.html` |
-| is disturbed by movement | no sliding when the phone asks for less | `web/style.css`, `web/read.ts` |
+| is disturbed by movement | no sliding and no springs when the phone asks for less: panels fade in place | `web/glide.ts`, `web/slide.ts` |
 
 `test/accessibility.test.ts` measures the colours and looks for controls without a name.
 

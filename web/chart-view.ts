@@ -1,12 +1,18 @@
 // The melody as a chart of its true pitches over time.
 import type { Performance } from '../src/engine.ts';
 import { $, svg } from './draw.ts';
+import { onOwnWay } from './gestures.ts';
+import { glide, isCalm } from './glide.ts';
 import { noteText, words } from './words.ts';
 
 const BEAT_WIDTH = 34;
 /** Two lines closer than this leave no room for a number between them. */
 const ROOM = 13;
 let bars: SVGElement[] = [];
+const scroller = $('scroller');
+/** Moves the chart after the melody. */
+const carry = glide((x) => { scroller.scrollLeft = x; });
+const user = onOwnWay(scroller, carry.stop);
 
 export interface ChartOptions {
   ison: boolean;
@@ -37,7 +43,7 @@ export function draw(played: Performance, { ison, intervals, tapped }: ChartOpti
       svg(degrees, 'text', { class: 'interval', x: 40, y: y((moria + below) / 2), 'text-anchor': 'end' }, String(moria - below));
     }
   });
-  $('scroller').ariaLabel = words.player.chartOf(noteText(natural[0][1]), noteText(natural.at(-1)![1]));
+  scroller.ariaLabel = words.player.chartOf(noteText(natural[0][1]), noteText(natural.at(-1)![1]));
   if (ison) {
     for (const n of played.ison) {
       svg(melody, 'line', {
@@ -62,11 +68,17 @@ export function light(note: number, before: number) {
   bars[note]?.classList.add('now');
 }
 
+/** The user asked for a place in the melody, so the chart goes there again. */
+export const lookAgain = () => user.over();
+
 /** Moves the line that shows where the melody is. Without a beat it goes out of sight. */
 export function follow(beat?: number) {
   const x = beat === undefined ? -5 : 8 + beat * BEAT_WIDTH;
   for (const end of ['x1', 'x2']) $('playhead')?.setAttribute(end, String(x));
   if (beat === undefined) return;
-  const scroller = $('scroller');
-  scroller.scrollLeft = x - scroller.clientWidth / 3;
+  if (user.looks()) return;
+  const target = Math.min(scroller.scrollWidth - scroller.clientWidth, Math.max(0, x - scroller.clientWidth / 3));
+  if (isCalm()) { carry.hold(target); return; }
+  if (!carry.moves()) carry.hold(scroller.scrollLeft); // the user may have left it elsewhere
+  carry.to(target);
 }
