@@ -6,21 +6,19 @@ import type { Drill } from '../src/exercises.ts';
 import { parseScore } from '../src/neumes.ts';
 import type { Score } from '../src/neumes.ts';
 import { page, words } from '../src/page.ts';
-import type { Style } from '../src/notes.ts';
 import { DEFAULT_NI_HZ, INSTRUMENTS, SAMPLE_RATE } from '../src/synth.ts';
 import type { InstrumentName } from '../src/synth.ts';
 import { phrases, placeAt, turns } from '../src/turns.ts';
 import type { Turn } from '../src/turns.ts';
 import type { ScoreEntry } from './build.ts';
-import { drawMartyria, drawNeume } from './ez.ts';
+import { MODE_NAMES, STYLE_NAMES, drawingOf, greek, placeDrawing, svg } from './draw.ts';
+import { correctSheet, onPhoto, readNew, setUp } from './read.ts';
+import { allSheets, readSheet } from './sheets.ts';
+import type { Sheet } from './sheets.ts';
 import type { Reply, Request } from './worker.ts';
 
 /** Where the exercises stand among the ήχοι, which are 1 to 8. */
 const PRACTICE = 9;
-const MODE_NAMES = ['Α΄', 'Β΄', 'Γ΄', 'Δ΄', 'πλ. Α΄', 'πλ. Β΄', 'Βαρύς', 'πλ. Δ΄'];
-const STYLE_NAMES: Record<Style, string> = { sticheraric: 'στιχηραρικό', heirmologic: 'ειρμολογικό', papadic: 'παπαδικό' };
-const NOTES: Record<string, string> = { ni: 'Νη', pa: 'Πα', vou: 'Βου', ga: 'Γα', di: 'Δι', ke: 'Κε', zo: 'Ζω' };
-const greek = (name: string) => name.replace(/[a-z]+/, (n) => NOTES[n]).replaceAll("'", '΄').replace(',', '');
 
 /** The keys of a piano, from the one nearest to the usual Νη. */
 const KEYS = ['Ντο', 'Ντο♯', 'Ρε', 'Μι♭', 'Μι', 'Φα', 'Φα♯', 'Σολ', 'Λα♭', 'Λα', 'Σι♭', 'Σι'];
@@ -54,14 +52,6 @@ const chosen = { file: '', mode: 0, view: 'neumes' as keyof typeof VIEWS, instru
 
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 
-function svg(parent: Element, tag: string, attributes: Record<string, string | number>, text = '') {
-  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, String(v));
-  e.textContent = text;
-  parent.append(e);
-  return e;
-}
-
 function drawPage() {
   cells = [];
   $('page').ariaLabel = words(score) || 'Νεύματα';
@@ -70,11 +60,9 @@ function drawPage() {
     const cell = document.createElement('span'), syllable = document.createElement('span');
     cell.className = 'cell';
     syllable.className = 'syllable';
-    const { pieces, width } = sign.kind === 'martyria' ? drawMartyria(sign) : drawNeume(sign);
-    const signs = svg(cell, 'svg', { class: 'signs', width: `${width}em`, height: `${PAGE_TOP - PAGE_BOTTOM}em` });
-    for (const { font, text, x, y, red } of pieces) {
-      svg(signs, 'text', { class: red ? 'red' : '', 'font-family': `EZ ${font}`, x: `${x}em`, y: `${PAGE_TOP - y}em` }, text);
-    }
+    const drawing = drawingOf(sign);
+    const signs = svg(cell, 'svg', { class: 'signs', width: `${drawing.width}em`, height: `${PAGE_TOP - PAGE_BOTTOM}em` });
+    placeDrawing(signs, drawing, 0, PAGE_TOP, 1, 'em');
     cell.append(syllable);
     if (sign.kind === 'martyria') { // never alone at the start of a line
       const before = $('page').lastElementChild;
@@ -298,11 +286,16 @@ const load = async (path: string) => {
   return answer;
 };
 /** Exercises come from the engine, melodies from files. */
-interface Entry extends ScoreEntry { score?: Score; of?: string; drill?: Drill }
+interface Entry extends ScoreEntry { score?: Score; of?: string; drill?: Drill; sheet?: Sheet }
 const entries: Entry[] = [
   ...await (await load('index.json')).json() as ScoreEntry[],
   ...exercises().map(({ id, ...exercise }) => ({ ...exercise, file: id, mode: PRACTICE })),
+  ...(await allSheets()).filter((sheet) => sheet.lines.length).map(entryOf),
 ];
+/** A score that was read from a photo stands with the others of its ἦχος. */
+function entryOf(sheet: Sheet): Entry {
+  return { file: `sheet:${sheet.id}`, title: sheet.title, mode: sheet.mode, sheet };
+}
 
 /** The ways to walk the opened scale, those the hymns need most first. */
 function listDrills(entry: Entry) {
@@ -324,10 +317,12 @@ async function open(entry: Entry) {
   chosen.file = entry.file;
   chosen.mode = entry.mode;
   save();
-  const opened = entry.score ?? parseScore(await (await load(entry.file)).text());
+  const opened = entry.sheet ? readSheet(entry.sheet).score : entry.score ?? parseScore(await (await load(entry.file)).text());
   if (chosen.file !== entry.file) return; // another score was chosen meanwhile
   score = opened;
   chosenNote = -1;
+  $('correct').hidden = !entry.sheet;
+  $('modes').querySelectorAll('input')[entry.mode - 1].checked = true;
   const practice = entry.mode === PRACTICE;
   $('title').textContent = practice ? 'Κλίμακες και χρόες' : entry.mode === 7 ? 'Ήχος Βαρύς' : `Ήχος ${MODE_NAMES[entry.mode - 1]}`;
   $<HTMLInputElement>('attractions').disabled = practice; // a scale is heard as it is
@@ -434,7 +429,31 @@ $('drills').addEventListener('change', () => {
   const entry = entries.find(({ file }) => file === $<HTMLSelectElement>('drills').value);
   if (entry) void open(entry);
 });
-await open(start);
+setUp({
+  listen(sheet, atOnce) {
+    const entry = entryOf(sheet), old = entries.findIndex(({ file }) => file === entry.file);
+    if (old < 0) entries.push(entry);
+    else entries[old] = entry;
+    void open(entry).then(() => { if (atOnce) play(); });
+  },
+  removed(sheet) {
+    const old = entries.findIndex(({ file }) => file === entryOf(sheet).file);
+    if (old >= 0) entries.splice(old, 1);
+  },
+  closed() { void open(entries.find(({ file }) => file === chosen.file) ?? entries.find(({ mode }) => mode === chosen.mode) ?? entries[0]); },
+});
+onPhoto($<HTMLInputElement>('photo'), (file) => {
+  stop();
+  readNew(file, chosen.mode === PRACTICE ? 1 : chosen.mode, entries.filter((entry) => entry.sheet).length);
+});
+$('correct').addEventListener('click', () => {
+  const entry = entries.find(({ file }) => file === chosen.file);
+  if (!entry?.sheet) return;
+  stop();
+  correctSheet(entry.sheet);
+});
+// A damaged sheet must not keep the app from opening.
+await open(start).catch(() => open(entries[0]));
 playButton.addEventListener('click', () => (current ? stop() : play()));
 playButton.disabled = false;
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
