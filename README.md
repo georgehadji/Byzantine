@@ -1,5 +1,7 @@
 # Byzantine
 
+Made by [POLYTONIK](https://polytonik.co/work/antoine/).
+
 A music engine that turns Byzantine neumes into exact pitch and rhythm in the eight ἦχοι, sung by a choir, a man or a woman, or played by a violin or a κανονάκι. It also reads printed Byzantine notation from a photo. It is the core of an app that reads and plays it.
 
 - [docs/theory.md](docs/theory.md): the theory it follows, with sources, disagreements and open questions
@@ -86,7 +88,7 @@ tools/           commands for the computer, such as the WAV samples, the choice 
 
 GitHub builds the app for every pull request and plays a score in an emulator. Download `byzantine-apk` from the run's page. To build it yourself you need Node, JDK 17, Gradle 9.6 or newer and the Android SDK: `gradle -p android assembleDebug`.
 
-What it does for people who use a screen reader, a keyboard, large text or strong contrast is in [docs/accessibility.md](docs/accessibility.md).
+What it does for people who use a screen reader, a keyboard, large text or strong contrast is in [docs/accessibility.md](docs/accessibility.md). Why it looks as it does is in [docs/design.md](docs/design.md).
 
 ### Listening to the singer
 

@@ -173,6 +173,21 @@ adb shell cmd uimode night yes
 sleep 5
 adb exec-out screencap -p > emulator/dark.png
 adb shell cmd uimode night no
+
+# The maker's link leaves the app for the phone's browser.
+sleep 3
+tap 'Settings[^"]*'
+wait_for 'Appearance'
+for _ in 1 2 3 4; do adb shell input swipe 500 1900 500 400 300; done
+sleep 1
+adb exec-out screencap -p > emulator/about.png
+tap 'POLYTONIK'
+outside=
+for _ in $(seq 20); do
+  if ! adb shell dumpsys activity activities | grep 'topResumedActivity' | grep -q "$app"; then outside=1; break; fi
+  sleep 1
+done
+[ "$outside" ] || { echo 'The link opened nothing' >&2; exit 1; }
 adb shell am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$app"
 wait_for 'Byzantine Music'
 adb exec-out screencap -p > emulator/icon.png

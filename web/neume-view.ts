@@ -22,6 +22,9 @@ let offered: HTMLElement[] = [];
 let line = -1;
 const sheet = $('page');
 
+/** The letter that opens a hymn, as in the books: large, red, and before the first neume. */
+const INITIAL = /^(\P{L}*\p{L}\p{M}*)(.*)$/u;
+
 export interface PageOptions {
   /** Write the names of the notes in place of the words. */
   names: boolean;
@@ -63,6 +66,7 @@ export function draw(score: Score, played: Performance, { names, attractions, ph
     for (let i = 0; i < sign.count; i++) cells[sign.first + i] = cell;
     sheet.append(cell);
   }
+  if (!names) openWithInitial();
   for (const phrase of phrases) {
     const first = played.melody.findIndex(({ startBeat }) => startBeat >= phrase[0]);
     if (first < 0) continue;
@@ -73,6 +77,17 @@ export function draw(score: Score, played: Performance, { names, attractions, ph
     button.addEventListener('click', (event) => { event.stopPropagation(); tapped(first); });
     cells[first].append(button);
   }
+}
+
+function openWithInitial() {
+  const first = cells[0], syllable = first?.querySelector<HTMLElement>('.syllable'), [, letter, rest] = INITIAL.exec(syllable?.textContent ?? '') ?? [];
+  if (!letter) return;
+  const initial = write(el('span', 'initial'), letter);
+  initial.ariaHidden = 'true';
+  syllable!.textContent = rest === '-' ? '' : rest;
+  const pair = el('span', 'pair opening'), before = first.previousElementSibling;
+  first.replaceWith(pair);
+  pair.append(...before ? [before] : [], initial, first);
 }
 
 /** Lights one note in place of another. */

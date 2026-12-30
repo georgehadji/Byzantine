@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Byzantine Music</string>
     <string name="choose_photo">Photo of the score</string>
-    <color name="page_light">#F6F7F8</color>
-    <color name="page_dark">#121417</color>
+    <color name="page_light">#E8EBE6</color>
+    <color name="page_dark">#2B211B</color>
     <color name="page">@color/page_light</color>
     <color name="icon_background">#F4E8CF</color>
 </resources>

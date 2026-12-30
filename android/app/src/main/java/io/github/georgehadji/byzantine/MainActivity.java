@@ -1,6 +1,7 @@
 package io.github.georgehadji.byzantine;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
@@ -57,7 +58,9 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return !request.getUrl().toString().startsWith(Assets.ORIGIN + "/web/"); // the player is one page, which may load itself anew
+                if (request.getUrl().toString().startsWith(Assets.ORIGIN + "/web/")) return false; // the player is one page, which may load itself anew
+                if (request.hasGesture() && "https".equals(request.getUrl().getScheme())) openOutside(request.getUrl());
+                return true;
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -86,6 +89,15 @@ public class MainActivity extends Activity {
         }
         setContentView(frame);
         web.loadUrl(Assets.ORIGIN + "/web/index.html");
+    }
+
+    /** A link that the user tapped opens in the phone's browser, never in the app. */
+    private void openOutside(Uri link) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, link));
+        } catch (ActivityNotFoundException noBrowser) {
+            // Nothing on this phone opens links.
+        }
     }
 
     /** Sends the page an event. */
