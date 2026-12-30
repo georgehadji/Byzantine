@@ -143,7 +143,8 @@ button.boxed, .boxed span { width: 48px; min-width: 48px; min-height: 48px; }
 /* Very large system text leaves the signs of the bar, and a screen reader still says the words. The heading, large already, grows less. */
 .large-text #bar b { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 .large-text #open-choose { font-size: calc(30px / var(--text-scale, 1)); }
-.large-text #style, .large-text #place { font-size: 13px; }
+.large-text #style { font-size: 11px; }
+.large-text #place { font-size: 13px; }
 @media (max-width: 345px) { .large-text #style { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } } /* else no room is left for the page */
 .large-text #place { grid: "note note note" auto "start seek explain" auto "now . length" auto / auto minmax(0, 1fr) auto; }
 .large-text #seek { margin: 0; }
