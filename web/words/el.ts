@@ -1,5 +1,5 @@
 // Everything the app says in Greek. The other languages have the same shape.
-import type { Kind } from '../../src/formulas.ts';
+import type { Kind, Origin } from '../../src/formulas.ts';
 import type { NoteName, Style } from '../../src/notes.ts';
 import { COUNT, RAMP_FROM } from '../../src/turns.ts';
 
@@ -81,18 +81,23 @@ export const el = {
     all: (count: number) => `${count} φράσεις, κατά ήχο και μέλος`,
     found: (count: number) => `${count} θέσεις, οι συχνότερες πρώτες`,
     endingOn: (note: string) => `Καταλήγουν σε ${note}`,
-    times: (count: number) => (count === 1 ? '1 φορά' : `${count} φορές`),
+    times: (count: number) => (count === 1 ? '1 φορά' : count ? `${count} φορές` : 'από τον κατάλογο'),
     one: (kind: string) => `θέση, ${kind.toLowerCase()}`,
     kinds: {
       syntomon: 'Σύντομο', heirmologic: 'Ειρμολογικό', 'slow-heirmologic': 'Αργό ειρμολογικό', sticheraric: 'Στιχηραρικό', papadic: 'Παπαδικό',
     } as Record<Kind, string>,
     fromTo: (from: string, to: string) => `Από ${from} σε ${to}`,
     what: (mode: string, kind: string) => `Θέση. ${mode}. Μέλος: ${kind.toLowerCase()}.`,
-    counted: (times: number, pieces: number) => `Βρέθηκε ${times === 1 ? 'μία φορά' : `${times} φορές`}, ${pieces === 1 ? 'μέσα σε ένα μέλος' : `σε ${pieces} μέλη`} από όσα μετρήθηκαν.`,
+    counted: (times: number, pieces: number) => (!times ? 'Είναι από τον κατάλογο. Δεν βρέθηκε στα μέλη που μετρήθηκαν.' :
+      `Βρέθηκε ${times === 1 ? 'μία φορά' : `${times} φορές`}, ${pieces === 1 ? 'μέσα σε ένα μέλος' : `σε ${pieces} μέλη`} από όσα μετρήθηκαν.`),
     syllables: 'Η συλλαβή με τόνο δείχνει πού πέφτει ο τόνος των λόγων.',
-    fromLists: 'Byzantine Music Formulae, Ιερά Μονή Αγίου Αντωνίου, Αριζόνα, 2010. Μετρήθηκε στις παρτιτούρες της Μονής και στα βιβλία Μέγας Εσπερινός και Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020.',
-    fromBooks: 'Βρέθηκε από την εφαρμογή στα μέλη των βιβλίων Μέγας Εσπερινός και Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020. Δεν είναι από έτοιμο κατάλογο θέσεων.',
-    fromBoth: 'Byzantine Music Formulae, Ιερά Μονή Αγίου Αντωνίου, Αριζόνα, ή βρέθηκε από την εφαρμογή στο βιβλίο Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020. Μετρήθηκε στα παλιά μέλη που ονομάζει ο κατάλογος, στις παρτιτούρες της Μονής και στο βιβλίο.',
+    withPhthora: 'Με φθορά ή χρόα',
+    leads: 'Έχει φθορά ή χρόα, που αλλάζει την κλίμακα.',
+    from: {
+      lists: 'Byzantine Music Formulae, Ιερά Μονή Αγίου Αντωνίου, Αριζόνα, 2010. Μετρήθηκε στις παρτιτούρες της Μονής και στα βιβλία Μέγας Εσπερινός και Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020.',
+      books: 'Βρέθηκε από την εφαρμογή στα μέλη των βιβλίων Μέγας Εσπερινός και Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020. Δεν είναι από έτοιμο κατάλογο θέσεων.',
+      both: 'Byzantine Music Formulae, Ιερά Μονή Αγίου Αντωνίου, Αριζόνα, ή βρέθηκε από την εφαρμογή στα βιβλία Μέγας Εσπερινός και Θεία Λειτουργία του Δ. Παπαδόπουλου, Κιλκίς 2020. Μετρήθηκε στα παλιά μέλη που ονομάζουν οι παπαδικοί κατάλογοι, στις παρτιτούρες της Μονής και στα βιβλία.',
+    } as Record<Origin, string>,
   },
 
   updates: {

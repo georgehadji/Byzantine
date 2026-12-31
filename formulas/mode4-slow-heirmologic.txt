@@ -1,6 +1,7 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 4
 kind: slow-heirmologic
+origin: books
 style: heirmologic
 tempo: 120
 ---

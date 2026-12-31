@@ -1,6 +1,7 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 6
 kind: heirmologic
+origin: lists
 style: heirmologic
 tempo: 168
 ---
@@ -21,6 +22,7 @@ tempo: 168
 14 | 3 2 | di | oligon oligon elafron ison-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+klasma [di] | τα τά τα τά _ _ τα
 15 | 3 3 | di | apostrophos oligon+vareia apostrophos+gorgon oligon ison oligon+psifiston apostrophos apostrophos apostrophos+klasma [vou] | τα τά _ _ τα τα τα τα τα
 17 | 3 1 | di | oligon+psifiston apostrophos apostrophos apostrophos apostrophos petasti-oligon apostrophos+klasma [vou] | τά τα τα _ τα τά τα
+40 | 3 3 | di | apostrophos+@diatonic:ga synecheia-elafron oligon oligon oligon+@soft:di+klasma [di] | τά τα τα τα τά
 16 | 2 2 | di | petasti-ison apostrophos ison oligon-kentima+psifiston apostrophos apostrophos apostrophos+klasma [vou] | τά τα τα τα τα τα τα
 18 | 2 2 | vou | oligon+psifiston apostrophos apostrophos oligon oligon oligon ison+psifiston apostrophos apostrophos+klasma [vou] | τά _ τα τα τα τα τά _ τα
 19 | 2 2 | di | oligon oligon ison apostrophos synecheia-elafron oligon+klasma [di] | τα τά τα τα τα τά

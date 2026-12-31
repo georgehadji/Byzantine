@@ -57,6 +57,8 @@ export interface Theory {
   qualities: Record<string, Quality>;
   /** Modes 1-4 are the authentic ones, 5-8 are πλ. Α΄, πλ. Β΄, Βαρύς and πλ. Δ΄. */
   modes: Record<number, Record<Style, Mode>>;
+  /** The melodies of an ἦχος that have another scale or base than its others in the same style, by ἦχος and by a name for a score's `branch:`. */
+  branches: Record<number, Record<string, Branch>>;
   /** The ἦχος that a φθορά leads to, by its scale and note, in a melody of this style. */
   ledTo: (phthora: { scale: string; note: string }, style: Style) => Mode | undefined;
 }
@@ -70,6 +72,22 @@ export interface Mode {
   baseNamed?: string;
   /** First matching rule for a note wins. */
   attractions: Attraction[];
+}
+
+export interface Branch {
+  label: Label;
+  modes: Partial<Record<Style, Mode>>;
+}
+
+/** What a melody belongs to: its ἦχος, its style, and the branch of the ἦχος if it is of one. */
+export interface Place { mode: number; style: Style; branch?: string }
+
+/** The base, scale and έλξεις of a melody. */
+export function modeOf({ modes, branches }: Theory, { mode, style, branch }: Place): Mode {
+  if (branch === undefined) return modes[mode][style];
+  const found = Object.hasOwn(branches[mode] ?? {}, branch) ? branches[mode][branch].modes[style] : undefined;
+  if (!found) throw new Error(`This theory has no ${style} branch "${branch}" of mode ${mode}`);
+  return found;
 }
 
 /** What an attraction rule may look at. "Next" and "previous" skip repeats of the same note. */

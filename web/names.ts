@@ -1,5 +1,6 @@
 // What things are called: the ἦχοι, the scales by their intervals, and the neumes, whose names serve screen readers too.
 import type { Performance } from '../src/engine.ts';
+import type { Formula } from '../src/formulas.ts';
 import { moriaOf, restBeats } from '../src/neumes.ts';
 import { DRONE_SIGNS } from '../src/reader/score.ts';
 import type { ReadItem } from '../src/reader/layout.ts';
@@ -8,7 +9,15 @@ import { PRACTICE } from './scores.ts';
 import type { Entry } from './scores.ts';
 import { inLanguage, noteText, words } from './words.ts';
 
+const { chroai, branches } = THEORIES[DEFAULT_THEORY];
+
 export const modeName = (mode: number) => (mode === PRACTICE ? words.practiceMode : words.modeNames[mode - 1]);
+
+/** The kind of melody that a formula belongs to, with the branch of its ἦχος. */
+export function kindOf({ kind, score: { mode, branch } }: Formula): string {
+  const name = words.formulas.kinds[kind];
+  return branch ? `${name}, ${inLanguage(branches[mode][branch].label).toLowerCase()}` : name;
+}
 
 export const titleOf = ({ title, formula }: Pick<Entry, 'title' | 'formula'>) =>
   (formula ? words.formulas.fromTo(noteText(formula.from), noteText(formula.to)) : inLanguage(title!));
@@ -20,7 +29,6 @@ export function intervals({ melody }: Performance) {
 }
 
 const { whole, parts, signs: signNames, martyria, phthora, accidental, drone, rest: restOf, with: joined } = words.neumes;
-const { chroai } = THEORIES[DEFAULT_THEORY];
 
 function signName(sign: string): string {
   if (Object.hasOwn(signNames, sign)) return signNames[sign];

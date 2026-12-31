@@ -76,16 +76,21 @@ export const en: Words = {
     all: (count) => `${count} phrases, by mode and kind`,
     found: (count) => `${count} formulas, the most frequent first`,
     endingOn: (note) => `Ending on ${note}`,
-    times: (count) => (count === 1 ? 'once' : `${count} times`),
+    times: (count) => (count === 1 ? 'once' : count ? `${count} times` : 'from the list'),
     one: (kind) => `formula, ${kind.toLowerCase()}`,
     kinds: { syntomon: 'Quick (syntomon)', heirmologic: 'Heirmologic', 'slow-heirmologic': 'Slow heirmologic', sticheraric: 'Sticheraric', papadic: 'Papadic' },
     fromTo: (from, to) => `From ${from} to ${to}`,
     what: (mode, kind) => `A formula (thesis). ${mode}. Kind of melody: ${kind.toLowerCase()}.`,
-    counted: (times, pieces) => `Found ${times === 1 ? 'once' : `${times} times`}, in ${pieces === 1 ? 'one' : pieces} of the melodies that were counted.`,
+    counted: (times, pieces) => (!times ? 'It is from the list. It was not found in the melodies that were counted.' :
+      `Found ${times === 1 ? 'once' : `${times} times`}, in ${pieces === 1 ? 'one' : pieces} of the melodies that were counted.`),
     syllables: 'The syllable with an accent shows where the stress of the words falls.',
-    fromLists: 'Byzantine Music Formulae, St. Anthony’s Greek Orthodox Monastery, Arizona, 2010. Counted in the monastery’s scores and in the books of Vespers and the Liturgy by D. Papadopoulos, Kilkis 2020.',
-    fromBooks: 'Found by the app in the melodies of the books of Vespers and the Liturgy by D. Papadopoulos, Kilkis 2020. It is not from a list of formulas.',
-    fromBoth: 'Byzantine Music Formulae, St. Anthony’s Greek Orthodox Monastery, Arizona, or found by the app in the book of the Liturgy by D. Papadopoulos, Kilkis 2020. Counted in the old melodies that the list names, in the monastery’s scores and in the book.',
+    withPhthora: 'With a phthora or chroa',
+    leads: 'It has a phthora or chroa, which changes the scale.',
+    from: {
+      lists: 'Byzantine Music Formulae, St. Anthony’s Greek Orthodox Monastery, Arizona, 2010. Counted in the monastery’s scores and in the books of Vespers and the Liturgy by D. Papadopoulos, Kilkis 2020.',
+      books: 'Found by the app in the melodies of the books of Vespers and the Liturgy by D. Papadopoulos, Kilkis 2020. It is not from a list of formulas.',
+      both: 'Byzantine Music Formulae, St. Anthony’s Greek Orthodox Monastery, Arizona, or found by the app in the books of Vespers and the Liturgy by D. Papadopoulos, Kilkis 2020. Counted in the old melodies that the papadic lists name, in the monastery’s scores and in the books.',
+    },
   },
 
   updates: {

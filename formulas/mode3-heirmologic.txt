@@ -1,6 +1,7 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 3
 kind: heirmologic
+origin: lists
 style: heirmologic
 tempo: 168
 ---

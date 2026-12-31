@@ -18,7 +18,8 @@ const s2 = (key: string): Glyph => ['special-2', key];
 
 /** One glyph in its place, in ems from the left end of the baseline. */
 export interface Piece { font: Font; text: string; x: number; y: number; red: boolean; /** Not printed: the app adds it. */ added?: true }
-export interface Drawing { pieces: Piece[]; width: number }
+/** `top`: how high its ink reaches over the baseline, in ems. */
+export interface Drawing { pieces: Piece[]; width: number; top: number }
 
 const NEUMES: Record<string, Glyph> = {
   ison: p('0'), oligon: p('1'), petasti: p('q'), kentimata: p('`'),
@@ -115,9 +116,12 @@ const middle = (box: Box) => (box.left + box.right) / 2;
 /** Lays glyphs side by side or over each other, in font units. */
 class Sheet {
   pieces: Piece[] = [];
+  /** The highest ink. */
+  top = 0;
   put([font, key]: Glyph, x: number, y: number, red = false): Box {
     const [, left, bottom, right, top] = metrics([font, key]);
     this.pieces.push({ font, text: String.fromCharCode(0xf000 + key.charCodeAt(0)), x: x / EM, y: y / EM, red });
+    this.top = Math.max(this.top, top + y);
     return { left: left + x, bottom: bottom + y, right: right + x, top: top + y };
   }
   /** Puts the ink so that its middle is at `x` and its lower or upper edge at `y`. */
@@ -141,7 +145,7 @@ export function drawNeume({ name, signs, phthora, count, attractions = [] }: Pic
   if (rest) { // βαρεῖα with one dot for each beat
     let { right } = sheet.put(p('\\'), 0, 0);
     for (let i = 0; i < rest; i++) right = sheet.centre(p(';'), right + 170 + (i && 120), 'bottom', 1750).right;
-    return { pieces: sheet.pieces, width: (right + 150) / EM };
+    return { pieces: sheet.pieces, width: (right + 150) / EM, top: sheet.top / EM };
   }
   // Κεντήματα over a leap that has no glyph of its own with them.
   const over = !Object.hasOwn(NEUMES, name) && name.endsWith('-kentimata');
@@ -198,26 +202,32 @@ export function drawNeume({ name, signs, phthora, count, attractions = [] }: Pic
     else sheet.centre(mark, at, 'bottom', top + GAP, red);
   }
   for (const piece of sheet.pieces.slice(printed)) piece.added = true;
-  return { pieces: sheet.pieces, width: (x + metrics(glyph)[0]) / EM };
+  return { pieces: sheet.pieces, width: (x + metrics(glyph)[0]) / EM, top: sheet.top / EM };
 }
 
 const LETTERS: Record<string, Glyph> = { ni: p('c'), pa: p('v'), vou: p('b'), ga: p('n'), di: p('m'), ke: p(','), zo: p('.') };
 
-/** The sign under the letter, and whether two dots stand between them. */
-function station(note: string, family: Family): [Glyph, boolean] {
-  if (family === 'soft') return isLikeDi(plain(note)) ? [p('?'), true] : [f('r'), false];
-  if (family === 'hard') return isLikeDi(plain(note)) ? [p('M'), false] : [p('?'), false];
-  const signs: Record<string, [Glyph, boolean]> = {
-    ni: [p('C'), false], pa: [p('V'), false], vou: [p('B'), false], ga: [p('N'), false],
-    di: [p('C'), true], ke: [p('V'), true], zo: [p('B'), false],
-    'zo,': [p('>'), false], "ni'": [p('N'), false], // by the τροχός
-  };
-  return signs[note] ?? signs[plain(note)];
+/** The keys of the diatonic signs, with `<` where two dots stand over them. */
+const STATIONS: Record<string, string> = {
+  ni: 'C', pa: 'V', vou: 'B', ga: 'N', di: '<C', ke: '<V', zo: 'B',
+  'zo,': '>', "ni'": 'N', "pa'": '<C', // by the τροχός
+};
+
+/** What stands under the letter, as the keys that type it in the monastery's scores. */
+export function stationKeys({ note, called = note, family }: Pick<MartyriaCell, 'note' | 'called' | 'family'>): string {
+  const likeDi = isLikeDi(plain(called)) || note === "pa'" && called === note; // by the τροχός
+  if (family === 'soft') return likeDi ? '<?' : 'r';
+  if (family === 'hard') return likeDi ? 'M' : '?';
+  if (family === 'enharmonic' && note === 'zo') return 'N'; // it stands a semitone above Κε
+  const own = STATIONS[note] ?? STATIONS[plain(note)], sign = called === note ? own : STATIONS[plain(called)];
+  return own.at(-1) === sign.at(-1) ? own : sign; // the τροχός gives a note another name and the same sign
 }
 
-export function drawMartyria({ note, family }: Pick<MartyriaCell, 'note' | 'family'>): Drawing {
+export function drawMartyria(cell: Pick<MartyriaCell, 'note' | 'called' | 'family'>): Drawing {
+  const { note } = cell;
   const sheet = new Sheet();
-  const [sign, dots] = station(note, family);
+  const keys = stationKeys(cell), dots = keys.startsWith('<'), key = keys.at(-1)!;
+  const sign = key === 'r' ? f(key) : p(key);
   const [, left, , right] = metrics(sign);
   const width = Math.max(right - left, 900) + 260;
   const letter = sheet.centre(known(LETTERS, plain(note)), width / 2, 'bottom', 1000, true);
@@ -225,5 +235,5 @@ export function drawMartyria({ note, family }: Pick<MartyriaCell, 'note' | 'fami
   let y = letter.bottom - GAP;
   if (dots) y = sheet.centre(p('<'), width / 2, 'top', y, true).bottom - 50;
   sheet.centre(sign, width / 2, 'top', y, true);
-  return { pieces: sheet.pieces, width: width / EM };
+  return { pieces: sheet.pieces, width: width / EM, top: sheet.top / EM };
 }

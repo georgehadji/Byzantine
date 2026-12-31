@@ -138,6 +138,23 @@ const modes: Theory['modes'] = {
   8: { sticheraric: plagalFourthMode, heirmologic: plagalFourthMode, papadic: plagalFourthMode },
 };
 
+const { heirmologic: legetos } = modes[4], { papadic: protovarys } = modes[7], { heirmologic: softHeirmologic } = modes[6];
+/** What the monastery's lists keep apart. The scales are the book's own; that these melodies use them is told by the μαρτυρίες of the lists (docs/formulas.md). */
+const branches: Theory['branches'] = {
+  1: { tetraphonic: { label: { el: 'Τετράφωνος', en: 'Tetraphonic' }, modes: { papadic: first } } },
+  2: {
+    soft: { label: { el: 'Μαλακό χρώμα', en: 'Soft chromatic' }, modes: { heirmologic: softHeirmologic } },
+    hard: { label: { el: 'Σκληρό χρώμα', en: 'Hard chromatic' }, modes: { papadic: plagalSecond } },
+  },
+  4: {
+    legetos: { label: { el: 'Λέγετος', en: 'Legetos' }, modes: { papadic: legetos } },
+    soft: { label: { el: 'Μαλακό χρώμα', en: 'Soft chromatic' }, modes: { heirmologic: softHeirmologic } },
+  },
+  6: { soft: { label: { el: 'Μαλακό χρώμα', en: 'Soft chromatic' }, modes: { sticheraric: second } } },
+  7: { protovarys: { label: { el: 'Πρωτόβαρυς', en: 'Protovarys' }, modes: { sticheraric: protovarys, heirmologic: protovarys } } },
+  8: { triphonic: { label: { el: 'Τρίφωνος', en: 'Triphonic' }, modes: { heirmologic: { base: 'ga', baseNamed: 'ni', scale: 'diatonic', attractions: plagalFourth } } } }, // §111
+};
+
 /** §118-119: a φθορά is the way from one ἦχος to another, and each ἦχος has its own. */
 const ledTo: Theory['ledTo'] = ({ scale, note }, style) => {
   // §67 note 1: in the εἱρμολογικόν Β΄ and πλ. Β΄ use each other's scale.
@@ -151,4 +168,4 @@ const ledTo: Theory['ledTo'] = ({ scale, note }, style) => {
   return diatonic[note.replace(/[,']/g, '')];
 };
 
-export const committee: Theory = { label, about, scales, baseScale: 'diatonic', chroai, qualities, modes, ledTo };
+export const committee: Theory = { label, about, scales, baseScale: 'diatonic', chroai, qualities, modes, branches, ledTo };

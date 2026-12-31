@@ -21,13 +21,15 @@ export interface NeumeCell {
   /** The έλξεις, which no book prints: the δίεση or ὕφεση that would write each, and which of the group's notes it moves. */
   attractions?: { of: number; sign: string }[];
 }
-export interface MartyriaCell { kind: 'martyria'; note: string; family: Family }
+/** `called`: the name the note has in the scale that acts there, if it is another one. The sign under the letter goes by it. */
+export interface MartyriaCell { kind: 'martyria'; note: string; called?: string; family: Family }
 export type Cell = NeumeCell | MartyriaCell;
 
 /** The page opens with the μαρτυρία of the starting note, as a printed heading does. */
 export function page(score: Score, played: Performance): Cell[] {
   const { scales } = THEORIES[played.theory];
-  const stations = played.stations.map(({ name, scale }): MartyriaCell => ({ kind: 'martyria', note: name, family: scale.signs }));
+  const stations = played.stations.map(({ name, called, scale: { signs: family } }): MartyriaCell =>
+    ({ kind: 'martyria', note: name, ...(called === name || family === 'enharmonic' ? {} : { called }), family })); // the enharmonic φθορά leaves the signs as they are
   const home = stations[0].family;
   const cells: Cell[] = [stations.shift()!];
   for (const sign of score.written) {

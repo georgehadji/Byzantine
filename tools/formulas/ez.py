@@ -36,6 +36,12 @@ SIGNS = {(font, key): name for font, keys, name in [
     ('p', "'\x91\x92", 'psifiston'), ('p', '"}', 'antikenoma'), ('p', '[{', 'omalon'), ('p', ']', 'eteron'), ('x', 'n', 'endofonon'),
     ('f', '+=', 'diesis2'), ('f', '}]', 'diesis4'), ('f', ':;', 'diesis6'), ('f', '_-', 'yfesi2'), ('f', '{[', 'yfesi4'), ('f', '"\'', 'yfesi6'), ('f', '5%tT', 'yfesi-geniki'),
 ] for key in keys}
+SIGNS |= {('f', key): f'@{name}' for keys, name in [
+    ('dDzZ', 'diatonic:ni'), ('fFaA', 'diatonic:pa'), ('gG', 'diatonic:vou'), ('hH', 'diatonic:ga'), ('jJsS', 'diatonic:di'), ('kKxX', 'diatonic:ke'), ('lL', 'diatonic:zo'),
+    ('7&uU', "diatonic:ni'"), ('2@wW', 'soft:di'), ('4$rR\xa9', 'soft:ke'), ('6^yY', 'hard:di'), ('1!qQ', 'hard:pa'), ('0)pP', 'enharmonic:ga'),
+    ('8*iI', 'zygos'), ('9(oO', 'kliton'), ('`~', 'spathi'),
+] for key in keys}
+CALLED = {('f', key): note for keys, note in [('cC', 'ni'), ('vV', 'pa'), ('bB?', 'vou'), ('nN', 'ga'), ('mM/', 'di'), (',<', 'ke'), ('.>', 'zo')] for key in keys}  # the note that a φθορά makes of this one
 RESTS = {'apli': 1, 'dipli': 2, 'tripli': 3}  # §26: the dots of a βαρεῖα without a neume
 LETTERS = {'c': 'ni', 'v': 'pa', 'b': 'vou', 'n': 'ga', 'm': 'di', ',': 'ke', '.': 'zo'}
 LOW_LETTERS = {'n': 'ga', 'm': 'di', ',': 'ke'}
@@ -66,8 +72,8 @@ def key_of(char):
 
 
 def read(typed):
-    """[(font, key)] to dictionaries: a μαρτυρία has `note`; a neume `name`, `signs` and `under`, what is typed below it; a rest `rest`; a φθορά `phthora`; what else there is is `unknown`."""
-    out, neume, vareia, i = [], None, False, 0
+    """[(font, key)] to dictionaries: a μαρτυρία has `note` and `sign`, the key under its letter, which tells the scale, and `phthora` if one stands over it; a neume `name`, `signs` and `under`, what is typed below it; a rest `rest`; what else there is is `unknown`."""
+    out, neume, vareia, early, i = [], None, False, [], 0
     typed = [(font, key) for font, key in typed if key.strip() and (font, key) not in SKIPPED and (font != 't' or key == '9')]
     while i < len(typed):
         font, key = typed[i]
@@ -86,7 +92,8 @@ def read(typed):
             letter = next((LETTERS[k] for _, k in keys if k in LETTERS), None)
             low = key in STATIONS or font == 's'
             high = "'" * (any(k == '/' for _, k in keys) and letter != 'zo')  # the Ζω above Κε is our plain zo
-            out.append({'note': letter + (',' if low else '') + high} if letter else {'unknown': font + key})
+            sign = ''.join(k for _, k in keys if k in STATIONS).replace('<', '' if ('p', '?') not in keys else '<')
+            out.append({'note': letter + (',' if low else '') + high, 'sign': sign} if letter else {'unknown': font + key})
             neume, vareia = None, False
         elif (font, key) == ('p', '\\'):
             neume, vareia = None, True
@@ -97,16 +104,23 @@ def read(typed):
             neume['name'] = 'oligon-kentima'  # a κέντημα put beside the ὀλίγον
         elif (font, key) in NEUMES:
             name, signs = NEUMES[font, key]
-            neume = {'name': name, 'signs': ['vareia'] * vareia + signs, 'under': ''}
-            vareia = False
+            neume = {'name': name, 'signs': ['vareia'] * vareia + signs + early, 'under': ''}
+            vareia, early = False, []
             out.append(neume)
         elif (font, key) in SIGNS and vareia and SIGNS[font, key] in RESTS:
             out.append({'rest': RESTS[SIGNS[font, key]]})
             vareia = False
         elif (font, key) in SIGNS and neume:
             neume['signs'].append(SIGNS[font, key])
-        elif font == 'f':
-            out.append({'phthora': key})
+        elif (font, key) in CALLED:
+            signs = neume['signs'] if neume else []
+            at = next((i for i, sign in enumerate(signs) if ':' in sign), None)
+            if at is not None:
+                signs[at] = f"{signs[at].split(':')[0]}:{CALLED[font, key]}"
+        elif out and 'note' in out[-1] and SIGNS.get((font, key), '').startswith('@'):
+            out[-1]['phthora' if out[-1]['sign'] else 'sign'] = SIGNS[font, key]  # under a letter alone it is the sign itself
+        elif font == 'f' and (font, key) in SIGNS:
+            early = [SIGNS[font, key]]  # it stands a little before its neume
         else:
             out.append({'unknown': font + key})
     return out
@@ -123,12 +137,12 @@ LENGTHS = {'klasma': 1, 'apli': 1, 'dipli': 2, 'tripli': 3}
 ARGA = {'argon': 1, 'diargon': 2, 'triargon': 3}
 
 
-def melody(line):
-    """[(step, beats, division)], the same for every spelling of one melody."""
+def melody(line, phthorai=False):
+    """[(step, beats, division)], the same for every spelling of one melody. With its φθορές if asked: a fourth place for the one on that note."""
     at, out = step(line[0]['note']), []
     for item in line:
         if 'rest' in item:
-            out.append(['rest', item['rest'], next(iter(item.get('signs', [])), '')])
+            out.append(['rest', item['rest'], next(iter(item.get('signs', [])), ''), *[''] * phthorai])
         if 'name' not in item:
             continue
         name, first = item['name'], len(out)
@@ -136,7 +150,7 @@ def melody(line):
             at += move
             out.append([at, 1, ''])
         if name == 'stavros':
-            out.append(['rest', 1, name])
+            out.append(['rest', 1, name, *[''] * phthorai])
             continue
         long = first + (name in ('yporroi', 'synecheia-elafron', 'apostrophos-syndesmos', 'kentimata-oligon', 'synecheia-elafron-kentimata'))
         divided = first + (2 if name == 'synecheia-elafron-kentimata' else name.endswith('-kentimata') and name != 'yporroi-kentimata' or name == 'apostrophos-syndesmos')
@@ -150,4 +164,7 @@ def melody(line):
                 out[long][1] += ARGA[sign]
             elif 'gorgon' in sign:
                 out[divided][2] = sign
+        if phthorai:
+            for entry in out[first:]:
+                entry.append(next((sign for sign in item['signs'] if sign[0] == '@'), '') if entry is out[-1] else '')
     return tuple(map(tuple, out))
