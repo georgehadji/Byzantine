@@ -56,7 +56,7 @@ web/main.ts      builds the parts of the app and connects them
 web/player.ts    the player screen: what is open, where the melody is, and the controls
 web/neume-view.ts, web/chart-view.ts   the two ways to see a melody
 web/scores.ts, web/sheets.ts           every melody that can be opened, and where photographed ones are kept
-web/library.ts   the panel to choose a melody from: by ἦχος, by search, or from the user's own
+web/library.ts   the panel to choose a melody from: by ἦχος and kind, by search, or from the user's own
 web/formula-page.ts                     the page of the θέσεις: by ἦχος and kind of melody
 web/rows.ts, web/about.ts               a row that opens a melody, and what the app knows about it
 web/settings.ts, web/choices.ts        what the user can set, and where it is kept

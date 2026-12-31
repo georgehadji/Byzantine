@@ -119,7 +119,7 @@ wait_for 'Ήχος Βαρύς'
 tap 'Ήχος Βαρύς[^"]*'
 tap 'Αναζήτηση με τίτλο[^"]*'
 sleep 2
-adb shell input text cherouvikon%svarys
+adb shell input text cherouvikon%svarys%sfokaeus
 wait_for 'Ένα μέλος'
 sleep 1
 adb exec-out screencap -p > emulator/search.png

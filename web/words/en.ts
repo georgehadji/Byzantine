@@ -68,7 +68,7 @@ export const en: Words = {
     fromPhoto: 'from a photo', drone: 'One held note, for you to sing over',
     photos: 'From your photos',
     genres: {
-      psalms: 'Kekragaria and psalms of Vespers', stichera: 'Stichera, dogmatika, doxastika and eothina', troparia: 'Apolytikia, theotokia and kathismata',
+      psalms: 'Kekragaria and psalms', stichera: 'Stichera and doxastika', troparia: 'Troparia and kathismata',
       katavasies: 'Katavasies', doxologies: 'Great doxologies', liturgy: 'Divine Liturgy',
     },
     scales: 'Scales', chroai: 'Chroai', phrases: 'One phrase in each mode', apichimata: 'Apichimata',

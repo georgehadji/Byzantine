@@ -72,3 +72,12 @@ export function rowOfFormula(entry: Entry, small = '') {
 }
 
 export const group = (title: string, rows: HTMLElement[]) => [el('h3', '', title), ...rows];
+
+/** A group that opens and closes, for a list too long to be seen whole. The heading tells how many it holds. */
+export function fold(title: string, rows: HTMLElement[], open: boolean, turned: (open: boolean) => void) {
+  const heading = el('summary', '', el('h3', '', title), el('small', '', String(rows.length)));
+  const all = el('details', '', heading, ...rows);
+  all.open = open;
+  all.addEventListener('toggle', () => turned(all.open));
+  return all;
+}
