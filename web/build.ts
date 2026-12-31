@@ -16,8 +16,8 @@ if (existsSync(out) && readdirSync(out).length && !existsSync(join(out, 'scores'
 }
 
 const index = readdirSync(join(root, 'scores')).filter((file) => file.endsWith('.txt')).map((file): ScoreEntry => {
-  const { title, titleEn, mode, style, practice, apichima } = parseScore(readFileSync(join(root, 'scores', file), 'utf8'));
-  return { file, title: { el: title, en: titleEn ?? title }, mode, style, practice, apichima };
+  const { title, titleEn, mode, style, genre, practice, apichima } = parseScore(readFileSync(join(root, 'scores', file), 'utf8'));
+  return { file, title: { el: title, en: titleEn ?? title }, mode, style, genre, practice, apichima };
 });
 for (const part of ['src', 'web', 'scores']) rmSync(join(out, part), { recursive: true, force: true });
 cpSync(join(root, 'scores'), join(out, 'scores'), { recursive: true });

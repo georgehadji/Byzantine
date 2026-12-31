@@ -1,0 +1,29 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Ὡς τῆς ἡμῶν ἀναστάσεως, θεοτοκίον
+title-en: Treasury of our resurrection, theotokion
+mode: 7
+style: heirmologic
+genre: troparia
+tempo: 168
+start: ga
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 287
+---
+ison ison apostrophos oligon-kentimata ison oligon oligon+@enharmonic:zo+psifiston apostrophos apostrophos ison oligon elafron oligon+klasma [di]
+> Ὡς τῆς ἡ- μῶν ἀ- να- στά- σε- ως θη- σαύ- ρι- σμα,
+apostrophos ison oligon oligon+psifiston apostrophos apostrophos oligon+vareia ison+omalon apostrophos oligon oligon+psifiston apostrophos apostrophos+klasma [ga]
+> τοὺς ἐ- πὶ σοὶ πε- ποι- θό- _ τας, πα- νύ- μνη- τε,
+ison ison synecheia-elafron oligon oligon petasti apostrophos oligon+vareia ison+omalon apostrophos oligon oligon+psifiston apostrophos apostrophos+klasma
+> ἐκ λάκ- κου καὶ βυ- θοῦ πται- σμά- _ των ἀ- νά- γα- γε·
+[ga]
+oligon-kentima-above+psifiston apostrophos apostrophos ison ison petasti+klasma apostrophos apostrophos apostrophos oligon oligon ison oligon elafron
+> σὺ γὰρ τοὺς ὑ- πευ- θύ- νους τῇ ἁ- μαρ- τί- ᾳ ἔ- σω-
+oligon+klasma [di]
+> σας,
+ison apostrophos apostrophos apostrophos oligon ison elafron oligon kentimata-oligon+gorgon ison+klasma [ga]
+> τε- κοῦ- _ σα τὴν σω- τη- ρί- _ αν·
+apostrophos oligon petasti apostrophos oligon petasti apostrophos+klasma [di]
+> ἡ πρὸ τό- κου παρ- θέ- νος,
+elafron oligon petasti apostrophos oligon petasti apostrophos+klasma elafron-apostrophos oligon oligon oligon ison petasti apostrophos
+> καὶ ἐν τό- κῳ παρ- θέ- νος, καὶ με- τὰ τό- κον πά- λιν
+ison elafron-apostrophos ison petasti-ypsili-right apostrophos+dipli yporroi apostrophos kentimata-oligon+klasma [ga]
+> οὖ- σα παρ- θέ- νος. _ _ _

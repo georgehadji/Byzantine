@@ -1,8 +1,9 @@
-# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
 title: Μακαρισμοί, Πέτρου Ἐφεσίου
 title-en: Beatitudes, by Petros of Ephesus
 mode: 5
 style: heirmologic
+genre: liturgy
 tempo: 168
 start: ke
 source: Πέτρος Ἐφέσιος. Από τη συλλογή του Δ. Παπαδόπουλου «Θεία Λειτουργία», Κιλκίς 2020, σ. 37-40

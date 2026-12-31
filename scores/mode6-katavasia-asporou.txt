@@ -1,0 +1,32 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Ἀσπόρου συλλήψεως, Ἰωάννου Πρωτοψάλτου
+title-en: A birth without seed, by Ioannes Protopsaltes
+mode: 6
+style: heirmologic
+genre: katavasies
+tempo: 120
+start: vou
+source: Ἰωάννης Πρωτοψάλτης. Από τη συλλογή «Η Πάντερπνος Πανύ: Καταβασίαι τοῦ ἐνιαυτοῦ» των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 683-684
+---
+ison kentimata oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma oligon+vareia apostrophos+gorgon oligon oligon+klasma ison+klasma rest1 ison oligon-kentimata ison+klasma
+> Ἀ- _ σπό- ρου _ συλ- λή- _ _ ψε- ως, ὁ τό- κος
+ison+klasma apostrophos+vareia apostrophos+gorgon oligon oligon+klasma+psifiston apostrophos+klasma apostrophos+klasma apostrophos+vareia apostrophos+gorgon oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma
+> ἀ- νερ- _ _ μή- νευ- τος, Μη- _ _ τρὸς _ _ ἀ-
+oligon-kentima-kentimata+gorgon ison+vareia apostrophos+gorgon ison+vareia+dipli+eteron apostrophos oligon-kentima+klasma+psifiston apostrophos+klasma apostrophos-kentimata+gorgon apostrophos apostrophos+gorgon ison+klasma oligon+apli+antikenoma apostrophos+gorgon ison
+> νάν- _ _ δρου, _ ἄ- φθο- ρος _ _ ἡ κύ- _ η-
+kentimata-oligon+gorgon ison+eteron ison-kentimata+gorgon apostrophos+vareia apostrophos+apli+diesis2+gorgon oligon kentimata-oligon oligon apostrophos+klasma apostrophos+vareia apostrophos+gorgon oligon oligon-kentimata+gorgon apostrophos
+> _ σις· _ Θε- _ οῦ _ _ γὰρ ἡ _ _ γέν- _
+apostrophos yporroi+gorgon oligon-kentimata+gorgon apostrophos+dipli apostrophos+klasma oligon+gorgon+antikenoma apostrophos apostrophos apostrophos+vareia apostrophos+gorgon oligon oligon+klasma oligon+vareia apostrophos+gorgon
+> νη- _ σις _ και- _ _ _ νο- _ _ ποι- _ _
+oligon oligon+klasma oligon+psifiston apostrophos apostrophos-kentimata apostrophos+vareia apostrophos+apli [vou]
+> εῖ τὰς φύ- _ _ σεις· _
+ison petasti apostrophos oligon+vareia apostrophos+gorgon oligon oligon+klasma elafron kentimata-oligon+digorgon apostrophos synecheia-elafron+klasma oligon+klasma oligon-kentimata+gorgon apostrophos
+> δι- ό σε πᾶ- _ _ _ σαι _ _ αἱ γε- νε- _
+oligon+klasma [di]
+> αί,
+ison oligon oligon-kentimata apostrophos+klasma apostrophos kentimata-oligon+digorgon apostrophos synecheia-elafron+klasma oligon+apli+antikenoma apostrophos+gorgon ison-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+klasma
+> ὡς Θε- ό- νυμ- φον _ _ Μη- τέ- _ _ _ _ ρα,
+apostrophos oligon oligon+klasma+psifiston apostrophos+klasma apostrophos+klasma apostrophos kentimata oligon+eteron ison-kentimata+gorgon apostrophos yporroi+gorgon oligon-kentimata+gorgon apostrophos+klasma kentimata-oligon+argon+omalon
+> ὀρ- θο- δό- ξως με- γα- _ λύ- _ νο- _ μεν. _ _
+apostrophos+dipli [di]
+> _

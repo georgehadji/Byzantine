@@ -1,12 +1,12 @@
 // The panel where the user finds what can be opened.
 import { perform } from '../src/engine.ts';
-import { SIZES } from '../src/neumes.ts';
+import { GENRES, SIZES } from '../src/neumes.ts';
 import { search } from '../src/search.ts';
 import { chosen } from './choices.ts';
 import { $, el, radio, write } from './draw.ts';
 import { intervals, kindOf, modeName, titleOf } from './names.ts';
 import { openPanel } from './panel.ts';
-import { group, row, rowOf, rowOfFormula } from './rows.ts';
+import { fold, group, row, rowOf, rowOfFormula } from './rows.ts';
 import { PRACTICE, entries, find, plainOf } from './scores.ts';
 import type { Entry } from './scores.ts';
 import { words } from './words.ts';
@@ -24,6 +24,10 @@ interface Host {
 }
 let host: Host;
 let shelf = 1;
+/** The kinds of melody that stand open. They stay so from one ἦχος to the next, to compare the same hymn in both. */
+const unfolded = new Set<string>();
+const folding = (name: string, title: string, those: Entry[], small = ({ style }: Entry) => words.styles[style]) => (those.length ?
+  [fold(title, those.map((entry) => rowOf(entry, undefined, small(entry))), unfolded.has(name), (open) => { unfolded[open ? 'add' : 'delete'](name); })] : []);
 
 /** A row that stands among those of other shelves, and says where it belongs. */
 function rowFromAnywhere(entry: Entry) {
@@ -51,7 +55,7 @@ function look() {
     return;
   }
   const melodies = entries().filter((entry) => !entry.formula && plainOf(entry) === entry).map((entry) => ({
-    entry, names: Object.values(entry.title!), more: [modeName(entry.mode), words.modesInFull[entry.mode - 1] ?? '', words.styles[entry.style], entry.sheet ? words.library.fromPhoto : ''],
+    entry, names: Object.values(entry.title!), more: [modeName(entry.mode), words.modesInFull[entry.mode - 1] ?? '', words.styles[entry.style], entry.genre ? words.library.genres[entry.genre] : '', entry.sheet ? words.library.fromPhoto : ''],
   }));
   const found = search(query, melodies);
   $('found').textContent = found.length ? words.library.found(found.length) : words.library.nothing;
@@ -68,8 +72,9 @@ function listShelf() {
   const here = entries().filter((entry) => shelfOf(entry) === shelf);
   if (shelf !== PRACTICE) {
     list.replaceChildren(
-      ...here.filter(({ apichima, formula }) => !apichima && !formula).map((entry) => rowOf(entry, undefined, entry.sheet ? words.library.fromPhoto : words.styles[entry.style])),
-      ...group(words.library.apichimata, SIZES.flatMap((size) => here.filter(({ apichima }) => apichima?.size === size)).map((entry) => rowOf(entry))),
+      ...folding('photos', words.library.photos, here.filter(({ sheet }) => sheet)),
+      ...GENRES.flatMap((genre) => folding(genre, words.library.genres[genre], here.filter((entry) => entry.genre === genre))),
+      ...folding('apichimata', words.library.apichimata, SIZES.flatMap((size) => here.filter(({ apichima }) => apichima?.size === size)), () => ''),
     );
     return;
   }
@@ -83,14 +88,16 @@ function listShelf() {
   );
 }
 
-/** Opens the panel at what is playing. */
+/** Opens the panel at the ἦχος and the kind of what is playing. The other ἦχοι stay in sight above it. */
 export function openLibrary(entry: Entry) {
   shelf = shelfOf(entry);
+  unfolded.clear();
+  unfolded.add(entry.sheet ? 'photos' : entry.genre ?? 'apichimata');
   $('modes').querySelectorAll('input')[shelf - 1].checked = true;
   $<HTMLInputElement>('search').value = '';
   look();
   openPanel('choose');
-  $('list').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  if (shelf === PRACTICE) $('list').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
   if (entry.formula) host.formulas(entry.mode);
 }
 

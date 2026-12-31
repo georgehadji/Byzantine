@@ -1,0 +1,27 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Πάντα ὑπὲρ ἔννοιαν, θεοτοκίον
+title-en: All your mysteries are beyond thought, theotokion
+mode: 2
+style: heirmologic
+genre: troparia
+branch: soft
+tempo: 168
+start: di
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 72-73
+---
+oligon+psifiston apostrophos apostrophos oligon oligon ison apostrophos petasti-kentima-above apostrophos ison apostrophos petasti-ison apostrophos ison
+> Πά- ντα ὑ- πὲρ ἔν- νοι- αν, πά- ντα ὑ- πε- ρέν- δο- ξα,
+ison oligon elafron oligon oligon ison apostrophos ison-kentimata+gorgon apostrophos apostrophos apostrophos+klasma [vou]
+> τὰ σά, Θε- ο- τό- κε, μυ- στή- _ ρι- α·
+ison ison oligon ison ison apostrophos oligon oligon ison ison ison apostrophos oligon+psifiston apostrophos
+> τῇ ἁ- γνεί- ᾳ ἐ- σφρα- γι- σμέ- νη, καὶ παρ- θε- νί- ᾳ
+apostrophos ison ison ison kentimata-oligon+gorgon ison+klasma [di]
+> φυ- λατ- το- μέ- _ νη,
+oligon-kentima-above+psifiston apostrophos apostrophos oligon+psifiston apostrophos apostrophos apostrophos oligon+klasma [di]
+> Μή- τηρ ἐ- γνώ- σθης ἀ- ψευ- δής,
+ison oligon elafron petasti-oligon apostrophos ison ison apostrophos ison+vareia apostrophos+apli [vou]
+> Θε- ὸν τε- κοῦ- σα ἀ- λη- θι- νόν· _
+oligon oligon ison oligon ison apostrophos ison oligon-kentima+psifiston apostrophos apostrophos apostrophos oligon elafron oligon+dipli
+> αὐ- τὸν ἱ- κέ- τευ- ε σω- θῆ- ναι τὰς ψυ- χὰς ἡ- μῶν.
+kentimata-oligon+klasma+omalon apostrophos+dipli [di]
+> _ _

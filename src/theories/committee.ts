@@ -150,7 +150,10 @@ const branches: Theory['branches'] = {
     legetos: { label: { el: 'Λέγετος', en: 'Legetos' }, modes: { papadic: legetos } },
     soft: { label: { el: 'Μαλακό χρώμα', en: 'Soft chromatic' }, modes: { heirmologic: softHeirmologic } },
   },
-  6: { soft: { label: { el: 'Μαλακό χρώμα', en: 'Soft chromatic' }, modes: { sticheraric: second } } },
+  6: {
+    soft: { label: { el: 'Μαλακό χρώμα', en: 'Soft chromatic' }, modes: { sticheraric: second } },
+    hard: { label: { el: 'Σκληρό χρώμα', en: 'Hard chromatic' }, modes: { heirmologic: plagalSecond } },
+  },
   7: { protovarys: { label: { el: 'Πρωτόβαρυς', en: 'Protovarys' }, modes: { sticheraric: protovarys, heirmologic: protovarys } } },
   8: { triphonic: { label: { el: 'Τρίφωνος', en: 'Triphonic' }, modes: { heirmologic: { base: 'ga', baseNamed: 'ni', scale: 'diatonic', attractions: plagalFourth } } } }, // §111
 };

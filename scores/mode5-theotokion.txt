@@ -1,0 +1,28 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Χαῖρε, πύλη Κυρίου, θεοτοκίον
+title-en: Rejoice, gate of the Lord, theotokion
+mode: 5
+style: heirmologic
+genre: troparia
+tempo: 168
+start: ke
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 203-204
+---
+ison+@diatonic:pa oligon oligon ison apostrophos oligon-kentimata+gorgon apostrophos apostrophos apostrophos oligon ison oligon+psifiston apostrophos apostrophos+klasma
+> Χαῖ- ρε, πύ- λη Κυ- ρί- _ ου ἡ ἀ- δι- ό- δευ- τος·
+[ke]
+ison oligon oligon ison ison petasti apostrophos ison apostrophos apostrophos oligon-kentimata+psifiston apostrophos apostrophos oligon+vareia
+> χαῖ- ρε, τεῖ- χος καὶ σκέ- πη τῶν προ- στρε- χό- ντων εἰς σέ·
+apostrophos+apli+gorgon [ke]
+> _
+oligon-kentimata elafron ison oligon-kentima ison apostrophos apostrophos petasti apostrophos ison apostrophos oligon-kentima ison apostrophos+klasma
+> χαῖ- ρε, ἀ- χεί- μα- στε λι- μὴν καὶ ἀ- πει- ρό- γα- με,
+[ke]
+ison oligon oligon ison elafron oligon oligon ison ison oligon oligon+psifiston apostrophos apostrophos apostrophos
+> ἡ τε- κοῦ- σα ἐν σαρ- κὶ τὸν Ποι- η- τήν σου καὶ Θε-
+oligon ison apostrophos-kentimata+gorgon apostrophos synecheia-elafron ison oligon-kentima-above elafron oligon-kentimata elafron+klasma [ke]
+> όν· πρε- σβεύ- _ ου- σα μὴ ἐλ- λεί- πῃς,
+apostrophos oligon-kentima-above ison ison apostrophos ison kentimata-oligon+gorgon elafron-apostrophos ison ison ison ison+psifiston apostrophos apostrophos
+> ὑ- πὲρ τῶν ἀ- νυ- μνού- _ ντων, καὶ προ- σκυ- νού- _ ντων
+ison oligon-ypsili-right ison ison+dipli yporroi apostrophos kentimata-oligon+klasma+omalon apostrophos+dipli [ke]
+> τὸν τό- κον σου. _ _ _ _

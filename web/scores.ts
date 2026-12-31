@@ -7,7 +7,7 @@ import { parseFormulas } from '../src/formulas.ts';
 import type { Formula } from '../src/formulas.ts';
 import type { Label } from '../src/label.ts';
 import { parseScore } from '../src/neumes.ts';
-import type { Apichima, Score, Size } from '../src/neumes.ts';
+import type { Apichima, Genre, Score, Size } from '../src/neumes.ts';
 import type { Style } from '../src/notes.ts';
 import { review } from '../src/reader/sheet.ts';
 import type { Sheet } from '../src/reader/sheet.ts';
@@ -17,7 +17,7 @@ import { allSheets, deleteSheet, saveSheet } from './sheets.ts';
 export const PRACTICE = 9;
 
 /** What web/build.ts writes about each file of scores/, so that it can be listed without being opened. */
-export interface ScoreEntry { file: string; title: Label; mode: number; style: Style; practice?: true; apichima?: Apichima }
+export interface ScoreEntry { file: string; title: Label; mode: number; style: Style; genre?: Genre; practice?: true; apichima?: Apichima }
 
 /** Exercises come from the engine, melodies from files or from photos. A formula has no title; it is known by its notes. */
 export interface Entry extends Omit<ScoreEntry, 'title'> { title?: Label; formula?: Formula; score?: Score; of?: string; kind?: 'scale' | 'chroa'; drill?: Drill; sheet?: Sheet }

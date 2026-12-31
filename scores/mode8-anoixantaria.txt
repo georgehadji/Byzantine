@@ -1,8 +1,9 @@
-# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
 title: Ἀνοιξαντάρια, Θεοδώρου Φωκαέως
 title-en: Anoixantaria, by Theodoros Phokaeus
 mode: 8
 style: papadic
+genre: psalms
 tempo: 120
 start: ni
 source: Θεόδωρος Φωκαεύς, ἀπὸ τὴ Μουσικὴ Συλλογὴ τοῦ Γ. Πρωγάκη. Από τη συλλογή του Δ. Παπαδόπουλου «Μέγας Ἑσπερινός», Κιλκίς 2020, σ. 7-18
@@ -111,7 +112,7 @@ ison+gorgon+@soft:di ison+vareia apostrophos+diesis2 kentimata-oligon+gorgon oli
 > τὸ ἁ- _ _ _ _ _ γι- _ _ τὸ Ἅ- _ γι-
 kentimata oligon+omalon+klasma apostrophos+klasma [di]
 > _ ον _
-apostrophos-kentimata apostrophos+vareia apostrophos apostrophos+vareia apostrophos oligon oligon oligon+klasma oligon+gorgon ison yporroi+gorgon+diesis2 oligon+klasma [ga]
+apostrophos-kentimata+@diatonic:ga apostrophos+vareia apostrophos apostrophos+vareia apostrophos oligon oligon oligon+klasma oligon+gorgon ison yporroi+gorgon+diesis2 oligon+klasma [ga]
 > δό- ξα _ σοι _ ὁ Θε- ὸς _ _ _ _
 elafron-apostrophos ison oligon kentimata-oligon+antikenoma+apli apostrophos+gorgon ison+vareia+klasma yporroi+gorgon oligon+antikenoma+gorgon apostrophos ison+klasma [ni]
 > Ἀλ- λη- λού- _ _ ϊ- _ _ α ᾄ-

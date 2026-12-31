@@ -99,7 +99,7 @@ The εἱρμολογικόν of Β΄ uses the scale of πλ. Β΄ and the rever
 
 ### Branches
 
-Some melodies of an ἦχος have another scale or base than the table gives for their style. A score names such a branch with `branch:`. The scales are the book's. Which melodies take them is told by the μαρτυρίες of the monastery's lists (see [formulas.md](formulas.md)), and the ἕλξεις are those of the ἦχος whose scale it is: the engine's choice.
+Some melodies of an ἦχος have another scale or base than the table gives for their style. A score names such a branch with `branch:`. The scales are the book's. Which melodies take them is told by the μαρτυρίες of the monastery's lists and of the books (see [formulas.md](formulas.md) and [hymns.md](hymns.md)), and the ἕλξεις are those of the ἦχος whose scale it is: the engine's choice.
 
 | Branch | Style | As |
 |---|---|---|
@@ -108,6 +108,7 @@ Some melodies of an ἦχος have another scale or base than the table gives fo
 | Β΄ `hard` | papadic | πλ. Β΄ papadic |
 | Δ΄ `legetos` | papadic | Δ΄ heirmologic |
 | πλ. Β΄ `soft` | sticheraric | Β΄ sticheraric |
+| πλ. Β΄ `hard` | heirmologic | πλ. Β΄ papadic |
 | Βαρύς `protovarys` | heirmologic, sticheraric | Βαρύς papadic |
 | πλ. Δ΄ `triphonic` | heirmologic | πλ. Δ΄ from Γα as Νη (§111) |
 
@@ -127,6 +128,7 @@ Some melodies of an ἦχος have another scale or base than the table gives fo
 ## Φθορές and accidentals
 
 - A φθορά keeps the pitch of its note, gives it a new name, and changes the intervals around it until it is released (§120).
+- **On a neume of several notes** it stands on the note whose name it carries: over an ὀλίγον with κεντήματα, Κε and Ζω, the φθορά of Κε acts on Κε. If it renames its note, it stands on the last one that is a fourth or a fifth from that name. The printed μαρτυρίες that follow agree.
 - **The way back.** The chromatic scales leave some notes higher or lower than the diatonic one has them, and in a long melody with many φθορές this would add up. So a diatonic φθορά that gives a note its own name, or leads out of a chromatic scale, puts the note at its true diatonic pitch. The enharmonic φθορά on Ζω lowers Ζω and leaves Κε in place. The book does not say this; the engine concludes it, because its μαρτυρίες name the true notes again.
 - The Committee's accidentals move one note by 2, 4, 6, 8 or 10 μόρια (§37).
 - The γενικὴ ὕφεσις and γενικὴ δίεσις (second §37) are **not implemented**: the book names the notes they act on but not by how much.

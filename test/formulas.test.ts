@@ -46,11 +46,14 @@ test('a formula that was in the app keeps its number, by which the user\'s favou
 
 test('the branches of an ἦχος have formulas in their own scale', () => {
   const { branches } = THEORIES[DEFAULT_THEORY];
+  let led = 0;
   for (const [mode, named] of Object.entries(branches)) for (const [branch, { modes }] of Object.entries(named)) for (const [style, own] of Object.entries(modes)) {
     const found = tables.find(({ file }) => file === `mode${mode}-${style}-${branch}.txt`);
-    assert.ok(found, `mode ${mode}: ${style} ${branch}`);
+    if (!found) continue; // the hard chromatic εἱρμολογικόν of πλ. Β΄ has whole melodies only
+    led++;
     assert.ok(found.formulas.every(({ score }) => perform(score).stations[0].scale === THEORIES[DEFAULT_THEORY].scales[own.scale]));
   }
+  assert.equal(led, 9);
   // §111: the triphonic πλ. Δ΄ stands on Γα, which it calls Νη, so Κε has the place of a Βου.
   const table = tables.find(({ file }) => file === 'mode8-heirmologic-triphonic.txt')!.formulas;
   const pitch = (note: string) => table.flatMap(({ score }) => perform(score, { attractions: false }).melody).find(({ name }) => name === note)!.moria;
