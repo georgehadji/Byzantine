@@ -17,10 +17,17 @@
 <meta property="og:title" content="Terirem: Byzantine chant app for Android">
 <meta property="og:description" content="A free Android app for Byzantine chant: 46 melodies in the eight modes, six voices and instruments, and a reader for printed neumes from a photo.">
 <meta property="og:image" content="https://polytonik.co/terirem/og-en.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Terirem. A book that sings.">
+<meta property="og:image:alt" content="Terirem. A book that sings. Byzantine chant for Android. Beside it, a page of printed neumes from 1905.">
+<meta property="og:audio" content="https://polytonik.co/terirem/audio/choir.mp3">
+<meta property="og:audio:type" content="audio/mpeg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terirem: Byzantine chant app for Android">
+<meta name="twitter:description" content="A free Android app for Byzantine chant: 46 melodies in the eight modes, six voices and instruments, and a reader for printed neumes from a photo.">
+<meta name="twitter:image" content="https://polytonik.co/terirem/og-en.png">
+<meta name="twitter:image:alt" content="Terirem. A book that sings. Byzantine chant for Android. Beside it, a page of printed neumes from 1905.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#c0966a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2a1d" media="(prefers-color-scheme: dark)">
@@ -186,6 +193,11 @@
     <div><h3>Does what I sing stay on the phone?</h3>
       <p>Yes. Your photos and scores stay on the phone. The sound from the microphone is not kept and never leaves it.</p>
       <p>The app goes online only for its own updates: once a day it asks whether there is a newer version.</p></div>
+    <div id="genuine"><h3>How do I know the file is genuine?</h3>
+      <p>All versions carry the same signature, and Android refuses an update that does not. The code is public, <a href="https://github.com/georgehadji/Byzantine">on GitHub</a>.</p>
+      <p>The app asks for only two permissions: the microphone, if you want it to listen to you, and to install its own updates.</p>
+      <details><summary>Check the file yourself</summary><p>SHA-256 fingerprint of the signing certificate: <code>3977 87FC FF18 E57F D60B 876E 2BB1 BD7C 7BCE C191 90C3 3E1D EC6A B475 5517 1BB1</code></p><p>The SHA-256 of the file itself changes with each version. It stands beside byzantine.apk <a href="https://github.com/georgehadji/Byzantine/releases/latest">on the releases page</a>.</p></details>
+      <p>This page sets no cookies and loads nothing from other sites. If you find a security problem, write to <a href="mailto:hello@polytonik.co">hello@polytonik.co</a>.</p></div>
   </div>
 </section>
 
@@ -197,7 +209,7 @@
   </div>
   <ol>
       <li>Download the file byzantine.apk.</li>
-      <li>Open it. Android will ask you to allow installing from your browser, because the app does not come from Google Play.</li>
+      <li>Open it. Android will ask you to allow installing from your browser, because the app does not come from Google Play. <a href="#genuine">How to know it is genuine</a></li>
       <li>Press “Install”. From then on the app tells you when there is a newer version.</li>
   </ol>
 </section>
