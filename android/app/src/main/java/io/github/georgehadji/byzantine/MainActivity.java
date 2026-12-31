@@ -192,7 +192,10 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // The WebView passes over a screen that opened without a touch, as one for a late photo does. The page itself knows of it.
+        else web.evaluateJavascript("history.state !== null && (history.back(), true)", went -> {
+            if (!"true".equals(went)) super.onBackPressed();
+        });
     }
 
     @Override
