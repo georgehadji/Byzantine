@@ -1,5 +1,6 @@
 // Everything the app says in Greek. The other languages have the same shape.
 import type { Kind, Origin } from '../../src/formulas.ts';
+import type { Genre } from '../../src/neumes.ts';
 import type { NoteName, Style } from '../../src/notes.ts';
 import { COUNT, RAMP_FROM } from '../../src/turns.ts';
 
@@ -71,6 +72,11 @@ export const el = {
     favourites: 'Αγαπημένα', noFavourites: 'Πατήστε το αστέρι δίπλα σε ένα μέλος για να μείνει εδώ.', recent: 'Τα τελευταία που ανοίξατε', favourite: (title: string) => `Αγαπημένο: ${title}`,
     correct: (title: string) => `Διόρθωση: ${title}`, about: (title: string) => `Πληροφορίες: ${title}`,
     fromPhoto: 'από φωτογραφία', drone: 'Ένας φθόγγος που κρατιέται, για να ψάλλετε επάνω του',
+    photos: 'Από φωτογραφίες σας',
+    genres: {
+      psalms: 'Κεκραγάρια και ψαλμοί του εσπερινού', stichera: 'Στιχηρά, δογματικά, δοξαστικά και εωθινά', troparia: 'Απολυτίκια, θεοτοκία και καθίσματα',
+      katavasies: 'Καταβασίες', doxologies: 'Δοξολογίες', liturgy: 'Θεία Λειτουργία',
+    } as Record<Genre, string>,
     scales: 'Κλίμακες', chroai: 'Χρόες', phrases: 'Μία φράση σε κάθε ήχο', apichimata: 'Απηχήματα',
     hymn: (mode: string, style: string, tempo: number) => `${mode}, ${style}, ${tempo} χρόνοι το λεπτό.`,
     source: 'Από πού διαβάστηκε', page: 'σ.', doubts: 'Αμφίβολα σημεία', noDoubts: 'Κανένα σημείο της τυπωμένης σελίδας δεν έμεινε αμφίβολο.',

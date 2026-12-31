@@ -1,0 +1,30 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Τοῦ Γαβριὴλ φθεγξαμένου, θεοτοκίον
+title-en: When Gabriel greeted you, theotokion
+mode: 1
+style: heirmologic
+genre: troparia
+tempo: 168
+start: pa
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 30-31
+---
+ison oligon oligon oligon ison ison oligon ison apostrophos apostrophos oligon+psifiston apostrophos apostrophos oligon-kentimata
+> Τοῦ Γα- βρι- ὴλ φθεγ- ξα- μέ- νου σοι, Παρ- θέ- νε, τὸ Χαῖ-
+ison+klasma elafron oligon oligon oligon ison apostrophos oligon-kentima+psifiston apostrophos apostrophos apostrophos petasti apostrophos synecheia-elafron
+> ρε, σὺν τῇ φω- νῇ ἐ- σαρ- κοῦ- το ὁ τῶν ὅ- λων Δε-
+oligon-kentimata elafron+klasma oligon-kentima-above petasti+klasma apostrophos apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [di]
+> σπό- της, ἐν σοὶ τῇ ἁ- γί- ᾳ κι- βω- τῷ,
+ison oligon+psifiston apostrophos apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [di]
+> ὡς ἔ- φη ὁ δί- και- ος Δα- βίδ·
+ison oligon+psifiston apostrophos apostrophos oligon oligon kentimata-oligon+gorgon apostrophos apostrophos apostrophos ison oligon+psifiston apostrophos apostrophos
+> ἐ- δεί- χθης πλα- τυ- τέ- _ ρα τῶν οὐ- ρα- νῶν, βα- στά-
+apostrophos oligon oligon petasti-ison apostrophos synecheia-elafron+klasma [pa]
+> σα- σα τὸν Κτί- στην σου.
+oligon-ypsili-right+vareia+omalon ison apostrophos ison ison apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [di]
+> Δό- _ ξα τῷ ἐ- νοι- κή- σα- ντι ἐν σοί·
+oligon+psifiston apostrophos apostrophos oligon oligon ison kentimata-oligon+gorgon apostrophos apostrophos apostrophos+klasma [di]
+> δό- ξα τῷ προ- ελ- θό- _ ντι ἐκ σοῦ·
+petasti apostrophos ison apostrophos oligon oligon oligon+psifiston apostrophos apostrophos apostrophos petasti apostrophos ison apostrophos
+> δό- ξα τῷ ἐ- λευ- θε- ρώ- σα- ντι ἡ- μᾶς, δι- ὰ τοῦ
+oligon-kentima+psifiston apostrophos apostrophos+vareia apostrophos ison+vareia apostrophos+apli kentimata-oligon+klasma+omalon apostrophos+dipli [pa]
+> τό- _ κου _ σου. _ _ _

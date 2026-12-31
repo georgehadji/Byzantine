@@ -121,7 +121,8 @@ In the hymns of vespers:
 The neumes are typed characters in the books, not pictures, so `tools/formulas/melodies.py` reads them exactly, with their φθορές, accidentals, words and ἴσον. The words are printed without accents and with the vowel of a held syllable repeated. `tools/formulas/words/` holds each text as it is written, and the tool finds the neume that begins each syllable.
 
 - Every μαρτυρία is written in the score, and the engine refuses a score whose neumes do not arrive there.
-- After a φθορά has gone, the melody must stand at the true pitch of its notes again. All thirty do at their end.
+- After a φθορά has gone, the melody must stand at the true pitch of its notes again. All do at their end.
+- The second sign of a printed μαρτυρία tells the scale. The tool compares it with the scale the engine has there. The differences that are left are at μαρτυρίες whose own note carries the next φθορά.
 - Ten or so words are misprinted in the books («κον» for «σκων»); the tool lists them, and the app shows the right ones.
 - No ψάλτης has heard them yet.
 
@@ -137,3 +138,43 @@ The neumes are typed characters in the books, not pictures, so `tools/formulas/m
 - Γ΄, psalm verses, pp. 80 and 82: a γενικὴ δίεσις is left out.
 - A δίεσις below κεντήματα that stand under an ὀλίγον, or below an ἀπόστροφος with κεντήματα, is taken for the lower of the two notes, by which it is printed.
 - Verses of the Μακαρισμοί whose words stand in the book without neumes are left out.
+
+# A hundred and three old melodies, in every ἦχος and kind
+
+George asked on 31 December 2026 for more melodies of every kind in every ἦχος.
+
+**Sources.** All are typed editions, free to read. The first and the collections are by Λ. Λουκᾶς and Γεράσιμος Μοναχός, at papline.gr.
+
+- *Νέον Ἀναστασιματάριον*, edited by Πέτρος Ἐφέσιος, Bucharest 1820; new edition 2022
+- *Δοξαστάριον* of Πέτρος Λαμπαδάριος, Bucharest 1820; newer electronic edition
+- *Κεκραγάρια* of Ἰάκωβος Πρωτοψάλτης, 2020
+- The collections *Ἡ Πάντερπνος Πανύ*: Δοξολογίαι, Καταβασίαι ἀντὶ τοῦ Ἄξιόν ἐστιν, Καταβασίαι τοῦ ἐνιαυτοῦ, Χερουβικά, Κοινωνικά
+
+| Melody | ἦχοι | By | Files |
+|---|---|---|---|
+| Κεκραγάριον, 1820 | eight | Πέτρος Λαμπαδάριος | `-kekragarion-1820` |
+| Κεκραγάριον, slow | eight | Ἰάκωβος Πρωτοψάλτης | `-kekragarion-iakovou` |
+| Δογματικόν | eight | Πέτρος Λαμπαδάριος | `-dogmatikon` |
+| Θεοτοκίον of the ἀπολυτίκιον | eight | the Three Teachers | `-theotokion` |
+| Καθίσματα | eight | the Three Teachers | `-kathismata` |
+| Eleven ἑωθινά | one or two each | Πέτρος Λαμπαδάριος | `-eothinon-1` to `-11` |
+| Seventeen δοξαστικά | two each, three in πλ. Δ΄ | Πέτρος Λαμπαδάριος | `-doxastikon-*` |
+| Δοξολογία | eight | Πέτρος Λαμπαδάριος | `-doxologia` |
+| Eleven καταβασίες | one to three each | Πέτρος Λαμπαδάριος, Ἰωάννης Πρωτοψάλτης, Χουρμούζιος Χαρτοφύλαξ | `-katavasia-*` |
+| Χερουβικόν | eight | Πέτρος Λαμπαδάριος; Α΄ Κωνσταντῖνος, Β΄ and πλ. Β΄ Γρηγόριος Πρωτοψάλτης | `-cherouvikon-*` |
+| Κοινωνικόν «Αἰνεῖτε» | eight | Πέτρος Λαμπαδάριος; πλ. Β΄ Δανιὴλ Πρωτοψάλτης | `-koinonikon-*` |
+
+**Who composed the Ἀναστασιματάριον.** Its preface says that Πέτρος Λαμπαδάριος left the θεοτοκία and καθίσματα without music, and that the teachers and inventors of the new system set them. The app names them so.
+
+**Why these.** The same rule as for the thirty: composers dead since the 19th century. The editors' own ἴσον and additions, their fonts and their layout are left out. The editors should be asked before the app goes into a store.
+
+They were read as the thirty were; `tools/formulas/pieces.py` says where each stands, and what was left out or corrected. The ἴσον holds the base, and goes to the last note where a melody ends elsewhere. Tempo is ours: 168 for quick melodies, 120 for the καταβασίες, 100 for the στιχηραρικόν, 80 for the κεκραγάρια of Ἰάκωβος, 92 for papadic ones.
+
+## Doubtful places
+
+1. **Δ΄, καθίσματα, «λέγουσαι».** The book prints the μαρτυρία of Βου; the neumes and the next one show Δι.
+2. **Δ΄, καθίσματα, and πλ. Β΄, κοινωνικόν.** In one place each a φθορά of the hard chromatic scale is missing, though the next μαρτυρία has that scale. It was added.
+3. **Α΄, καθίσματα, and πλ. Δ΄, κοινωνικόν.** A σταυρός was left out: the next neume takes the same half beat from the note before.
+4. **Γ΄, δογματικόν, pp. 107-108.** A line that is printed twice stands once.
+5. **Β΄, καταβασία.** Only «Ὢ τῶν ὑπὲρ νοῦν» is here, not the verse before it.
+6. **πλ. Α΄ and πλ. Δ΄, κοινωνικά.** The ἀπήχημα the book writes before them is left out; the app has its own.

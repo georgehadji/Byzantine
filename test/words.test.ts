@@ -37,7 +37,8 @@ test('what the engine and the scores tell the user is in both languages', () => 
     ...Object.values(THEORIES).flatMap(({ scales, chroai }) => [...Object.values(scales), ...Object.values(chroai)])].map(({ label }) => label);
   for (const { label, about } of Object.values(THEORIES)) labels.push(label, about);
   for (const file of readdirSync(new URL('../scores/', import.meta.url))) {
-    const { title, titleEn, practice, apichima, doubts = [] } = parseScore(read(`../scores/${file}`));
+    const { title, titleEn, genre, practice, apichima, doubts = [] } = parseScore(read(`../scores/${file}`));
+    assert.equal(!genre, Boolean(practice || apichima), `${file}: the app lists the melodies of an ἦχος by genre`);
     if (practice || apichima) labels.push({ el: title, en: titleEn ?? title });
     for (const doubt of doubts) {
       assert.notEqual(doubt.en, doubt.el, file);

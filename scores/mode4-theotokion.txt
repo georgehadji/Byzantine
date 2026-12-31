@@ -1,0 +1,31 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Τὸ ἀπ’ αἰῶνος ἀπόκρυφον, θεοτοκίον
+title-en: The mystery hidden from the ages, theotokion
+mode: 4
+style: heirmologic
+genre: troparia
+branch: soft
+tempo: 168
+start: vou
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 158
+---
+oligon-kentima+@soft:di ison ison oligon elafron oligon petasti apostrophos ison apostrophos oligon petasti apostrophos petasti
+> Τὸ ἀπ’ αἰ- ῶ- νος ἀ- πό- κρυ- φον, καὶ Ἀγ- γέ- λοις ἄ-
+apostrophos ison apostrophos petasti-ison apostrophos ison+klasma [vou]
+> γνω- στον μυ- στή- ρι- ον,
+ison oligon petasti apostrophos oligon petasti apostrophos elafron oligon oligon oligon+psifiston apostrophos apostrophos petasti-ison
+> δι- ὰ σοῦ, Θε- ο- τό- κε, τοῖς ἐ- πὶ γῆς πε- φα- νέ-
+apostrophos ison+klasma [vou]
+> ρω- ται,
+ison oligon-ypsili-right ison apostrophos oligon oligon+psifiston apostrophos apostrophos oligon-kentima+psifiston apostrophos apostrophos petasti-ison apostrophos ison+klasma
+> Θε- ὸς ἐν ἀ- συγ- χύ- τῳ ἑ- νώ- σει σαρ- κού- με- νος,
+[di]
+ison ison oligon-kentima+psifiston apostrophos apostrophos petasti apostrophos ison apostrophos oligon petasti apostrophos ison apostrophos
+> καὶ Σταυ- ρὸν ἑ- κου- σί- ως ὑ- πὲρ ἡ- μῶν κα- τα- δε-
+petasti-ison apostrophos ison+klasma [vou]
+> ξά- με- νος,
+ison oligon-kentima-above ison apostrophos oligon ison ison apostrophos oligon-kentima-above+psifiston apostrophos apostrophos apostrophos+klasma [di]
+> δι’ οὗ ἀ- να- στή- σας τὸν πρω- τό- _ πλα- στον,
+oligon-kentima+psifiston apostrophos apostrophos ison ison oligon ison apostrophos apostrophos oligon elafron oligon+dipli kentimata-oligon+klasma+omalon apostrophos+dipli
+> ἔ- σω- σεν ἐκ θα- νά- του τὰς ψυ- χὰς ἡ- μῶν. _ _
+[di]

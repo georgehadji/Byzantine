@@ -1,0 +1,35 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Μὴ τῆς φθορᾶς, Χουρμουζίου Χαρτοφύλακος
+title-en: You who gave birth without corruption, by Chourmouzios
+mode: 7
+style: heirmologic
+genre: katavasies
+branch: protovarys
+tempo: 120
+start: zo,
+source: Χουρμούζιος Χαρτοφύλαξ. Από τη συλλογή «Η Πάντερπνος Πανύ: Καταβασίαι ἀντὶ τοῦ Ἄξιόν ἐστιν» των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 130-131
+---
+petasti-kentima-ypsili-above+klasma synecheia-elafron+klasma oligon-kentimata+gorgon apostrophos oligon+klasma elafron oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos apostrophos synecheia-elafron oligon
+> Μὴ τῆς φθο- _ ρᾶς δι- α- πεί- _ _ ρᾳ κυ- ο- φο-
+oligon+psifiston apostrophos apostrophos+vareia apostrophos ison+vareia apostrophos+apli+eteron [zo,]
+> ρή- _ σα- _ σα, _
+oligon-ypsili-left ison oligon oligon-kentimata ison+vareia apostrophos+apli+gorgon apostrophos-kentimata+gorgon apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma apostrophos-kentimata+gorgon apostrophos
+> καὶ πα- ντε- χνή- μο- _ νι _ Λό- _ _ γῳ σάρ- _
+synecheia-elafron oligon oligon apostrophos apostrophos+vareia apostrophos ison+vareia apostrophos+dipli+eteron [zo,]
+> κα δα- νεί- _ σα- _ σα, _
+oligon-kentima-ypsili-above oligon+gorgon apostrophos synecheia-elafron+klasma oligon+klasma oligon+vareia apostrophos+gorgon oligon oligon-kentimata+gorgon apostrophos apostrophos+gorgon ison-kentimata+gorgon apostrophos yporroi+gorgon
+> Μῆ- _ _ τερ ἀ- πεί- _ _ _ _ _ ραν- _ _
+oligon+gorgon+antikenoma apostrophos ison+klasma ison+gorgon oligon+psifiston apostrophos apostrophos apostrophos apostrophos oligon oligon-kentimata+gorgon apostrophos yporroi+gorgon apostrophos
+> _ _ δρε, Παρ- θέ- _ νε _ Θε- ο- τό- _ _ _
+ison+vareia apostrophos+apli+eteron [zo,]
+> κε, _
+oligon-kentima-ypsili-above ison+eteron ison-kentimata+gorgon apostrophos+vareia apostrophos+apli+gorgon oligon+klasma oligon+klasma oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma [zo]
+> δο- χεῖ- _ ον _ τοῦ ἀ- στέ- _ _ κτου,
+ison+gorgon oligon-kentima+psifiston+@hard:di apostrophos apostrophos apostrophos apostrophos+klasma+@diatonic:di oligon-kentimata+gorgon apostrophos oligon-kentimata+psifiston apostrophos apostrophos-kentimata+gorgon elafron+klasma [di]
+> χω- ρί- _ ον _ τοῦ ἀ- _ πεί- _ _ ρου
+ison oligon oligon+klasma+psifiston yporroi+gorgon apostrophos apostrophos kentimata petasti apostrophos synecheia-elafron oligon oligon-kentimata+gorgon apostrophos yporroi+apli+gorgon
+> Πλα- στουρ- γοῦ _ _ σου, _ σὲ _ με- γα- λύ- _ _
+apostrophos+vareia apostrophos oligon-kentima-ypsili-above kentimata-oligon+gorgon ison+vareia ison+omalon ison apostrophos ison+eteron apostrophos ison apostrophos kentimata-oligon+gorgon apostrophos
+> νο- _ μεν. _ _ _ _ _ _ _ _ _ _ _
+kentimata-oligon+gorgon [ison:zo] yporroi+dipli+gorgon [zo]
+> _ _

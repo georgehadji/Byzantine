@@ -154,6 +154,21 @@ test('a φθορά keeps the pitch, renames the note and changes the intervals u
   assert.deepEqual(notes.map((n) => n.name), ['pa', 'vou', 'ga', 'di', 'zo', 'ke']);
 });
 
+test('a φθορά on a neume of several notes stands on the one whose name it carries', () => {
+  const names = (neumes: string, start: string, mode = 6) => {
+    const { melody, stations } = perform(parseScore(`mode: ${mode}\nstyle: papadic\ntempo: 60\nstart: ${start}\n---\n${neumes}`));
+    return [melody.map(({ moria }) => moria), stations.at(-1)!.called];
+  };
+  // Δι of the hard scale, then Κε and Ζω: the φθορά of Κε is for the first of the two, and Ζω stands where it does after Κε.
+  assert.deepEqual(names('ison oligon-kentimata+@diatonic:ke [zo]', 'di'), names('ison oligon+@diatonic:ke kentimata [zo]', 'di'));
+  // No other note can be meant than the last.
+  assert.deepEqual(names('oligon-kentimata+@hard:di [di]', 'vou', 8), names('oligon kentimata+@hard:di [di]', 'vou', 8));
+  // Named by the φθορά before it: Κε is Πα already, and so Νη' a third above is Γα.
+  assert.deepEqual(names('ison+@hard:pa oligon-kentimata+@hard:ga', 'ke'), names('ison+@hard:pa oligon kentimata+@hard:ga', 'ke'));
+  // A new name comes from a fourth or a fifth away: Νη as Δι, not Ζω.
+  assert.deepEqual(names('ison yporroi+@hard:di', 'pa'), names('ison apostrophos+@hard:di apostrophos', 'pa'));
+});
+
 test('χρόες reproduce the diagrams on p. 63', () => {
   const down = 'apostrophos apostrophos apostrophos apostrophos';
   assert.deepEqual(pitches(8, 'sticheraric', `ison+@zygos ${down}`, 'di'), [42, 38, 22, 18, 0]);

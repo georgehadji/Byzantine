@@ -1,18 +1,22 @@
-"""Writes the old melodies of the two Greek books as scores, with their words and the ἴσον. See docs/hymns.md.
+"""Writes the old melodies of the Greek books in pieces.py as scores, with their words and the ἴσον. See docs/hymns.md.
 
-    python3 tools/formulas/melodies.py tools/formulas/words <out> <vespers.pdf> <liturgy.pdf> [part of a name]
+    python3 tools/formulas/melodies.py <folder of the books, named as in pieces.py> <out> [part of a name]
 
-The books print the words without accents and repeat the vowel of a held syllable. That folder holds a file for each melody with its words as they are
+The books print the words without accents and repeat the vowel of a held syllable. The folder words/ holds a file for each melody with its words as they are
 written, and `align` finds which syllable each neume begins. What the books do not make certain is reported, not guessed.
 """
+import json
 import re
+import subprocess
 import sys
 import unicodedata
+from itertools import accumulate
 from pathlib import Path
 from statistics import median
 
-from bz import HEADING, lines, pages_of
+from bz import DIATONIC, HEADING, HEADINGS, lines, pages_of
 from ez import MOVES, NOTES, step
+from pieces import BOOKS, PIECES
 
 VOWELS = set('αεηιουω')
 ONSETS = set('''βγ βδ βλ βρ γδ γκ γλ γν γρ δν δρ ζβ θλ θν θρ κλ κμ κν κρ κτ μν μπ ντ πλ πν πρ πτ σβ σγ σθ σκ σλ σμ σπ στ σφ σχ τζ τλ τμ τρ τσ φθ φλ φν φρ χθ χλ χμ χν χρ
@@ -125,8 +129,9 @@ def respelled(item):
     name, signs, under = item['name'], item['signs'], item['under']
     first = [s for s in signs if s in ('vareia', 'psifiston')]
     rest = [s for s in signs if s not in first]
-    if name == 'yporroi-kentimata' and signs.count('gorgon') == 2:  # one over each half
-        return [{**item, 'name': 'yporroi', 'signs': [s for s in signs if s != 'gorgon'] + ['gorgon']}, {**item, 'name': 'kentimata', 'signs': ['gorgon'], 'under': ''}], None
+    over = [s for s in signs if s.startswith('gorgon')]
+    if name == 'yporroi-kentimata' and len(over) == 2:  # one over each half
+        return [{**item, 'name': 'yporroi', 'signs': [s for s in signs if s not in over] + over[:1]}, {**item, 'name': 'kentimata', 'signs': over[1:], 'under': ''}], None
     if name == 'yporroi-kentimata' and signs:
         return [{**item, 'name': 'yporroi', 'signs': [s for s in signs if 'gorgon' not in s]}, {**item, 'name': 'kentimata', 'signs': [s for s in signs if 'gorgon' in s], 'under': ''}], 'split'
     parts = {
@@ -150,22 +155,40 @@ NOTES_IN_IT = re.compile('Εἰςστίχους.*?τέλος')  # which verse of
 NAMES = {'v': 'pa', 'm': 'di', 'M': 'di', '/': 'di', 'b': 'vou'}
 
 
-def items_of(pages, start, end):
-    """The items between two places (page, height), with the changes of the ἴσον among them."""
-    out = []
+def bare_of_headings(chars):
+    """The characters without the rows of the headings, whose neumes and φθορές only tell where the melody starts."""
+    heads = [(x, y) for font, key, x, y, *_ in chars if font in HEADINGS and key & 0xFF == 0x60]
+    return [c for c in chars if not any(abs(c[3] - y) < 16 and x - 60 < c[2] < x + 150 for x, y in heads)]
+
+
+def items_of(pages, piece, drones):
+    """The items of a melody, with the changes of the ἴσον among them if they are to be taken from the book."""
+    out, start, end, corrected = [], piece['begin'], piece['end'], dict(piece['corrected'])
     for number in range(start[0], end[0] + 1):
         chars = pages[number]
-        for y, items in lines(chars):
-            if not items or not start <= (number, y) < end:
+        for y, items in lines(chars if drones else bare_of_headings(chars)):
+            if not items or not start <= (number, y) < end or any(a <= (number, y) < b for a, b in piece['left_out']):
                 continue
-            drones = sorted((c[4], chr(c[1] & 0xFF)) for c in chars if c[0] == HEADING and c[1] & 0xFF != 0x20 and abs(c[3] - y) < (22 if chr(c[1] & 0xFF) in NAMES and c[3] > y else 9))
-            for x, letter in drones:
+            letters = sorted((c[4], chr(c[1] & 0xFF)) for c in chars if c[0] == HEADING and c[1] & 0xFF != 0x20 and abs(c[3] - y) < (22 if chr(c[1] & 0xFF) in NAMES and c[3] > y else 9))
+            for x, letter in letters if drones else ():
                 at = min((item for item in items if 'name' in item), key=lambda item: abs(sum(item['box']) / 2 - x - 4))
                 if letter in NAMES:  # not the ἴσον: a small letter that tells which note a φθορά makes of this one
                     at['signs'] = [re.sub('^(@soft|@hard):.*', rf'\1:{NAMES[letter]}', sign) for sign in at['signs']]
                 else:
                     at['drone'] = DRONES.get(letter, f'?{letter}')
+            change = corrected.pop((number, round(y)), {})
+            if 'station' in change:  # a misprinted μαρτυρία
+                next(item for item in items if 'note' in item).update(note=change['station'])
+            first = next((item for item in items if 'name' in item), None)
+            for place, sign in change.get('signs', {}).items():  # one that the book leaves out, though its next μαρτυρίες show it
+                [item for item in items if 'name' in item][place]['signs'].append(sign)
+            if 'ison' in change:
+                first['drone'] = change['ison']
+            if 'verse' in change:  # the heading of a verse tells where it starts
+                out.append({'note': change['verse'], 'verse': True})
             out += [{**item, 'page': number, 'y': round(y), **({'under': NOTES_IN_IT.sub('', item['under'])} if 'under' in item else {})} for item in items]
+    if corrected:
+        raise ValueError(f'nothing stands at {list(corrected)}')
     return out
 
 
@@ -187,9 +210,24 @@ def sung_from(note, items):
     return min((step(note) + 7 * octave for octave in (-1, 0, 1)), key=lambda first: abs(median(heights or [step(note)]) - step(note) + first - 4))
 
 
+def shift_of(note, steps, shift):
+    """What a φθορά adds to the names of the notes. Which note of its neume it stands on, src/engine.ts tells the same way."""
+    for by in 0, shift:
+        if any((step(note) - at - by) % 7 == 0 for at in steps):
+            return by
+    at = next((at for at in reversed(steps) if (step(note) - at) % 7 in (3, 4)), steps[-1])  # a fourth or a fifth away
+    return near(note, at) - at
+
+
 def name_of(at):
     octave = at // 7
     return NOTES[at % 7] + (',' * -octave if octave < 0 else "'" * octave)
+
+
+def takes_from_before(item):
+    """Whether a neume begins in the last half beat of the one before."""
+    name = item.get('name')
+    return name == 'synecheia-elafron' or bool(name) and len(MOVES[name]) == 1 and any('gorgon' in sign for sign in item['signs'])
 
 
 def write(items, text, start):
@@ -210,6 +248,7 @@ def write(items, text, start):
     doubts += bad
     under = {id(item): '_' if j is None else words[j][0] for item, j in zip(sung, begun)}
     at, shift, out, tokens, line, fresh = step(start), 0, [], [], [], True
+    printed = []  # the second sign of each μαρτυρία that is written
 
     def end():
         nonlocal tokens, line
@@ -225,10 +264,17 @@ def write(items, text, start):
             tokens.append('+'.join([f"rest{item['rest']}", *item['signs']]))
         elif 'note' in item:
             named = near(item['note'], at)
+            if 'verse' in item:
+                end()
+                tokens.append(f"[verse:{item['note']}]")
+                printed.append(None)
+                at, shift, fresh = step(item['note']), 0, False
+                continue
+            printed.append(item.get('kind') if tokens else None)
             if fresh:
                 named = sung_from(item['note'], flat[place + 1:])
             if named == at and fresh and not shift:
-                pass  # the end of one verse and the beginning of the next
+                printed.pop()  # the end of one verse and the beginning of the next
             elif named == at and not fresh or not fresh and near(item['note'], at + shift) == at + shift:
                 tokens.append(f"[{name_of(named if named == at else at + shift)}]")
             else:  # after the end of a verse the next one may start elsewhere
@@ -239,13 +285,16 @@ def write(items, text, start):
                 tokens.append(f'[verse:{name_of(at)}]')
             fresh = True
             end()
+        elif item.get('name') == 'stavros' and takes_from_before(flat[place + 1] if place + 1 < len(flat) else {}):
+            doubts.append(f"p. {item['page']} y {item['y']}: a σταυρός was left out, because the next neume takes the same half beat")
         elif 'name' in item:
             fresh = False
-            at += sum(MOVES[item['name']])
+            steps = list(accumulate(MOVES[item['name']], initial=at))[1:] or [at]
+            at = steps[-1]
             for sign in item['signs']:
                 if sign.startswith('@') and ':' in sign:
                     sign = '@enharmonic:zo' if sign == '@enharmonic:ga' and at % 7 == 6 else sign
-                    shift = near(sign.split(':')[1], at) - at
+                    shift = shift_of(sign.split(':')[1], steps, shift)
             tokens.append('+'.join([item['name'], *(('@enharmonic:zo' if s == '@enharmonic:ga' and at % 7 == 6 else s) for s in item['signs'] if s != 'diesis-geniki')]))
             if 'diesis-geniki' in item['signs']:
                 doubts.append(f"p. {item['page']} y {item['y']}: a general δίεσις was left out")
@@ -256,79 +305,81 @@ def write(items, text, start):
     end()
     if len(out) > 1:
         out[-2] = re.sub(r'(?: rest\d\S*)+(?=( \[[^]]*\])*$)', '', out[-2])  # the hymn is over
-    return out, doubts, lost
-
-
-VESPERS, LITURGY = 0, 1
-BOOKS = ('Μέγας Ἑσπερινός', 'Θεία Λειτουργία')
-STARTS = {1: 'pa', 2: 'di', 3: 'ga', 4: 'vou', 5: 'pa', 6: 'pa', 7: 'ga', 8: 'ni'}
-SLOW = {4: 'di', 7: 'zo,'}  # where the papadic melodies of an ἦχος begin, if elsewhere
-
-
-def group(kind, title, english, composer, book, style, tempo, places, starts):
-    """The same hymn in the eight ἦχοι."""
-    return {f'mode{mode}-{kind}': dict(title=title, english=english, composer=composer, book=book, mode=mode, style=style, tempo=tempo, start=starts.get(mode, STARTS[mode]),
-                                      begin=begin, end=end) for mode, (begin, end) in enumerate(places, 1)}
-
-
-def single(mode, title, english, composer, book, style, tempo, begin, end):
-    return dict(title=title, english=english, composer=composer, book=book, mode=mode, style=style, tempo=tempo, start=STARTS[mode], begin=begin, end=end)
-
-
-# Only melodies with the name of an old composer above them. Each lies between two places of a book: (page, height).
-PIECES = {
-    **group('stichologia', 'Στιχολογία Ἑσπερινοῦ, Ἰωάννου Πρωτοψάλτου', 'Psalm verses of Vespers, by Ioannes Protopsaltes', 'Ἰωάννης Πρωτοψάλτης, Ἀναστασιματάριον 1905',
-            VESPERS, 'heirmologic', 168, [
-                ((46, 625), (51, 596)), ((63, 560), (68, 667)), ((80, 120), (85, 163)), ((94, 622), (100, 100)),
-                ((110, 558), (116, 100)), ((128, 556), (133, 540)), ((147, 430), (153, 100)), ((163, 619), (168, 667))], {5: 'ke'}),
-    **group('makarismoi', 'Μακαρισμοί, Πέτρου Ἐφεσίου', 'Beatitudes, by Petros of Ephesus', 'Πέτρος Ἐφέσιος', LITURGY, 'heirmologic', 168, [
-        ((17, 460), (22, 0)), ((22, 260), (25, 0)), ((25, 272), (30, 0)), ((30, 326), (37, 0)),
-        ((37, 326), (41, 0)), ((41, 323), (45, 0)), ((45, 280), (50, 0)), ((50, 313), (54, 0))], {2: 'pa', 5: 'ke', 6: 'di'}),
-    **group('cherouvikon', 'Χερουβικόν, Θεοδώρου Φωκαέως', 'Cherubic hymn, by Theodoros Phokaeus', 'Θεόδωρος Φωκαεύς', LITURGY, 'papadic', 92, [
-        ((171, 455), (174, 690)), ((174, 704), (178, 108)), ((178, 118), (181, 412)), ((181, 426), (185, 0)),
-        ((185, 131), (188, 670)), ((188, 683), (192, 0)), ((192, 115), (195, 353)), ((195, 367), (199, 390))], SLOW),
-    'mode8-anoixantaria': single(8, 'Ἀνοιξαντάρια, Θεοδώρου Φωκαέως', 'Anoixantaria, by Theodoros Phokaeus', 'Θεόδωρος Φωκαεύς, ἀπὸ τὴ Μουσικὴ Συλλογὴ τοῦ Γ. Πρωγάκη',
-                                 VESPERS, 'papadic', 120, (7, 250), (18, 150)),
-    'mode8-makarios-anir': single(8, 'Μακάριος ἀνήρ, Πέτρου Λαμπαδαρίου', 'Blessed is the man, by Petros Lampadarios', 'Πέτρος Λαμπαδάριος, σύντμηση Μανουὴλ Πρωτοψάλτου',
-                                  VESPERS, 'papadic', 120, (32, 300), (45, 0)),
-    'mode2-axion-chourmouziou': single(2, 'Ἄξιόν ἐστιν, Χουρμουζίου Χαρτοφύλακος', 'It is truly meet, by Chourmouzios', 'Χουρμούζιος Χαρτοφύλαξ', LITURGY, 'papadic', 92, (227, 575), (229, 0)),
-    'mode2-axion-archaion': single(2, 'Ἄξιόν ἐστιν, ἀρχαῖον μέλος', 'It is truly meet, old melody', 'ἀρχαῖον μέλος', LITURGY, 'papadic', 92, (229, 194), (231, 0)),
-    'mode2-dynamis': single(2, 'Δύναμις, ἀρχαῖον μέλος', 'Dynamis, old melody', 'ἀρχαῖον μέλος', LITURGY, 'papadic', 92, (136, 95), (137, 0)),
-    'mode1-soma-christou': single(1, 'Σῶμα Χριστοῦ, Πέτρου Λαμπαδαρίου', 'Communion hymn of Easter, by Petros Lampadarios', 'Πέτρος Λαμπαδάριος', LITURGY, 'papadic', 92, (467, 138), (469, 260)),
-}
-# The other quick melodies of Β΄ and πλ. Β΄ exchange their scales, as the Committee says of the heirmologic ones (§67).
-STICHERARIC = {'mode2-stichologia', 'mode6-stichologia'}
+    return out, doubts, lost, printed
 
 
 def head(name, piece, sure):
-    first, last = piece['begin'][0], piece['end'][0] - (piece['end'][1] <= 100)
+    first, last, book = piece['begin'][0], piece['end'][0] - (piece['end'][1] <= 125), BOOKS[piece['book']]
+    pages = f"{first}{f'-{last}' if last > first else ''}"
+    genre = next(genre for genre, names in GENRES.items() if name.split('-')[1] in names.split())
     lines = [
-        '# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.',
-        f"title: {piece['title']}", f"title-en: {piece['english']}", f"mode: {piece['mode']}",
-        f"style: {'sticheraric' if name in STICHERARIC else piece['style']}", f"tempo: {piece['tempo']}", f"start: {piece['start']}",
-        f"source: {piece['composer']}. Από τη συλλογή του Δ. Παπαδόπουλου «{BOOKS[piece['book']]}», Κιλκίς 2020, σ. {first}{f'-{last}' if last > first else ''}",
+        '# Written by tools/formulas/melodies.py; see docs/hymns.md.',
+        f"title: {piece['title']}", f"title-en: {piece['english']}", f"mode: {piece['mode']}", f"style: {piece['style']}", f"genre: {genre}",
+        *[f"branch: {piece['branch']}"] * bool(piece['branch']), f"tempo: {piece['tempo']}", f"start: {piece['start']}",
+        f"source: {piece['composer']}. {book['source']}, σ. {pages}",
     ]
     for el, en in sure:
         lines += [f'doubt: {el}', f'doubt-en: {en}']
     return [*lines, '---']
 
 
+GENRES = {  # the kinds of src/neumes.ts, by the first word of a melody's name
+    'psalms': 'kekragarion stichologia katefthynthito anoixantaria makarios', 'stichera': 'dogmatikon doxastikon eothinon', 'troparia': 'theotokion kathismata',
+    'katavasies': 'katavasia', 'doxologies': 'doxologia', 'liturgy': 'makarismoi dynamis cherouvikon axion koinonikon soma',
+}
 DRONE = ('Οι αλλαγές του ισοκρατήματος είναι του συλλέκτη, όχι του συνθέτη.', 'The changes of the ison are those of the collector, not of the composer.')
 LOST = ('Σε λίγα σημεία η πεταστή που στηρίζει κατιόντες χαρακτήρες παραλείφθηκε. Οι φθόγγοι μένουν οι ίδιοι.', 'In a few places the petasti that carries descending signs was left out. The notes stay the same.')
 SHARP = ('Σε δύο σημεία το βιβλίο έχει μια γενική δίεση, που η εφαρμογή δεν ξέρει ακόμη. Παραλείφθηκε.', 'In two places the book has a general sharp, which the app does not know yet. It was left out.')
 
 
+def played(path):
+    """What the engine makes of a score: see stations.ts."""
+    answer = subprocess.run(['node', '--no-warnings', Path(__file__).with_name('stations.ts'), path], capture_output=True, text=True)
+    return json.loads(answer.stdout) if answer.returncode == 0 else {'wrong': next((line for line in answer.stderr.splitlines() if 'Error' in line), answer.stderr)}
+
+
+def differs(kind, station):
+    """Whether the second sign of a printed μαρτυρία tells of another scale than the one the engine has there."""
+    if kind is None:
+        return False
+    family, note = station['family'], station['called'].rstrip(",'")
+    if family in ('soft', 'hard'):
+        return kind != ('chromatic-di' if family == 'hard' and (note in ('di', 'ni') or station['note'] == station['called'] == "pa'") else 'chromatic')
+    own = {DIATONIC[note], DIATONIC[station['note'].rstrip(",'")]}
+    return kind not in own | ({'ga'} if station['note'] == "ni'" or family == 'enharmonic' and note == 'zo' else set())  # by the τροχός; and Ζω stands over Κε as Γα over Βου
+
+
 def main():
-    texts, out, *paths = map(Path, sys.argv[1:5])
-    wanted = sys.argv[5] if len(sys.argv) > 5 else ''
-    books = [dict(pages_of(path)) for path in paths]
+    shelf, out = map(Path, sys.argv[1:3])
+    wanted = sys.argv[3] if len(sys.argv) > 3 else ''
+    pages = {}
     for name, piece in PIECES.items():
         if wanted not in name:
             continue
-        text = ' '.join(re.sub('#.*', '', (texts / f'{name}.txt').read_text()).split())
-        body, doubts, lost = write(items_of(books[piece['book']], piece['begin'], piece['end']), text, piece['start'])
-        sure = [why for why, there in ((DRONE, any('[ison:' in line for line in body)), (LOST, any(gone.startswith('petasti') for gone in lost)), (SHARP, any('general' in doubt for doubt in doubts))) if there]
-        (out / f'{name}.txt').write_text('\n'.join([*head(name, piece, sure), *body]) + '\n')
+        book = piece['book']
+        if book not in pages:
+            pages[book] = dict(pages_of(shelf / f'{book}.pdf'))
+        text = ' '.join(re.sub('#.*', '', (Path(__file__).parent / 'words' / f'{name}.txt').read_text()).split())
+        body, doubts, lost, printed = write(items_of(pages[book], piece, BOOKS[book]['drones']), text, piece['start'])
+        sure = [why for why, there in ((DRONE, any('[ison:' in line for line in body)), (LOST, any(gone.startswith('petasti') for gone in lost)), (SHARP, any('general' in doubt for doubt in doubts))) if there and (why != DRONE or BOOKS[book]['drones'])]
+        sure += piece['doubts']
+        path = out / f'{name}.txt'
+        path.write_text('\n'.join([*head(name, piece, sure), *body]) + '\n')
+        found = played(path)
+        if not found.get('wrong') and not found['rests'] and not BOOKS[book]['drones']:  # the ἴσον goes with the melody to its last note
+            at = max(i for i, line in enumerate(body) if re.search('^[a-z]| [a-z]', line) and not line.startswith('>'))
+            tokens = body[at].split()
+            last = max(i for i, token in enumerate(tokens) if token[0] != '[' and not token.startswith('rest'))
+            body[at] = ' '.join([*tokens[:last], f"[ison:{found['last']}]", *tokens[last:]])
+            path.write_text('\n'.join([*head(name, piece, sure), *body]) + '\n')
+            found = played(path)
+        if found.get('wrong') or not found['rests']:
+            doubts.append(found.get('wrong') or 'does not end on its ἴσον')
+        else:
+            stations = found['stations']
+            if len(stations) != len(printed):
+                doubts.append(f'{len(printed)} μαρτυρίες are printed and {len(stations)} are played')
+            doubts += [f"μαρτυρία {i}: printed {kind}, played {station}" for i, (kind, station) in enumerate(zip(printed, stations), 1) if differs(kind, station)]
         for doubt in doubts:
             print(f'{name}: {doubt}')
 

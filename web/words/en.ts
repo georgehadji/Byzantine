@@ -66,6 +66,11 @@ export const en: Words = {
     favourites: 'Favourites', noFavourites: 'Tap the star beside a melody to keep it here.', recent: 'Opened last', favourite: (title) => `Favourite: ${title}`,
     correct: (title) => `Correct: ${title}`, about: (title) => `About: ${title}`,
     fromPhoto: 'from a photo', drone: 'One held note, for you to sing over',
+    photos: 'From your photos',
+    genres: {
+      psalms: 'Kekragaria and psalms of Vespers', stichera: 'Stichera, dogmatika, doxastika and eothina', troparia: 'Apolytikia, theotokia and kathismata',
+      katavasies: 'Katavasies', doxologies: 'Great doxologies', liturgy: 'Divine Liturgy',
+    },
     scales: 'Scales', chroai: 'Chroai', phrases: 'One phrase in each mode', apichimata: 'Apichimata',
     hymn: (mode, style, tempo) => `${mode}, ${style}, ${tempo} beats a minute.`,
     source: 'Where it was read', page: 'p.', doubts: 'Uncertain readings', noDoubts: 'Nothing on the printed page was left uncertain.',

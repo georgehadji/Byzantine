@@ -1,6 +1,6 @@
 // The panel where the user finds what can be opened.
 import { perform } from '../src/engine.ts';
-import { SIZES } from '../src/neumes.ts';
+import { GENRES, SIZES } from '../src/neumes.ts';
 import { search } from '../src/search.ts';
 import { chosen } from './choices.ts';
 import { $, el, radio, write } from './draw.ts';
@@ -51,7 +51,7 @@ function look() {
     return;
   }
   const melodies = entries().filter((entry) => !entry.formula && plainOf(entry) === entry).map((entry) => ({
-    entry, names: Object.values(entry.title!), more: [modeName(entry.mode), words.modesInFull[entry.mode - 1] ?? '', words.styles[entry.style], entry.sheet ? words.library.fromPhoto : ''],
+    entry, names: Object.values(entry.title!), more: [modeName(entry.mode), words.modesInFull[entry.mode - 1] ?? '', words.styles[entry.style], entry.genre ? words.library.genres[entry.genre] : '', entry.sheet ? words.library.fromPhoto : ''],
   }));
   const found = search(query, melodies);
   $('found').textContent = found.length ? words.library.found(found.length) : words.library.nothing;
@@ -67,8 +67,13 @@ function listShelf() {
   }
   const here = entries().filter((entry) => shelfOf(entry) === shelf);
   if (shelf !== PRACTICE) {
+    const photos = here.filter(({ sheet }) => sheet);
     list.replaceChildren(
-      ...here.filter(({ apichima, formula }) => !apichima && !formula).map((entry) => rowOf(entry, undefined, entry.sheet ? words.library.fromPhoto : words.styles[entry.style])),
+      ...photos.length ? group(words.library.photos, photos.map((entry) => rowOf(entry, undefined, words.styles[entry.style]))) : [],
+      ...GENRES.flatMap((genre) => {
+        const those = here.filter((entry) => entry.genre === genre);
+        return those.length ? group(words.library.genres[genre], those.map((entry) => rowOf(entry, undefined, words.styles[entry.style]))) : [];
+      }),
       ...group(words.library.apichimata, SIZES.flatMap((size) => here.filter(({ apichima }) => apichima?.size === size)).map((entry) => rowOf(entry))),
     );
     return;

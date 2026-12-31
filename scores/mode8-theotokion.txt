@@ -1,0 +1,31 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Ὁ δι’ ἡμᾶς γεννηθεὶς ἐκ Παρθένου, θεοτοκίον
+title-en: Born of a virgin for our sake, theotokion
+mode: 8
+style: heirmologic
+genre: troparia
+branch: triphonic
+tempo: 168
+start: ga
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 326
+---
+ison ison ison petasti apostrophos ison petasti apostrophos ison petasti apostrophos oligon oligon+psifiston+yfesi2 apostrophos
+> Ὁ δι’ ἡ- μᾶς γεν- νη- θεὶς ἐκ Παρ- θέ- νου, καὶ σταύ- ρω-
+apostrophos ison ison petasti+klasma apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos oligon+klasma [ga]
+> σιν ὑ- πο- μεί- νας, _ ἀ- γα- _ θέ,
+ison oligon petasti apostrophos oligon+yfesi-geniki oligon+psifiston apostrophos apostrophos ison oligon+vareia ison+omalon apostrophos oligon oligon+psifiston
+> ὁ θα- νά- τῳ τὸν θά- να- τον σκυ- λεύ- _ σας, καὶ ἔ-
+apostrophos apostrophos ison+psifiston apostrophos apostrophos oligon oligon+klasma [di]
+> γερ- σιν δεί- ξας ὡς Θε- ός,
+petasti apostrophos petasti apostrophos ison petasti apostrophos ison ison+klasma elafron-apostrophos kentimata oligon+klasma ison+klasma [ga]
+> μὴ πα- ρί- δῃς οὓς ἔ- πλα- σας τῇ χει- _ ρί σου·
+oligon ison ison ison ison ison oligon+psifiston apostrophos apostrophos apostrophos oligon oligon-kentimata apostrophos+klasma [di]
+> δεῖ- ξον τὴν φι- λαν- θρω- πί- αν σου, ἐ- λε- ῆ- μον·
+petasti apostrophos ison oligon oligon+psifiston apostrophos apostrophos apostrophos oligon oligon-kentimata elafron ison oligon+psifiston apostrophos
+> δέ- ξαι τὴν τε- κοῦ- σάν σε Θε- ο- τό- κον, πρε- σβεύ- ου-
+apostrophos synecheia-elafron oligon oligon oligon+klasma [di]
+> σαν ὑ- πὲρ ἡ- μῶν,
+oligon petasti+klasma apostrophos apostrophos oligon-kentima+psifiston apostrophos apostrophos apostrophos apostrophos apostrophos oligon oligon oligon kentimata-oligon+gorgon
+> καὶ σῶ- σον, Σω- τὴρ ἡ- μῶν, λα- ὸν ἀ- πε- γνω- σμέ- _
+apostrophos+vareia apostrophos+apli yporroi apostrophos kentimata-oligon ison+vareia ison+gorgon+omalon ison+dipli [ga]
+> νον. _ _ _ _ _ _ _

@@ -1,8 +1,9 @@
-# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
 title: Χερουβικόν, Θεοδώρου Φωκαέως
 title-en: Cherubic hymn, by Theodoros Phokaeus
 mode: 7
 style: papadic
+genre: liturgy
 tempo: 92
 start: zo,
 source: Θεόδωρος Φωκαεύς. Από τη συλλογή του Δ. Παπαδόπουλου «Θεία Λειτουργία», Κιλκίς 2020, σ. 192-195

@@ -1,0 +1,59 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Ὄρθρος ἦν βαθύς, ἑωθινὸν δ΄
+title-en: It was early dawn, morning doxastikon 4
+mode: 4
+style: sticheraric
+genre: stichera
+tempo: 100
+start: pa
+source: Πέτρος Λαμπαδάριος. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 361-362
+---
+oligon+klasma apostrophos kentimata ison+klasma petasti-oligon apostrophos-syndesmos+gorgon oligon-kentimata apostrophos-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> Δό- ξα _ Πα- τρὶ _ _ καὶ _ _ _ Υἱ- ῷ
+ison ison oligon+klasma elafron oligon-kentima-above ison-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> καὶ Ἁ- γί- ῳ _ Πνεύ- _ μα- _ _ τι.
+ison+klasma apostrophos yporroi+apli+digorgon oligon+klasma oligon-kentimata+gorgon apostrophos oligon+dipli [pa]
+> Ὄρ- θρος _ ἦν βα- _ θύς,
+oligon ison oligon petasti+klasma apostrophos+apli+antikenoma apostrophos+gorgon petasti-oligon apostrophos apostrophos+gorgon ison+klasma [vou]
+> καὶ αἱ Γυ- ναῖ- κες _ ἦλ- _ _ θον
+apostrophos oligon kentimata oligon+klasma petasti apostrophos apostrophos+gorgon ison-kentimata apostrophos-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma
+> ἐ- πὶ _ τὸ μνῆ- _ _ μά σου, _ Χρι- _ _ στέ,
+[pa]
+ison oligon ison ison kentimata-oligon+gorgon ison+klasma petasti-ison apostrophos apostrophos+gorgon oligon-kentimata ison-kentimata+gorgon ison-kentimata+gorgon elafron+klasma [di]
+> ἀλ- λὰ τὸ σῶ- _ μα οὐχ _ _ εὑ- ρέ- _ θη,
+elafron kentimata petasti+klasma apostrophos-syndesmos+vareia apostrophos-syndesmos+vareia oligon-kentima-above+klasma apostrophos oligon-kentima apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> τὸ _ πο- θού- με- νον _ _ αὐ- _ _ _ ταῖς·
+ison petasti apostrophos oligon+klasma elafron oligon-kentima-above ison-kentimata+gorgon apostrophos yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> δι- ὸ ἀ- πο- ρου- _ μέ- _ _ _ _ ναις,
+ison ison oligon+klasma oligon-kentimata ison-kentimata+gorgon ison-kentimata+gorgon elafron apostrophos oligon+klasma oligon+gorgon+antikenoma apostrophos apostrophos-kentimata+gorgon elafron+klasma kentimata-oligon+gorgon
+> οἱ ταῖς ἀ- στρα- πτού- _ σαις ἐ- σθή- _ _ _ σε- _
+apostrophos oligon+klasma apostrophos-kentimata apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> σιν ἐ- πι- στά- _ _ _ ντες,
+petasti-oligon apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos ison ison ison oligon+psifiston apostrophos apostrophos-syndesmos+vareia oligon-kentimata+gorgon apostrophos
+> Τί τὸν ζῶ- ντα _ με- τὰ τῶν νε- κρῶν _ ζη- τεῖ- _
+oligon+klasma oligon kentimata petasti+klasma+psifiston apostrophos+gorgon ison+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> τε; _ _ _ ἔ- λε- _ _ _ γον·
+ison petasti-ypsili-right apostrophos ison+klasma apostrophos+vareia apostrophos+gorgon oligon oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma [vou]
+> Ἠ- γέρ- θη ὡς προ- _ _ εῖ- _ _ πε·
+petasti-ison apostrophos oligon oligon ison kentimata ison+klasma apostrophos-syndesmos+vareia apostrophos-syndesmos+vareia oligon-kentima-above+klasma apostrophos oligon-kentima apostrophos-kentimata+gorgon apostrophos
+> τί ἀ- μνη- μο- νεῖ- _ τε τῶν ῥη- μά- _ _ των _
+synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> αὐ- _ _ τοῦ;
+petasti-oligon elafron oligon-kentimata+gorgon apostrophos apostrophos+klasma ison ison ison oligon+psifiston apostrophos apostrophos apostrophos oligon-kentimata+gorgon apostrophos
+> Οἷς πει- σθεῖ- _ σαι τὰ ὁ- ρα- θέ- _ _ _ ντα _
+oligon+klasma oligon kentimata petasti+klasma+psifiston apostrophos+gorgon ison+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> ἐ- κή- _ _ _ ρυτ- _ _ _ τον,
+oligon oligon oligon+klasma apostrophos kentimata petasti+klasma apostrophos-syndesmos+vareia oligon-kentimata+gorgon ison elafron-apostrophos kentimata ison elafron oligon
+> ἀλλ’ ἐ- δό- κει _ λῆ- ρος τὰ _ εὐ- _ _ αγ- γέ-
+kentimata petasti+klasma+psifiston apostrophos+gorgon ison+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> _ _ _ λι- _ _ _ α·
+petasti-oligon apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos petasti-apostrophos+klasma apostrophos-syndesmos+vareia oligon-kentimata+gorgon apostrophos oligon+klasma oligon
+> οὕ- τως ἦ- _ _ σαν ἔ- _ τι νω- θεῖς _ οἱ Μα-
+kentimata petasti+klasma+psifiston apostrophos+gorgon ison+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> _ _ _ θη- _ _ _ ταί·
+oligon oligon oligon+klasma apostrophos kentimata oligon+klasma elafron-kentimata+gorgon apostrophos oligon+klasma petasti-ison+eteron apostrophos apostrophos+gorgon ison+klasma oligon-kentimata+gorgon
+> ἀλλ’ ὁ Πέ- τρος _ ἔ- δρα- _ με, _ _ _ καὶ _
+apostrophos oligon+klasma oligon+klasma oligon-kentimata+gorgon apostrophos apostrophos-kentimata+gorgon apostrophos oligon-kentimata+psifiston apostrophos apostrophos ison+vareia apostrophos+apli elafron ison
+> ἰ- δὼν ἐ- δό- _ ξα- _ σέ _ _ σου, _ πρὸς ἑ-
+ison oligon+psifiston apostrophos apostrophos apostrophos oligon+klasma oligon-kentimata oligon-kentimata apostrophos-syndesmos+vareia ison+vareia [ison:vou] apostrophos+dipli [vou]
+> αυ- τὸν _ _ _ τὰ θαυ- μά- σι- α. _

@@ -1,8 +1,9 @@
-# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
 title: Στιχολογία Ἑσπερινοῦ, Ἰωάννου Πρωτοψάλτου
 title-en: Psalm verses of Vespers, by Ioannes Protopsaltes
 mode: 1
 style: heirmologic
+genre: psalms
 tempo: 168
 start: pa
 source: Ἰωάννης Πρωτοψάλτης, Ἀναστασιματάριον 1905. Από τη συλλογή του Δ. Παπαδόπουλου «Μέγας Ἑσπερινός», Κιλκίς 2020, σ. 46-51

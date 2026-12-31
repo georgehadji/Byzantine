@@ -1,8 +1,9 @@
-# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
 title: Χερουβικόν, Θεοδώρου Φωκαέως
 title-en: Cherubic hymn, by Theodoros Phokaeus
 mode: 6
 style: papadic
+genre: liturgy
 tempo: 92
 start: pa
 source: Θεόδωρος Φωκαεύς. Από τη συλλογή του Δ. Παπαδόπουλου «Θεία Λειτουργία», Κιλκίς 2020, σ. 188-191
@@ -19,7 +20,7 @@ apostrophos+klasma apostrophos+klasma oligon+gorgon ison yporroi+gorgon oligon-k
 > _ ρου- _ _ _ _ _ _ χε- _ _ _ ρου- _
 kentimata+gorgon oligon+klasma+omalon apostrophos+klasma [pa]
 > _ βὶμ _
-petasti+klasma apostrophos-syndesmos+vareia petasti+klasma apostrophos+vareia+@hard:di apostrophos oligon+klasma apostrophos kentimata-oligon+gorgon+@diatonic:ke kentimata-oligon+argon yporroi+gorgon yporroi+gorgon apostrophos oligon-kentima-above+psifiston apostrophos
+petasti+klasma apostrophos-syndesmos+vareia petasti+klasma apostrophos+vareia+@hard:di apostrophos oligon+klasma apostrophos kentimata-oligon+gorgon+@diatonic:ke kentimata-oligon+argon yporroi+gorgon yporroi+gorgon+@hard:di apostrophos oligon-kentima-above+psifiston apostrophos
 > μυ- _ _ _ _ _ _ _ _ _ _ _ μυ- _
 apostrophos+apli apostrophos+vareia apostrophos oligon+klasma+omalon apostrophos+klasma oligon-kentima oligon petasti-oligon apostrophos ison+vareia apostrophos oligon+klasma+@hard:pa oligon kentimata-oligon+omalon
 > _ στι- _ κῶς _ εἰ- κο- νι- _ _ _ _ _ _
