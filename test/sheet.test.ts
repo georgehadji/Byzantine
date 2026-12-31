@@ -32,6 +32,9 @@ test('a neume has only one sign of each kind', () => {
   const desk = go({ do: 'look', at: { line: 0, index: 1 } }, { do: 'turn sign', sign: 'klasma' }, { do: 'turn sign', sign: 'psifiston' }, { do: 'turn sign', sign: 'dipli' });
   assert.deepEqual(itemAt(desk).signs, ['psifiston', 'dipli']);
   assert.deepEqual(itemAt(edit(desk, { do: 'turn sign', sign: 'dipli' })).signs, ['psifiston']);
+  // The reader sees more kinds of γοργόν than the user is offered.
+  const read = go({ do: 'look', at: { line: 0, index: 1 } }, { do: 'correct', as: { signs: ['digorgon-dot-left'] } }, { do: 'turn sign', sign: 'gorgon' });
+  assert.deepEqual(itemAt(read).signs, ['gorgon']);
 });
 
 test('a neume is added after the one looked at and taken out again', () => {

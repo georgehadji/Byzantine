@@ -9,7 +9,7 @@ import type { Score } from '../src/neumes.ts';
 import { START, beatOf, beatsOf, courseOf, move, noteAt, repeated } from '../src/place.ts';
 import type { Course, Move, Place } from '../src/place.ts';
 import { withLatest } from '../src/search.ts';
-import { DEFAULT_NI_HZ } from '../src/synth.ts';
+import { niHzAt } from '../src/synth.ts';
 import { page } from '../src/page.ts';
 import { arrange, placeAt, turns } from '../src/turns.ts';
 import * as chart from './chart-view.ts';
@@ -132,7 +132,7 @@ export function play(beat = beatOf(course, place.from), opening = false) {
   const list = turns(opened.score, played, beat, {
     repeat, answer, ramp, countIn: opening && chosen.countIn, stretch: place.stretch && beatsOf(course, place.stretch),
   });
-  const niHz = DEFAULT_NI_HZ * 2 ** (chosen.pitch / 12);
+  const niHz = niHzAt(chosen.pitch);
   const first = opening && place.from < 0 ? sungFirst() : undefined, melody = arrange(played, list, chosen.beat);
   const { arrangement, lead } = first ? precede(first, melody) : { arrangement: melody, lead: 0 };
 

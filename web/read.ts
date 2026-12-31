@@ -1,10 +1,11 @@
 // The reading screen: a photo of a printed page, what was read from it line by line, and the means to correct it.
 // Whatever the user does is an `Edit`; the screen is drawn from the desk that comes out of it.
 import { perform } from '../src/engine.ts';
-import { GROUPS } from '../src/neumes.ts';
+import { GROUPS, restBeats } from '../src/neumes.ts';
 import { NOTE_NAMES } from '../src/notes.ts';
 import type { Style } from '../src/notes.ts';
 import type { ReadItem } from '../src/reader/layout.ts';
+import { LINE_HEIGHT, UNIT as PRINTED } from '../src/reader/lines.ts';
 import { SIGNS, cellOf, edit, nextSpot, review, spotsOf, toCheck } from '../src/reader/sheet.ts';
 import type { Desk, Edit, Review, Sheet, SheetLine, Verdict } from '../src/reader/sheet.ts';
 import { $, drawingOf, el, placeDrawing, svg } from './draw.ts';
@@ -20,7 +21,7 @@ import { noteText, words } from './words.ts';
 /** Points of an ὀλίγον in the drawings here. */
 const UNIT = 100;
 /** Heights in a drawn line: the print, then what was read. */
-const PRINT_HEIGHT = 200, READ_HEIGHT = 180;
+const PRINT_HEIGHT = (LINE_HEIGHT / PRINTED) * UNIT, READ_HEIGHT = 180;
 /** The size of the drawn neumes, and where they stand: the fonts keep room under them. */
 const EM = (0.9 * UNIT) / drawNeume({ name: 'oligon', signs: [] }).width, BASELINE = PRINT_HEIGHT + 1.8 * EM;
 const NEUMES = [...Object.keys(GROUPS), 'stavros', 'rest1', 'rest2', 'rest3'].filter(canDraw);
@@ -182,7 +183,7 @@ function drawPanel() {
     choice($('choices'), drawable(station), nameOf(station), item.kind === 'martyria' && item.name === name, () => change({ do: 'correct', as: station }));
   }
   if ($('sign-choices').hidden) return;
-  const base = known(item) && !/^rest/.test(item.name) ? item.name : 'oligon';
+  const base = known(item) && !restBeats(item.name) ? item.name : 'oligon';
   for (const sign of SIGNS) {
     const signs = [sign];
     choice($('sign-choices'), drawable({ kind: 'neume', name: base, signs }), nameOf({ kind: 'neume', name: '', signs }), item.signs.includes(sign), () => change({ do: 'turn sign', sign }));

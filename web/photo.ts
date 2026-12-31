@@ -1,13 +1,9 @@
 // From a photo to the lines printed on it: the picture is made small and grey here and read off the main thread.
 import type { ReadLine } from '../src/reader/index.ts';
 import type { Gray } from '../src/reader/image.ts';
+import { LONGEST, UNIT } from '../src/reader/lines.ts';
 import type { SheetLine } from '../src/reader/sheet.ts';
 import type { PageReply } from './reader-worker.ts';
-
-/** The reader looks at no more than this. */
-const LONGEST = 2600;
-/** Points of a line's picture for one ὀλίγον. */
-const PRINT = 64;
 
 /** The photo as grey points, upright and no larger than needed. */
 async function grey(file: Blob): Promise<Gray> {
@@ -28,8 +24,8 @@ async function grey(file: Blob): Promise<Gray> {
 /** Keeps the part of the line that has neumes, as a small picture. */
 function keepLine({ image, items }: ReadLine): SheetLine {
   const left = Math.max(0, Math.min(...items.map((item) => item.from)) - 0.35);
-  const right = Math.min(image.width / PRINT, Math.max(...items.map((item) => item.to)) + 0.35);
-  const x0 = Math.floor(left * PRINT), width = Math.ceil(right * PRINT) - x0;
+  const right = Math.min(image.width / UNIT, Math.max(...items.map((item) => item.to)) + 0.35);
+  const x0 = Math.floor(left * UNIT), width = Math.ceil(right * UNIT) - x0;
   const canvas = document.createElement('canvas');
   Object.assign(canvas, { width, height: image.height });
   const pen = canvas.getContext('2d')!, points = pen.createImageData(width, image.height);
@@ -37,7 +33,7 @@ function keepLine({ image, items }: ReadLine): SheetLine {
     for (let x = 0; x < width; x++) points.data.set([0, 0, 0, 255 - (image.data[y * image.width + x0 + x] ?? 255)], (y * width + x) * 4);
   }
   pen.putImageData(points, 0, 0); // ink on nothing, so it can be shown in light and dark
-  return { print: canvas.toDataURL('image/webp', 0.7), left: x0 / PRINT, wide: width / PRINT, items };
+  return { print: canvas.toDataURL('image/webp', 0.7), left: x0 / UNIT, wide: width / UNIT, items };
 }
 
 export interface Watcher {

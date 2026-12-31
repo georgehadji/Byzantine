@@ -86,6 +86,21 @@ const GORGA: Record<string, number[]> = {
 /** Beats added to the note after the κεντήματα (§25). */
 const ARGA: Record<string, number> = { argon: 1, diargon: 2, triargon: 3 };
 
+/** The signs of which a neume has one at most, because each says how long its notes are. */
+export const LENGTHS = Object.keys(LENGTHENING);
+export const DIVISIONS = [...Object.keys(GORGA), ...Object.keys(ARGA)];
+
+/** By how many μόρια a δίεσις or ὕφεσις may move its note (§37). */
+const ALTERATIONS = [2, 4, 6, 8, 10];
+/** The accidental that moves a note by so much, such as `yfesi4` for -4. */
+export const accidentalFor = (moria: number) => `${moria > 0 ? 'diesis' : 'yfesi'}${Math.abs(moria)}`;
+const ACCIDENTALS = new Map(ALTERATIONS.flatMap((size) => [size, -size]).map((moria) => [accidentalFor(moria), moria]));
+/** How far a sign moves its note, in μόρια, if it is an accidental. */
+export const moriaOf = (sign: string) => ACCIDENTALS.get(sign);
+
+/** The beats of a rest, if this is the name of one (§26): βαρεία with one dot per beat. */
+export const restBeats = (name: string) => (/^rest[1-9]$/.test(name) ? Number(name.slice(4)) : undefined);
+
 /** Signs of quality (§28-34) and the general ὕφεσις. What they do is up to the theory. */
 const EXPRESSION = ['vareia', 'antikenoma', 'omalon', 'psifiston', 'eteron', 'endofonon', 'yfesi-geniki'];
 
@@ -221,12 +236,12 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
     }
 
     const [name, ...signs] = token.split('+');
-    const rest = /^rest([1-9])$/.exec(name); // §26: βαρεία with one dot per beat
+    const rest = restBeats(name);
     const group = Object.hasOwn(GROUPS, name) ? GROUPS[name] : undefined;
     if (!rest && !group) throw new Error(`Unknown neume "${name}"`);
 
     const first = timed.length;
-    if (rest) add({ kind: 'rest', ticks: BEAT * Number(rest[1]), phrase });
+    if (rest) add({ kind: 'rest', ticks: BEAT * rest, phrase });
     else for (const move of group!.moves) add({ kind: 'note', move, ticks: BEAT, phrase, expression: [] });
     const neume = { kind: 'neume' as const, name, signs, first: notes, count: group?.moves.length ?? 0 };
     written.push(neume);
@@ -244,7 +259,7 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
       return first + index;
     };
     for (const sign of signs) {
-      const accidental = /^(diesis|yfesi)(2|4|6|8|10)$/.exec(sign); // §37, in μόρια
+      const accidental = moriaOf(sign);
       if (Object.hasOwn(LENGTHENING, sign)) lengthNote().ticks += BEAT * LENGTHENING[sign];
       else if (Object.hasOwn(GORGA, sign)) divisions.push({ at: gorgonIndex(), shares: GORGA[sign], token });
       else if (Object.hasOwn(ARGA, sign)) {
@@ -254,8 +269,7 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
       } else if (rest) throw new Error(`"${sign}" cannot stand on a rest (in "${token}")`);
       else {
         const last = timed.at(-1) as WrittenNote;
-        if (accidental?.[1] === 'diesis') (timed[first + (group!.sharp ?? group!.moves.length - 1)] as WrittenNote).accidental = Number(accidental[2]);
-        else if (accidental) last.accidental = -Number(accidental[2]);
+        if (accidental) (accidental > 0 ? timed[first + (group!.sharp ?? group!.moves.length - 1)] as WrittenNote : last).accidental = accidental;
         else if (sign.startsWith('@')) last.phthora = parsePhthora(sign.slice(1));
         else if (EXPRESSION.includes(sign)) {
           // A βαρεία stands before the group and acts on its first note, the others under its main sign.

@@ -1,7 +1,7 @@
 // What stands on the page: the written signs joined with what the engine and the school know about them.
 // It says which sign, never how it looks; a neume font decides that.
 import type { Performance } from './engine.ts';
-import { parsePhthora } from './neumes.ts';
+import { accidentalFor, parsePhthora } from './neumes.ts';
 import type { Score } from './neumes.ts';
 import { THEORIES } from './theories/index.ts';
 import type { Family } from './theory.ts';
@@ -43,12 +43,12 @@ export function page(score: Score, played: Performance): Cell[] {
     // The way back to the ἦχος is written with the φθορά of the note that carries it.
     else if (written) phthora = { family: home, note: played.melody[sign.first + sign.count - 1].name };
     const attractions = played.melody.slice(sign.first, sign.first + sign.count).flatMap(({ attraction }, of) =>
-      (attraction ? [{ of, sign: `${attraction > 0 ? 'diesis' : 'yfesi'}${Math.abs(attraction)}` }] : []));
+      (attraction ? [{ of, sign: accidentalFor(attraction) }] : []));
     cells.push({ ...sign, signs, phthora, ...(attractions.length ? { attractions } : {}) });
   }
   return cells;
 }
 
-/** The words as running text. */
-export const words = (score: Score) =>
-  score.written.map((s) => (s.kind === 'neume' && s.syllable ? `${s.syllable} ` : '')).join('').replaceAll('- ', '').trim();
+/** The words of a score, or of a part of it, as running text. */
+export const words = ({ written }: Pick<Score, 'written'>) =>
+  written.map((s) => (s.kind === 'neume' && s.syllable ? `${s.syllable} ` : '')).join('').replaceAll('- ', '').trim();

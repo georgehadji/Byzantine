@@ -1,6 +1,7 @@
 // Everything the app says in Greek. The other languages have the same shape.
 import type { Kind } from '../../src/formulas.ts';
 import type { NoteName, Style } from '../../src/notes.ts';
+import { COUNT, RAMP_FROM } from '../../src/turns.ts';
 
 const beats = (n: number, text: string) => (n < 1 ? `${text} του χρόνου` : n === 1 ? `${text} χρόνος` : `${text} χρόνοι`);
 const signed = (moria: number) => `${moria > 0 ? '+' : '−'}${Math.abs(moria)}`;
@@ -21,14 +22,14 @@ export const el = {
     apichima: 'Απήχημα πριν από τον ύμνο', noApichima: 'Χωρίς', smallApichima: 'Μικρό', largeApichima: 'Μεγάλο',
     apichimaHelp: 'Δίνει τον ήχο πριν αρχίσει η μελωδία, όταν ακούγεται από την αρχή. Όπου ένας ήχος έχει μόνο το ένα, ακούγεται αυτό.',
     practice: 'Εξάσκηση', names: 'Παραλλαγή', namesHelp: 'Νη, Πα, Βου κάτω από τα νεύματα, στη θέση των λόγων',
-    countIn: 'Μέτρημα πριν την αρχή', countInHelp: 'Τέσσερις χτύποι πριν ξεκινήσει η μελωδία',
+    countIn: 'Μέτρημα πριν την αρχή', countInHelp: `${COUNT} χτύποι πριν ξεκινήσει η μελωδία`,
     beat: 'Χτύπος σε κάθε χρόνο', beatHelp: 'Ένας ελαφρύς χτύπος μαζί με τη μελωδία',
-    ramp: 'Από αργά στο κανονικό', rampHelp: 'Η φράση επαναλαμβάνεται πρώτα στο 60% της ταχύτητας και κάθε φορά λίγο πιο γρήγορα',
+    ramp: 'Από αργά στο κανονικό', rampHelp: `Η φράση επαναλαμβάνεται πρώτα στο ${Math.round(RAMP_FROM * 100)}% της ταχύτητας και κάθε φορά λίγο πιο γρήγορα`,
     listenIn: 'Άκου τη φωνή μου', listenInHelp: 'Στην «Απάντηση» δείχνει αν φτάσατε κάθε φθόγγο. Με ακουστικά ακούει καλύτερα. Ο ήχος δεν κρατιέται και δεν φεύγει από το κινητό.',
     listenRefused: 'Το μικρόφωνο δεν δόθηκε. Μπορείτε να το επιτρέψετε στις ρυθμίσεις του κινητού, στις άδειες της εφαρμογής.',
     settings: 'Ρυθμίσεις', look: 'Εμφάνιση', theme: 'Χρώματα', themePhone: 'Του κινητού', themeLight: 'Φωτεινά', themeDark: 'Σκούρα',
     size: 'Μέγεθος νευμάτων', sizeHelp: 'Αλλάζει και με δύο δάχτυλα πάνω στα νεύματα',
-    theory: 'Μουσική θεωρία', theoryHelp: 'Διαστήματα και έλξεις κατά την Πατριαρχική Μουσική Επιτροπή, 1881-\u206083',
+    theory: 'Μουσική θεωρία',
     attractions: 'Έλξεις', attractionsHelp: 'Φθόγγοι που ανεβαίνουν ή κατεβαίνουν λίγο προς τον γειτονικό τους',
     attractionSigns: 'Σημάδια των έλξεων', attractionSignsHelp: 'Μια δίεση ή ύφεση σε κάθε φθόγγο που έλκεται. Τις βάζει η εφαρμογή, δεν είναι τυπωμένες στο βιβλίο. Οι μικρές γραμμές πάνω τους μετρούν: καμία 2 μόρια, μία 4, δύο 6, τρεις 8.',
     qualities: 'Ποιότητες', qualitiesHelp: 'Βαρεία, ψηφιστόν, ομαλόν και τα όμοια: πού βαραίνει ή κυματίζει η φωνή',
@@ -110,15 +111,15 @@ export const el = {
       klasma: 'κλάσμα', apli: 'απλή', dipli: 'διπλή', tripli: 'τριπλή', gorgon: 'γοργόν', 'gorgon-dot-left': 'γοργόν παρεστιγμένο αριστερά',
       'gorgon-dot-right': 'γοργόν παρεστιγμένο δεξιά', digorgon: 'δίγοργον', 'digorgon-dot-left': 'δίγοργον παρεστιγμένο αριστερά',
       'digorgon-dot-above': 'δίγοργον παρεστιγμένο επάνω', 'digorgon-dot-right': 'δίγοργον παρεστιγμένο δεξιά', trigorgon: 'τρίγοργον', argon: 'αργόν',
-      vareia: 'βαρεία', psifiston: 'ψηφιστόν', antikenoma: 'αντικένωμα', omalon: 'ομαλόν', eteron: 'έτερον', diesis2: 'δίεση', diesis4: 'δίεση 4 μορίων', diesis6: 'δίεση 6 μορίων',
-      yfesi2: 'ύφεση', yfesi4: 'ύφεση 4 μορίων', yfesi6: 'ύφεση 6 μορίων', 'yfesi-geniki': 'γενική ύφεση', 'ph-ni2': 'φθορά του άνω Νη',
+      vareia: 'βαρεία', psifiston: 'ψηφιστόν', antikenoma: 'αντικένωμα', omalon: 'ομαλόν', eteron: 'έτερον',
+      'yfesi-geniki': 'γενική ύφεση', 'ph-ni2': 'φθορά του άνω Νη',
       'ph-soft-di': 'φθορά μαλακού χρωματικού (Δι)', 'ph-soft-pa': 'φθορά μαλακού χρωματικού (Κε)', 'ph-hard-di': 'φθορά σκληρού χρωματικού (Δι)',
-      'ph-hard-pa': 'φθορά σκληρού χρωματικού (Πα)', 'ph-enharmonic': 'εναρμόνια φθορά', zygos: 'ζυγός', kliton: 'κλιτόν', spathi: 'σπάθη',
-      'drone-ni': 'ισοκράτημα στον Νη', 'drone-pa': 'ισοκράτημα στον Πα', 'drone-vou': 'ισοκράτημα στον Βου', 'drone-ga': 'ισοκράτημα στον Γα',
-      'drone-di': 'ισοκράτημα στον Δι', 'drone-ke': 'ισοκράτημα στον Κε', 'drone-zo': 'ισοκράτημα στον Ζω', 'drone-melody': 'ισοκράτημα μαζί με το μέλος',
+      'ph-hard-pa': 'φθορά σκληρού χρωματικού (Πα)', 'ph-enharmonic': 'εναρμόνια φθορά', 'drone-melody': 'ισοκράτημα μαζί με το μέλος',
     } as Record<string, string>,
     martyria: (note: string) => `Μαρτυρία του ${note}`,
     phthora: (note: string) => `φθορά του ${note}`,
+    accidental: (moria: number) => `${moria > 0 ? 'δίεση' : 'ύφεση'}${Math.abs(moria) > 2 ? ` ${Math.abs(moria)} μορίων` : ''}`,
+    drone: (note: string) => `ισοκράτημα στον ${note}`,
     rest: (count: number) => `Παύση ${count} ${count === 1 ? 'χρόνου' : 'χρόνων'}`,
     with: ' με ',
   },
@@ -130,7 +131,7 @@ export const el = {
     move: (steps: number) => (!steps ? 'ίδια φωνή' : `${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'φωνή' : 'φωνές'} ${steps > 0 ? 'πάνω' : 'κάτω'}`),
     beats, decimal: ',',
     attraction: (note: string, moria: number, where?: string) =>
-      `Έλξη στον ${note}, ${signed(moria)} μόρια: τον τραβά ο γειτονικός φθόγγος${where ? ` (Μουσική Επιτροπή 1881-\u206083, ${where})` : ''}`,
+      `Έλξη στον ${note}, ${signed(moria)} μόρια: τον τραβά ο γειτονικός φθόγγος${where ? ` (${where})` : ''}`,
     accidental: (note: string, moria: number) => `${moria > 0 ? 'Δίεση' : 'Ύφεση'} στον ${note}, ${signed(moria)} μόρια`,
     chroa: (name: string) => `${name}: αλλάζει τα διαστήματα γύρω από τον φθόγγο`,
     phthora: (scale: string) => `Φθορά: από εδώ η μελωδία ακολουθεί την κλίμακα «${scale}»`,

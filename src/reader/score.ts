@@ -1,7 +1,8 @@
 // Makes a score out of what was read: gives the φθορές and μαρτυρίες their notes and says where the melody
 // does not arrive at the printed μαρτυρία, which means that something between the two was misread.
 import { ALONG, GROUPS, parseNeumes } from '../neumes.ts';
-import { NOTE_NAMES, mod7, noteName, parseNote } from '../notes.ts';
+import { LIKE_DI, LIKE_PA, NOTE_NAMES, mod7, noteName, parseNote } from '../notes.ts';
+import type { NoteName } from '../notes.ts';
 import type { ReadItem } from './layout.ts';
 
 export interface ReadScore {
@@ -17,14 +18,17 @@ export interface ReadScore {
   cut: boolean[][];
 }
 
+/** With the one the sign is named after first: it stands for the others where the melody is on none of them. */
+const startingAt = (first: NoteName, notes: readonly NoteName[]) => [first, ...notes.filter((note) => note !== first)];
+
 /** The scale and note of each φθορά. A list means that the sign stands on any of these notes. */
 export const PHTHORES: Record<string, { scale: string; notes: string[] }> = {
   ...Object.fromEntries(NOTE_NAMES.map((n) => [`ph-${n}`, { scale: 'diatonic', notes: [n] }])),
   'ph-ni2': { scale: 'diatonic', notes: ['ni'] },
-  'ph-soft-di': { scale: 'soft', notes: ['di', 'ni', 'vou', 'zo'] },
-  'ph-soft-pa': { scale: 'soft', notes: ['ke', 'pa', 'ga'] },
-  'ph-hard-di': { scale: 'hard', notes: ['di', 'ni', 'vou', 'zo'] },
-  'ph-hard-pa': { scale: 'hard', notes: ['pa', 'ke', 'ga'] },
+  'ph-soft-di': { scale: 'soft', notes: startingAt('di', LIKE_DI) },
+  'ph-soft-pa': { scale: 'soft', notes: startingAt('ke', LIKE_PA) },
+  'ph-hard-di': { scale: 'hard', notes: startingAt('di', LIKE_DI) },
+  'ph-hard-pa': { scale: 'hard', notes: startingAt('pa', LIKE_PA) },
   'ph-enharmonic': { scale: 'enharmonic', notes: ['ga', 'zo'] },
 };
 const CHROAI = ['zygos', 'kliton', 'spathi'];

@@ -35,6 +35,7 @@ test('the page holds no text of its own, and every text it asks for exists', () 
 test('what the engine and the scores tell the user is in both languages', () => {
   const labels = [...Object.values(DRILLS), ...Object.values(INSTRUMENTS).filter((i) => 'label' in i),
     ...Object.values(THEORIES).flatMap(({ scales, chroai }) => [...Object.values(scales), ...Object.values(chroai)])].map(({ label }) => label);
+  for (const { label, about } of Object.values(THEORIES)) labels.push(label, about);
   for (const file of readdirSync(new URL('../scores/', import.meta.url))) {
     const { title, titleEn, practice, apichima, doubts = [] } = parseScore(read(`../scores/${file}`));
     if (practice || apichima) labels.push({ el: title, en: titleEn ?? title });

@@ -34,6 +34,12 @@ The rules are checked, not only written down. `test/modules.test.ts` lists what 
 
 Photographed scores belong to the user and outlive the app that wrote them, so they are kept with a version number. Whoever changes their form adds a step to `UPGRADES` in `src/reader/sheet.ts`.
 
+## One source for each fact
+
+Every fact has one home, and whatever else needs it asks there: how far a neume moves in `GROUPS`, the scales, the χρόες and what a school is called in `src/theories/`, the voices in `INSTRUMENTS`, the taps and the slow start of a phrase in `src/turns.ts`, the version of the app in `android/app/build.gradle`. The texts of the app take such numbers and names from there too, so a change is said as it is done.
+
+Some facts must be written twice, because a phone, a style sheet, a website or a page for people cannot ask the program. `test/one-source.test.ts` compares each of these with its home and fails if they differ: the name of the app, the colours and fonts, the files an installed app downloads, the scales in [theory.md](theory.md), and what the website says of the voices, the melodies and the oldest Android. (The colours of the Android shell are compared in `test/accessibility.test.ts`.)
+
 ## Left out on purpose
 
 - **A server.** Everything works on the phone, and photos and voice stay there.

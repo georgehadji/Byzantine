@@ -1,6 +1,6 @@
 // Turns a parsed score into notes with exact pitch and time.
 import { OCTAVE, noteName, parseNote } from './notes.ts';
-import { interval } from './theory.ts';
+import { interval, truePitch } from './theory.ts';
 import type { Attraction, Family, MelodicContext, Mode, Scale, Theory } from './theory.ts';
 import { DEFAULT_THEORY, THEORIES } from './theories/index.ts';
 import type { TheoryName } from './theories/index.ts';
@@ -103,7 +103,7 @@ function retune(theory: Theory, { mode, style }: Pick<Score, 'mode' | 'style'>, 
     scale,
     shift,
     anchorStep: step,
-    anchorMoria: settled ? interval(shift ? theory.scales[theory.baseScale] : scale, 0, step) : anchorMoria,
+    anchorMoria: !settled ? anchorMoria : shift ? truePitch(theory, step) : interval(scale, 0, step),
     moved: new Map(),
     // §118: a φθορά of the ἦχος's own scale only moves its base, as in §111; any other leads to another ἦχος, with its έλξεις.
     attractions: (phthora.scale === own.scale ? own : theory.ledTo(phthora, style))?.attractions ?? [],
@@ -139,7 +139,7 @@ function homeOf(theory: Theory, mode: Mode): Tuning {
     scale: theory.scales[mode.scale],
     shift: (mode.baseNamed ? parseNote(mode.baseNamed) : base) - base,
     anchorStep: base,
-    anchorMoria: interval(theory.scales[theory.baseScale], 0, base),
+    anchorMoria: truePitch(theory, base),
     moved: new Map(),
     attractions: mode.attractions,
   };

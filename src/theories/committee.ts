@@ -14,6 +14,13 @@ const scales: Theory['scales'] = {
   diatonicEnharmonic: { label: { el: 'Διατονική κάτω, εναρμόνια άνω', en: 'Diatonic below, enharmonic above' }, from: 'pa', steps: [10, 8, 12, 12, 6, 12, 12], signs: 'diatonic' }, // §88, second scale
 };
 
+const YEARS = '1881-\u206083'; // the line never breaks inside it
+const label: Theory['label'] = { el: `Μουσική Επιτροπή ${YEARS}`, en: `Music Committee ${YEARS}` };
+const about: Theory['about'] = {
+  el: `Διαστήματα και έλξεις κατά την Πατριαρχική Μουσική Επιτροπή, ${YEARS}`,
+  en: `Intervals and attractions follow the Patriarchal Music Committee of ${YEARS}`,
+};
+
 // §122
 const chroai: Theory['chroai'] = {
   spathi: { label: { el: 'Σπάθη', en: 'Spathi' }, on: 'ke', moved: { '-1': -4, '0': 0, '1': 4 } },
@@ -144,4 +151,4 @@ const ledTo: Theory['ledTo'] = ({ scale, note }, style) => {
   return diatonic[note.replace(/[,']/g, '')];
 };
 
-export const committee: Theory = { scales, baseScale: 'diatonic', chroai, qualities, modes, ledTo };
+export const committee: Theory = { label, about, scales, baseScale: 'diatonic', chroai, qualities, modes, ledTo };

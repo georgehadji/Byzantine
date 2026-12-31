@@ -45,6 +45,10 @@ export interface Wave {
 }
 
 export interface Theory {
+  /** How a rule of the school is cited, before its paragraph. */
+  label: Label;
+  /** What the settings say of it. */
+  about: Label;
   scales: Record<string, Scale>;
   /** The scale that fixes the pitch of every mode's base. */
   baseScale: string;
@@ -96,6 +100,9 @@ function rawMoria({ from, steps }: Scale, step: number): number {
 }
 
 export const interval = (scale: Scale, low: number, high: number) => rawMoria(scale, high) - rawMoria(scale, low);
+
+/** The pitch of a step above the middle Νη where no sign has moved it. */
+export const truePitch = ({ scales, baseScale }: Theory, step: number) => interval(scales[baseScale], 0, step);
 
 // The usual conditions for an έλξη.
 export const always = () => true;
