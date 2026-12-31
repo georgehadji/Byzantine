@@ -3,23 +3,37 @@ import { pitchOf, windowFor } from '../src/pitch.ts';
 import { audio } from './audio.ts';
 
 let stream: MediaStream | undefined;
+/** The asking that is under way. Two at once would open two streams, and only one could be closed again. */
+let asking: Promise<boolean> | undefined;
+/** Whether the microphone is still wanted when the answer comes: the melody may have been stopped meanwhile. */
+let wanted = false;
 let ear: AnalyserNode | undefined;
 let sound = new Float32Array(0);
 
 /** Asks for the microphone. False if the user, or the phone, says no. */
 export async function openMicrophone(): Promise<boolean> {
+  wanted = true;
   if (stream) return true;
+  return asking ??= ask().finally(() => { asking = undefined; });
+}
+
+async function ask(): Promise<boolean> {
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
+    const given = await navigator.mediaDevices.getUserMedia({
       // These are made for speech: they bend a held note, and on a phone they turn music into a call.
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     });
+    if (wanted) stream = given;
+    else stop(given);
     return true;
   } catch { return false; }
 }
 
+const stop = (one?: MediaStream) => one?.getTracks().forEach((track) => track.stop());
+
 export function closeMicrophone() {
-  for (const track of stream?.getTracks() ?? []) track.stop();
+  wanted = false;
+  stop(stream);
   stream = undefined;
   ear = undefined;
 }

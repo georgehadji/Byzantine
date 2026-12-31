@@ -143,7 +143,14 @@ export const hertz = (moria: number, niHz: number) => niHz * 2 ** (moria / OCTAV
 
 /** A written note with where the melody stands on it. */
 interface Placed { written: WrittenNote; step: number; tuning: Tuning; start: number }
-interface IsonChange { tick: number; name: string; step: number; moria: number }
+interface IsonChange {
+  tick: number;
+  name: string;
+  step: number;
+  moria: number;
+  /** Which note the drone sings along with. It takes the pitch the melody gives that note in the end, with its έλξη. */
+  sung?: number;
+}
 interface Walked { notes: Placed[]; stations: Station[]; isonChanges: IsonChange[]; ticks: number }
 
 /** The scale of the ἦχος, laid so that its base has the pitch the school gives it. */
@@ -172,17 +179,20 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
   const renamed = () => (tuning === home ? 0 : tuning.shift);
   /** Whether the drone sings the melody. */
   let along = false;
-  const drone = (name: string, step: number, offset = 0) => {
-    const change = { tick: ticks, name, step, moria: pitchIn(tuning, step) + offset };
+  const drone = (name: string, step: number, sung?: number) => {
     if (isonChanges.at(-1)!.tick === ticks) isonChanges.pop();
-    if (isonChanges.at(-1)?.moria !== change.moria) isonChanges.push(change);
+    isonChanges.push({ tick: ticks, name, step, moria: pitchIn(tuning, step), sung });
   };
   /** The φθορά of the neume that is being sung, and how many notes are left before the one it stands on. */
   let ahead: { phthora: Phthora; notes: number } | undefined;
   for (const [i, item] of score.items.entries()) {
     if (item.kind === 'martyria') {
       const named = parseNote(item.note);
-      if (item.anew) tuning = home;
+      if (item.anew) {
+        tuning = home;
+        const last = isonChanges.at(-1)!;
+        drone(last.name, last.step); // the φθορά before the verse held the drone too
+      }
       if (item.sets) step = named - renamed();
       const here = step + renamed();
       // Under a φθορά the books write either the name it gives or the note's own name.
@@ -208,7 +218,7 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
           if (last.tick === ticks || SETTLED.has(tuning.scale.signs)) drone(last.name, last.step);
         }
         notes.push({ written: item, step, tuning, start: ticks });
-        if (along) drone(noteName(step + renamed()), step, item.accidental);
+        if (along) drone(noteName(step + renamed()), step, notes.length - 1);
       }
       ticks += item.ticks;
     }
@@ -262,8 +272,12 @@ function pitched({ written, step, tuning, start }: Placed, home: Tuning, found?:
   };
 }
 
-const held = (changes: IsonChange[], ticks: number) => changes.map(({ tick, name, moria }, i): HeldNote =>
-  ({ name, moria, startBeat: tick / BEAT, beats: ((changes[i + 1]?.tick ?? ticks) - tick) / BEAT }));
+/** The drone as it sounds: a change that leaves it at the same pitch is not heard. */
+function held(changes: IsonChange[], melody: PlayedNote[], ticks: number): HeldNote[] {
+  const heard = changes.map((change) => ({ ...change, moria: change.sung === undefined ? change.moria : melody[change.sung].moria }))
+    .filter(({ moria }, i, all) => moria !== all[i - 1]?.moria);
+  return heard.map(({ tick, name, moria }, i) => ({ name, moria, startBeat: tick / BEAT, beats: ((heard[i + 1]?.tick ?? ticks) - tick) / BEAT }));
+}
 
 export function perform(score: Score, { attractions = true, qualities = true, speed = 1, theory: school = DEFAULT_THEORY }: Options = {}): Performance {
   const theory: Theory = THEORIES[school], mode = modeOf(theory, score);
@@ -272,5 +286,5 @@ export function perform(score: Score, { attractions = true, qualities = true, sp
   const moved = attractions && !score.plain ? attract(notes) : [];
   const melody = notes.map((note, i) => pitched(note, home, moved[i]));
   if (qualities) colour(theory, melody, (i) => pitchIn(notes[i].tuning, notes[i].step + 1), (i) => notes[i].step);
-  return { title: score.title, theory: school, tempo: score.tempo * speed, beats: ticks / BEAT, melody, ison: held(isonChanges, ticks), stations };
+  return { title: score.title, theory: school, tempo: score.tempo * speed, beats: ticks / BEAT, melody, ison: held(isonChanges, melody, ticks), stations };
 }

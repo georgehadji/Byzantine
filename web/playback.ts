@@ -79,7 +79,12 @@ function follow(playback: Playback) {
 worker.onmessage = ({ data: { id, samples } }: MessageEvent<Reply>) => {
   const playback = current;
   if (!playback || id !== playback.id) return; // ended meanwhile
-  if (!samples) { playback.complete = true; return; }
+  if (!samples) {
+    playback.complete = true;
+    // On a slow phone the last stretch may have ended before this was known.
+    if (audio().currentTime >= playback.until) finish(playback, false);
+    return;
+  }
   const { out } = playback, context = audio();
   const buffer = context.createBuffer(1, samples.length, SAMPLE_RATE);
   buffer.copyToChannel(samples, 0);
