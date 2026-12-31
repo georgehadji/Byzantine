@@ -132,8 +132,21 @@ sleep 1
 adb exec-out screencap -p > emulator/favourites.png
 adb shell input keyevent BACK
 
-# The scales are there to practise, with their intervals.
+# The θέσεις have a page of their own over the panel. What is chosen there plays, and the page opens again at it.
 tap 'Ήχος Βαρύς[^"]*'
+tap 'Θέσεις[^"]*'
+wait_for 'Καταλήγουν σε[^"]*'
+tap 'Στιχηραρικό[^"]*'
+sleep 1
+adb exec-out screencap -p > emulator/formulas.png
+tap 'Από [^"]*φορές[^"]*'
+wait_for 'Ήχος Βαρύς Από [^"]*'
+tap 'Ήχος Βαρύς Από [^"]*'
+wait_for 'Καταλήγουν σε[^"]*'
+adb shell input keyevent BACK # closes the page; the panel is still under it
+wait_for 'Διάβασε παρτιτούρα από φωτογραφία'
+
+# The scales are there to practise, with their intervals.
 tap 'Κλίμακες και χρόες'
 tap 'Διατονική[^"]*'
 wait_for 'Διατονική Νη 12 Πα 10 Βου 8'

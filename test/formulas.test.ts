@@ -15,8 +15,9 @@ test('every ἦχος has its formulas for the kinds of melody', () => {
     for (const kind of KINDS) assert.ok(kinds.includes(kind) || kind === 'slow-heirmologic', `mode ${mode}: ${kind}`);
   }
   for (const { file, formulas } of tables) {
-    assert.ok(formulas.length >= 3 && formulas.length <= 16, file);
+    assert.ok(formulas.length >= 3 && formulas.length <= 40, file);
     for (const { kind, score } of formulas) assert.equal(`mode${score.mode}-${kind}.txt`, file);
+    assert.equal(new Set(formulas.map(({ number }) => number)).size, formulas.length, file);
     assert.deepEqual(formulas.map(({ times }) => times), formulas.map(({ times }) => times).sort((a, b) => b - a), file);
     assert.equal(new Set(formulas.map(({ from, score }) => `${from} ${JSON.stringify(score.items)}`)).size, formulas.length, file);
   }
@@ -32,11 +33,18 @@ test('every formula leads from its first note to its last, and can be drawn', ()
   }
 });
 
+test('a formula that was in the app keeps its number, by which the user\'s favourites are known', () => {
+  const numbered = (mode: number, kind: string, number: number) => tables.find(({ file }) => file === `mode${mode}-${kind}.txt`)!.formulas.find((one) => one.number === number)!;
+  // The first and the last of two tables as they were in version 0.104.
+  assert.deepEqual([1, 16].map((number) => numbered(1, 'heirmologic', number).score.written.length), [7, 7]);
+  assert.deepEqual([1, 6].map((number) => numbered(7, 'papadic', number).score.written.length), [6, 9]);
+});
+
 test('a broken row is refused', () => {
   const table = (row: string) => `mode: 1\nkind: heirmologic\nstyle: heirmologic\ntempo: 168\n---\n${row}\n`;
-  assert.equal(parseFormulas(table('3 2 | pa | oligon apostrophos [pa] | τά τα # a note'))[0].pieces, 2);
+  assert.equal(parseFormulas(table('7 | 3 2 | pa | oligon apostrophos [pa] | τά τα # a note'))[0].number, 7);
   assert.throws(() => parseFormulas(table('').replace('kind: heirmologic', 'kind: fast')), /Unknown kind/);
-  for (const row of ['2 3 | pa | ison [pa] | τα', '3 | pa | ison [pa] | τα', '3 2 | pa | ison | τα', '3 2 | pa | ison [pa]', '3 2 | pa | ison [pa] | τα | τα']) {
+  for (const row of ['1 | 2 3 | pa | ison [pa] | τα', '1 | 3 | pa | ison [pa] | τα', '3 2 | pa | ison [pa] | τα', '1 | 3 2 | pa | ison | τα', '1 | 3 2 | pa | ison [pa]', '1 | 3 2 | pa | ison [pa] | τα | τα']) {
     assert.throws(() => parseFormulas(table(row)), /Bad formula/, row);
   }
 });

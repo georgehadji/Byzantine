@@ -91,7 +91,7 @@
   h3 { font-size: inherit; font-weight: 700; color: var(--soft); }
   a { display: inline-flex; align-items: center; min-width: var(--touch); min-height: var(--touch); color: var(--red); text-underline-offset: 3px; }
   label { position: relative; display: block; }
-  button, select, summary, label { touch-action: manipulation; }
+  button, select, label { touch-action: manipulation; }
   input[type=range] { width: 100%; height: var(--touch); accent-color: var(--red); }
   svg text { fill: var(--soft); }
   :focus-visible, input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
@@ -100,15 +100,15 @@
 @layer components {
   /* What can be pressed. */
   @media (hover: hover) {
-    button:hover:enabled, :where(.joined, .file, #modes) span:hover, .tool :not(:checked) + span:hover, summary:hover { background-color: color-mix(in srgb, var(--ink) 6%, var(--panel)); }
+    button:hover:enabled, :where(.joined, .file, .modes, #formula-kinds) span:hover, .tool :not(:checked) + span:hover { background-color: color-mix(in srgb, var(--ink) 6%, var(--panel)); }
     :is(.main, #play):hover:enabled { background: color-mix(in srgb, var(--ink) 12%, var(--red)); }
   }
-  button:active:enabled, :where(.joined, .file, #modes) span:active, :is(.tool, .switch) span:active, summary:active,
-  button.pressed:enabled, label.pressed > span, select.pressed, summary.pressed { background-color: color-mix(in srgb, var(--ink) 14%, var(--panel)); }
+  button:active:enabled, :where(.joined, .file, .modes, #formula-kinds) span:active, :is(.tool, .switch) span:active,
+  button.pressed:enabled, label.pressed > span, select.pressed { background-color: color-mix(in srgb, var(--ink) 14%, var(--panel)); }
   :is(.main, #play):is(:active, .pressed):enabled { background: color-mix(in srgb, var(--ink) 28%, var(--red)); }
 
-  select, [type=text], [type=search], .quiet, :where(.joined, .file, #modes) span { min-height: var(--touch); padding: 0 12px; border: 1px solid var(--edge); border-radius: var(--round); background: var(--panel); color: inherit; font: inherit; }
-  :where(.joined, .file, #modes) span { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  select, [type=text], [type=search], .quiet, :where(.joined, .file, .modes, #formula-kinds) span { min-height: var(--touch); padding: 0 12px; border: 1px solid var(--edge); border-radius: var(--round); background: var(--panel); color: inherit; font: inherit; }
+  :where(.joined, .file, .modes, #formula-kinds) span { display: flex; align-items: center; justify-content: center; cursor: pointer; }
   /* The one that is chosen has ink for paper, whatever else is said about its paper and its edge. */
   [type=radio]:checked + span { --panel: var(--ink); --edge: var(--ink); color: var(--page); forced-color-adjust: none; }
   .quiet:disabled { opacity: .55; }
@@ -314,7 +314,7 @@
   /* What is looked for takes the place of the shelves. The panel keeps its height, so that it does not jump at every letter. */
   #choose {
     height: var(--sheet);
-    &:has(#clear:not([hidden])) :is(#modes, .file) { display: none; }
+    &:has(#clear:not([hidden])) :is(#modes, #open-formulas, .file) { display: none; }
     /* Under a long list the way to a photo stays in sight, as the heading does, unless the screen is too low for both. */
     @media (height >= 480px) {
       scroll-padding: 64px 0 88px;
@@ -323,17 +323,31 @@
       .large-text & > .file { position: static; } /* it would leave the list no room */
     }
   }
-  #modes {
+  .modes {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
     span { padding: 0 4px; font: var(--text)/1.1 var(--book); white-space: nowrap; }
-    label:nth-last-child(-n+2) { grid-column: span 2; }
-    label:nth-last-child(-n+2) span { height: 100%; white-space: normal; text-align: center; text-wrap: balance; }
-    .large-text & {
-      span { white-space: normal; text-align: center; }
-      label:nth-last-child(-n+2) { grid-column: 1 / -1; }
-    }
+    .large-text & span { white-space: normal; text-align: center; }
   }
-  .large-text :is(#modes, #drone-notes) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The two shelves that are no ἦχος. */
+  #modes label:nth-last-child(-n+2) {
+    grid-column: span 2;
+    span { height: 100%; white-space: normal; text-align: center; text-wrap: balance; }
+    .large-text & { grid-column: 1 / -1; }
+  }
+  /* The way to the page of the θέσεις. */
+  #open-formulas {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 8px 14px; text-align: start;
+    b { font: 400 var(--text)/1.3 var(--book); }
+    small { grid-row: 2; font-size: var(--small); line-height: 1.5; }
+    &::after { content: ""; grid-area: 1 / 2 / 3; width: 9px; height: 9px; border: solid var(--soft); border-width: 2px 2px 0 0; rotate: 45deg; }
+  }
+  #formula-kinds {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    span { gap: 8px; }
+    small { font-size: var(--small); }
+    :checked + span small { color: inherit; }
+  }
+  .large-text :is(.modes, #drone-notes) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #found { color: var(--soft); &:empty { display: none; } }
   #wanted { position: relative; }
   #clear { position: absolute; inset-block-end: 0; inset-inline-end: 0; }
@@ -341,10 +355,11 @@
     padding-inline-end: var(--touch); margin-block-start: 6px; font-size: var(--text); accent-color: var(--red);
     &::-webkit-search-cancel-button { display: none; } /* small and nameless; the word under the field does it */
   }
-  #list {
+  .list {
     display: flex; flex-direction: column;
     h3 { margin-block: 16px 4px; }
   }
+  #formula-list h3:first-child { margin-block-start: 0; }
   .row { display: flex; align-items: center; border-block-end: 1px solid var(--line); }
   .entry {
     flex: 1; min-width: 0; min-height: 60px; padding: 8px 10px; border-radius: var(--round); text-align: start;
@@ -352,20 +367,6 @@
     small { color: var(--soft); font-size: var(--small); }
     &[aria-current] { border-radius: 0; box-shadow: inset 4px 0 var(--red); }
     &[aria-current] b { color: var(--red); }
-  }
-  .fold {
-    border-block-end: 1px solid var(--line);
-    summary {
-      display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 10px; border-radius: var(--round); list-style: none; cursor: pointer;
-      &::-webkit-details-marker { display: none; } /* Safari has no list-style here */
-      &::after { content: ""; width: 9px; height: 9px; margin-block-start: -4px; margin-inline-end: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; rotate: 45deg; }
-      b { flex: 1; font: 400 var(--text)/1.3 var(--book); }
-      small { color: var(--soft); font-size: var(--small); }
-    }
-    &[open] summary::after { margin-block-start: 5px; rotate: 225deg; }
-    &[open] summary b { color: var(--red); }
-    .row { margin-inline-start: 10px; }
-    .row:last-child { border-block-end: 0; }
   }
   .line { display: flex; flex-wrap: wrap; margin-block: 2px 6px; }
   .more {

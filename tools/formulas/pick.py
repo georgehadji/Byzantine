@@ -1,13 +1,16 @@
 """Writes formulas/*.txt: the formulas (θέσεις) that the monastery's own scores use most. See docs/formulas.md.
 
-Needs `pip install pdfminer.six pymupdf fonttools`. Convert the Formula*.doc files of FormulaWord.rar to .docx (`soffice --headless --convert-to docx`),
-put the scores in Byzantine notation of Vespers and Orthros (b2*.pdf, b3*.pdf) and of the Menaion (b5*.pdf) into another folder, then:
+Needs `pip install pdfminer.six pymupdf fonttools`. Convert the Formula*.doc files of the lists to .docx (`soffice --headless --convert-to docx`),
+put the scores in Byzantine notation of Vespers and Orthros (b2*.pdf, b3*.pdf), of the Menaion (b5*.pdf), and the Cherubic and Communion hymns of the
+Liturgy (b0*.pdf, b1*.pdf) into another folder, then:
 python3 tools/formulas/pick.py <folder with .docx> <folder with .pdf> <the book of Vespers .pdf> <the book of the Liturgy .pdf>
 
-The quick, the slow heirmologic and the papadic formulas come from the two books alone; see books.py.
+The quick and the slow heirmologic formulas come from the two books alone, the papadic ones from the books and from the lists; see books.py.
+A formula that is in formulas/ already keeps its number, by which the app remembers it.
 """
 import html
 import re
+import subprocess
 import sys
 import zipfile
 from collections import Counter, defaultdict
@@ -18,12 +21,12 @@ from pdfminer.high_level import extract_pages
 from pdfminer.layout import LTChar, LTContainer
 
 from books import frequent, phrases
-from ez import FONTS, NOTES, follows, key_of, melody, read
+from ez import FONTS, NOTES, follows, key_of, melody, read, step
 
-EACH = 16  # at most, for each ἦχος and kind
+EACH = 40  # at most, for each ἦχος and kind
 FEWEST = 3  # for a list of its own
 SHORTEST = 5  # notes; shorter ones are the ends of others
-HYMNS = 2  # in how many files a formula must stand
+HYMNS = {'papadic': 2}  # in how many pieces a formula must stand: the papadic lists name the hymn it comes from, which is one of them
 STYLES = {'heirmologic': 168, 'sticheraric': 100}  # beats a minute, as in our hymns
 # The kinds that only the books have: the style whose scales and έλξεις they follow, and beats a minute. The quick psalm verses of Β΄ and πλ. Β΄ keep the
 # scale of the sticheraric melodies.
@@ -33,14 +36,20 @@ MINED = {'syntomon': ('heirmologic', 168), 'slow-heirmologic': ('heirmologic', 1
 ORNATE = 0.105
 MODES = ['First Mode', 'Second Mode', 'Third Mode', 'Fourth Mode', 'Plagal First Mode', 'Plagal Second Mode', 'Grave Mode', 'Plagal Fourth Mode']
 SYLLABLES = {**dict.fromkeys('¢Þ°', 'τά'), **dict.fromkeys('¤¦à¥»á', 'τα')}  # ¥»á: the accent is free
+# The lists: for each kind what stands after the ἦχος in the name of the file.
+LISTS = {'heirmologic': 'h', 'sticheraric': '', 'papadic': 'p'}
+ODD = {'Formula7p.docx': 'Formula7pp.docx'}  # 7p is another kind
+NOT_PIECES = {'', 'Unknown', 'Father Ephraim'}  # what else stands where the papadic lists name the hymn
+MIDDLE = 4  # the step of Δι, in the middle of the voice
 OUT = Path(__file__).parents[2] / 'formulas'
 
 
 def listed(path):
-    """Every formula of a list, as read. What stands to the right of it is a variant of a part, and left out."""
+    """Every formula of a list, as read, with the hymn it was found in, which only the papadic lists name. What stands to the right is a variant of a part, and left out."""
     xml = re.sub(r'<w:txbxContent>[\s\S]*?</w:txbxContent>', '', zipfile.ZipFile(path).read('word/document.xml').decode())
     for paragraph in re.findall(r'<w:p[ >][\s\S]*?</w:p>', xml):
         parts = [[]]
+        hymns = Counter(html.unescape(hymn) for hymn in re.findall(r'<w:ins [^>]*w:author="([^"]*)"', paragraph)).most_common(1)
         for run in re.findall(r'<w:r[ >][\s\S]*?</w:r>', paragraph):
             name = re.search(r'w:ascii="([^"]*)"', run)
             font = name.group(1).split(';')[0].replace(' ', '') if name else ''
@@ -55,7 +64,7 @@ def listed(path):
                     parts[-1] += [('', c) for c in html.unescape(text) if c in SYLLABLES]
         line = next((read(part) for part in parts if any(font for font, _ in part)), [])
         if len(line) > 2 and 'note' in line[0] and 'note' in line[-1] and not any('note' in item for item in line[1:-1]) and follows(line):
-            yield line
+            yield line, hymns[0][0] if hymns else ''
 
 
 def scored(path):
@@ -86,6 +95,8 @@ def scored(path):
     notes = [division for phrase in phrases for at, _, division in phrase if at != 'rest']
     style = 'sticheraric' if sum(map(bool, notes)) > ORNATE * len(notes) else 'heirmologic'
     name = Path(path).name
+    if name[1] in '01':
+        style = 'papadic'  # whatever the measure says: these are slow, and some are plain
     # The first digit after the 2 of Vespers or the 3 of Orthros is the ἦχος; elsewhere the heading says it. A file with several ἦχοι is left out.
     mode = int(name[2]) if name[1] in '23' else MODES.index(*headings) + 1 if len(headings) == 1 else 0
     return name, mode, style, phrases, len(pieces)
@@ -112,13 +123,23 @@ def seen(formulas, scores):
     return found
 
 
+def in_reach(line):
+    """The first and the last note of a formula. The lists print one μαρτυρία for the low Ζω and the high one, so the other end tells which it is, or else how high the melody lies."""
+    start, end = line[0]['note'], line[-1]['note']
+    steps = [at for at, *_ in melody(line) if at != 'rest']
+    if start == 'zo' and (end != 'zo' and steps[-1] - step(end) == 7 or end == 'zo' and sum(steps) / len(steps) > MIDDLE + 3.5):
+        start, steps = 'zo,', [at - 7 for at in steps]
+    return start, name_of(steps[-1]) if end == 'zo' else end
+
+
 def written(line):
     """The formula in the notation of scores/, with τα for its syllables."""
     def token(item):
         return '+'.join([f"rest{item['rest']}", *item.get('signs', [])]) if 'rest' in item else '+'.join([item['name'], *dict.fromkeys(item['signs'])])
     neumes = [item for item in line[1:-1] if item.get('name') != 'stavros' and 'name' in item]
     syllables = [SYLLABLES[item['under'][0]] if item['under'] else '_' for item in neumes]
-    return f"{line[0]['note']} | {' '.join(map(token, line[1:-1]))} [{line[-1]['note']}] | {' '.join(syllables)}"
+    start, end = in_reach(line)
+    return f"{start} | {' '.join(map(token, line[1:-1]))} [{end}] | {' '.join(syllables)}"
 
 
 def mined(start, neumes):
@@ -133,56 +154,89 @@ def name_of(at):
     return NOTES[at % 7] + ("'" * (at // 7) if at >= 0 else ',' * -(at // 7))
 
 
-def table(mode, kind, style, tempo, rows):
-    """Writes one file. A row is its count, in how many pieces, and the formula."""
+def numbers():
+    """The number of every formula that is in formulas/ now: {(mode, kind): {formula: number}}."""
+    out = {}
+    for file in OUT.glob('*.txt'):
+        mode, kind = re.match(r'mode(\d)-(.*)', file.stem).groups()
+        rows = [line.split(' | ', 2) for line in file.read_text().split('\n') if re.match(r'\d+ \| ', line)]
+        out[int(mode), kind] = {formula: int(number) for number, _, formula in rows}
+    return out
+
+
+def table(mode, kind, style, tempo, rows, old):
+    """Writes one file. A row is its number, its count, in how many pieces, and the formula."""
     rows = sorted(rows, key=lambda row: -row[0])
+    free = iter(range(max(old.values(), default=0) + 1, 1000))
+    lost = old.keys() - {formula for *_, formula in rows}
+    if lost:
+        print(mode, kind, 'no longer chosen:', *lost, sep='\n  ')
     head = ['# Made by tools/formulas/pick.py; see docs/formulas.md.', f'mode: {mode}', f'kind: {kind}', f'style: {style}', f'tempo: {tempo}', '---',
-            '# times pieces | from | neumes | syllables']
-    (OUT / f'mode{mode}-{kind}.txt').write_text('\n'.join(head + [f'{times} {pieces} | {formula}' for times, pieces, formula in rows]) + '\n')
+            '# number | times pieces | from | neumes | syllables']
+    # The engine cannot divide every beat that is printed.
+    trial = '\n'.join(head + [f'{i} | {times} {pieces} | {formula}' for i, (times, pieces, formula) in enumerate(rows, 1)])
+    played = subprocess.run(['node', '--no-warnings', Path(__file__).with_name('playable.ts')], input=trial, stdout=subprocess.PIPE, text=True, check=True).stdout
+    rows = [rows[int(i) - 1] for i in played.split()]
+    (OUT / f'mode{mode}-{kind}.txt').write_text('\n'.join(head + [f'{old.get(formula) or next(free)} | {times} {pieces} | {formula}' for times, pieces, formula in rows]) + '\n')
     print(mode, kind, len(rows), 'chosen', [row[0] for row in rows])
 
 
+def from_list(path, mode, kind, scores, known=()):
+    """The formulas of a list that the scores of its ἦχος and kind use most, as rows of a table. None is the end of another, or of a known melody."""
+    lines, hymns = {}, defaultdict(list)
+    for line, hymn in listed(path):
+        lines.setdefault(melody(line), line)
+        if hymn not in NOT_PIECES:
+            hymns[hymn].append(melody(line))
+    scores = [score for score in scores if score[1:3] == (mode, kind)] + [(hymn, mode, kind, tunes, len(tunes)) for hymn, tunes in hymns.items()]
+    chosen, rows = list(known), []
+    for tune, names in sorted(seen(lines, scores).items(), key=lambda item: (len(set(item[1])) < 2, -len(item[1]))):  # those of a single piece last
+        line = lines[tune]
+        sung = [item for item in line if 'name' in item]
+        if any('phthora' in item or 'endofonon' in item.get('signs', []) for item in line):
+            continue  # for a later step: they lead out of the ἦχος, or our font cannot draw them
+        if any(sum('gorgon' in sign for sign in item['signs']) > 1 for item in sung):
+            continue  # our notation has no place for two on one neume
+        if len([1 for at, *_ in tune if at != 'rest']) < SHORTEST or len(set(names)) < HYMNS.get(kind, 1) or not sung[0]['under']:
+            continue
+        if any(tune[-len(t):] == t or t[-len(tune):] == tune for t in chosen):
+            continue  # the end of one that is there already
+        chosen.append(tune)
+        rows.append((len(names), len(set(names)), written(line)))
+        if len(chosen) >= EACH:
+            break
+    return rows
+
+
 def main(lists, pdfs, *books):
-    files = [str(f) for f in sorted(Path(pdfs).glob('b[235]*.pdf')) if f.read_bytes()[:4] == b'%PDF']
+    files = [str(f) for f in sorted(Path(pdfs).glob('b[01235]*.pdf')) if f.read_bytes()[:4] == b'%PDF']
     with Pool() as pool:
         scores = pool.map(scored, files, chunksize=4)
     print(f'{sum(len(s[3]) for s in scores)} of {sum(s[4] for s in scores)} phrases lead to their μαρτυρία')
     pieces = phrases(books)
     print(f'{sum(line is not None for *_, found in pieces for line in found)} of {sum(len(found) for *_, found in pieces)} in the books')
-    scores += [(name, mode, kind, [melody(line) for line in found if line], len(found)) for name, kind, mode, found in pieces]
+    choose(lists, scores, pieces)
+
+
+def choose(lists, scores, pieces):
+    scores = scores + [(name, mode, kind, [melody(line) for line in found if line], len(found)) for name, kind, mode, found in pieces]
     OUT.mkdir(exist_ok=True)
-    for old in OUT.glob('*.txt'):
-        old.unlink()
+    old = numbers()
+    for file in OUT.glob('*.txt'):
+        file.unlink()
     for mode in range(1, 9):
-        for style, tempo in STYLES.items():
-            path = Path(lists) / f"Formula{mode}{'h' if style == 'heirmologic' else ''}.docx"
-            lines = {}
-            for line in listed(path):
-                lines.setdefault(melody(line), line)
-            found = seen(lines, [s for s in scores if s[1:3] == (mode, style)])
-            chosen = []
-            for tune, names in sorted(found.items(), key=lambda item: -len(item[1])):
-                line = lines[tune]
-                sung = [item for item in line if 'name' in item]
-                if any('phthora' in item or 'endofonon' in item.get('signs', []) for item in line):
-                    continue  # for a later step: they lead out of the ἦχος, or our font cannot draw them
-                if any(sum('gorgon' in sign for sign in item['signs']) > 1 for item in sung):
-                    continue  # our notation has no place for two on one neume
-                if len([1 for at, *_ in tune if at != 'rest']) < SHORTEST or len(set(names)) < HYMNS or not sung[0]['under']:
-                    continue
-                if any(tune[-len(t):] == t or t[-len(tune):] == tune for t in chosen):
-                    continue  # the end of one that is there already
-                chosen.append(tune)
-                if len(chosen) == EACH:
-                    break
-            table(mode, style, style, tempo, [(len(found[t]), len(set(found[t])), written(lines[t])) for t in chosen])
-        for kind, (style, tempo) in MINED.items():
-            rows = []
-            for tune, names, places in frequent([piece for piece in pieces if piece[1:3] == (kind, mode)], EACH, SHORTEST):
-                formula, _ = Counter(mined(*place) for place in places).most_common(1)[0]  # the usual spelling
-                rows.append((len(names), len(set(names)), formula.format(name_of(tune[-1][0]))))
+        for kind, (style, tempo) in {**{style: (style, tempo) for style, tempo in STYLES.items()}, **MINED}.items():
+            rows, tunes = [], []
+            if kind in MINED:
+                for tune, names, places in frequent([piece for piece in pieces if piece[1:3] == (kind, mode)], EACH, SHORTEST):
+                    formula, _ = Counter(mined(*place) for place in places).most_common(1)[0]  # the usual spelling
+                    tunes.append(tune)
+                    rows.append((len(names), len(set(names)), formula.format(name_of(tune[-1][0]))))
+            if kind in LISTS:
+                name = f'Formula{mode}{LISTS[kind]}.docx'
+                rows += from_list(Path(lists) / ODD.get(name, name), mode, kind, scores, tunes)
             if len(rows) >= FEWEST:
-                table(mode, kind, 'sticheraric' if kind == 'syntomon' and mode in (2, 6) else style, tempo, rows)
+                table(mode, kind, 'sticheraric' if kind == 'syntomon' and mode in (2, 6) else style, tempo, rows, old.get((mode, kind), {}))
 
 
 if __name__ == '__main__':

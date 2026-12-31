@@ -30,9 +30,9 @@ const load = async (path: string) => {
 /** A score that was read from a photo stands with the others of its ἦχος. */
 const entryOf = (sheet: Sheet): Entry => ({ file: `sheet:${sheet.id}`, title: { el: sheet.title, en: sheet.title }, mode: sheet.mode, style: sheet.style, sheet });
 
-const formulasOf = (table: string) => parseFormulas(table).map((formula, i): Entry => {
+const formulasOf = (table: string) => parseFormulas(table).map((formula): Entry => {
   const { score, kind } = formula, { mode, style } = score;
-  return { file: `formula:${mode}:${kind}:${i + 1}`, mode, style, score, formula };
+  return { file: `formula:${mode}:${kind}:${formula.number}`, mode, style, score, formula };
 });
 
 const known: Entry[] = [
