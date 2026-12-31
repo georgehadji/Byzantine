@@ -137,7 +137,9 @@ export function play(beat = beatOf(course, place.from), opening = false) {
   const { arrangement, lead } = first ? precede(first, melody) : { arrangement: melody, lead: 0 };
 
   const singer = chosen.listen && answer ? listenTo(played, niHz) : undefined;
-  if (singer) void openMicrophone(); // open only while a melody plays
+  // Open only while a melody plays that listens.
+  if (singer) void openMicrophone();
+  else closeMicrophone();
   let result = '', until = 0;
   const tell = (ended?: Result) => {
     if (!ended) return;
@@ -279,7 +281,8 @@ const explainFrom = (at: number) => openSign(page(opened.score, course.played), 
 /** The sign that carries the note of the place, or the first that has one. */
 function explainHere() {
   const note = Math.max(0, place.lit, place.from);
-  explainFrom(page(opened.score, course.played).findIndex((sign) => sign.kind === 'neume' && note >= sign.first && note < sign.first + sign.count));
+  const at = page(opened.score, course.played).findIndex((sign) => sign.kind === 'neume' && note >= sign.first && note < sign.first + sign.count);
+  if (at >= 0) explainFrom(at); // a sheet whose lines are all left out has none
 }
 
 /** What is opened now. */

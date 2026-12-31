@@ -196,6 +196,20 @@ test('the drone sings along where the score says so, and comes back to its place
   assert.deepEqual(drone('oligon oligon oligon+@hard:di [ison:vou] ison ison ison+@diatonic:di'), ['pa 12 0', 'vou 18 3', 'vou 22 5']);
 });
 
+test('a drone that sings along goes with the έλξεις of the melody', () => {
+  const text = readFileSync(new URL('../scores/mode2-dynamis.txt', import.meta.url), 'utf8');
+  for (const options of [{}, { attractions: false }]) {
+    const { melody, ison } = perform(parseScore(text.replace(/\[ison:[a-z,']+\] /g, '').replace('---\n', '---\n[ison:melody] ')), options);
+    assert.equal(melody.some(({ attraction }) => attraction), !('attractions' in options));
+    for (const { name, startBeat, moria } of melody) assert.equal(ison.findLast((held) => held.startBeat <= startBeat)!.moria, moria, `${name} at ${startBeat}`);
+  }
+});
+
+test('a new verse brings the drone home with the melody', () => {
+  const { ison } = perform(parseScore('mode: 1\nstyle: papadic\ntempo: 60\n---\noligon oligon oligon+@hard:di [ison:vou] ison ison [verse:pa] ison ison'));
+  assert.deepEqual(ison.map(({ name, moria, startBeat }) => `${name} ${moria} ${startBeat}`), ['pa 12 0', 'vou 18 3', 'vou 22 5']);
+});
+
 test('a verse begins on the note it names, in the scale of its ἦχος', () => {
   const { melody } = perform(parseScore("mode: 1\nstyle: heirmologic\ntempo: 60\n---\nison oligon oligon oligon+@hard:di apostrophos [verse:pa] ison oligon oligon"), { attractions: false });
   assert.deepEqual(melody.slice(-3).map(({ name, moria }) => `${name} ${moria}`), ['pa 12', 'vou 22', 'ga 30']);
