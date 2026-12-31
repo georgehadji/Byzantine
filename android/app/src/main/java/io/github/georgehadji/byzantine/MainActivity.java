@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         Assets assets = new Assets(getAssets());
         sound = new SoundFocus(this, () -> tell("new Event('interrupted')")); // pauses the melody at its place
-        photos = new PhotoChooser(this, PHOTO);
+        photos = new PhotoChooser(this, PHOTO, state);
         microphone = new MicrophoneAccess(this, MICROPHONE);
         updater = new Updater(this, news -> {
             if (!isDestroyed()) tell("new CustomEvent('update', {detail: " + news + "})");
@@ -54,7 +54,8 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assets.answer(request);
+                WebResourceResponse photo = request.getUrl().toString().equals(Assets.ORIGIN + "/photo") ? photos.giveLate() : null;
+                return photo != null ? photo : assets.answer(request);
             }
 
             @Override
@@ -124,6 +125,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean hasPhoto() {
+            return photos.hasLate();
+        }
+
+        @JavascriptInterface
         public String version() {
             return BuildConfig.VERSION_NAME;
         }
@@ -164,6 +170,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        photos.keep(state);
+    }
+
+    @Override
     public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request == MICROPHONE) microphone.answer(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
@@ -180,7 +192,10 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // The WebView passes over a screen that opened without a touch, as one for a late photo does. The page itself knows of it.
+        else web.evaluateJavascript("history.state !== null && (history.back(), true)", went -> {
+            if (!"true".equals(went)) super.onBackPressed();
+        });
     }
 
     @Override

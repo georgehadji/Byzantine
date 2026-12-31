@@ -51,6 +51,7 @@ KIND_SIGNS = {'di': 'C', 'pa': 'V', 'vou': 'B', 'ga': 'N'}
 NOT_PIECES = {'', 'Unknown', 'Father Ephraim'}  # what else stands where the papadic lists name the hymn
 MIDDLE = 4  # the step of Δι, in the middle of the voice
 OUT = Path(__file__).parents[2] / 'formulas'
+GONE = '# the highest number that was ever given: '  # written when its formula is no longer chosen, so that no other one gets it
 
 
 def listed(path):
@@ -193,8 +194,12 @@ def numbers():
     out = {}
     for file in OUT.glob('*.txt'):
         mode, kind = re.match(r'mode(\d)-(.*)', file.stem).groups()
-        rows = [line.split(' | ', 2) for line in file.read_text().split('\n') if re.match(r'\d+ \| ', line)]
+        text = file.read_text()
+        rows = [line.split(' | ', 2) for line in text.split('\n') if re.match(r'\d+ \| ', line)]
         out[int(mode), kind] = {formula: int(number) for number, _, formula in rows}
+        gone = re.search(f'^{GONE}(\\d+)$', text, re.M)
+        if gone:  # under a name that no formula has
+            out[int(mode), kind][GONE] = int(gone.group(1))
     return out
 
 
@@ -219,12 +224,15 @@ def table(mode, kind, branch, origin, style, tempo, rows, old):
         if row[3] is None or all(map(agrees, signs, row[3])):
             good.append(row)
     told, rows = len(rows), good
-    lost = old.keys() - {row[2] for row in rows}
+    lost = old.keys() - {row[2] for row in rows} - {GONE}
     if lost:
         print(mode, name, 'no longer chosen:', *lost, sep='\n  ')
     if len(rows) < FEWEST:
         return print(mode, name, 'too few:', len(rows), 'of', told)
-    (OUT / f'mode{mode}-{name}.txt').write_text('\n'.join(head + [f'{old.get(formula) or next(free)} | {times} {pieces} | {formula}' for times, pieces, formula, _ in rows]) + '\n')
+    given = [old.get(formula) or next(free) for _, _, formula, _ in rows]
+    highest = max([*given, *old.values()])
+    gone = [f'{GONE}{highest}'] * (highest > max(given))
+    (OUT / f'mode{mode}-{name}.txt').write_text('\n'.join(head + gone + [f'{number} | {times} {pieces} | {formula}' for number, (times, pieces, formula, _) in zip(given, rows)]) + '\n')
     print(mode, name, len(rows), 'of', told, 'with a φθορά', sum('@' in row[2] for row in rows), [row[0] for row in rows])
 
 

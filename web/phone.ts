@@ -4,6 +4,8 @@ interface Shell {
   darken?(on: boolean): void;
   /** Whether the phone has its dark colours. An event named `night` tells that it may have changed. */
   night?(): boolean;
+  /** Whether a photo came after Android had closed the app; it then waits at `/photo`. */
+  hasPhoto?(): boolean;
   /** The name of the version that runs. */
   version?(): string;
   /** Both answer with events named `update`, whose detail is an `UpdateState`. */
@@ -35,6 +37,13 @@ export const isNight = () => shell?.night?.() ?? night.matches;
 export function onNight(tell: () => void) {
   night.addEventListener('change', tell);
   addEventListener('night', tell); // sent by the shell
+}
+
+/** The photo that the user took while Android closed the app to make room for the camera. It can be had once. */
+export async function latePhoto(): Promise<Blob | undefined> {
+  if (!shell?.hasPhoto?.()) return undefined;
+  const answer = await fetch('/photo').catch(() => undefined);
+  return answer?.ok ? answer.blob() : undefined;
 }
 
 /** The phone's own bars above and below the app follow its colours. */
