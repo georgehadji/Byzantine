@@ -1,0 +1,26 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Ὁ τὴν εὐλογημένην καλέσας, θεοτοκίον
+title-en: You who called your mother blessed, theotokion
+mode: 6
+style: heirmologic
+genre: troparia
+tempo: 168
+start: di
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 247-248
+---
+ison ison ison apostrophos oligon petasti apostrophos ison oligon oligon ison apostrophos petasti-ison apostrophos+klasma
+> Ὁ τὴν εὐ- λο- γη- μέ- νην κα- λέ- σας σου Μη- τέ- ρα,
+oligon-kentima+psifiston apostrophos apostrophos apostrophos oligon petasti apostrophos ison apostrophos oligon-kentima+psifiston apostrophos apostrophos apostrophos+klasma [vou]
+> ἦλ- θες ἐ- πὶ τὸ πά- θος ἑ- κου- σί- ᾳ βου- λῇ,
+oligon-kentima-above ison ison apostrophos apostrophos oligon+klasma elafron oligon oligon oligon+psifiston apostrophos+@diatonic:di apostrophos synecheia-elafron oligon
+> λάμ- ψας ἐν τῷ Σταυ- ρῷ, ἀ- να- ζη- τῆ- σαι θέ- λων τὸν
+oligon oligon+@soft:di+klasma oligon ison ison apostrophos ison-kentimata+gorgon ison+vareia apostrophos+gorgon ison ison ison+psifiston apostrophos apostrophos
+> Ἀ- δάμ, λέ- γων τοῖς Ἀγ- γέ- _ _ λοις· Συγ- χά- _ ρη-
+petasti-kentima-above apostrophos+klasma [di]
+> τέ μοι,
+petasti apostrophos oligon oligon+psifiston apostrophos apostrophos stavros ison ison apostrophos petasti-oligon+klasma apostrophos apostrophos apostrophos+klasma [vou]
+> ὅ- τι εὑ- ρέ- θη ἡ ἀ- πο- λο- μέ- νη δρα- χμή.
+oligon-kentima petasti apostrophos oligon oligon-kentima+psifiston apostrophos apostrophos apostrophos petasti apostrophos ison elafron oligon+klasma kentimata-oligon+gorgon+omalon
+> Ὁ πά- ντα σο- φῶς οἰ- κο- νο- μή- σας, δό- ξα σοι. _
+apostrophos+klasma [di]
+> _

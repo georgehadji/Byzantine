@@ -18,7 +18,7 @@ test('a text is found however it is written', () => {
     assert.equal(soundOf(way), soundOf('Κύριε ἐκέκραξα'), way);
   }
   for (const way of ['χερουβικόν', 'χερουβικο', 'cherouvikon', 'cheroubikon', 'Cherubic']) {
-    assert.equal(found(way).length, 8, way);
+    assert.equal(found(way).length, 16, way); // two in each ἦχος
   }
   assert.equal(found('Φωκαεως').length, 9); // the Ἀνοιξαντάρια too
   assert.deepEqual(found('phokaeus'), found('fokaeus'));
@@ -26,10 +26,10 @@ test('a text is found however it is written', () => {
 });
 
 test('every word counts, and an ἦχος narrows the search', () => {
-  assert.equal(found('χερουβικον βαρυς').length, 1);
-  assert.equal(found('cherubic grave').length, 1);
-  assert.equal(found('χερουβικον πλαγιος').length, 3);
-  assert.deepEqual(search('χερουβικο δ', melodies).slice(0, 2).map(({ mode }) => mode), [4, 8], 'before the second, δεύτερος');
+  assert.equal(found('χερουβικον βαρυς').length, 2);
+  assert.equal(found('cherubic grave').length, 2);
+  assert.equal(found('χερουβικον πλαγιος').length, 6);
+  assert.deepEqual(search('χερουβικο δ', melodies).slice(0, 4).map(({ mode }) => mode), [4, 4, 8, 8], 'before the second, δεύτερος');
   assert.deepEqual(found('χερουβικον λιθου'), []);
   assert.deepEqual(found('  '), []);
   assert.deepEqual(found('ερουβικον'), [], 'words are matched from their beginning');

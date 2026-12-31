@@ -110,6 +110,20 @@ function retune(theory: Theory, melody: Place, current: Tuning, home: Tuning, ph
   };
 }
 
+const FOURTH = 3, FIFTH = 4; // steps
+
+/**
+ * Which note of its neume a φθορά stands on, as a place in the `steps` of its notes. It is drawn over the whole neume,
+ * but it carries the name of its note: ὀλίγον with κεντήματα, Κε and Ζω, has the φθορά of Κε on Κε. Where it gives
+ * its note a new name, that is as a rule the name of a note a fourth or a fifth away.
+ */
+function placeOf(phthora: Phthora, steps: number[], shift: number): number {
+  const last = steps.length - 1;
+  if (phthora.kind !== 'scale') return last;
+  const called = (...by: number[]) => steps.findLastIndex((step) => by.some((up) => nearestNamed(step + up, phthora.note) === step + up));
+  return [called(0), called(shift), called(FOURTH, FIFTH)].find((place) => place >= 0) ?? last;
+}
+
 /** Works the signs of quality into the notes. */
 function colour(theory: Theory, melody: PlayedNote[], above: (i: number) => number, step: (i: number) => number) {
   melody.forEach((note, i) => {
@@ -169,7 +183,9 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
     if (isonChanges.at(-1)!.tick === ticks) isonChanges.pop();
     isonChanges.push({ tick: ticks, name, step, moria: pitchIn(tuning, step), sung });
   };
-  for (const item of score.items) {
+  /** The φθορά of the neume that is being sung, and how many notes are left before the one it stands on. */
+  let ahead: { phthora: Phthora; notes: number } | undefined;
+  for (const [i, item] of score.items.entries()) {
     if (item.kind === 'martyria') {
       const named = parseNote(item.note);
       if (item.anew) {
@@ -189,7 +205,14 @@ function walk(theory: Theory, score: Score, home: Tuning): Walked {
       if (item.kind === 'note') {
         step += item.move;
         if (item.phthora) {
-          tuning = retune(theory, score, tuning, home, item.phthora, step);
+          const { among, ...phthora } = item.phthora;
+          const steps = [step];
+          for (const next of score.items.slice(i + 1, i + among)) if (next.kind === 'note') steps.push(steps.at(-1)! + next.move);
+          ahead = { phthora, notes: placeOf(phthora, steps, renamed()) };
+        }
+        if (ahead && ahead.notes-- === 0) {
+          tuning = retune(theory, score, tuning, home, ahead.phthora, step);
+          ahead = undefined;
           const last = isonChanges.at(-1)!;
           // A drone that begins with the φθορά is in its scale; one that began among chromatic notes comes back to its place with the melody.
           if (last.tick === ticks || SETTLED.has(tuning.scale.signs)) drone(last.name, last.step);

@@ -110,7 +110,7 @@ def sung(mode, kind, found):
         first = step(line[0]['note'])
         sign = line[0].get('kind')
         if mode in (2, 6):
-            away = away and not (sign == 'chromatic' and line[0]['note'] in (('di', 'vou') if mode == 2 else ('pa', 'ke')))
+            away = away and not (sign in ('chromatic', 'chromatic-di') and line[0]['note'] in (('di', 'vou') if mode == 2 else ('pa', 'ke')))
         elif sign:
             away = sign != DIATONIC[NOTES[(first - lifted) % 7]]
         middle = median([note for note, *_ in melody(line) if note != 'rest'])

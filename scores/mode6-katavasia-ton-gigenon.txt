@@ -1,0 +1,31 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Τῶν γηγενῶν, Ἰωάννου Πρωτοψάλτου
+title-en: Who on earth has heard, by Ioannes Protopsaltes
+mode: 6
+style: heirmologic
+genre: katavasies
+branch: hard
+tempo: 120
+start: pa
+source: Ἰωάννης Πρωτοψάλτης. Από τη συλλογή «Η Πάντερπνος Πανύ: Καταβασίαι τοῦ ἐνιαυτοῦ» των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 645-646
+---
+ison oligon+klasma oligon-kentimata+gorgon apostrophos oligon+klasma oligon+gorgon apostrophos+eteron ison-kentimata+gorgon apostrophos+vareia apostrophos+apli+gorgon oligon+klasma+@diatonic:di oligon-kentimata+gorgon apostrophos oligon-kentimata+psifiston
+> Τῶν γη- γε- _ νῶν τίς ἤ- _ κου- _ σε τοι- _ οῦ-
+apostrophos apostrophos ison+vareia apostrophos+apli petasti apostrophos-kentimata+gorgon apostrophos+@hard:di synecheia-elafron apostrophos+gorgon oligon oligon-kentima-above+psifiston apostrophos apostrophos-kentimata apostrophos-kentimata+gorgon
+> _ _ τον, _ ἢ τίς _ ἑ- _ _ ώ- _ ρα- κέ
+apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison [pa]
+> _ πο- _ _ τε,
+petasti apostrophos oligon oligon-kentimata+psifiston apostrophos+klasma apostrophos+vareia apostrophos+gorgon oligon oligon-kentimata apostrophos apostrophos apostrophos apostrophos oligon
+> ὅ- τι παρ- θέ- νος εὑ- _ _ ρέ- _ _ θη ἐν γα-
+oligon oligon-kentimata+gorgon apostrophos apostrophos yporroi+gorgon oligon+klasma ison+gorgon oligon oligon oligon+psifiston apostrophos apostrophos oligon-kentima-above ison+vareia
+> στρὶ ἔ- _ χου- _ σα, καὶ ἀ- νω- δύ- _ _ _ νως
+apostrophos+apli ison ison+klasma oligon+gorgon+antikenoma apostrophos apostrophos apostrophos+vareia apostrophos+gorgon oligon oligon kentimata oligon+psifiston apostrophos apostrophos-kentimata
+> _ τὸ βρέ- _ _ _ φος _ _ ἀ- _ πο- _ τε-
+apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [pa]
+> κοῦ- _ _ _ σα;
+ison+gorgon oligon-kentima-above+eteron ison-kentimata+gorgon apostrophos+vareia apostrophos+apli+gorgon oligon+klasma oligon-kentimata+@diatonic:ke+gorgon apostrophos oligon-kentimata+psifiston apostrophos apostrophos ison+vareia apostrophos+apli elafron-apostrophos+@hard:pa
+> τοι- οῦ- _ τόν _ σου τὸ _ θαῦ- _ _ μα· _ καὶ
+oligon+klasma oligon-kentimata+gorgon apostrophos oligon+klasma apostrophos+gorgon oligon+klasma+@diatonic:di oligon-kentimata+gorgon apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma oligon+klasma apostrophos+@hard:di+klasma+psifiston
+> σέ, ἁ- _ γνὴ Θε- ο- κυ- _ ῆ- τορ _ Μα- ρί- α,
+yporroi+gorgon apostrophos oligon+klasma oligon-kentimata apostrophos-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+vareia apostrophos+apli kentimata-oligon+klasma+omalon apostrophos+dipli [pa]
+> _ _ με- γα- λύ- _ νο- _ _ μεν. _ _ _

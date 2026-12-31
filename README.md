@@ -56,7 +56,7 @@ web/main.ts      builds the parts of the app and connects them
 web/player.ts    the player screen: what is open, where the melody is, and the controls
 web/neume-view.ts, web/chart-view.ts   the two ways to see a melody
 web/scores.ts, web/sheets.ts           every melody that can be opened, and where photographed ones are kept
-web/library.ts   the panel to choose a melody from: by ἦχος, by search, or from the user's own
+web/library.ts   the panel to choose a melody from: by ἦχος and kind, by search, or from the user's own
 web/formula-page.ts                     the page of the θέσεις: by ἦχος and kind of melody
 web/rows.ts, web/about.ts               a row that opens a melody, and what the app knows about it
 web/settings.ts, web/choices.ts        what the user can set, and where it is kept
@@ -79,7 +79,7 @@ site/            the website, https://polytonik.co/terirem/; the live copy is pu
 
 | To add | Do this | Nothing else changes |
 |---|---|---|
-| A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain, with a `doubt-en:` after each `doubt:` | The app lists it under its ἦχος |
+| A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain, with a `doubt-en:` after each `doubt:` | The app lists it under its ἦχος and `genre:` |
 | A branch of an ἦχος | Add it to `branches` in the file of the school, with a label and a mode for each style; a score names it with `branch:` | The Θέσεις page lists its table by that label |
 | A θέση | Add a row to its table in `formulas/`: `number \| times pieces \| from \| neumes \| syllables`, with a number no other row has | The page of the θέσεις lists it by the note it ends on |
 | An ἀπήχημα | The same as for a melody, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
@@ -118,6 +118,7 @@ Android puts one version over another only if both are signed with the same key.
 title: Example
 mode: 1                 # 1-4, then 5 πλ.Α΄, 6 πλ.Β΄, 7 Βαρύς, 8 πλ.Δ΄
 style: heirmologic      # or sticheraric, papadic
+genre: troparia         # the heading it is listed under: psalms, stichera, troparia, katavasies, doxologies, liturgy
 tempo: 126              # beats per minute
 start: pa               # optional, default is the base of the mode
 title-en: Example       # optional, for a title that is not the first words of a hymn

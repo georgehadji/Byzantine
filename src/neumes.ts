@@ -116,7 +116,8 @@ export interface WrittenNote {
   ticks: number;
   phrase: number;
   accidental?: number;
-  phthora?: Phthora;
+  /** On the first note of its neume. Which of the `among` notes of the neume it stands on, the melody tells. */
+  phthora?: Phthora & { among: number };
   expression: string[];
 }
 export interface Rest { kind: 'rest'; ticks: number; phrase: number }
@@ -145,6 +146,10 @@ export type Written =
   }
   | { kind: 'martyria'; note: string };
 
+/** What a melody is sung for, in the order of the services: the kinds under which the app lists the melodies of an ἦχος. */
+export const GENRES = ['psalms', 'stichera', 'troparia', 'katavasies', 'doxologies', 'liturgy'] as const;
+export type Genre = (typeof GENRES)[number];
+
 /** Which hymns an ἀπήχημα comes before. Without a style, all those of the ἦχος. */
 export interface Before {
   mode: number;
@@ -163,6 +168,7 @@ export interface Score {
   titleEn?: string;
   mode: number;
   style: Style;
+  genre?: Genre;
   /** The branch of the ἦχος that it belongs to, by its name in the theory, such as `legetos`. */
   branch?: string;
   tempo: number;
@@ -272,7 +278,7 @@ export function parseNeumes(text: string): Pick<Score, 'items' | 'written'> {
       else {
         const last = timed.at(-1) as WrittenNote;
         if (accidental) (accidental > 0 ? timed[first + (group!.sharp ?? group!.moves.length - 1)] as WrittenNote : last).accidental = accidental;
-        else if (sign.startsWith('@')) last.phthora = parsePhthora(sign.slice(1));
+        else if (sign.startsWith('@')) (timed[first] as WrittenNote).phthora = { ...parsePhthora(sign.slice(1)), among: group!.moves.length };
         else if (EXPRESSION.includes(sign)) {
           // A βαρεία stands before the group and acts on its first note, the others under its main sign.
           (timed[first + (sign === 'vareia' ? 0 : group!.length ?? 0)] as WrittenNote).expression.push(sign);
@@ -335,10 +341,12 @@ export function parseScore(text: string): Score {
   if (!(Number.isInteger(mode) && mode >= 1 && mode <= 8)) throw new Error('mode must be 1 to 8');
   if (!STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
   if (!(tempo > 0)) throw new Error('tempo must be a number of beats per minute');
+  const genre = fields.get('genre') as Genre | undefined;
+  if (genre && !GENRES.includes(genre)) throw new Error(`genre must be one of ${GENRES.join(', ')}`);
   const size = fields.get('apichima') as Size | undefined;
   if (size && !SIZES.includes(size)) throw new Error(`apichima must be ${SIZES.join(' or ')}`);
   return {
-    title: fields.get('title') ?? '', titleEn: fields.get('title-en'), mode, style, ...(fields.get('branch') ? { branch: fields.get('branch') } : {}), tempo, start: fields.get('start'), source: fields.get('source'),
+    title: fields.get('title') ?? '', titleEn: fields.get('title-en'), mode, style, ...(genre ? { genre } : {}), ...(fields.get('branch') ? { branch: fields.get('branch') } : {}), tempo, start: fields.get('start'), source: fields.get('source'),
     ...(fields.get('practice') === 'yes' ? { practice: true } : {}),
     ...(size ? { apichima: { size, before: parseBefore(fields.get('before') ?? '') } } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
   };

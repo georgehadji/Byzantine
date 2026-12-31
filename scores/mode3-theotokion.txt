@@ -1,0 +1,28 @@
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
+title: Σὲ τὴν μεσιτεύσασαν, θεοτοκίον
+title-en: You who mediated our salvation, theotokion
+mode: 3
+style: heirmologic
+genre: troparia
+tempo: 168
+start: ga
+source: Οἱ τρεῖς Διδάσκαλοι τῆς Νέας Μεθόδου. Νέον Ἀναστασιματάριον, ἔκδοση Πέτρου Ἐφεσίου, Βουκουρέστι 1820, στη νέα έκδοση των Λ. Λουκά και Γ. Μοναχού, papline.gr, σ. 114
+---
+oligon ison elafron oligon oligon oligon ison apostrophos oligon oligon+@enharmonic:zo oligon+psifiston apostrophos apostrophos ison
+> Σὲ τὴν με- σι- τεύ- σα- σαν τὴν σω- τη- ρί- αν τοῦ γέ-
+kentimata ison elafron oligon+klasma [ke]
+> _ νους ἡ- μῶν,
+apostrophos oligon petasti apostrophos ison apostrophos apostrophos kentimata ison ison apostrophos apostrophos apostrophos+klasma [pa]
+> ἀ- νυ- μνοῦ- μεν, Θε- ο- τό- _ κε Παρ- θέ- _ νε·
+oligon-kentima-above ison oligon oligon+psifiston apostrophos apostrophos ison oligon-kentimata elafron ison oligon-kentima+psifiston apostrophos apostrophos ison
+> ἐν τῇ σαρ- κὶ γὰρ τῇ ἐκ σοῦ προ- σλη- φθεί- σῃ, ὁ Υἱ-
+ison+psifiston apostrophos apostrophos oligon oligon oligon ison+klasma [ke]
+> ός σου καὶ Θε- ὸς ἡ- μῶν,
+ison apostrophos oligon oligon oligon+psifiston apostrophos apostrophos ison oligon ison apostrophos ison-kentimata+gorgon ison+vareia apostrophos+gorgon
+> τὸ δι- ὰ Σταυ- ροῦ κα- τα- δε- ξά- με- νος πά- _ _
+ison+klasma [ke]
+> θος,
+ison oligon oligon+psifiston apostrophos apostrophos ison oligon+psifiston apostrophos apostrophos ison+klasma apostrophos synecheia-elafron oligon-ypsili-right ison
+> ἐ- λυ- τρώ- σα- το ἡ- μᾶς, ἐκ φθο- ρᾶς ὡς φι- λάν- θρω-
+apostrophos+dipli yporroi+gorgon apostrophos kentimata-oligon+diargon [ga]
+> πος. _ _ _

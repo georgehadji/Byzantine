@@ -359,6 +359,15 @@
     display: flex; flex-direction: column;
     h3 { margin-block: 16px 4px; }
   }
+  /* The kinds of melody under an ἦχος. */
+  summary {
+    display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: 12px; min-height: var(--touch); padding: 8px 4px; border-block-end: 1px solid var(--line); cursor: pointer; list-style: none;
+    &::-webkit-details-marker { display: none; }
+    .list & h3 { margin: 0; }
+    small { font-size: var(--small); color: var(--soft); }
+    &::after { content: ""; width: 9px; height: 9px; margin-inline: 4px 8px; border: solid var(--soft); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+    [open] > &::after { rotate: -135deg; translate: 0 3px; }
+  }
   #formula-list h3:first-child { margin-block-start: 0; }
   .row { display: flex; align-items: center; border-block-end: 1px solid var(--line); }
   .entry {

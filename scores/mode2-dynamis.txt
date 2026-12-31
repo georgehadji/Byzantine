@@ -1,8 +1,9 @@
-# Written by tools/formulas/melodies.py from the collection of Δ. Παπαδόπουλος; see docs/hymns.md.
+# Written by tools/formulas/melodies.py; see docs/hymns.md.
 title: Δύναμις, ἀρχαῖον μέλος
 title-en: Dynamis, old melody
 mode: 2
 style: papadic
+genre: liturgy
 tempo: 92
 start: di
 source: ἀρχαῖον μέλος. Από τη συλλογή του Δ. Παπαδόπουλου «Θεία Λειτουργία», Κιλκίς 2020, σ. 136

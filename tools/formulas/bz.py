@@ -13,6 +13,7 @@ from ez import MOVES, NOTES
 
 NEUMES, LOIPA, FTHORES = 'BZByzantina', 'BZLoipa', 'BZFthores'
 HEADING, WORDS = 'MKIson2', 'GFSDidot'
+HEADINGS = (HEADING, 'BZIson')  # another name of the same font
 SIZE = 15  # points; smaller neumes stand in footnotes
 
 
@@ -40,9 +41,9 @@ a7 digorgon-dot-left|26 digorgon-dot-above|34 digorgon-dot-above|ae digorgon-dot
 4a @diatonic:di|6a @diatonic:di|6d @diatonic:di|4d @diatonic:di|6b @diatonic:ke|4b @diatonic:ke|2c @diatonic:ke|44 @diatonic:ni|64 @diatonic:ni|43 @diatonic:ni|
 63 @diatonic:ni|3a @diatonic:ni'|3b @diatonic:ni'|68 @diatonic:ga|48 @diatonic:ga|67 @diatonic:vou|47 @diatonic:vou|6c @diatonic:zo|4c @diatonic:zo|
 32 @soft:di|77 @soft:di|40 @soft:di|23 @soft:ke|33 @soft:ke|7c @soft:ke|45 @soft:ke|24 @hard:di|52 @hard:di|34 @hard:di|72 @hard:di|
-21 @hard:pa|31 @hard:pa|71 @hard:pa|51 @hard:pa|29 @enharmonic:ga|30 @enharmonic:ga|4f @enharmonic:ga|6f @enharmonic:ga|39 @zygos|49 @zygos|28 @zygos|5f @kliton|2d @kliton|60 @spathi|7e @spathi|3d diesis-geniki|2b diesis-geniki|5b diesis-geniki''')).items()}
+21 @hard:pa|31 @hard:pa|71 @hard:pa|51 @hard:pa|29 @enharmonic:ga|30 @enharmonic:ga|4f @enharmonic:ga|6f @enharmonic:ga|39 @zygos|49 @zygos|28 @zygos|69 @zygos|57 @soft:di|3c @diatonic:ke|3f @diatonic:ni'|2f @diatonic:ni'|56 @diatonic:pa|65 @soft:ke|58 @hard:di|5f @kliton|2d @kliton|60 @spathi|7e @spathi|3d diesis-geniki|2b diesis-geniki|5b diesis-geniki''')).items()}
 # The second sign of a μαρτυρία: it tells the scale. On a note of the diatonic scale it is that of its place in the tetrachord.
-KINDS = {(NEUMES, key): name for key, name in {0x21: 'pa', 0x23: 'ga', 0x25: 'chromatic', 0x26: 'di', 0x40: 'vou', 0x24: 'chromatic'}.items()}
+KINDS = {(NEUMES, key): name for key, name in {0x21: 'pa', 0x23: 'ga', 0x25: 'chromatic', 0x26: 'di', 0x40: 'vou', 0x24: 'chromatic-di'}.items()}
 DIATONIC = dict(zip(NOTES, ['di', 'pa', 'vou', 'ga', 'di', 'pa', 'vou']))
 # The dots and dashes of a μαρτυρία, breaths, bars, the numbers of beats, and what else has no part in the melody.
 SKIPPED = {(font, int(key, 16)) for font, keys in {
@@ -60,7 +61,7 @@ def ink_of(pdf):
     boxes, seen = {}, set()
     for page in pdf:
         for xref, _, kind, name, *_ in page.get_fonts():
-            name = name.split('+')[-1]
+            name = name.split('+')[-1].replace(' ', '')
             if name in seen or kind != 'Type0' or not name.startswith(('BZ', 'MK')):
                 continue
             seen.add(name)
@@ -80,12 +81,12 @@ def typed(job):
     for number in numbers:
         chars = []
         for span in pdf[number].get_texttrace():
-            font, size = span['font'].split('+')[-1], span['size']
+            font, size = span['font'].split('+')[-1].replace(' ', ''), span['size']
             for code, glyph, (x, y), box in span['chars']:
                 if code != 32:
                     left, right = ink.get((font, glyph), (0, (box[2] - box[0]) / size))
                     chars.append((font, code & 0xFF if font.startswith('BZ') else code, x, y, x + left * size, x + right * size, size))
-        pages.append((number + 1, chars))
+        pages.append((number + 1, list({(font, key, round(x, 1), round(y, 1)): (font, key, x, y, *rest) for font, key, x, y, *rest in chars}.values())))  # some books print every sign twice
     return pages
 
 
@@ -116,6 +117,14 @@ def lines(chars):
             rows[-1].append(char)
         else:
             rows.append([char])
+    full = [row for row in rows if any(c[:2] in BASES for c in row)]
+    for row in rows if full else ():  # a φθορά can stand so high or low that it looks like a line of its own
+        if row not in full:
+            nearest = min(full, key=lambda other: min(abs(c[3] - row[0][3]) for c in other))
+            if min(abs(c[3] - row[0][3]) for c in nearest) < 24:
+                nearest += row
+                row.clear()
+    rows = [row for row in rows if row]
     words = [c for c in chars if c[0].startswith(WORDS)]
     out = []
     for row in rows:
