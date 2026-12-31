@@ -5,7 +5,7 @@ import { isHeld, openDrone, releaseDrone, setUpDrone } from './drone.ts';
 import { openFormulas, setUpFormulas } from './formula-page.ts';
 import { openLibrary, refreshOwn, setUpLibrary } from './library.ts';
 import { openPanel } from './panel.ts';
-import { onInterruption } from './phone.ts';
+import { latePhoto, onInterruption } from './phone.ts';
 import { onPhoto } from './photo.ts';
 import { halt, open, openedEntry, pause, play, setUpPlayer } from './player.ts';
 import { setUpPress } from './press.ts';
@@ -63,11 +63,12 @@ $('correct').addEventListener('click', () => {
   halt();
   openSheet(sheet);
 });
-onPhoto($<HTMLInputElement>('photo'), (file) => {
+function readFrom(photo: Blob) {
   const { mode } = openedEntry();
   halt();
-  readNew(file, mode === PRACTICE ? 1 : mode, sheetCount());
-});
+  readNew(photo, mode === PRACTICE ? 1 : mode, sheetCount());
+}
+onPhoto($<HTMLInputElement>('photo'), readFrom);
 onInterruption(() => { if (isHeld()) releaseDrone(); else pause(); });
 
 // A damaged sheet must not keep the app from opening.
@@ -75,3 +76,5 @@ await open(find(chosen.file) ?? first()).catch(() => open(first()));
 for (const id of ['play', 'open-choose', 'explain']) $<HTMLButtonElement>(id).disabled = false;
 if (sessionStorage.getItem('open') === 'settings') openPanel('settings', true);
 sessionStorage.removeItem('open');
+const late = await latePhoto();
+if (late) readFrom(late);

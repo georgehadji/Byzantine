@@ -34,10 +34,11 @@ wait_for() { # text, tries
   return 1
 }
 
-tap() {
-  local x1 y1 x2 y2
-  wait_for "text=\"$1\""
-  read -r x1 y1 x2 y2 < <(grep -oP "<node[^>]*text=\"$1\"[^>]*bounds=\"\K[^\"]+" emulator/screen.xml | head -1 | tr '][,' '   ')
+tap() { # a text, or an attribute with its value
+  local x1 y1 x2 y2 what="text=\"$1\""
+  [[ $1 != *=* ]] || what=$1
+  wait_for "$what"
+  read -r x1 y1 x2 y2 < <(grep -oP "<node[^>]*$what[^>]*bounds=\"\K[^\"]+" emulator/screen.xml | head -1 | tr '][,' '   ')
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
@@ -182,6 +183,24 @@ adb exec-out screencap -p > emulator/choose-photo.png
 adb shell input keyevent BACK
 wait_for 'Διάβασε παρτιτούρα από φωτογραφία'
 adb shell input keyevent BACK # closes the panel, not the app
+wait_for 'Αναπαραγωγή'
+
+# The camera needs much memory, so Android may close the app under it. The photo is read all the same.
+camera=com.android.camera2
+adb shell pm grant "$camera" android.permission.ACCESS_FINE_LOCATION || true # or it asks for this the first time
+tap 'Διατονική[^"]*'
+tap 'Διάβασε παρτιτούρα από φωτογραφία'
+tap 'Camera'
+for _ in $(seq 30); do if adb shell dumpsys activity activities | grep -q "topResumedActivity.*$camera"; then break; fi; sleep 1; done
+sleep 5
+adb exec-out screencap -p > emulator/camera.png
+adb shell am kill "$app"
+if adb shell pidof "$app"; then echo 'Android did not close the app' >&2; exit 1; fi
+adb shell input keyevent CAMERA
+tap 'content-desc="Done"'
+wait_for 'Δεν βρέθηκαν νεύματα' # it shows a room, not a score
+adb exec-out screencap -p > emulator/late-photo.png
+adb shell input keyevent BACK
 wait_for 'Αναπαραγωγή'
 
 # A newer version replaces this one and keeps what the user chose.

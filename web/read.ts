@@ -233,7 +233,7 @@ export function openSheet(sheet: Sheet) {
 }
 
 /** Starts a new sheet from a photo. The ἦχος is a first guess that the user can change. */
-export function readNew(file: File, mode: number, others: number) {
+export function readNew(file: Blob, mode: number, others: number) {
   openSheet({ id: crypto.randomUUID(), title: texts.newTitle(others + 1), mode, style: 'sticheraric', lines: [] });
   read(file);
 }

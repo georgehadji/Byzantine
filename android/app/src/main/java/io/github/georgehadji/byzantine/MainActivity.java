@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         Assets assets = new Assets(getAssets());
         sound = new SoundFocus(this, () -> tell("new Event('interrupted')")); // pauses the melody at its place
-        photos = new PhotoChooser(this, PHOTO);
+        photos = new PhotoChooser(this, PHOTO, state);
         microphone = new MicrophoneAccess(this, MICROPHONE);
         updater = new Updater(this, news -> {
             if (!isDestroyed()) tell("new CustomEvent('update', {detail: " + news + "})");
@@ -54,7 +54,8 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assets.answer(request);
+                WebResourceResponse photo = request.getUrl().toString().equals(Assets.ORIGIN + "/photo") ? photos.giveLate() : null;
+                return photo != null ? photo : assets.answer(request);
             }
 
             @Override
@@ -124,6 +125,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean hasPhoto() {
+            return photos.hasLate();
+        }
+
+        @JavascriptInterface
         public String version() {
             return BuildConfig.VERSION_NAME;
         }
@@ -161,6 +167,12 @@ public class MainActivity extends Activity {
     public void onConfigurationChanged(Configuration now) {
         super.onConfigurationChanged(now);
         tell("new Event('night')");
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        photos.keep(state);
     }
 
     @Override
