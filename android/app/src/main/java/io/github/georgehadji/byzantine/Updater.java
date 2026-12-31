@@ -64,7 +64,7 @@ final class Updater {
     /** Downloads the newest version unless it is here already, and opens it. */
     void get() {
         work.execute(() -> {
-            if (!downloaded) {
+            if (!downloaded || !file().exists()) { // Android may have emptied the cache since
                 HttpURLConnection connection = null;
                 try {
                     tellPercent(0);

@@ -44,10 +44,11 @@ for (const [panel, { leave }] of slides) {
     if (x < left || x > right || y < top || y > bottom) leave();
   });
   panel.addEventListener('close', () => {
-    const depth = opened.indexOf(panel) + 1;
-    if (!depth) return;
-    opened.splice(depth - 1);
-    if (history.state === place(depth)) history.back();
+    const at = opened.indexOf(panel);
+    if (at < 0) return;
+    const isLast = history.state === place(opened.length);
+    opened.splice(at, 1); // alone: another may have been opened while this one was leaving
+    if (isLast) history.back();
   });
 }
 addEventListener('popstate', () => {

@@ -241,6 +241,7 @@ export function readNew(file: File, mode: number, others: number) {
 function close() {
   stopReading?.();
   stopReading = undefined;
+  $('reading').ariaBusy = 'false';
   $('reading').hidden = true;
   $('player').hidden = false;
   if (desk.sheet.lines.length) host.listen(desk.sheet, atOnce);
