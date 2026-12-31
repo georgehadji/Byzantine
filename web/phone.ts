@@ -2,6 +2,8 @@
 interface Shell {
   sounding(on: boolean): void;
   darken?(on: boolean): void;
+  /** Whether the phone has its dark colours. An event named `night` tells that it may have changed. */
+  night?(): boolean;
   /** The name of the version that runs. */
   version?(): string;
   /** Both answer with events named `update`, whose detail is an `UpdateState`. */
@@ -25,6 +27,14 @@ export function sounding(on: boolean) {
 export function onInterruption(pause: () => void) {
   addEventListener('interrupted', pause); // sent by the shell
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+}
+
+const night = matchMedia('(prefers-color-scheme: dark)');
+/** Whether the phone has its dark colours now. The shell is asked first, because Android's WebView may know only how it was when the app started. */
+export const isNight = () => shell?.night?.() ?? night.matches;
+export function onNight(tell: () => void) {
+  night.addEventListener('change', tell);
+  addEventListener('night', tell); // sent by the shell
 }
 
 /** The phone's own bars above and below the app follow its colours. */
