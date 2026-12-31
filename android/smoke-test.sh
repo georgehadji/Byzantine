@@ -216,10 +216,29 @@ adb shell am start -W -n "$app/.MainActivity"
 wait_for 'Τοῦ λίθου σφραγισθέντος ὑπὸ τῶν Ἰουδαίων'
 adb exec-out screencap -p > emulator/large-text.png
 adb shell settings put system font_scale 1.0
+sleep 3 # the size of the text starts the app anew
+wait_for 'text="Play"'
+
+# Day turns to night while a melody plays: the page takes the other colours, and the melody goes on.
+page_is() { # dark or light: the edge of the page, halfway down, as the screen shows it
+  local width red
+  adb exec-out screencap > emulator/screen.raw
+  width=$(od -An -tu4 -N4 emulator/screen.raw)
+  red=$(od -An -tu1 -j$((16 + (1200 * width + 4) * 4)) -N1 emulator/screen.raw)
+  rm emulator/screen.raw
+  if [ "$red" -lt 128 ]; then [ "$1" = dark ]; else [ "$1" = light ]; fi || { echo "The page is not $1: $red" >&2; return 1; }
+}
+page_is light
+tap 'Play'
+wait_for 'text="Pause"'
 adb shell cmd uimode night yes
-sleep 5
+sleep 4
+wait_for 'text="Pause"' 1
 adb exec-out screencap -p > emulator/dark.png
+page_is dark
 adb shell cmd uimode night no
+sleep 4
+page_is light
 
 # The maker's link leaves the app for the phone's browser.
 sleep 3

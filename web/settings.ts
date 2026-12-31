@@ -9,18 +9,18 @@ import type { Label } from '../src/label.ts';
 import { LIMITS, choose, chosen, onChoice } from './choices.ts';
 import { $, radio } from './draw.ts';
 import { openMicrophone } from './microphone.ts';
-import { darken } from './phone.ts';
+import { darken, isNight, onNight } from './phone.ts';
 import { LANGUAGES, inLanguage, language, words } from './words.ts';
 
 /** The key of a piano where Νη stands. The usual one is nearest to Do. */
 const key = (pitch: number) => `${words.notes.ni} = ${words.keys[(pitch + words.keys.length) % words.keys.length]}`;
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 
-const night = matchMedia('(prefers-color-scheme: dark)');
 /** The colours the user chose, or the phone's. */
 function showTheme() {
-  document.documentElement.dataset.theme = chosen.theme;
-  darken(chosen.theme ? chosen.theme === 'dark' : night.matches);
+  const theme = chosen.theme || (isNight() ? 'dark' : 'light');
+  document.documentElement.dataset.theme = theme;
+  darken(theme === 'dark');
 }
 
 /** `live` follows the finger; otherwise the choice changes when it lets go. */
@@ -69,7 +69,7 @@ export function setUpSettings() {
   $('school').textContent = inLanguage(THEORIES[DEFAULT_THEORY].about);
   showTheme();
   onChoice(['theme'], showTheme);
-  night.addEventListener('change', showTheme);
+  onNight(showTheme);
   slider('speed', percent);
   slider('pitch', key);
   slider('size', percent, true);
