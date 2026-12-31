@@ -1,0 +1,29 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 7
+kind: heirmologic
+origin: lists
+style: heirmologic
+branch: protovarys
+tempo: 168
+---
+# number | times pieces | from | neumes | syllables
+1 | 11 5 | di | apostrophos petasti-ison apostrophos oligon oligon ison+klasma [di] | τα τά τα τά τα τα
+2 | 4 4 | di | apostrophos oligon+psifiston apostrophos apostrophos oligon oligon+klasma [di] | τα τά τα τα τα τά
+3 | 4 3 | zo, | oligon-ypsili-right petasti elafron oligon oligon+klasma [di] | τά τά τα τα τά
+4 | 1 1 | ke | oligon oligon+psifiston apostrophos apostrophos oligon+psifiston apostrophos apostrophos+klasma [di] | τα τά τα τα τά τα τα
+5 | 1 1 | di | apostrophos apostrophos oligon ison kentimata ison+klasma [di] | τα τα τα τά _ τα
+6 | 0 0 | pa | apostrophos petasti apostrophos apostrophos+gorgon ison+klasma [zo,] | τα τά _ _ τα
+7 | 0 0 | di | oligon-kentimata+gorgon apostrophos apostrophos apostrophos apostrophos oligon oligon+klasma [di] | τά _ τα τα τα τα τά
+8 | 0 0 | di | oligon oligon+yfesi2+psifiston apostrophos apostrophos apostrophos apostrophos oligon oligon+klasma [di] | τα τά τα τα τα τα τα τά
+9 | 0 0 | di | apostrophos petasti apostrophos synecheia-elafron+klasma [pa] | τα τά _ τα
+10 | 0 0 | di | apostrophos oligon+psifiston apostrophos apostrophos oligon-kentimata ison+klasma [di] | τα τά τα τα τά τα
+11 | 0 0 | di | oligon+psifiston apostrophos apostrophos apostrophos oligon-kentimata ison+klasma [di] | τά τά τα τα τά τα
+12 | 0 0 | di | petasti elafron ison kentimata ison+klasma [di] | τά τα τά _ τα
+13 | 0 0 | pa | petasti petasti-apostrophos apostrophos apostrophos+gorgon ison+klasma [zo,] | τά τά _ _ τα
+14 | 0 0 | ga | petasti-ison apostrophos oligon petasti apostrophos synecheia-elafron [pa] | τά τα τα τά _ τα
+15 | 0 0 | di | elafron-apostrophos oligon oligon petasti apostrophos synecheia-elafron [pa] | τα τα τα τά _ τα
+16 | 0 0 | pa | petasti apostrophos ison synecheia-elafron oligon+klasma+omalon apostrophos+klasma [zo,] | τά τα τα τα τά τα
+17 | 0 0 | di | oligon+psifiston apostrophos synecheia-elafron oligon+psifiston apostrophos apostrophos synecheia-elafron oligon+klasma+omalon apostrophos+klasma [zo,] | τά τα τα τά τα τα τα τά τα
+18 | 0 0 | di | apostrophos petasti+klasma apostrophos apostrophos apostrophos apostrophos petasti-oligon apostrophos synecheia-elafron oligon+klasma+omalon apostrophos+klasma [zo,] | τα τά τα τα τα τα τά τα τα τά τα
+19 | 0 0 | pa | apostrophos oligon-kentimata+gorgon apostrophos synecheia-elafron+klasma [zo,] | τα τά τα τα
+20 | 0 0 | di | apostrophos ison apostrophos oligon+psifiston apostrophos apostrophos [pa] | τα τα τα τά _ τα

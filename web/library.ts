@@ -4,7 +4,7 @@ import { SIZES } from '../src/neumes.ts';
 import { search } from '../src/search.ts';
 import { chosen } from './choices.ts';
 import { $, el, radio, write } from './draw.ts';
-import { intervals, modeName, titleOf } from './names.ts';
+import { intervals, kindOf, modeName, titleOf } from './names.ts';
 import { openPanel } from './panel.ts';
 import { group, row, rowOf, rowOfFormula } from './rows.ts';
 import { PRACTICE, entries, find, plainOf } from './scores.ts';
@@ -28,7 +28,7 @@ let shelf = 1;
 /** A row that stands among those of other shelves, and says where it belongs. */
 function rowFromAnywhere(entry: Entry) {
   const { mode, style, formula, practice } = entry;
-  const place = mode === PRACTICE ? words.practiceMode : `${modeName(mode)}, ${formula ? words.formulas.one(words.formulas.kinds[formula.kind]) : practice ? words.practiceMode.toLowerCase() : words.styles[style]}`;
+  const place = mode === PRACTICE ? words.practiceMode : `${modeName(mode)}, ${formula ? words.formulas.one(kindOf(formula)) : practice ? words.practiceMode.toLowerCase() : words.styles[style]}`;
   return formula ? rowOfFormula(entry, place) : rowOf(entry, undefined, place);
 }
 

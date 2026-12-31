@@ -63,8 +63,8 @@ export function rowOf(entry: Entry, title = titleOf(entry), small = '') {
 /** A formula shows its neumes, by which singers know it. */
 export function rowOfFormula(entry: Entry, small = '') {
   const line = rowOf(entry, undefined, small), score = entry.score!, played = perform(score);
-  const signs = page(score, played).map((sign) => inLine(sign.kind === 'martyria' ? sign : { ...sign, attractions: undefined }));
-  const neumes = el('span', 'line', ...signs);
+  const signs = page(score, played).map((sign) => inLine(sign.kind === 'martyria' ? sign : { ...sign, attractions: undefined }, true));
+  const neumes = el('span', 'line', ...signs.slice(0, -2), el('span', 'pair', ...signs.slice(-2))); // the last μαρτυρία never stands alone
   neumes.role = 'img';
   neumes.ariaLabel = played.melody.map(({ name }) => noteText(name)).join(' '); // several leave and end alike
   line.querySelector('.entry')!.append(neumes);

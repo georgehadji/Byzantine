@@ -1,6 +1,7 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 3
 kind: sticheraric
+origin: lists
 style: sticheraric
 tempo: 100
 ---
@@ -45,3 +46,8 @@ tempo: 100
 38 | 1 1 | di | petasti apostrophos+klasma apostrophos yporroi+gorgon oligon+klasma oligon+klasma [ga] | τά τα τα _ τα τα
 39 | 1 1 | ke | ison+yfesi-geniki kentimata-oligon+gorgon apostrophos yporroi+gorgon oligon+klasma [ke] | τά _ τα _ τα
 40 | 1 1 | ke | apostrophos oligon kentimata petasti apostrophos apostrophos+gorgon ison+klasma [ke] | τα τά _ τά _ _ τα
+41 | 1 1 | di | ison-kentimata apostrophos oligon ison+omalon+gorgon apostrophos apostrophos+@enharmonic:ga apostrophos-kentimata+gorgon apostrophos oligon-kentimata+psifiston apostrophos apostrophos apostrophos+klasma [pa] | τα τα _ _ _ _ τα _ τά _ _ τα
+42 | 1 1 | ga | oligon-kentimata+psifiston apostrophos apostrophos+@enharmonic:ga apostrophos-kentimata+gorgon apostrophos oligon+klasma oligon+klasma oligon+gorgon ison-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+klasma [ke] | τά τα τα τα _ τα τά _ _ _ _ τα
+43 | 1 1 | ga | oligon-kentimata+psifiston apostrophos apostrophos+@enharmonic:ga apostrophos-kentimata+gorgon apostrophos oligon+klasma oligon-kentimata ison+klasma [ke] | τά τα _ τα _ τα τά τα
+44 | 1 1 | ga | oligon+klasma ison+klasma oligon-kentimata+psifiston apostrophos apostrophos apostrophos+@enharmonic:ga+klasma apostrophos-kentimata+gorgon apostrophos oligon+dipli [ga] | τα τα τά _ _ _ τα _ τα
+45 | 1 1 | ke | apostrophos+@hard:di+klasma oligon+gorgon+antikenoma apostrophos apostrophos apostrophos+klasma oligon-kentimata+gorgon apostrophos oligon+klasma [di] | τα _ _ _ τα τα _ τά

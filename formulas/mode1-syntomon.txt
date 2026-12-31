@@ -1,6 +1,7 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 1
 kind: syntomon
+origin: books
 style: heirmologic
 tempo: 168
 ---

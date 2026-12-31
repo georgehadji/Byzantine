@@ -1,6 +1,7 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 7
 kind: heirmologic
+origin: lists
 style: heirmologic
 tempo: 168
 ---
@@ -19,6 +20,7 @@ tempo: 168
 12 | 4 3 | ga | apostrophos oligon-kentimata elafron oligon oligon+klasma [di] | τα τά τα τα τά
 13 | 4 4 | di | ison kentimata ison elafron oligon+klasma [di] | τά _ τα τα τά
 14 | 4 4 | di | ison apostrophos apostrophos oligon+psifiston apostrophos apostrophos+klasma [pa] | τα τα τα τά τα τα
+41 | 4 4 | di | oligon oligon+@enharmonic:zo elafron oligon ison apostrophos+klasma [di] | τα τά τα τά τα τα
 15 | 3 3 | di | ison apostrophos apostrophos oligon oligon-kentimata apostrophos+klasma [di] | τα τα τα τα τά τα
 16 | 3 3 | di | apostrophos apostrophos oligon oligon kentimata-oligon+gorgon elafron+klasma [di] | τα τα τα τά _ τα
 17 | 3 2 | di | apostrophos oligon oligon+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [ga] | τα τα τά τα τα τα τά
@@ -45,3 +47,6 @@ tempo: 168
 38 | 1 1 | di | ison petasti-ison apostrophos oligon ison-kentimata+gorgon-dot-right+yfesi2 ison+vareia apostrophos+gorgon ison+klasma [di] | τα τά τα τα τά _ _ τα
 39 | 1 1 | di | oligon elafron oligon ison oligon+psifiston apostrophos apostrophos+klasma [ga] | τά τα τα τα τά τα τα
 40 | 1 1 | di | apostrophos apostrophos oligon+psifiston apostrophos apostrophos ison petasti elafron oligon kentimata-oligon+gorgon ison+klasma [ga] | τα τα τά τα τα τα τά τα τά _ τα
+42 | 1 1 | ga | oligon oligon oligon+@enharmonic:zo+psifiston apostrophos apostrophos oligon-kentimata+gorgon apostrophos apostrophos+klasma [di] | τα τα τά τα τα τά _ τα
+43 | 1 1 | ga | oligon-kentima-above+@enharmonic:zo ison apostrophos apostrophos oligon ison synecheia-elafron oligon+klasma [di] | τά τα τα τα τά τα τα τά
+44 | 1 1 | di | oligon petasti+@enharmonic:zo apostrophos oligon-kentimata+gorgon apostrophos apostrophos apostrophos apostrophos+diesis2 oligon ison-kentimata+gorgon-dot-right ison+vareia apostrophos+gorgon ison+klasma [di] | τα τά τα τά _ τα τα τα τα τά _ _ τα

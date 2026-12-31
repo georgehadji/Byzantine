@@ -8,31 +8,46 @@ import type { Score } from './neumes.ts';
  */
 export const KINDS = ['syntomon', 'heirmologic', 'slow-heirmologic', 'sticheraric', 'papadic'] as const;
 export type Kind = (typeof KINDS)[number];
+/** Where the formulas of a table come from: ready lists, melodies in which the app found what comes back, or both. */
+export const ORIGINS = ['lists', 'books', 'both'] as const;
+export type Origin = (typeof ORIGINS)[number];
 
 export interface Formula {
   /** Its number in the table, which it keeps when the table grows: the user's favourites are known by it. */
   number: number;
   kind: Kind;
+  origin: Origin;
+  /** What tells its table from the others of the ἦχος: its kind, and the branch of the ἦχος if it is of one. */
+  table: string;
+  /** Whether a φθορά in it leads to another scale. */
+  leads: boolean;
   /** The note it leaves from and the one it comes to rest on. */
   from: string;
   to: string;
-  /** How often it was found, and in how many of the pieces that were counted. */
+  /** How often it was found, and in how many of the pieces that were counted. Of a branch some come from its list alone: 0. */
   times: number;
   pieces: number;
   score: Score;
 }
 
-/** A header as in a score with the kind as well, then rows of `number | times pieces | from | neumes | syllables`. */
+const told = (kind: Kind, score: Score): Pick<Formula, 'kind' | 'table' | 'leads' | 'score'> =>
+  ({ kind, table: score.branch ? `${kind}-${score.branch}` : kind, leads: score.items.some((item) => item.kind === 'note' && item.phthora), score });
+
+/** A header as in a score with the kind and the origin as well, then rows of `number | times pieces | from | neumes | syllables`. */
 export function parseFormulas(text: string): Formula[] {
   const [header, body = ''] = text.split(/^---\s*$/m);
-  const name = /^kind: (.*)$/m.exec(header)?.[1], kind = KINDS.find((known) => known === name);
-  if (!kind) throw new Error(`Unknown kind of formulas "${name}"`);
-  const head = header.replace(/^kind: .*\n/m, '');
+  const field = <T extends string>(key: string, known: readonly T[]): T => {
+    const name = new RegExp(`^${key}: (.*)$`, 'm').exec(header)?.[1], found = known.find((one) => one === name);
+    if (!found) throw new Error(`Unknown ${key} of formulas "${name}"`);
+    return found;
+  };
+  const kind = field('kind', KINDS), origin = field('origin', ORIGINS);
+  const head = header.replace(/^(kind|origin): .*\n/gm, '');
   return body.replace(/#.*$/gm, '').split('\n').filter((line) => line.trim()).map((line) => {
     const [number, counts, from, neumes, syllables, ...extra] = line.split('|').map((part) => part.trim());
     const [times, pieces] = (counts ?? '').split(' ').map(Number);
     const to = /\[(\S+)\]$/.exec(neumes ?? '')?.[1];
-    if (!(Number(number) >= 1 && pieces >= 1 && times >= pieces) || !syllables || !to || extra.length) throw new Error(`Bad formula "${line.trim()}"`);
-    return { number: Number(number), kind, from, to, times, pieces, score: parseScore(`${head}\nstart: ${from}\n---\n${neumes}\n> ${syllables}`) };
+    if (!(Number(number) >= 1 && times >= pieces && pieces >= (times ? 1 : 0)) || !syllables || !to || extra.length) throw new Error(`Bad formula "${line.trim()}"`);
+    return { number: Number(number), origin, from, to, times, pieces, ...told(kind, parseScore(`${head}\nstart: ${from}\n---\n${neumes}\n> ${syllables}`)) };
   });
 }

@@ -39,7 +39,7 @@ export function svg(parent: Element, tag: string, attributes: Record<string, str
   return e;
 }
 
-export type Drawn = Pick<NeumeCell, 'kind' | 'name' | 'signs' | 'phthora' | 'attractions'> & { count?: number } | Pick<MartyriaCell, 'kind' | 'note' | 'family'>;
+export type Drawn = Pick<NeumeCell, 'kind' | 'name' | 'signs' | 'phthora' | 'attractions'> & { count?: number } | Pick<MartyriaCell, 'kind' | 'note' | 'called' | 'family'>;
 export const drawingOf = (sign: Drawn): Drawing => (sign.kind === 'martyria' ? drawMartyria(sign) : drawNeume(sign));
 
 /** Puts a drawing into an SVG. `size` is one em in units of the parent, or a length such as "1em". */
@@ -49,14 +49,14 @@ export function placeDrawing(parent: Element, { pieces }: Drawing, left: number,
   }
 }
 
-/** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above. */
+/** What a line of neumes shows of the font, in ems over its baseline. A few high leaps reach into the white above, unless there is none. */
 const LINE_TOP = 1.82, LINE_BOTTOM = 0.34;
 
-/** A sign as it stands in a line of neumes, in the size of the text around it. */
-export function inLine(sign: Drawn) {
-  const drawing = drawingOf(sign);
-  const picture = svg(el('span'), 'svg', { class: 'signs', width: `${drawing.width}em`, height: `${LINE_TOP - LINE_BOTTOM}em` });
-  placeDrawing(picture, drawing, 0, LINE_TOP, 1, 'em');
+/** A sign as it stands in a line of neumes, in the size of the text around it. With `whole` it has room for all of its height. */
+export function inLine(sign: Drawn, whole = false) {
+  const drawing = drawingOf(sign), top = whole ? Math.max(LINE_TOP, drawing.top) : LINE_TOP;
+  const picture = svg(el('span'), 'svg', { class: 'signs', width: `${drawing.width}em`, height: `${top - LINE_BOTTOM}em` });
+  placeDrawing(picture, drawing, 0, top, 1, 'em');
   picture.ariaHidden = 'true';
   return picture;
 }

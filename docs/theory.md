@@ -97,6 +97,20 @@ An ἕλξις is an automatic shift that depends on where the melody goes. Plus
 
 The εἱρμολογικόν of Β΄ uses the scale of πλ. Β΄ and the reverse (p. 52 note 1).
 
+### Branches
+
+Some melodies of an ἦχος have another scale or base than the table gives for their style. A score names such a branch with `branch:`. The scales are the book's. Which melodies take them is told by the μαρτυρίες of the monastery's lists (see [formulas.md](formulas.md)), and the ἕλξεις are those of the ἦχος whose scale it is: the engine's choice.
+
+| Branch | Style | As |
+|---|---|---|
+| Α΄ `tetraphonic` | papadic | Α΄ papadic |
+| Β΄ `soft`, Δ΄ `soft` | heirmologic | πλ. Β΄ heirmologic |
+| Β΄ `hard` | papadic | πλ. Β΄ papadic |
+| Δ΄ `legetos` | papadic | Δ΄ heirmologic |
+| πλ. Β΄ `soft` | sticheraric | Β΄ sticheraric |
+| Βαρύς `protovarys` | heirmologic, sticheraric | Βαρύς papadic |
+| πλ. Δ΄ `triphonic` | heirmologic | πλ. Δ΄ from Γα as Νη (§111) |
+
 ### Choices the engine makes where the book speaks to a singer
 
 - **"Rising"** means the next different note is higher; **"falling"**, that it is lower.
@@ -159,6 +173,7 @@ The Committee's book does not cover it. The engine holds the base of the ἦχο
 8. When should the ἴσον leave the base in each ἦχος?
 9. How much do the γενικὴ ὕφεσις and γενικὴ δίεσις move their notes?
 10. Are the signs of quality too strong, too weak, or right? Should the πεταστή have its flutter?
+11. The branches of the ἦχοι take the ἕλξεις of the ἦχος whose scale they use. Is that right for the soft chromatic τροπάρια of Β΄ and Δ΄, for the πρωτόβαρυς and for the τρίφωνος πλ. Δ΄?
 
 ## Not covered yet
 

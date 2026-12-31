@@ -1,6 +1,7 @@
 # Made by tools/formulas/pick.py; see docs/formulas.md.
 mode: 8
 kind: sticheraric
+origin: lists
 style: sticheraric
 tempo: 100
 ---
@@ -45,3 +46,5 @@ tempo: 100
 38 | 1 1 | ni | oligon+klasma+omalon apostrophos+klasma oligon-kentimata+gorgon apostrophos oligon+klasma [vou] | τά τα τα _ τά
 39 | 1 1 | di | ison kentimata ison+psifiston apostrophos apostrophos+vareia apostrophos oligon kentimata-oligon oligon-kentimata+gorgon apostrophos-kentimata+gorgon apostrophos synecheia-elafron oligon+gorgon+antikenoma apostrophos ison+klasma [di] | τα _ τα _ τα _ τά _ _ τα _ τα _ _ τά
 40 | 1 1 | di | apostrophos ison ison oligon+omalon+klasma apostrophos+klasma ison+antikenoma+apli apostrophos+gorgon oligon-kentimata+gorgon apostrophos synecheia-elafron+klasma oligon-kentimata+psifiston apostrophos apostrophos ison+vareia apostrophos+apli [ni] | τα τα τα τά τα τα _ _ _ τα τά _ _ τα _
+41 | 1 1 | vou | ison+klasma+psifiston apostrophos+klasma apostrophos+klasma oligon-kentimata+gorgon apostrophos oligon+klasma oligon-kentima+@hard:di+psifiston apostrophos apostrophos apostrophos apostrophos+gorgon petasti apostrophos ison+klasma [ni] | τά τα τα τα _ τά _ _ τα _ _ _ _ τα
+42 | 1 1 | di | ison-kentimata+gorgon apostrophos yporroi+gorgon+apli oligon kentimata+@hard:pa oligon oligon-kentimata+gorgon apostrophos+vareia+klasma yporroi+gorgon oligon+gorgon+antikenoma apostrophos ison+klasma [di] | τά _ _ τα _ τα _ τά _ _ _ τα

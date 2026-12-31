@@ -368,7 +368,7 @@
     &[aria-current] { border-radius: 0; box-shadow: inset 4px 0 var(--red); }
     &[aria-current] b { color: var(--red); }
   }
-  .line { display: flex; flex-wrap: wrap; margin-block: 2px 6px; }
+  .line { display: flex; flex-wrap: wrap; align-items: end; row-gap: 6px; margin-block: 2px 6px; .pair { align-items: end; } }
   .more {
     width: var(--touch); height: var(--touch); flex: none; display: grid; place-items: center; font: 400 var(--small)/1 var(--book);
     span { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 50%; background: var(--panel); }

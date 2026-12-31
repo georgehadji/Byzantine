@@ -80,6 +80,7 @@ site/            the website, https://polytonik.co/terirem/; the live copy is pu
 | To add | Do this | Nothing else changes |
 |---|---|---|
 | A melody | Put a file in `scores/`; `source:` and `doubt:` lines tell the user where it was read and what is uncertain, with a `doubt-en:` after each `doubt:` | The app lists it under its ἦχος |
+| A branch of an ἦχος | Add it to `branches` in the file of the school, with a label and a mode for each style; a score names it with `branch:` | The Θέσεις page lists its table by that label |
 | A θέση | Add a row to its table in `formulas/`: `number \| times pieces \| from \| neumes \| syllables`, with a number no other row has | The page of the θέσεις lists it by the note it ends on |
 | An ἀπήχημα | The same as for a melody, with `apichima: small` or `large`, and `before:` with the hymns it comes before | It is listed under its ἦχος and offered before those hymns |
 | A scale or χρόα | Add it to its school in `src/theories/` | The app offers it for practice |

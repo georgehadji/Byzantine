@@ -1,0 +1,29 @@
+# Made by tools/formulas/pick.py; see docs/formulas.md.
+mode: 8
+kind: heirmologic
+origin: lists
+style: heirmologic
+branch: triphonic
+tempo: 168
+---
+# number | times pieces | from | neumes | syllables
+1 | 60 56 | di | petasti apostrophos ison+klasma elafron-apostrophos kentimata oligon+klasma ison+klasma [ga] | τά τα τα τα _ τά τα
+2 | 31 31 | di | petasti apostrophos ison ison+klasma elafron-apostrophos kentimata oligon-kentimata apostrophos+vareia apostrophos+diesis2 oligon+klasma [ga] | τά τα τα τά τα _ τά τα _ τα
+3 | 29 29 | ga | apostrophos oligon oligon elafron oligon oligon+klasma [di] | τα τα τά τα τα τά
+4 | 19 18 | di | petasti apostrophos+klasma elafron-apostrophos kentimata oligon+klasma ison+klasma [ga] | τά τα τα _ τά τα
+5 | 15 15 | ke | apostrophos oligon petasti elafron oligon ison apostrophos+klasma [di] | τα τα τά τα τά τα τα
+6 | 14 13 | di | petasti apostrophos ison ison+klasma elafron-apostrophos kentimata oligon+klasma ison+klasma [ga] | τά τα τα τα τα _ τά τα
+7 | 9 8 | di | ison apostrophos synecheia-elafron oligon oligon oligon+klasma [di] | τα τά τα τα τα τά
+8 | 6 6 | di | ison+psifiston apostrophos apostrophos oligon oligon+klasma [di] | τά τα τα τα τά
+9 | 4 4 | di | petasti apostrophos+klasma elafron-apostrophos kentimata oligon-kentimata apostrophos+vareia apostrophos+diesis2 oligon+klasma [ga] | τά τα τα _ τά τα _ τα
+10 | 4 4 | di | ison oligon+psifiston apostrophos apostrophos apostrophos+diesis2 oligon+klasma [ga] | τα τά _ τα τα τά
+11 | 3 3 | di | ison oligon+vareia ison+omalon apostrophos ison+klasma [di] | τα τά _ τα τα
+12 | 2 2 | di | oligon ison apostrophos ison+klasma elafron-apostrophos kentimata oligon-kentimata apostrophos+vareia apostrophos+diesis2 oligon+klasma [ga] | τά τα τα τα τα _ τά τα _ τα
+13 | 2 2 | ke | oligon+psifiston apostrophos apostrophos oligon-kentimata+gorgon apostrophos apostrophos+klasma [di] | τά τα τα τά _ τα
+14 | 2 1 | di | ison kentimata-oligon+gorgon apostrophos+vareia apostrophos apostrophos+vareia apostrophos+diesis2 oligon+klasma [ga] | τά _ τα _ τα _ τά
+15 | 2 1 | di | ison+psifiston apostrophos apostrophos apostrophos apostrophos+klasma [ni] | τά τα τά τα τα
+16 | 1 1 | di | oligon+psifiston apostrophos apostrophos apostrophos oligon oligon-kentimata apostrophos+klasma [di] | τά τα τα τα τα τά τα
+17 | 1 1 | ga | ison oligon elafron oligon oligon-kentimata apostrophos ison+klasma [di] | τα τά τα τα τά τα τα
+18 | 0 0 | ga | oligon-ypsili-right+psifiston apostrophos apostrophos apostrophos oligon-kentimata+psifiston apostrophos apostrophos petasti-ison apostrophos ison+klasma [ga] | τά τα τα τα τά τα τα τά τα τα
+19 | 0 0 | ga | oligon oligon oligon ison apostrophos apostrophos petasti apostrophos petasti-ison apostrophos ison+klasma [ga] | τα τα τά τα τα τα τά τα τά τα τα
+20 | 0 0 | ga | oligon-kentima oligon oligon+psifiston apostrophos synecheia-elafron oligon-kentimata+psifiston apostrophos apostrophos petasti-ison apostrophos ison+klasma [ga] | τα τα τά τα τα τά τα τα τά τα τα

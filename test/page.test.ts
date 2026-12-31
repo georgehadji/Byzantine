@@ -93,6 +93,6 @@ test('under a φθορά a μαρτυρία may give either name, and takes its 
     return page(score, perform(score)).at(-1);
   };
   assert.deepEqual(at('di'), { kind: 'martyria', note: 'di', family: 'soft' });
-  assert.deepEqual(at('ga'), { kind: 'martyria', note: 'ga', family: 'diatonic' });
+  assert.deepEqual(at('ga'), { kind: 'martyria', note: 'ga', called: 'di', family: 'soft' });
   assert.throws(() => at('ke'), /the neumes lead to/);
 });

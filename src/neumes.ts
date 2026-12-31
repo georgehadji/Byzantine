@@ -163,6 +163,8 @@ export interface Score {
   titleEn?: string;
   mode: number;
   style: Style;
+  /** The branch of the ἦχος that it belongs to, by its name in the theory, such as `legetos`. */
+  branch?: string;
   tempo: number;
   start?: string;
   /** A phrase written for practice, not a traditional melody. */
@@ -336,7 +338,7 @@ export function parseScore(text: string): Score {
   const size = fields.get('apichima') as Size | undefined;
   if (size && !SIZES.includes(size)) throw new Error(`apichima must be ${SIZES.join(' or ')}`);
   return {
-    title: fields.get('title') ?? '', titleEn: fields.get('title-en'), mode, style, tempo, start: fields.get('start'), source: fields.get('source'),
+    title: fields.get('title') ?? '', titleEn: fields.get('title-en'), mode, style, ...(fields.get('branch') ? { branch: fields.get('branch') } : {}), tempo, start: fields.get('start'), source: fields.get('source'),
     ...(fields.get('practice') === 'yes' ? { practice: true } : {}),
     ...(size ? { apichima: { size, before: parseBefore(fields.get('before') ?? '') } } : {}), ...(doubts.length ? { doubts } : {}), ...parseNeumes(body),
   };
