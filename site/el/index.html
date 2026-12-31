@@ -17,10 +17,17 @@
 <meta property="og:title" content="Τεριρέμ: εφαρμογή βυζαντινής μουσικής για Android">
 <meta property="og:description" content="Δωρεάν εφαρμογή Android για τη βυζαντινή μουσική: 149 μέλη στους οκτώ ήχους, έξι φωνές και όργανα, και ανάγνωση τυπωμένης παρτιτούρας από φωτογραφία.">
 <meta property="og:image" content="https://polytonik.co/terirem/og-el.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Τεριρέμ. Βιβλίο που ψάλλει.">
+<meta property="og:image:alt" content="Τεριρέμ. Βιβλίο που ψάλλει. Βυζαντινή μουσική για Android. Δίπλα, μια σελίδα με τυπωμένα νεύματα του 1905.">
+<meta property="og:audio" content="https://polytonik.co/terirem/audio/choir.mp3">
+<meta property="og:audio:type" content="audio/mpeg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Τεριρέμ: εφαρμογή βυζαντινής μουσικής για Android">
+<meta name="twitter:description" content="Δωρεάν εφαρμογή Android για τη βυζαντινή μουσική: 46 μέλη στους οκτώ ήχους, έξι φωνές και όργανα, και ανάγνωση τυπωμένης παρτιτούρας από φωτογραφία.">
+<meta name="twitter:image" content="https://polytonik.co/terirem/og-el.png">
+<meta name="twitter:image:alt" content="Τεριρέμ. Βιβλίο που ψάλλει. Βυζαντινή μουσική για Android. Δίπλα, μια σελίδα με τυπωμένα νεύματα του 1905.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#c0966a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3a2a1d" media="(prefers-color-scheme: dark)">
@@ -186,6 +193,11 @@
     <div><h3>Μένει στο κινητό ό,τι ψάλλω;</h3>
       <p>Ναι. Οι φωτογραφίες και οι παρτιτούρες σου μένουν στο κινητό. Ο ήχος από το μικρόφωνο δεν αποθηκεύεται και δεν φεύγει από τη συσκευή.</p>
       <p>Η εφαρμογή συνδέεται στο διαδίκτυο μόνο για τις ενημερώσεις της: ρωτά μία φορά την ημέρα αν υπάρχει νεότερη έκδοση.</p></div>
+    <div id="genuine"><h3>Πώς ξέρω ότι το αρχείο είναι γνήσιο;</h3>
+      <p>Όλες οι εκδόσεις έχουν την ίδια υπογραφή, και το Android δεν δέχεται ενημέρωση χωρίς αυτήν. Ο κώδικας είναι δημόσιος, <a href="https://github.com/georgehadji/Byzantine">στο GitHub</a>.</p>
+      <p>Η εφαρμογή ζητά μόνο δύο άδειες: το μικρόφωνο, αν θέλεις να σε ακούει, και την εγκατάσταση των δικών της ενημερώσεων.</p>
+      <details><summary>Για να ελέγξεις το αρχείο</summary><p>Αποτύπωμα SHA-256 του πιστοποιητικού της υπογραφής: <code>3977 87FC FF18 E57F D60B 876E 2BB1 BD7C 7BCE C191 90C3 3E1D EC6A B475 5517 1BB1</code></p><p>Το SHA-256 του ίδιου του αρχείου αλλάζει σε κάθε έκδοση. Είναι δίπλα στο byzantine.apk, <a href="https://github.com/georgehadji/Byzantine/releases/latest">στη σελίδα των εκδόσεων</a>.</p></details>
+      <p>Αυτή η σελίδα δεν βάζει cookies και δεν φορτώνει τίποτα από άλλους ιστότοπους. Αν βρεις πρόβλημα ασφάλειας, γράψε μας: <a href="mailto:hello@polytonik.co">hello@polytonik.co</a>.</p></div>
   </div>
 </section>
 
@@ -197,7 +209,7 @@
   </div>
   <ol>
       <li>Κατέβασε το αρχείο byzantine.apk.</li>
-      <li>Άνοιξέ το. Το Android θα σου ζητήσει να επιτρέψεις εγκατάσταση από τον περιηγητή σου, επειδή η εφαρμογή δεν έρχεται από το Google Play.</li>
+      <li>Άνοιξέ το. Το Android θα σου ζητήσει να επιτρέψεις εγκατάσταση από τον περιηγητή σου, επειδή η εφαρμογή δεν έρχεται από το Google Play. <a href="#genuine">Πώς ξέρεις ότι είναι γνήσια</a></li>
       <li>Πάτησε «Εγκατάσταση». Από εκεί και πέρα η εφαρμογή σε ειδοποιεί όταν βγει νεότερη έκδοση.</li>
   </ol>
 </section>
